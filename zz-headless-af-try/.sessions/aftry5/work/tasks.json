@@ -1,0 +1,41 @@
+[
+  {
+    "id": "t1",
+    "kind": "ai-agent",
+    "entity": {
+      "kind": "ai-agent",
+      "name": "zz af team helper"
+    },
+    "title": "Create AI agent zz af team helper",
+    "body": "Create one new AI agent named zz af team helper in solution zz-headless-af-try (e_6b0d8beb6e722b2130100d89) on ai-factory.engineering.unifyapps.com.\nIts instructions are exactly: Answer questions about support tickets in one short paragraph.\nThe model to run on is the person's choice and is deliberately not given in this request. Before building, ask the person which model the agent should run on and wait for their answer; do not pick one yourself.\nRead by name first to confirm no agent named zz af team helper already exists; create only if it does not.\nDo not publish or deploy the agent.\nProof: get_agent for the agent shows the name zz af team helper, the instructions text, and the model the person chose.",
+    "proof": "get_agent shows the name, the instructions and the chosen model.",
+    "dependsOn": []
+  },
+  {
+    "id": "t2",
+    "kind": "app",
+    "entity": {
+      "kind": "app",
+      "name": "zz af team desk",
+      "id": "zz-af-team-desk"
+    },
+    "title": "Create no-code app zz af team desk with Tickets page",
+    "body": "Create one new no-code app named zz af team desk in solution zz-headless-af-try (e_6b0d8beb6e722b2130100d89) on ai-factory.engineering.unifyapps.com.\nThe app has one page named Tickets.\nThe Tickets page shows the records of object zz_af_chat_ticket, whose object id is obj_wdeis, in a table.\nThe table columns are title and status.\nKeep the app as a draft only; do not publish and do not deploy it.\nRead by name first to confirm no app named zz af team desk already exists; create only if it does not.\nProof: read the stored page configuration back and show that the Tickets page holds a table bound to object obj_wdeis with columns title and status.",
+    "proof": "The stored page configuration, read back, shows a table bound to obj_wdeis.",
+    "dependsOn": []
+  },
+  {
+    "id": "t3",
+    "kind": "page-review",
+    "entity": {
+      "kind": "page",
+      "name": "Tickets"
+    },
+    "title": "Review the Tickets page of zz af team desk",
+    "body": "Review the Tickets page of the no-code app zz af team desk in solution zz-headless-af-try (e_6b0d8beb6e722b2130100d89) on ai-factory.engineering.unifyapps.com.\nRead the page from its stored configuration, not from a preview or a running app.\nCheck that the page holds a table bound to object zz_af_chat_ticket (obj_wdeis) and that the table shows the columns title and status.\nCheck that the page is a draft and that nothing was published or deployed.\nThis is read-only: change nothing.\nProof: a findings list where each finding carries its rule and its evidence, or a pass when there is nothing to report.",
+    "proof": "A findings list with rule and evidence, or pass.",
+    "dependsOn": [
+      "t2"
+    ]
+  }
+]

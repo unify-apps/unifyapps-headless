@@ -1,0 +1,136 @@
+{
+  "pageId": "e_6b0dac536169ec117451ddcf",
+  "steps": [
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Stack",
+        "tempId": "t_stack",
+        "name": "Tickets body",
+        "placement": { "parentBlockId": "root_id" },
+        "props": [
+          { "path": "appearance.direction", "value": "column" },
+          { "path": "appearance.styles.width", "value": "w-full" },
+          { "path": "appearance.styles.gap", "value": { "all": "gap-3xl" } }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Typography",
+        "tempId": "t_title",
+        "name": "Tickets heading",
+        "placement": { "parentBlockId": "t_stack" },
+        "props": [
+          { "path": "content.type", "value": "PLAIN_TEXT" },
+          { "path": "content.value", "value": "Tickets" },
+          { "path": "appearance.variant", "value": "text-xl" },
+          { "path": "appearance.weight", "value": "semi-bold" },
+          { "path": "appearance.color", "value": "text-primary" }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Loader",
+        "tempId": "t_loader",
+        "name": "Tickets loading",
+        "placement": { "parentBlockId": "t_stack" },
+        "props": [
+          { "path": "appearance.type", "value": "CONTENT" },
+          { "path": "appearance.styles.width", "value": "w-full" },
+          { "path": "appearance.styles.height", "value": { "custom": "68px" } },
+          { "path": "appearance.styles.minHeight", "value": { "custom": "12px" } },
+          { "path": "appearance.styles.backgroundColor", "value": { "custom": "#E9E9E9FF" } },
+          {
+            "path": "visibility",
+            "value": {
+              "value": "conditions",
+              "conditions": {
+                "type": "filter",
+                "payload": {
+                  "operator": "AND",
+                  "filters": [
+                    { "property": "{{ e_6b0dac926e722b213011eea3['data'] }}", "filter": { "operator": "MISSING" } },
+                    { "property": "{{ e_6b0dac926e722b213011eea3['error'] }}", "filter": { "operator": "MISSING" } }
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Table",
+        "tempId": "t_table",
+        "name": "Tickets table",
+        "placement": { "parentBlockId": "t_stack" },
+        "props": [
+          { "path": "appearance.gridLineAxis", "value": "both" },
+          { "path": "appearance.emptyMessage", "value": "No tickets yet" }
+        ]
+      }
+    },
+    {
+      "tool": "update_blocks",
+      "args": {
+        "edits": [
+          {
+            "blockId": "t_table",
+            "ops": [
+              { "op": "set", "path": "content.data", "value": "{{ e_6b0dac926e722b213011eea3['data']['objects'] }}" },
+              { "op": "set", "path": "content.columnType", "value": "manual" },
+              { "op": "set", "path": "content.identifier", "value": { "path": "id", "key": "id" } },
+              {
+                "op": "set",
+                "path": "content.columns",
+                "value": [
+                  {
+                    "id": "_k7m2p",
+                    "label": "Title",
+                    "type": "TEXT",
+                    "fieldKey": { "path": "properties.title", "key": "title" },
+                    "columnComponentProps": {
+                      "appearance": { "width": 320, "weight": "medium", "align": "left" }
+                    }
+                  },
+                  {
+                    "id": "_q4w9z",
+                    "label": "Status",
+                    "type": "TAG",
+                    "fieldKey": { "path": "properties.status", "key": "status" },
+                    "addOns": { "colorMapping": {}, "labelMapping": {} },
+                    "columnComponentProps": {
+                      "appearance": { "width": 160, "align": "left", "showDot": true, "tagColorvariant": "soft" }
+                    }
+                  }
+                ]
+              },
+              {
+                "op": "set",
+                "path": "visibility",
+                "value": {
+                  "value": "conditions",
+                  "conditions": {
+                    "type": "filter",
+                    "payload": {
+                      "operator": "AND",
+                      "filters": [
+                        { "property": "{{ e_6b0dac926e722b213011eea3['data'] }}", "filter": { "operator": "EXISTS" } }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

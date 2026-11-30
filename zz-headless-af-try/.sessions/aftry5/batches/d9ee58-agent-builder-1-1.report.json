@@ -1,0 +1,21 @@
+{
+  "tasks": [
+    {
+      "id": "t1",
+      "status": "needs_confirmation",
+      "change": "none",
+      "ids": {},
+      "readBack": [],
+      "unverified": [
+        "agent zz af team helper: not created, waiting for the person's model choice"
+      ],
+      "notes": [
+        "speed: ~35s and 6 calls",
+        "read by name first: list_agents nameContains \"zz af team helper\" on ai-factory.engineering.unifyapps.com answered ok:true, agents: [], hasMore:false — no such agent exists yet",
+        "list_models forSlot TEXT_GENERATION returned 24 usable models with active connections; the model was deliberately not given, so nothing was created",
+        "no publish and no deploy was run"
+      ],
+      "error": "needs the person's answer: which model should the agent zz af team helper run on? The task deliberately omits it and an agent cannot be created without a model. Available TEXT_GENERATION models with an active connection include: Claude Opus 5.5 (Vertex) [claude-opus-5-5], Claude Sonnet 4.6 (Vertex) [claude-sonnet-4-6], Claude Haiku 4.5 (Vertex) [claude-haiku-4-5], Gemini 4 Hydrogen (Vertex), Gemini 4 Neon (Vertex), Gemini 3.8 Flash, Gemini 3.7 Flash, OpenAI GPT 4.1 mini (note: cannot call tools), global.anthropic.claude-haiku-5-5 (Bedrock), Vertex Sonnet 4.6, Coding Harness DeepSeek V4.1 Flash (OpenRouter)."
+    }
+  ]
+}
