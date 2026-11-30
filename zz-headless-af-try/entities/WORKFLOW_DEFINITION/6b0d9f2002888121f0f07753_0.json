@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "key": "WORKFLOW_DEFINITION:6b0d9f2002888121f0f07753",
+  "entityType": "WORKFLOW_DEFINITION",
+  "id": "6b0d9f2002888121f0f07753",
+  "version": 0,
+  "cachedAt": "2026-11-30T16:07:37.117Z",
+  "source": {
+    "sessionId": "aftry4",
+    "planId": "e_6b0d9e7f331ccc395ad94670",
+    "taskId": "t2",
+    "phase": "write-readback"
+  },
+  "ref": {
+    "kind": "automation",
+    "name": "zz af chat ticket intake",
+    "id": "6b0d9f2002888121f0f07753"
+  },
+  "entity": {
+    "appsUsed": [],
+    "createdTime": 1796054816340,
+    "deleted": false,
+    "description": "Callable intake for chat tickets: takes a title, creates exactly one zz_af_chat_ticket record with status new, and returns the created record id.",
+    "edges": [
+      {
+        "fromNodeId": "n_wwuc5",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_no52z",
+        "type": "next"
+      },
+      {
+        "fromNodeId": "n_no52z",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_oo8pc",
+        "type": "next"
+      }
+    ],
+    "id": "6b0d9f2002888121f0f07753",
+    "lastModifiedBy": 509520,
+    "lastPlatformUpdateBy": 509520,
+    "lastPlatformUpdateOn": 1796054816340,
+    "lcName": "zz af chat ticket intake",
+    "modifiedTime": 1796054816340,
+    "name": "zz af chat ticket intake",
+    "nodes": [
+      {
+        "context": {
+          "appName": "callables",
+          "resourceName": "callables_from_automation"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "8aofc-1",
+        "id": "n_wwuc5",
+        "index": 1,
+        "inputs": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "recordId": {
+                "type": "string",
+                "title": "Record Id"
+              }
+            },
+            "required": [
+              "recordId"
+            ]
+          },
+          "setup": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "title": "Title"
+              }
+            },
+            "required": [
+              "title"
+            ]
+          }
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Callable",
+        "title": "Trigger from automation",
+        "trigger": {
+          "type": "CALLABLE"
+        },
+        "type": "START"
+      },
+      {
+        "context": {
+          "appName": "storage_by_unifyapps",
+          "resourceName": "storage_by_unifyapps_create_record",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "8aofc-1",
+        "id": "n_no52z",
+        "index": 2,
+        "inputs": {
+          "useRawPayload": false,
+          "writeThroughSessionVariables": false,
+          "object_type": "obj_wdeis",
+          "skipIfBlank": false,
+          "inlineRefresh": false,
+          "record": {
+            "title": "{{ n_wwuc5.outputs.title }}",
+            "status": "new"
+          },
+          "skipSchemaValidation": false,
+          "useUuid": false,
+          "batching": false
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Storage by UnifyApps",
+        "title": "Create record",
+        "type": "ACTION"
+      },
+      {
+        "context": {
+          "appName": "callables",
+          "resourceName": "callables_return_to_automation",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "8aofc-1",
+        "id": "n_oo8pc",
+        "index": 3,
+        "inputs": {
+          "result": {
+            "recordId": "{{ n_no52z.outputs.id }}"
+          }
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Callable",
+        "title": "Respond to automation",
+        "type": "STOP"
+      }
+    ],
+    "ownerUserId": 509520,
+    "settings": {
+      "enableNodeLevelLogging": true,
+      "enableRunLogging": true,
+      "enableVariableLogging": true,
+      "route": {
+        "default": false,
+        "tierName": "global"
+      }
+    },
+    "standard": false,
+    "tags": [
+      "AI Generated",
+      "UnifyApps Headless"
+    ],
+    "version": 0,
+    "entityType": "WORKFLOW_DEFINITION"
+  }
+}

@@ -1,0 +1,1 @@
+{"host":"ai-factory.engineering.unifyapps.com","steps":[{"tool":"create_object","args":{"name":"zz_af_chat_ticket","pluralName":"zz_af_chat_tickets","fields":{"title":{"type":"string","title":"Title","nameField":true},"status":{"type":"string","title":"Status"}},"required":["title"]}}]}

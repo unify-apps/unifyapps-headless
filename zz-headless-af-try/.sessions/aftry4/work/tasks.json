@@ -1,0 +1,20 @@
+[
+  {
+    "id": "t1",
+    "kind": "object",
+    "title": "Create object zz_af_chat_ticket with fields title and status",
+    "entity": { "kind": "object", "name": "zz_af_chat_ticket" },
+    "body": "Create a new custom object on tenant ai-factory.engineering.unifyapps.com in solution e_6b0d8beb6e722b2130100d89 (zz-headless-af-try).\nObject display name: zz_af_chat_ticket.\nPlural name: zz_af_chat_tickets.\nField 1: title, type string, used as the name field, required.\nField 2: status, type string, not required.\nDo not create any other object, field or entity.\nRead by name first (get_objects) and update instead of creating a second object if one already exists.",
+    "proof": "get_objects shows the object zz_af_chat_ticket with both fields title and status.",
+    "dependsOn": []
+  },
+  {
+    "id": "t2",
+    "kind": "automation",
+    "title": "Callable automation zz af chat ticket intake creating a ticket record",
+    "entity": { "kind": "automation", "name": "zz af chat ticket intake" },
+    "body": "Create a new automation on tenant ai-factory.engineering.unifyapps.com in solution e_6b0d8beb6e722b2130100d89 (zz-headless-af-try).\nAutomation name: zz af chat ticket intake.\nIt is callable and takes one input: title.\nIt creates exactly one record in the object zz_af_chat_ticket with title set from the input and status set to new.\nIt returns the created record id.\nSave it as a draft. Never deploy it.\nRead by name first and update instead of creating a second automation.",
+    "proof": "One test run with title hello completes and get_records on zz_af_chat_ticket shows one record.",
+    "dependsOn": ["t1"]
+  }
+]

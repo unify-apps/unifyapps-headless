@@ -1,0 +1,18 @@
+{
+  "createdTime": 1796051881142,
+  "deleted": false,
+  "entityType": "solution_spec",
+  "id": "e_6b0d93a96e722b2130108c07",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796051881409,
+  "modifiedTime": 1796051881409,
+  "ownerUserId": 509520,
+  "properties": {
+    "spec_md": "---\nnebula: 3\nmode: \"sonic\"\nformat: \"spec\"\ntitle: \"zz-headless-af-try: three new build items on ai-factory.engineering.unifyapps.com\"\ntouches: [{\"kind\":\"object\",\"name\":\"zz_af_team_ticket (plural zz_af_team_tickets)\"},{\"kind\":\"automation\",\"name\":\"zz af team echo\"},{\"kind\":\"automation\",\"name\":\"zz af team ticket intake\"}]\naskBeforeDeploy: true\nreleaseYes: []\nacceptedAt: \"2026-11-30T15:18:01.075Z\"\nacceptedBy: {\"clientId\":\"3e20066e-215a-4dbc-8fc9-e99c674fd663\"}\nplanIds: [\"e_6b0d93a96e722b2130108c0d\"]\nlatestPlanId: \"e_6b0d93a96e722b2130108c0d\"\nplanId: \"e_6b0d93a96e722b2130108c0d\"\n---\n# zz-headless-af-try: three new build items on ai-factory.engineering.unifyapps.com\n\n## Requested outcome\nBuild exactly three new things in solution e_6b0d8beb6e722b2130100d89 on the tenant host in UA_HOST, nothing else:\nan object that holds team tickets, a callable echo automation that returns the title it is given, and a callable\nintake automation that creates one ticket record and returns its record id. All automations stay drafts, nothing is deployed.\n\n## Touches\n- OBJECT · zz_af_team_ticket (plural zz_af_team_tickets) · new\n- AUTOMATION · zz af team echo · new\n- AUTOMATION · zz af team ticket intake · new\n\n## Ready when\n- get_objects shows object zz_af_team_ticket with fields title (string, name field, required) and status (string).\n- one test run of zz af team echo with title hello completes and returns hello in the result field echo.\n- one test run of zz af team ticket intake with title hello completes, and get_records on zz_af_team_ticket shows one record.\n",
+    "solutionId": "e_6b0d8beb6e722b2130100d89",
+    "spec_html": ""
+  },
+  "standard": false,
+  "version": 1
+}

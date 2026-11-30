@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "startedAt": "2026-11-30T16:04:01.626Z",
+  "pid": 320,
+  "solutionId": "e_6b0d8beb6e722b2130100d89",
+  "tenant": "ai-factory.engineering.unifyapps.com",
+  "solutionName": "zz-headless-af-try",
+  "endedAt": "2026-11-30T16:04:01.733Z",
+  "changed": 5,
+  "failed": 0,
+  "error": null,
+  "reason": null
+}
