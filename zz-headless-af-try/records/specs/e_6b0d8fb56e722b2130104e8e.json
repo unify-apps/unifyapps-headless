@@ -1,0 +1,18 @@
+{
+  "createdTime": 1796050869532,
+  "deleted": false,
+  "entityType": "solution_spec",
+  "id": "e_6b0d8fb56e722b2130104e8e",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796050869852,
+  "modifiedTime": 1796050869852,
+  "ownerUserId": 509520,
+  "properties": {
+    "spec_md": "---\nnebula: 3\nmode: \"sonic\"\nformat: \"spec\"\ntitle: \"Try ticket intake\"\ntouches: [{\"kind\":\"object\",\"name\":\"zz_af_try_ticket\"},{\"kind\":\"automation\",\"name\":\"zz af try ticket intake\"}]\naskBeforeDeploy: true\nreleaseYes: []\nacceptedAt: \"2026-11-30T15:01:09.458Z\"\nacceptedBy: {\"clientId\":\"4fd13c4c-e50a-44b4-90d7-87e925633d49\"}\nplanIds: [\"e_6b0d8fb56169ec1174503900\"]\nlatestPlanId: \"e_6b0d8fb56169ec1174503900\"\nplanId: \"e_6b0d8fb56169ec1174503900\"\n---\n# Try ticket intake\n\n## Requested outcome\nA caller gives the automation zz af try ticket intake a title. It writes one record into the object zz_af_try_ticket with that title and status new.\n\n## Touches\n- object · zz_af_try_ticket · new\n- automation · zz af try ticket intake · new\n\n## Ready when\n- The object zz_af_try_ticket exists with a text field title and a text field status.\n- One test run of zz af try ticket intake with a title leaves one record in zz_af_try_ticket whose status is new.\n",
+    "solutionId": "e_6b0d8beb6e722b2130100d89",
+    "spec_html": ""
+  },
+  "standard": false,
+  "version": 1
+}

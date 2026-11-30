@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "key": "e_data_source:e_6b0dac926e722b213011eea3",
+  "entityType": "e_data_source",
+  "id": "e_6b0dac926e722b213011eea3",
+  "version": 1,
+  "cachedAt": "2026-11-30T22:28:39.365Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796058258641,
+    "deleted": false,
+    "entityType": "e_data_source",
+    "id": "e_6b0dac926e722b213011eea3",
+    "lastModifiedBy": 509520,
+    "lastPlatformUpdateBy": 509520,
+    "lastPlatformUpdateOn": 1796058481244,
+    "modifiedTime": 1796058481244,
+    "ownerUserId": 509520,
+    "properties": {
+      "metadata": {
+        "isManuallyRenamed": true
+      },
+      "dpOn": [
+        {
+          "id": "b_nHjWq",
+          "p": [
+            "b_nHjWq['content']['page']['size']",
+            "b_nHjWq['content']['page']['offset']"
+          ]
+        }
+      ],
+      "advancedOptions": {
+        "refetchOnWindowFocus": true,
+        "timing": {
+          "runQueryOnPageLoad": false,
+          "runQueryPeriodically": false
+        },
+        "runBehaviour": "automatic"
+      },
+      "inputs": {
+        "page": {
+          "paginateBy": "OFFSET",
+          "limit": "{{ b_nHjWq['content']['page']['size'] }}",
+          "offset": "{{ b_nHjWq['content']['page']['offset'] }}"
+        },
+        "numberOfRecordsToFetch": "MULTIPLE",
+        "includeTotalCount": true,
+        "object_type": "obj_wdeis"
+      },
+      "name": "ticketsFetch",
+      "context": {
+        "appName": "storage_by_unifyapps",
+        "resourceName": "storage_by_unifyapps_fetch_records",
+        "resourceVersion": 9
+      },
+      "interfaceId": "zz-af-team-desk",
+      "type": "APPLICATION",
+      "dP": [
+        {
+          "p": "inputs.page.limit"
+        },
+        {
+          "p": "inputs.page.offset"
+        }
+      ],
+      "interfacePageId": "e_6b0dac536169ec117451ddcf"
+    },
+    "standard": false,
+    "version": 1
+  }
+}
