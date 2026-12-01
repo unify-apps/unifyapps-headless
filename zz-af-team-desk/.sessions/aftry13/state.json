@@ -1,0 +1,24 @@
+{
+  "claudeSessionId": "aftry13",
+  "tenant": "ai-factory.engineering.unifyapps.com",
+  "solutionId": "e_6b0d8beb6e722b2130100d89",
+  "solutionName": "zz-headless-af-try",
+  "key": "zz-headless-af-try--ai-factory.engineering.unifyapps.com--e_6b0d8beb6e722b2130100d89",
+  "mode": "sonic",
+  "storage": "platform",
+  "openingRequest": null,
+  "userEmail": "shailendra.singh@unifyapps.com",
+  "userId": "509520",
+  "environment": "uat",
+  "startedAt": "2026-12-01T13:30:43.371Z",
+  "planIds": [
+    "e_6b0ece8489670720810cd1e0"
+  ],
+  "pendingSave": null,
+  "planCreates": {},
+  "noResume": true,
+  "agentNames": [
+    "0cd1e0-graph-agent-1",
+    "0cd1e0-agent-builder-1"
+  ]
+}

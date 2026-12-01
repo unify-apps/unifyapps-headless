@@ -1,0 +1,460 @@
+{
+  "ok": true,
+  "traceId": "38654b2d-d2d4-452c-a1a8-df149a8193fc",
+  "caseId": "e_6b0ecf6f9a36612d58eadb71",
+  "turn": 1,
+  "turns": 1,
+  "nodesInTrace": 6,
+  "nodesRead": 6,
+  "steps": [
+    {
+      "id": "38654b2d-d2d4-452c-a1a8-df149a8193fc",
+      "type": "Query"
+    },
+    {
+      "id": "61d5c760-f536-496f-8b46-444588b00228",
+      "type": "LLM"
+    },
+    {
+      "id": "6b0ecf7289670720810cd9b5",
+      "type": "LLM Raw"
+    },
+    {
+      "id": "bcd5e8a3-3a3c-4974-9e7e-b65c7428e7fd",
+      "type": "Agent Execution"
+    },
+    {
+      "id": "5eb5a82e9c5d19372dd76290",
+      "type": "Tool"
+    },
+    {
+      "id": "dd557cf3-693a-4099-9e04-a5dba0bd5769",
+      "type": "Miscellaneous"
+    }
+  ],
+  "incomplete": true,
+  "warning": "No model call has been written to this trace yet. It is written in stages and, with several runs in flight, can take a minute or more. Call `read_trace` again with the same caseId in about 30 seconds.",
+  "detail": [
+    {
+      "id": "38654b2d-d2d4-452c-a1a8-df149a8193fc",
+      "type": "Query",
+      "detail": {
+        "inputOutputContent": {
+          "input": {
+            "content": {
+              "text": "How many tickets have priority high?"
+            },
+            "type": "JSON"
+          },
+          "output": {
+            "content": [
+              {
+                "content": {
+                  "agentResponse": {
+                    "toolUseDetails": {
+                      "toolStartTime": 1796132722119,
+                      "toolDurationMillis": 0,
+                      "toolResponseTime": 1796132722119
+                    }
+                  },
+                  "text": "Using Search Context Graph to solve your query."
+                },
+                "createdTime": 1796132722119
+              },
+              {
+                "content": {
+                  "text": "The graph holds no answer for this question—the OpenCypher query tool is not available for this graph context."
+                },
+                "createdTime": 1796132723546
+              }
+            ],
+            "type": "JSON"
+          }
+        }
+      }
+    },
+    {
+      "id": "61d5c760-f536-496f-8b46-444588b00228",
+      "type": "LLM",
+      "detail": {
+        "inputOutputContent": {},
+        "isReverted": false,
+        "rollbackAutomationId": "",
+        "rollbackExecutionInstanceId": ""
+      }
+    },
+    {
+      "id": "6b0ecf7289670720810cd9b5",
+      "type": "LLM Raw",
+      "detail": {
+        "inputOutputContent": {
+          "output": {
+            "content": {
+              "streaming": true,
+              "records": [
+                "event: message_start",
+                {
+                  "type": "message_start",
+                  "message": {
+                    "model": "claude-haiku-4-5-20251001",
+                    "id": "msg_vrtx_011Chb7ANnpVRbSW5HdcDKdg",
+                    "type": "message",
+                    "role": "assistant",
+                    "content": [],
+                    "usage": {
+                      "input_tokens": 3,
+                      "cache_creation_input_tokens": 0,
+                      "cache_read_input_tokens": 14556,
+                      "cache_creation": {
+                        "ephemeral_5m_input_tokens": 0,
+                        "ephemeral_1h_input_tokens": 0
+                      },
+                      "output_tokens": 26,
+                      "speed": "standard"
+                    }
+                  },
+                  "_received_at": 1796132721355
+                },
+                "event: ping",
+                {
+                  "type": "ping",
+                  "_received_at": 1796132721356
+                },
+                "event: content_block_start",
+                {
+                  "type": "content_block_start",
+                  "index": 0,
+                  "content_block": {
+                    "type": "tool_use",
+                    "id": "toolu_vrtx_01XAJA4eM8w2v2mW81yfxBkJ",
+                    "name": "SearchContextGraph",
+                    "input": {}
+                  },
+                  "_received_at": 1796132721356
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": ""
+                  },
+                  "_received_at": 1796132721356
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "{\"cyphe"
+                  },
+                  "_received_at": 1796132722045
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "rQuery\""
+                  },
+                  "_received_at": 1796132722045
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": ": \"MATC"
+                  },
+                  "_received_at": 1796132722046
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "H (v:Ti"
+                  },
+                  "_received_at": 1796132722046
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "cket) W"
+                  },
+                  "_received_at": 1796132722046
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "HERE to"
+                  },
+                  "_received_at": 1796132722046
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "Lower(c"
+                  },
+                  "_received_at": 1796132722046
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "oalesce"
+                  },
+                  "_received_at": 1796132722047
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "(v.prio"
+                  },
+                  "_received_at": 1796132722047
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "rity, '"
+                  },
+                  "_received_at": 1796132722047
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "')) CON"
+                  },
+                  "_received_at": 1796132722047
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "TAINS '"
+                  },
+                  "_received_at": 1796132722047
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "high' R"
+                  },
+                  "_received_at": 1796132722048
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "ETURN c"
+                  },
+                  "_received_at": 1796132722048
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "ount(v)"
+                  },
+                  "_received_at": 1796132722051
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": " AS tic"
+                  },
+                  "_received_at": 1796132722053
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "ketCoun"
+                  },
+                  "_received_at": 1796132722053
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "t, labe"
+                  },
+                  "_received_at": 1796132722053
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "ls(v) A"
+                  },
+                  "_received_at": 1796132722055
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "S label"
+                  },
+                  "_received_at": 1796132722055
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "s, v.mo"
+                  },
+                  "_received_at": 1796132722055
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "delId A"
+                  },
+                  "_received_at": 1796132722104
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "S model"
+                  },
+                  "_received_at": 1796132722104
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "Id\"}"
+                  },
+                  "_received_at": 1796132722104
+                },
+                "event: content_block_stop",
+                {
+                  "type": "content_block_stop",
+                  "index": 0,
+                  "_received_at": 1796132722104
+                },
+                "event: message_delta",
+                {
+                  "type": "message_delta",
+                  "delta": {
+                    "stop_reason": "tool_use"
+                  },
+                  "usage": {
+                    "input_tokens": 3,
+                    "cache_creation_input_tokens": 0,
+                    "cache_read_input_tokens": 14556,
+                    "output_tokens": 108
+                  },
+                  "_received_at": 1796132722104
+                },
+                "event: message_stop"
+              ],
+              "recordCount": 61,
+              "truncated": false
+            },
+            "type": "JSON"
+          }
+        },
+        "isReverted": false,
+        "rollbackAutomationId": "",
+        "rollbackExecutionInstanceId": ""
+      }
+    },
+    {
+      "id": "bcd5e8a3-3a3c-4974-9e7e-b65c7428e7fd",
+      "type": "Agent Execution",
+      "detail": {
+        "inputOutputContent": {},
+        "isReverted": false,
+        "rollbackAutomationId": "",
+        "rollbackExecutionInstanceId": ""
+      }
+    },
+    {
+      "id": "5eb5a82e9c5d19372dd76290",
+      "type": "Tool",
+      "detail": {
+        "inputOutputContent": {
+          "input": {
+            "content": {
+              "cypherQuery": "MATCH (v:Ticket) WHERE toLower(coalesce(v.priority, '')) CONTAINS 'high' RETURN count(v) AS ticketCount, labels(v) AS labels, v.modelId AS modelId"
+            },
+            "type": "JSON"
+          },
+          "output": {
+            "content": "Tool execution failed: the automation behind this tool failed: OpenCypher query requires an OpenCypher-backed graph for this customer",
+            "type": "TEXT"
+          }
+        },
+        "isReverted": false,
+        "rollbackAutomationId": "",
+        "rollbackExecutionInstanceId": ""
+      }
+    },
+    {
+      "id": "dd557cf3-693a-4099-9e04-a5dba0bd5769",
+      "type": "Miscellaneous",
+      "detail": {
+        "inputOutputContent": {},
+        "isReverted": false,
+        "rollbackAutomationId": "",
+        "rollbackExecutionInstanceId": ""
+      }
+    }
+  ]
+}

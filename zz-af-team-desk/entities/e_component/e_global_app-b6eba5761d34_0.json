@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "key": "e_component:e_global_app-b6eba5761d34",
+  "entityType": "e_component",
+  "id": "e_global_app-b6eba5761d34",
+  "version": 0,
+  "cachedAt": "2026-12-01T13:30:43.193Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796129767328,
+    "deleted": false,
+    "entityType": "e_component",
+    "id": "e_global_app-b6eba5761d34",
+    "lastModifiedBy": 509520,
+    "lastPlatformUpdateBy": 509520,
+    "lastPlatformUpdateOn": 1796129767328,
+    "modifiedTime": 1796129767328,
+    "ownerUserId": 509520,
+    "properties": {
+      "layout": {
+        "body": "root_id",
+        "header": "header_id",
+        "footer": "footer_id"
+      },
+      "interfaceType": "application",
+      "componentType": "PAGE",
+      "metadata": {
+        "_version": 2
+      },
+      "blocks": {
+        "header_id": {
+          "additional": {
+            "isRootBlock": true
+          },
+          "id": "header_id",
+          "displayName": "header",
+          "dataSourceIds": [],
+          "dpOn": [],
+          "component": {
+            "appearance": {
+              "direction": "row",
+              "alignItems": "stretch",
+              "justifyContent": "flex-start",
+              "reverseOrder": false,
+              "styles": {
+                "width": "w-full",
+                "flexWrap": "flex-nowrap",
+                "gap": {
+                  "all": "gap-xl"
+                },
+                "padding": {
+                  "all": "p-xl"
+                }
+              },
+              "theme": "inherit"
+            },
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "__PLACEHOLDER__"
+              ]
+            }
+          },
+          "visibility": {
+            "value": false
+          }
+        },
+        "root_id": {
+          "dataSourceIds": [],
+          "dpOn": [],
+          "additional": {
+            "isRootBlock": true
+          },
+          "id": "root_id",
+          "displayName": "body",
+          "component": {
+            "appearance": {
+              "direction": "column",
+              "alignItems": "stretch",
+              "justifyContent": "flex-start",
+              "wrapContent": false,
+              "reverseOrder": false,
+              "styles": {
+                "height": "h-full",
+                "width": "w-full",
+                "flexWrap": "flex-nowrap",
+                "gap": {
+                  "all": "gap-md"
+                },
+                "backgroundColor": "bg-workspace",
+                "padding": {
+                  "all": "p-xl"
+                }
+              },
+              "theme": "inherit"
+            },
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "__PLACEHOLDER__"
+              ]
+            }
+          },
+          "visibility": {
+            "value": true
+          }
+        },
+        "footer_id": {
+          "dataSourceIds": [],
+          "dpOn": [],
+          "additional": {
+            "isRootBlock": true
+          },
+          "id": "footer_id",
+          "displayName": "footer",
+          "component": {
+            "appearance": {
+              "direction": "row",
+              "alignItems": "stretch",
+              "justifyContent": "flex-start",
+              "reverseOrder": false,
+              "styles": {
+                "width": "w-full",
+                "flexWrap": "flex-nowrap",
+                "gap": {
+                  "all": "gap-md"
+                },
+                "padding": {
+                  "all": "p-xl"
+                }
+              },
+              "theme": "inherit"
+            },
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "__PLACEHOLDER__"
+              ]
+            }
+          },
+          "visibility": {
+            "value": false
+          }
+        }
+      },
+      "flags": {
+        "shouldUseBuiltDependencies": true
+      },
+      "name": "global-page-of-app-b6eba5761d34",
+      "interfaceId": "app-b6eba5761d34",
+      "dataSources": {},
+      "slug": "global-page-of-app-b6eba5761d34",
+      "pageVariables": {}
+    },
+    "standard": false,
+    "version": 0
+  }
+}

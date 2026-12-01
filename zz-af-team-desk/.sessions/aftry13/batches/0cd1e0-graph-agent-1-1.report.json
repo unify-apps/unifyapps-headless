@@ -1,0 +1,46 @@
+{
+  "tasks": [
+    {
+      "id": "t1",
+      "status": "ok",
+      "change": "created",
+      "ids": {
+        "entity": "6b0ecea76169ec11745b4a67",
+        "node": "6b0eceb8331ccc395ae32534",
+        "source": "6b0eced16e722b21301b94f7",
+        "connection": "6b0ecea79d2d4478ce0a3ccf",
+        "workflowId": "6b0ecf109a36612d58ead4ef"
+      },
+      "readBack": [
+        "zz af ticket graph 6b0ecea76169ec11745b4a67: get_context_graph returned name \"zz af ticket graph\", unifiedEntityModelId \"6b0ecea76169ec11745b4a67\", status \"LIVE\", nodeCount 1, sourceCount 1, version 8",
+        "zz af ticket graph 6b0ecea76169ec11745b4a67: publish_context_graph returned before {status DRAFT, version 0} after {status LIVE, version 1}",
+        "Ticket 6b0eceb8331ccc395ae32534: get_context_graph_node returned name \"Ticket\", category \"core\", recordTitleFormat \"{{ mdm.field.title }}\", graphQueryableFields [\"title\",\"status\",\"priority\"], properties title/status/priority all type STRING graphQueryable true",
+        "zz af ticket graph source 6b0eced16e722b21301b94f7: search_context_graph_sources returned appName \"storage_by_unifyapps\", connectionId \"6b0ecea79d2d4478ce0a3ccf\", objectDiscoveryConfigRefs [{\"displayName\":\"zz_af_chat_ticket\",\"objectId\":\"obj_wdeis\"}], version 6",
+        "zz af ticket graph source 6b0eced16e722b21301b94f7: publish_context_graph_source returned before {version 5} after {version 6} with response sourceStatus \"SYNCING\", graphVersion 8",
+        "zz af ticket graph source 6b0eced16e722b21301b94f7: get_context_graph_source_mappings returned one mapping to node 6b0eceb8331ccc395ae32534 with fields title->title, status->status, priority->priority and no edge mappings",
+        "zz af ticket graph source 6b0eced16e722b21301b94f7: configure_context_graph_source_discovery returned verified true, savedEntries discoveryEnabled false for obj_wdeis, enrichmentConfigsByConnectionObjectId {\"obj_wdeis\":[]}",
+        "zz af ticket graph search 6b0ecf109a36612d58ead4ef: search_workflows returned name \"zz af ticket graph search\", version 0, nodeCount 3, deployment status \"DEPLOYED\" deployedVersion 1",
+        "zz af ticket graph search 6b0ecf109a36612d58ead4ef: describe_callable_workflow returned parameters [{name cypherQuery, type string, required true}] and outputs [objects, success, errorMessage]",
+        "Ticket mapped properties show no records yet: list_context_graph_nodes returned Ticket 6b0eceb8331ccc395ae32534 recordCount 0"
+      ],
+      "unverified": [
+        "Graph search automation run: deploy_workflow returned ok:true deployedVersion 1 but no run was triggered; the check that settles it is a callables_call_automation or send_test_message run and its trace.",
+        "Source ingestion: publish_context_graph_source answered sourceStatus SYNCING and lastSyncTimeEpochMillis 0; the published source id 6b0ecf0189670720810cd4f6 read back {} and Ticket recordCount is 0. The check that settles it is get_context_graph_source on the published id after the sync finishes plus a Cypher MATCH on the Ticket label.",
+        "Security: the graph consumer's user access (set_graph_agent_access / share_context_graph) is not set — needs the agent-builder's ai-agent task and, if the spec asks, the person."
+      ],
+      "notes": [
+        "handover: graph id 6b0ecea76169ec11745b4a67, unifiedEntityModelId 6b0ecea76169ec11745b4a67, node Ticket id 6b0eceb8331ccc395ae32534 unifiedEntityId 6b0eceb8331ccc395ae32530, source id 6b0eced16e722b21301b94f7, graph's own connection id 6b0ecea79d2d4478ce0a3ccf, search automation workflowId 6b0ecf109a36612d58ead4ef, callable input cypherQuery; the consumer agent's bind_graph_search takes that workflowId.",
+        "handover: source config id 6b0eced16e722b21301b94f7 and its published copy id 6b0ecf0189670720810cd4f6; the duplicate-name source object id is 6b0ecedf6e722b21301b9556.",
+        "speed: ~190s and 26 context-graph calls for the whole graph (create, publish, node, source, scope, discovery, 3 field maps, settings, source publish, workflow save, deploy, read-backs).",
+        "Change check: no existing entity was changed; the graph, its node, its source and the search automation were all created new in this run.",
+        "Ripple: only this",
+        "tool note: configure_context_graph_source_scope required a displayName per object; the first call was refused with \"expected string, received undefined at objects[0].displayName\" and the same call with displayName added succeeded.",
+        "tool note: configure_context_graph_source_discovery refused expectedVersions {obj_wdeis:1} with VERSION_CHANGED \"expected 1, found no version\"; the same call with expectedVersions omitted succeeded and returned verified true.",
+        "tool note: suggest_context_graph_source_mapping failed with HTTP 500 \"Failed to auto map fields between 6b0ecedf6e722b21301b9556 and 6b0eceb8331ccc395ae32530\"; the three field maps were written by hand with map_context_graph_source_field instead.",
+        "tool note: get_context_graph_source on the published source id 6b0ecf0189670720810cd4f6 returned {} (empty object), so no status or last sync time could be read from the published copy.",
+        "spec context for the router: the plan also names ai-agent \"zz af ticket graph helper\" as a separate task; this graph task did not create or publish it, and the graph itself carries no ai-agent."
+      ],
+      "error": ""
+    }
+  ]
+}

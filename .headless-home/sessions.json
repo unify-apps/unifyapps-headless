@@ -1,0 +1,26 @@
+{
+  "version": 5,
+  "lastTenant": "ai-factory.engineering.unifyapps.com",
+  "tenantMcpUrls": {},
+  "tenantStorage": {
+    "ai-factory.engineering.unifyapps.com": {
+      "storage": "platform",
+      "missing": [],
+      "checkedAt": "2026-12-01T13:30:40.331Z"
+    }
+  },
+  "tenantBindings": {},
+  "sessions": {
+    "aftry13": {
+      "path": "/sandbox/workspace/zz-af-team-desk",
+      "cwd": "/sandbox/workspace/zz-af-team-desk",
+      "tenant": "ai-factory.engineering.unifyapps.com",
+      "solutionId": "e_6b0d8beb6e722b2130100d89",
+      "solutionName": "zz-headless-af-try",
+      "lastUsedAt": "2026-12-01T13:30:43.380Z",
+      "storage": "platform"
+    }
+  },
+  "signIns": {},
+  "workspaces": {}
+}

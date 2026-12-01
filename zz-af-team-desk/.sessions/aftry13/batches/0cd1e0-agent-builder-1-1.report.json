@@ -1,0 +1,38 @@
+{
+  "tasks": [
+    {
+      "id": "t2",
+      "status": "ok",
+      "change": "created",
+      "ids": {
+        "entity": "e_6b0ecf60331ccc395ae32ada",
+        "model": "e_c0d1be0c0000000000030033",
+        "graphId": "6b0ecea76169ec11745b4a67",
+        "tool": "e_6b0ecf676169ec11745b50d4",
+        "automationId": "6b0ecf109a36612d58ead4ef",
+        "caseId": "e_6b0ecf6f9a36612d58eadb71"
+      },
+      "readBack": [
+        "zz af ticket graph helper e_6b0ecf60331ccc395ae32ada: create_agent returned ok:true name \"zz af ticket graph helper\", agentType \"ai-agent\", version 1, published false, needsPublish true, readiness canRun true missing []",
+        "zz af ticket graph helper e_6b0ecf60331ccc395ae32ada: get_agent returned models runs/picksTask/answerGeneration all \"e_c0d1be0c0000000000030033\" ([Coding harness] Claude Haiku 4.5 (Vertex)), useAgentCore true, published false, readiness canRun true missing []",
+        "zz af ticket graph helper e_6b0ecf60331ccc395ae32ada: bind_graph_search returned toolId \"e_6b0ecf676169ec11745b50d4\", agentId \"e_6b0ecf60331ccc395ae32ada\", graphId \"6b0ecea76169ec11745b4a67\", automationId \"6b0ecf109a36612d58ead4ef\"",
+        "zz af ticket graph helper e_6b0ecf60331ccc395ae32ada: get_agent tools[0] returned id \"e_6b0ecf676169ec11745b50d4\", name \"SearchContextGraph\", description \"Run an OpenCypher query against this context graph. Input: cypherQuery (string).\", enabled true, topicId \"GLOBAL\", automationId \"6b0ecf109a36612d58ead4ef\"; counts.tools 1, counts.skills 0, counts.knowledge 0, counts.deployments 0",
+        "zz af ticket graph helper e_6b0ecf60331ccc395ae32ada: get_agent instructions contain the node label Ticket, properties title/status/priority, labels(v) AS labels and v.modelId AS modelId on every RETURN, the WHERE toLower(coalesce(v.<prop>, '')) CONTAINS rule with no inline {prop: value} map, and the IS NULL / NOT EXISTS rule for a missing-status question",
+        "zz af ticket graph helper e_6b0ecf60331ccc395ae32ada: send_test_message caseId e_6b0ecf6f9a36612d58eadb71 answered \"The graph holds no answer for this question\u2014the OpenCypher query tool is not available for this graph context.\" with pausedForTool true (not an empty reply)",
+        "zz af ticket graph helper e_6b0ecf60331ccc395ae32ada: read_trace caseId e_6b0ecf6f9a36612d58eadb71 shows the Tool node input cypherQuery \"MATCH (v:Ticket) WHERE toLower(coalesce(v.priority, '')) CONTAINS 'high' RETURN count(v) AS ticketCount, labels(v) AS labels, v.modelId AS modelId\" and output \"Tool execution failed: the automation behind this tool failed: OpenCypher query requires an OpenCypher-backed graph for this customer\"; the model call ran on claude-haiku-4-5-20251001 and called SearchContextGraph",
+        "zz af ticket graph helper e_6b0ecf60331ccc395ae32ada: get_context_graph_consumer_context graphId 6b0ecea76169ec11745b4a67 returned status \"LIVE\", complete true, node Ticket 6b0eceb8331ccc395ae32534 with properties title/_pr_title primaryKey, status/_pr_status, priority/_pr_priority"
+      ],
+      "unverified": [
+        "design: not applicable (no page).",
+        "Security: the agent's content filter and guardrails are not set \u2014 needs the person or an admin to configure them; no task asked for them and no tool here writes them beyond denied topics.",
+        "Runtime answer from the graph: the bound SearchContextGraph tool fails on this tenant with \"OpenCypher query requires an OpenCypher-backed graph for this customer\", so no ticket rows were returned in this run. Settled by: a tenant where the context graph is OpenCypher-backed, or a platform fix, then one send_test_message and read_trace showing rows."
+      ],
+      "notes": [
+        "handover: the bound graph search on this tenant cannot return rows \u2014 read_trace of caseId e_6b0ecf6f9a36612d58eadb71 shows the Tool node output \"Tool execution failed: the automation behind this tool failed: OpenCypher query requires an OpenCypher-backed graph for this customer\". Any consumer that must answer from the graph needs an OpenCypher-backed graph on this tenant.",
+        "speed: 10 tool calls, about 4 minutes (one create, one bind, two live get_agent reads, one consumer-context read, one test message plus a second on the missing-status question, two read_trace reads).",
+        "feedback:\nBug: a bound context-graph search tool always fails at run time with \"OpenCypher query requires an OpenCypher-backed graph for this customer\".\nContext: agent e_6b0ecf60331ccc395ae32ada (zz af ticket graph helper), tool e_6b0ecf676169ec11745b50d4 SearchContextGraph bound by bind_graph_search to graph 6b0ecea76169ec11745b4a67 (LIVE) and automation 6b0ecf109a36612d58ead4ef; two send_test_message runs.\nWhere: platform\nEvidence: read_trace on caseIds e_6b0ecf6f9a36612d58eadb71 and e_6b0ecf8ef835f8665f6df633 shows the Tool node input cypherQuery \"MATCH (v:Ticket) WHERE toLower(coalesce(v.priority, '')) CONTAINS 'high' RETURN count(v) AS ticketCount, labels(v) AS labels, v.modelId AS modelId\" and output \"Tool execution failed: the automation behind this tool failed: OpenCypher query requires an OpenCypher-backed graph for this customer\"; the model then answered that the graph holds no answer.\nCause: Suspected: this tenant's context graph is not backed by an OpenCypher store, so the mdm_by_unifyapps execute-opencypher step refuses every query; get_context_graph_consumer_context returns status LIVE with node Ticket and _pr_ properties, so the binding and scope are correct.\nRegression: bind_graph_search on any LIVE graph, then send_test_message a question that needs the tool; the tool returns that error instead of rows."
+      ],
+      "error": ""
+    }
+  ]
+}

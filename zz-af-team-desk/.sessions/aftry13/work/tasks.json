@@ -1,0 +1,22 @@
+[
+  {
+    "id": "t1",
+    "kind": "graph",
+    "entity": { "kind": "graph", "name": "zz af ticket graph" },
+    "title": "Build context graph zz af ticket graph over zz_af_chat_ticket",
+    "body": "On tenant ai-factory.engineering.unifyapps.com, in solution zz-af-team-desk (e_6b0d8beb6e722b2130100d89), build the whole small context graph named exactly zz af ticket graph in this one task.\n1. Create the graph with create_context_graph (name zz af ticket graph), then read it back with get_context_graph for its id, unifiedEntityModelId and version.\n2. Publish it with publish_context_graph using the expectedVersion you just read, before any record is written.\n3. Create exactly one node type named Ticket with create_context_graph_node: category core, properties title, status and priority as graph-queryable string properties, recordTitleFormat {{ mdm.field.title }}. No other node type and no edge type.\n4. Add exactly one source over object zz_af_chat_ticket (obj_wdeis) with create_context_graph_source (the graph's own connection, graphId, appName). Use the graph's own mdm_by_unifyapps connection named zz af ticket graph UDM/Ontology Connection; do not hand-create a connection.\n5. Set the source scope with configure_context_graph_source_scope to object zz_af_chat_ticket, all rows.\n6. Set Discover & Enrich mode none for the source, then map title, status and priority onto the Ticket node's properties.\n7. Publish the source with publish_context_graph_source using the current expectedVersion.\n8. Build the graph search automation in exactly the shape bind_graph_search verifies: a callable trigger with one string input cypherQuery, one mdm_by_unifyapps_execute_opencypher_query step on the graph's own connection with modelId equal to the graph id, query equal to the trigger's cypherQuery and skipRBAC false, and a return of that step's outputs; deploy it. This automation belongs to the graph build, not to a separate solution task.\nDo not create an AI agent, do not publish anything after step 8, and do not delete anything. Report the graph id, the node id, the source id, the connection id and the search automation workflowId.",
+    "proof": "A live get_context_graph read by id shows name zz af ticket graph, one source over zz_af_chat_ticket, and node Ticket with the properties title, status and priority; the graph id and the search automation workflowId are reported.",
+    "dependsOn": [],
+    "graphNodes": ["Ticket"],
+    "graphEdges": []
+  },
+  {
+    "id": "t2",
+    "kind": "ai-agent",
+    "entity": { "kind": "ai-agent", "name": "zz af ticket graph helper" },
+    "title": "Create draft consumer agent zz af ticket graph helper over the graph",
+    "body": "On tenant ai-factory.engineering.unifyapps.com, create one read-only consumer AI agent named exactly zz af ticket graph helper, over the context graph zz af ticket graph built by task t1.\nUse create_agent with model e_c0d1be0c0000000000030033 ([Coding harness] Claude Haiku 4.5 (Vertex)) and minimal read-only instructions: answer short questions about support tickets from the graph zz af ticket graph using graph search, and say when the graph holds no answer.\nBind only the graph search with bind_graph_search, using the graph's explicit id reported by t1; give the agent the real node label Ticket and the property names title, status and priority in its instructions.\nPut these query rules in the instructions: every RETURN includes labels(v) AS labels and v.modelId AS modelId; never match with an inline {prop: value} map, match the label then filter with WHERE toLower(coalesce(v.<prop>, '')) CONTAINS '<text>'; a question about what is missing (tickets with no status) is answered by a graph pattern with IS NULL or NOT EXISTS, never by searching a word from the question as a name.\nSend one test message with send_test_message for the saved draft and keep its caseId; read it with read_trace. If the model returns an empty reply, pick another tool-calling model connection and say which one you used.\nKeep the agent a DRAFT: do not call publish_agent, do not call deploy_agent, and do not delete anything. Report the agent id, the model id, the bound tool and the test caseId.",
+    "proof": "A live get_agent read by id shows model e_c0d1be0c0000000000030033, the graph search bound to the graph id, and published false.",
+    "dependsOn": ["t1"]
+  }
+]

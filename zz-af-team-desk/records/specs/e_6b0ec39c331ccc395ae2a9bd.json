@@ -1,0 +1,18 @@
+{
+  "createdTime": 1796129692859,
+  "deleted": false,
+  "entityType": "solution_spec",
+  "id": "e_6b0ec39c331ccc395ae2a9bd",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796129693127,
+  "modifiedTime": 1796129693127,
+  "ownerUserId": 509520,
+  "properties": {
+    "spec_md": "---\nnebula: 3\nmode: \"sonic\"\nformat: \"spec\"\ntitle: \"zz af hello code — one screen that says Hello from the team\"\ntouches: [{\"kind\":\"code-app\",\"name\":\"zz af hello code\"}]\naskBeforeDeploy: true\nreleaseYes: []\nacceptedAt: \"2026-12-01T12:54:52.782Z\"\nacceptedBy: {\"clientId\":\"f1bd6833-602d-45ee-8907-3e62ed41fc71\"}\nplanIds: [\"e_6b0ec39d89670720810c3ca5\"]\nlatestPlanId: \"e_6b0ec39d89670720810c3ca5\"\nplanId: \"e_6b0ec39d89670720810c3ca5\"\n---\n# zz af hello code — one screen that says Hello from the team\n\n## Requested outcome\nThe solution gets one small code app named zz af hello code. It has one screen, and the\nscreen shows the words Hello from the team. Nothing is published and nothing is deleted.\nThe app is built from a local checkout, its source is committed as one push, and the commit\nis read back so the app id and the commit are known.\n\n## Touches\n- code-app · zz af hello code · new\n\n## Contract\n- code-app · create · zz af hello code: one app, one screen, the screen shows exactly the\n  words Hello from the team; no other screen, no records, no automations.\n\n## Business rules\n- The screen shows the words Hello from the team as its whole visible content.\n- The app is created from Code Builder's own template and stays on its default branch.\n- The change is one commit on one push, read back from the app's head.\n- Nothing is published and nothing is deleted.\n\n## Ready when\n- The app zz af hello code exists on the tenant and answers its own app id.\n- A read-back shows the app's head commit as the commit this task pushed.\n- The screen shows the words Hello from the team.\n\n## Assumptions\n- Check this: the app is a code app (a React app Code Builder keeps in git), built by the\n  code app builder, because the request says code app.\n- Check this: no publish, because the request says no publish.\n",
+    "solutionId": "e_6b0d8beb6e722b2130100d89",
+    "spec_html": ""
+  },
+  "standard": false,
+  "version": 1
+}

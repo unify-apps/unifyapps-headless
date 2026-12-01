@@ -1,0 +1,731 @@
+{
+  "ok": true,
+  "traceId": "49d39b77-7e4c-49a2-9698-7b07d18445f2",
+  "caseId": "e_6b0ecf8ef835f8665f6df633",
+  "turn": 1,
+  "turns": 1,
+  "nodesInTrace": 8,
+  "nodesRead": 8,
+  "steps": [
+    {
+      "id": "49d39b77-7e4c-49a2-9698-7b07d18445f2",
+      "type": "Query"
+    },
+    {
+      "id": "4f01c48e-7fa3-400d-ad01-cde6378b8eae",
+      "type": "LLM"
+    },
+    {
+      "id": "6b0ecf906e722b21301b9c61",
+      "type": "LLM Raw"
+    },
+    {
+      "id": "e193e960-bd45-42a2-8752-d24e6054ab63",
+      "type": "Agent Execution"
+    },
+    {
+      "id": "5373c62a76d297a1f23f2015",
+      "type": "Tool"
+    },
+    {
+      "id": "6b0ecf926169ec11745b52ef",
+      "type": "LLM"
+    },
+    {
+      "id": "6b0ecf926e722b21301b9c84",
+      "type": "LLM Raw"
+    },
+    {
+      "id": "319ac86e-a402-4388-83ee-6c1e504b5871",
+      "type": "Miscellaneous"
+    }
+  ],
+  "modelTurns": [
+    {
+      "toolCalls": [],
+      "text": "The graph holds no answer for this question—the OpenCypher-backed graph is not currently available for this customer."
+    }
+  ],
+  "note": "This read found no `LLM Raw` node, which is where the prompt and the tools the model was offered are kept. `modelTurns` lists, in order, what each model turn wrote and which tools it called. If this agent's other traces come back with `modelCalls`, read this one again in about 30 seconds.",
+  "detail": [
+    {
+      "id": "49d39b77-7e4c-49a2-9698-7b07d18445f2",
+      "type": "Query",
+      "detail": {
+        "inputOutputContent": {
+          "input": {
+            "content": {
+              "text": "Which tickets have no status set?"
+            },
+            "type": "JSON"
+          },
+          "output": {
+            "content": [
+              {
+                "content": {
+                  "agentResponse": {
+                    "toolUseDetails": {
+                      "toolStartTime": 1796132752220,
+                      "toolDurationMillis": 0,
+                      "toolResponseTime": 1796132752220
+                    }
+                  },
+                  "text": "Let's make use of the tool Search Context Graph."
+                },
+                "createdTime": 1796132752220
+              },
+              {
+                "content": {
+                  "text": "The graph holds no answer for this question—the OpenCypher-backed graph is not currently available for this customer."
+                },
+                "createdTime": 1796132754038
+              }
+            ],
+            "type": "JSON"
+          }
+        }
+      }
+    },
+    {
+      "id": "4f01c48e-7fa3-400d-ad01-cde6378b8eae",
+      "type": "LLM",
+      "detail": {
+        "inputOutputContent": {},
+        "isReverted": false,
+        "rollbackAutomationId": "",
+        "rollbackExecutionInstanceId": ""
+      }
+    },
+    {
+      "id": "6b0ecf906e722b21301b9c61",
+      "type": "LLM Raw",
+      "detail": {
+        "inputOutputContent": {
+          "output": {
+            "content": {
+              "streaming": true,
+              "records": [
+                "event: message_start",
+                {
+                  "type": "message_start",
+                  "message": {
+                    "model": "claude-haiku-4-5-20251001",
+                    "id": "msg_vrtx_011Chb7CbWbvrfhiVBjaPzEc",
+                    "type": "message",
+                    "role": "assistant",
+                    "content": [],
+                    "usage": {
+                      "input_tokens": 3,
+                      "cache_creation_input_tokens": 0,
+                      "cache_read_input_tokens": 14556,
+                      "cache_creation": {
+                        "ephemeral_5m_input_tokens": 0,
+                        "ephemeral_1h_input_tokens": 0
+                      },
+                      "output_tokens": 26,
+                      "speed": "standard"
+                    }
+                  },
+                  "_received_at": 1796132751470
+                },
+                "event: ping",
+                {
+                  "type": "ping",
+                  "_received_at": 1796132751470
+                },
+                "event: content_block_start",
+                {
+                  "type": "content_block_start",
+                  "index": 0,
+                  "content_block": {
+                    "type": "tool_use",
+                    "id": "toolu_vrtx_017b7Cb1Y4wgF3cary3BJJ8G",
+                    "name": "SearchContextGraph",
+                    "input": {}
+                  },
+                  "_received_at": 1796132751470
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": ""
+                  },
+                  "_received_at": 1796132751470
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "{\"cyphe"
+                  },
+                  "_received_at": 1796132752138
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "rQuery\""
+                  },
+                  "_received_at": 1796132752138
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": ": \"MATC"
+                  },
+                  "_received_at": 1796132752138
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "H (v:Ti"
+                  },
+                  "_received_at": 1796132752138
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "cket) W"
+                  },
+                  "_received_at": 1796132752138
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "HERE v."
+                  },
+                  "_received_at": 1796132752139
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "status "
+                  },
+                  "_received_at": 1796132752139
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "IS NULL"
+                  },
+                  "_received_at": 1796132752139
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": " OR tri"
+                  },
+                  "_received_at": 1796132752139
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "m(coale"
+                  },
+                  "_received_at": 1796132752139
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "sce(v.s"
+                  },
+                  "_received_at": 1796132752139
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "tatus, "
+                  },
+                  "_received_at": 1796132752139
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "'')) = "
+                  },
+                  "_received_at": 1796132752139
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "'' RETU"
+                  },
+                  "_received_at": 1796132752139
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "RN v.ti"
+                  },
+                  "_received_at": 1796132752139
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "tle AS "
+                  },
+                  "_received_at": 1796132752139
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "title, "
+                  },
+                  "_received_at": 1796132752139
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "labels("
+                  },
+                  "_received_at": 1796132752139
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "v) AS l"
+                  },
+                  "_received_at": 1796132752139
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "abels, "
+                  },
+                  "_received_at": 1796132752139
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "v.model"
+                  },
+                  "_received_at": 1796132752140
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "Id AS m"
+                  },
+                  "_received_at": 1796132752140
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "input_json_delta",
+                    "partial_json": "odelId\"}"
+                  },
+                  "_received_at": 1796132752140
+                },
+                "event: content_block_stop",
+                {
+                  "type": "content_block_stop",
+                  "index": 0,
+                  "_received_at": 1796132752140
+                },
+                "event: message_delta",
+                {
+                  "type": "message_delta",
+                  "delta": {
+                    "stop_reason": "tool_use"
+                  },
+                  "usage": {
+                    "input_tokens": 3,
+                    "cache_creation_input_tokens": 0,
+                    "cache_read_input_tokens": 14556,
+                    "output_tokens": 106
+                  },
+                  "_received_at": 1796132752141
+                },
+                "event: message_stop"
+              ],
+              "recordCount": 59,
+              "truncated": false
+            },
+            "type": "JSON"
+          }
+        },
+        "isReverted": false,
+        "rollbackAutomationId": "",
+        "rollbackExecutionInstanceId": ""
+      }
+    },
+    {
+      "id": "e193e960-bd45-42a2-8752-d24e6054ab63",
+      "type": "Agent Execution",
+      "detail": {
+        "inputOutputContent": {},
+        "isReverted": false,
+        "rollbackAutomationId": "",
+        "rollbackExecutionInstanceId": ""
+      }
+    },
+    {
+      "id": "5373c62a76d297a1f23f2015",
+      "type": "Tool",
+      "detail": {
+        "inputOutputContent": {
+          "input": {
+            "content": {
+              "cypherQuery": "MATCH (v:Ticket) WHERE v.status IS NULL OR trim(coalesce(v.status, '')) = '' RETURN v.title AS title, labels(v) AS labels, v.modelId AS modelId"
+            },
+            "type": "JSON"
+          },
+          "output": {
+            "content": "Tool execution failed: the automation behind this tool failed: OpenCypher query requires an OpenCypher-backed graph for this customer",
+            "type": "TEXT"
+          }
+        },
+        "isReverted": false,
+        "rollbackAutomationId": "",
+        "rollbackExecutionInstanceId": ""
+      }
+    },
+    {
+      "id": "6b0ecf926169ec11745b52ef",
+      "type": "LLM",
+      "detail": {
+        "inputOutputContent": {
+          "output": {
+            "content": {
+              "llmResponse": "The graph holds no answer for this question—the OpenCypher-backed graph is not currently available for this customer.",
+              "tool_calls": []
+            },
+            "type": "JSON"
+          }
+        },
+        "isReverted": false,
+        "rollbackAutomationId": "",
+        "rollbackExecutionInstanceId": ""
+      }
+    },
+    {
+      "id": "6b0ecf926e722b21301b9c84",
+      "type": "LLM Raw",
+      "detail": {
+        "inputOutputContent": {
+          "output": {
+            "content": {
+              "streaming": true,
+              "records": [
+                "event: message_start",
+                {
+                  "type": "message_start",
+                  "message": {
+                    "model": "claude-haiku-4-5-20251001",
+                    "id": "msg_vrtx_011Chb7CmJU5ooDfWXNnYWjQ",
+                    "type": "message",
+                    "role": "assistant",
+                    "content": [],
+                    "usage": {
+                      "input_tokens": 6,
+                      "cache_creation_input_tokens": 0,
+                      "cache_read_input_tokens": 14699,
+                      "cache_creation": {
+                        "ephemeral_5m_input_tokens": 0,
+                        "ephemeral_1h_input_tokens": 0
+                      },
+                      "output_tokens": 1,
+                      "speed": "standard"
+                    }
+                  },
+                  "_received_at": 1796132753585
+                },
+                "event: ping",
+                {
+                  "type": "ping",
+                  "_received_at": 1796132753585
+                },
+                "event: content_block_start",
+                {
+                  "type": "content_block_start",
+                  "index": 0,
+                  "content_block": {
+                    "type": "text",
+                    "text": ""
+                  },
+                  "_received_at": 1796132753585
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "text_delta",
+                    "text": "The"
+                  },
+                  "_received_at": 1796132753585
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "text_delta",
+                    "text": " graph"
+                  },
+                  "_received_at": 1796132753609
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "text_delta",
+                    "text": " holds"
+                  },
+                  "_received_at": 1796132753635
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "text_delta",
+                    "text": " no"
+                  },
+                  "_received_at": 1796132753661
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "text_delta",
+                    "text": " answer"
+                  },
+                  "_received_at": 1796132753690
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "text_delta",
+                    "text": " for"
+                  },
+                  "_received_at": 1796132753714
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "text_delta",
+                    "text": " this"
+                  },
+                  "_received_at": 1796132753742
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "text_delta",
+                    "text": " question"
+                  },
+                  "_received_at": 1796132753768
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "text_delta",
+                    "text": "—"
+                  },
+                  "_received_at": 1796132753793
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "text_delta",
+                    "text": "the"
+                  },
+                  "_received_at": 1796132753819
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "text_delta",
+                    "text": " Open"
+                  },
+                  "_received_at": 1796132753845
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "text_delta",
+                    "text": "Cypher-"
+                  },
+                  "_received_at": 1796132753877
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "text_delta",
+                    "text": "backed graph is"
+                  },
+                  "_received_at": 1796132753907
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "text_delta",
+                    "text": " not currently"
+                  },
+                  "_received_at": 1796132753932
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "text_delta",
+                    "text": " available for this"
+                  },
+                  "_received_at": 1796132753960
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "text_delta",
+                    "text": " customer"
+                  },
+                  "_received_at": 1796132753986
+                },
+                "event: content_block_delta",
+                {
+                  "type": "content_block_delta",
+                  "index": 0,
+                  "delta": {
+                    "type": "text_delta",
+                    "text": "."
+                  },
+                  "_received_at": 1796132754011
+                },
+                "event: content_block_stop",
+                {
+                  "type": "content_block_stop",
+                  "index": 0,
+                  "_received_at": 1796132754024
+                },
+                "event: message_delta",
+                {
+                  "type": "message_delta",
+                  "delta": {
+                    "stop_reason": "end_turn"
+                  },
+                  "usage": {
+                    "input_tokens": 6,
+                    "cache_creation_input_tokens": 0,
+                    "cache_read_input_tokens": 14699,
+                    "output_tokens": 28
+                  },
+                  "_received_at": 1796132754026
+                },
+                "event: message_stop"
+              ],
+              "recordCount": 45,
+              "truncated": false
+            },
+            "type": "JSON"
+          }
+        },
+        "isReverted": false,
+        "rollbackAutomationId": "",
+        "rollbackExecutionInstanceId": ""
+      }
+    },
+    {
+      "id": "319ac86e-a402-4388-83ee-6c1e504b5871",
+      "type": "Miscellaneous",
+      "detail": {
+        "inputOutputContent": {},
+        "isReverted": false,
+        "rollbackAutomationId": "",
+        "rollbackExecutionInstanceId": ""
+      }
+    }
+  ]
+}
