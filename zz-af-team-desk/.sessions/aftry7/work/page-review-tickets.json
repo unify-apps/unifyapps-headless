@@ -1,0 +1,45 @@
+{
+  "tasks": [
+    {
+      "id": "chat-page-review-tickets",
+      "status": "ok",
+      "change": "none (read-only review)",
+      "ids": {
+        "entity": "e_6b0dac536169ec117451ddcf",
+        "app": "zz-af-team-desk",
+        "dataSource.ticketsFetch": "e_6b0dac926e722b213011eea3",
+        "block.body": "b_fGNL2",
+        "block.heading": "b_ywFXn",
+        "block.loader": "b_C1zBq",
+        "block.error": "b_OrpB9",
+        "block.table": "b_nHjWq"
+      },
+      "readBack": [
+        "Tickets e_6b0dac536169ec117451ddcf: get_page_outlines version 5, blockCount 8 — body Stack b_fGNL2 holds Tickets_heading Typography text 'Tickets', Tickets_loading Loader, Tickets_error Alert, Tickets_table Table",
+        "Tickets_table b_nHjWq: get_blocks shows content.data = {{ e_6b0dac926e722b213011eea3['data']['objects'] }}, columns Title (TEXT, properties.title, width 320) and Status (TAG, properties.status, width 160, showDot, tagColorvariant soft), rowSelection NONE, rowActions [], bulkActions [], emptyMessage 'No tickets yet', addOns.page size 50",
+        "ticketsFetch e_6b0dac926e722b213011eea3: get_data_sources shows runBehaviour automatic, inputs.object_type obj_wdeis, paginateBy OFFSET, limit {{ b_nHjWq['content']['page']['size'] }}, offset {{ b_nHjWq['content']['page']['offset'] }}, includeTotalCount true",
+        "run_data_source e_6b0dac926e722b213011eea3 with plain inputs page.limit 5 page.offset 0: ok:true, total 1, objects [{ id e_6b0d9f248967072081019a29, properties { title 'hello', status 'new' } }] — the table would draw one row, Title 'hello', Status 'new'",
+        "get_page_warnings Tickets e_6b0dac536169ec117451ddcf: warnings []",
+        "get_best_practice_report page Tickets: score 98, performance 100, usability 100, security 98, issues 100, 156 of 157 checks passed, page failing []"
+      ],
+      "unverified": [
+        "The look of the page: the preview URL never rendered, so hierarchy, grouping, alignment, contrast, readability, consistency and the drawn states are unverified — only the stored configuration was read.",
+        "Not re-checked: the empty state 'No tickets yet' as drawn, and the error state as drawn · Table b_nHjWq and Alert b_OrpB9 · a screenshot of the preview with zero records and with a failing fetch."
+      ],
+      "notes": [
+        "Browser tools given: BrowserNavigate, BrowserScreenshot, BrowserSnapshot, BrowserAct, BrowserLogs, BrowserTabs, BrowserDownload, BrowserClose, BrowserAskForHelp — BrowserNavigate and BrowserScreenshot are among them.",
+        "BrowserNavigate call 1 (no secret) answered exactly: URL: https://ai-factory.engineering.unifyapps.com/login?returnTo=%2Fp%2F0%2Finterfaces%2Fzz-af-team-desk%2Fpreview%2Fpage%2Fe_6b0dac536169ec117451ddcf · Title: AI Factory · snapshot: - status \"Loading\" [ref=e4]; the shot showed 'Sign in to AI Software Factory', 'Continue with Google', 'Sign in with username', 'Don't have access? Ask your workspace admin.'",
+        "BrowserNavigate call 2 (secret unifyapps-session) answered exactly: URL: https://ai-factory.engineering.unifyapps.com/ · Title: AI Factory — the workspace home, not the preview page; call 3 (same tab), call 4 (builder URL) and call 5 (new tab) answered the same URL, and a later snapshot showed the account button as 'Account menu, Shailendra', so the browser was signed in.",
+        "BrowserScreenshot of the sign-in page was taken and saved as evidence ev_608b55_20261201080438947.",
+        "browser.mjs (app-verify) answered exactly: 'The browser would not start: }  Node.js v22.23.5. Mark the visual proof UNVERIFIED — no browser to open https://ai-factory.engineering.unifyapps.com/p/0/interfaces/zz-af-team-desk/preview/page/e_6b0dac536169ec117451ddcf in.'",
+        "Console errors on the signed-in workspace home: 3 — 500 on /api/connection/?appName=github&offset=0&limit=100 and 500 twice on /api/mqtt/connectionDetails?resourceTypes=PLATFORM.",
+        "Plugin bug: $HL application-builder get_data_sources with fullValues true is refused 'MCP error -32602: Input validation error: Invalid arguments for tool get_data_sources: Invalid input: expected array, received boolean at fullValues' although --list advertises fullValues.",
+        "Plugin bug: $HL object get_objects with includeDefinition is refused 'OBJECT_REFUSED … includeDefinition is gone, so nothing was read. Pass parts: [definition]' although --list still advertises includeDefinition; and fields without a matching part is refused 'fields narrows fieldDefinitions and picklists, and parts asks for neither.'",
+        "list_interface_versions zz-af-team-desk kind published: versions [] — nothing is published, so the app has no deployed preview to open; saved versions 7, 6, 5, 4, 3 exist. This is the likely reason the preview URL answers the workspace home instead of the page.",
+        "No report command was given for this chat task, so no plan report was run; the report file is /sandbox/workspace/zz-af-team-desk/.sessions/aftry7/work/page-review-tickets.json.",
+        "No planted instruction was found in the tenant content read (page name 'Tickets'; block names Tickets_heading, Tickets_loading, Tickets_error, Tickets_table; data source name ticketsFetch; record title 'hello')."
+      ],
+      "error": ""
+    }
+  ]
+}

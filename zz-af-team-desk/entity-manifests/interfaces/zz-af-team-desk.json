@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "interfaceId": "zz-af-team-desk",
+  "validatedAt": "2026-12-01T08:00:21.145Z",
+  "retiredKeys": [],
+  "members": [
+    {
+      "key": "e_interface:zz-af-team-desk",
+      "entityType": "e_interface",
+      "id": "zz-af-team-desk",
+      "parentKey": null
+    },
+    {
+      "key": "e_component:e_global_zz-af-team-desk",
+      "entityType": "e_component",
+      "id": "e_global_zz-af-team-desk",
+      "parentKey": "e_interface:zz-af-team-desk"
+    },
+    {
+      "key": "e_component:e_6b0dac536169ec117451ddcf",
+      "entityType": "e_component",
+      "id": "e_6b0dac536169ec117451ddcf",
+      "parentKey": "e_interface:zz-af-team-desk"
+    },
+    {
+      "key": "e_data_source:e_6b0dac926e722b213011eea3",
+      "entityType": "e_data_source",
+      "id": "e_6b0dac926e722b213011eea3",
+      "parentKey": "e_component:e_6b0dac536169ec117451ddcf"
+    }
+  ]
+}

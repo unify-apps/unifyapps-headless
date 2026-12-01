@@ -1,0 +1,124 @@
+{
+  "entities": [
+    {
+      "kind": "app",
+      "id": "zz-af-team-desk",
+      "name": null,
+      "version": null,
+      "stale": true
+    },
+    {
+      "kind": "automation",
+      "id": "6b0d8fdeb08114489581493f",
+      "name": null,
+      "version": null,
+      "stale": true
+    },
+    {
+      "kind": "automation",
+      "id": "6b0d93d242c91b76d3465b99",
+      "name": null,
+      "version": null,
+      "stale": true
+    },
+    {
+      "kind": "automation",
+      "id": "6b0d94cd02888121f0efc89b",
+      "name": null,
+      "version": null,
+      "stale": true
+    },
+    {
+      "kind": "automation",
+      "id": "6b0d9f2002888121f0f07753",
+      "name": null,
+      "version": null,
+      "stale": true
+    },
+    {
+      "kind": "object",
+      "id": "obj_o8t8x",
+      "name": null,
+      "version": null,
+      "stale": true
+    },
+    {
+      "kind": "object",
+      "id": "obj_8ihei",
+      "name": null,
+      "version": null,
+      "stale": true
+    },
+    {
+      "kind": "object",
+      "id": "obj_wdeis",
+      "name": null,
+      "version": null,
+      "stale": true
+    },
+    {
+      "kind": "ai-agent",
+      "id": "e_6b0dae83331ccc395ada16f2",
+      "name": null,
+      "version": null,
+      "stale": true
+    }
+  ],
+  "edges": [],
+  "unknown": [
+    {
+      "kind": "app",
+      "id": "zz-af-team-desk",
+      "name": null,
+      "reason": "interface-not-cached"
+    },
+    {
+      "kind": "automation",
+      "id": "6b0d8fdeb08114489581493f",
+      "name": null,
+      "reason": "entity-not-cached"
+    },
+    {
+      "kind": "automation",
+      "id": "6b0d93d242c91b76d3465b99",
+      "name": null,
+      "reason": "entity-not-cached"
+    },
+    {
+      "kind": "automation",
+      "id": "6b0d94cd02888121f0efc89b",
+      "name": null,
+      "reason": "entity-not-cached"
+    },
+    {
+      "kind": "automation",
+      "id": "6b0d9f2002888121f0f07753",
+      "name": null,
+      "reason": "entity-not-cached"
+    },
+    {
+      "kind": "object",
+      "id": "obj_o8t8x",
+      "name": null,
+      "reason": "entity-not-cached"
+    },
+    {
+      "kind": "object",
+      "id": "obj_8ihei",
+      "name": null,
+      "reason": "entity-not-cached"
+    },
+    {
+      "kind": "object",
+      "id": "obj_wdeis",
+      "name": null,
+      "reason": "entity-not-cached"
+    },
+    {
+      "kind": "ai-agent",
+      "id": "e_6b0dae83331ccc395ada16f2",
+      "name": null,
+      "reason": "entity-not-cached"
+    }
+  ]
+}
