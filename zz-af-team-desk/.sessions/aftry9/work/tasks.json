@@ -1,0 +1,11 @@
+[
+  {
+    "id": "t1",
+    "kind": "page-layout",
+    "entity": { "kind": "page", "name": "Tickets" },
+    "title": "Change the Tickets page heading text to Team tickets",
+    "body": "Page: Tickets, id e_6b0dac536169ec117451ddcf, in app zz-af-team-desk (solution e_6b0d8beb6e722b2130100d89).\nFind the page's heading block whose text is exactly \"Tickets\" and change its text to exactly \"Team tickets\".\nChange nothing else: keep the heading's level, style, size and position, and leave the table, its columns, its data source and every other block untouched.\nRead the page config first to find the heading block and its version, then write the change with that version.\nThen take the two screenshots as your instructions' page-screenshot section says (ua-browser, widths 1440 and 1366), read both images, and confirm the heading reads \"Team tickets\" and the rest of the page is unchanged.\nFinally record this task with plan report, including the design block your instructions require.",
+    "proof": "The heading block's stored text reads \"Team tickets\"; both PNG shots exist and were read; both show the heading \"Team tickets\" and the unchanged Title/Status table with its one row \"hello\" / \"new\"; plan report answered for this task with the design block included.",
+    "dependsOn": []
+  }
+]

@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "key": "e_component:e_6b0dac536169ec117451ddcf",
+  "entityType": "e_component",
+  "id": "e_6b0dac536169ec117451ddcf",
+  "version": 5,
+  "cachedAt": "2026-12-01T10:17:22.077Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796058195692,
+    "deleted": false,
+    "entityType": "e_component",
+    "id": "e_6b0dac536169ec117451ddcf",
+    "lastModifiedBy": 509520,
+    "lastPlatformUpdateBy": 509520,
+    "lastPlatformUpdateOn": 1796078211902,
+    "modifiedTime": 1796078211902,
+    "ownerUserId": 509520,
+    "properties": {
+      "componentType": "PAGE",
+      "metadata": {
+        "_version": 2,
+        "_blockCounter": {
+          "Loader": 1,
+          "Alert": 1,
+          "Table": 1,
+          "Stack": 1,
+          "Typography": 1
+        }
+      },
+      "blocks": {
+        "b_nHjWq": {
+          "component": {
+            "componentType": "Table",
+            "slots": {},
+            "content": {
+              "data": "{{ e_6b0dac926e722b213011eea3['data']['objects'] }}",
+              "rowActions": [],
+              "bulkActions": [],
+              "columns": [
+                {
+                  "id": "_k7m2p",
+                  "label": "Title",
+                  "type": "TEXT",
+                  "fieldKey": {
+                    "path": "properties.title",
+                    "key": "title"
+                  },
+                  "columnComponentProps": {
+                    "appearance": {
+                      "width": 320,
+                      "weight": "medium",
+                      "align": "left"
+                    }
+                  }
+                },
+                {
+                  "id": "_q4w9z",
+                  "label": "Status",
+                  "type": "TAG",
+                  "fieldKey": {
+                    "path": "properties.status",
+                    "key": "status"
+                  },
+                  "addOns": {
+                    "colorMapping": {},
+                    "labelMapping": {}
+                  },
+                  "columnComponentProps": {
+                    "appearance": {
+                      "width": 160,
+                      "align": "left",
+                      "showDot": true,
+                      "tagColorvariant": "soft"
+                    }
+                  }
+                }
+              ],
+              "identifier": {
+                "path": "id",
+                "key": "id"
+              },
+              "rowSelection": "NONE",
+              "source": "mapped",
+              "columnType": "manual",
+              "addOns": {
+                "page": {
+                  "type": "PAGE",
+                  "size": 50,
+                  "total": "{{ e_6b0dac926e722b213011eea3['data']['total'] }}"
+                }
+              }
+            },
+            "appearance": {
+              "styles": {
+                "gap": {
+                  "all": "gap-md"
+                }
+              },
+              "rowHeight": "compact",
+              "gridLineAxis": "both",
+              "emptyMessage": "No tickets yet"
+            }
+          },
+          "id": "b_nHjWq",
+          "v": 0,
+          "visibility": {
+            "value": "conditions",
+            "conditions": {
+              "type": "filter",
+              "payload": {
+                "operator": "AND",
+                "filters": [
+                  {
+                    "property": "{{ e_6b0dac926e722b213011eea3['data'] }}",
+                    "filter": {
+                      "operator": "EXISTS"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "displayName": "Tickets_table",
+          "dpOn": [
+            {
+              "id": "e_6b0dac926e722b213011eea3",
+              "p": [
+                "e_6b0dac926e722b213011eea3['data']['objects']",
+                "e_6b0dac926e722b213011eea3['data']['total']",
+                "e_6b0dac926e722b213011eea3['data']"
+              ]
+            }
+          ],
+          "cP": [
+            {
+              "p": "visibility.conditions"
+            }
+          ],
+          "dP": [
+            {
+              "p": "content.data"
+            },
+            {
+              "p": "content.page.total"
+            },
+            {
+              "p": "addOns.page.total"
+            },
+            {
+              "p": "visibility.conditions.payload.filters[0].property"
+            }
+          ],
+          "dataSourceIds": [
+            "e_6b0dac926e722b213011eea3"
+          ],
+          "parentId": "b_fGNL2"
+        },
+        "header_id": {
+          "additional": {
+            "isRootBlock": true
+          },
+          "id": "header_id",
+          "displayName": "header",
+          "dataSourceIds": [],
+          "dpOn": [],
+          "component": {
+            "appearance": {
+              "direction": "row",
+              "alignItems": "stretch",
+              "justifyContent": "flex-start",
+              "reverseOrder": false,
+              "styles": {
+                "width": "w-full",
+                "flexWrap": "flex-nowrap",
+                "gap": {
+                  "all": "gap-xl"
+                },
+                "padding": {
+                  "all": "p-xl"
+                }
+              },
+              "theme": "inherit"
+            },
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "__PLACEHOLDER__"
+              ]
+            }
+          },
+          "visibility": {
+            "value": false
+          }
+        },
+        "b_C1zBq": {
+          "component": {
+            "componentType": "Loader",
+            "content": {},
+            "appearance": {
+              "type": "CONTENT",
+              "size": "md",
+              "styles": {
+                "width": "w-full",
+                "height": {
+                  "custom": "68px"
+                },
+                "minHeight": {
+                  "custom": "12px"
+                },
+                "backgroundColor": {
+                  "custom": "#E9E9E9FF"
+                }
+              }
+            }
+          },
+          "id": "b_C1zBq",
+          "v": 0,
+          "visibility": {
+            "value": "conditions",
+            "conditions": {
+              "type": "filter",
+              "payload": {
+                "operator": "AND",
+                "filters": [
+                  {
+                    "property": "{{ e_6b0dac926e722b213011eea3['data'] }}",
+                    "filter": {
+                      "operator": "MISSING"
+                    }
+                  },
+                  {
+                    "property": "{{ e_6b0dac926e722b213011eea3['error'] }}",
+                    "filter": {
+                      "operator": "MISSING"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "displayName": "Tickets_loading",
+          "dpOn": [
+            {
+              "id": "e_6b0dac926e722b213011eea3",
+              "p": [
+                "e_6b0dac926e722b213011eea3['data']",
+                "e_6b0dac926e722b213011eea3['error']"
+              ]
+            }
+          ],
+          "cP": [
+            {
+              "p": "visibility.conditions"
+            }
+          ],
+          "dP": [
+            {
+              "p": "visibility.conditions.payload.filters[0].property"
+            },
+            {
+              "p": "visibility.conditions.payload.filters[1].property"
+            }
+          ],
+          "dataSourceIds": [
+            "e_6b0dac926e722b213011eea3"
+          ],
+          "parentId": "b_fGNL2"
+        },
+        "root_id": {
+          "dataSourceIds": [],
+          "dpOn": [],
+          "additional": {
+            "isRootBlock": true
+          },
+          "id": "root_id",
+          "displayName": "body",
+          "component": {
+            "appearance": {
+              "direction": "column",
+              "alignItems": "stretch",
+              "justifyContent": "flex-start",
+              "wrapContent": false,
+              "reverseOrder": false,
+              "styles": {
+                "height": "h-full",
+                "width": "w-full",
+                "flexWrap": "flex-nowrap",
+                "gap": {
+                  "all": "gap-md"
+                },
+                "backgroundColor": "bg-workspace",
+                "padding": {
+                  "all": "p-xl"
+                }
+              },
+              "theme": "inherit"
+            },
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "b_fGNL2",
+                "__PLACEHOLDER__"
+              ]
+            }
+          },
+          "visibility": {
+            "value": true
+          }
+        },
+        "b_OrpB9": {
+          "component": {
+            "componentType": "Alert",
+            "content": {
+              "title": "Could not load tickets",
+              "descriptionType": "PLAIN_TEXT",
+              "description": "Something went wrong while fetching the ticket list. Try again in a moment."
+            },
+            "appearance": {
+              "variant": "error",
+              "startDecorator": "AlertCircle",
+              "styles": {
+                "borderWidth": {
+                  "all": "border"
+                }
+              }
+            }
+          },
+          "id": "b_OrpB9",
+          "v": 0,
+          "visibility": {
+            "value": "conditions",
+            "conditions": {
+              "type": "filter",
+              "payload": {
+                "operator": "AND",
+                "filters": [
+                  {
+                    "property": "{{ e_6b0dac926e722b213011eea3['error'] }}",
+                    "filter": {
+                      "operator": "EXISTS"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "displayName": "Tickets_error",
+          "dpOn": [
+            {
+              "id": "e_6b0dac926e722b213011eea3",
+              "p": [
+                "e_6b0dac926e722b213011eea3['error']"
+              ]
+            }
+          ],
+          "cP": [
+            {
+              "p": "visibility.conditions"
+            }
+          ],
+          "dP": [
+            {
+              "p": "visibility.conditions.payload.filters[0].property"
+            }
+          ],
+          "dataSourceIds": [
+            "e_6b0dac926e722b213011eea3"
+          ],
+          "parentId": "b_fGNL2"
+        },
+        "b_fGNL2": {
+          "component": {
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "b_ywFXn",
+                "b_C1zBq",
+                "b_OrpB9",
+                "b_nHjWq",
+                "__PLACEHOLDER__"
+              ]
+            },
+            "appearance": {
+              "direction": "column",
+              "alignItems": "stretch",
+              "justifyContent": "flex-start",
+              "reverseOrder": false,
+              "styles": {
+                "gap": {
+                  "all": "gap-3xl"
+                },
+                "backgroundColor": "bg-transparent",
+                "padding": {
+                  "all": "p-0"
+                },
+                "width": "w-full"
+              },
+              "wrapContent": false,
+              "theme": "inherit"
+            }
+          },
+          "id": "b_fGNL2",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "displayName": "Tickets_body",
+          "dpOn": [],
+          "dataSourceIds": [],
+          "parentId": "root_id"
+        },
+        "footer_id": {
+          "dataSourceIds": [],
+          "dpOn": [],
+          "additional": {
+            "isRootBlock": true
+          },
+          "id": "footer_id",
+          "displayName": "footer",
+          "component": {
+            "appearance": {
+              "direction": "row",
+              "alignItems": "stretch",
+              "justifyContent": "flex-start",
+              "reverseOrder": false,
+              "styles": {
+                "width": "w-full",
+                "flexWrap": "flex-nowrap",
+                "gap": {
+                  "all": "gap-md"
+                },
+                "padding": {
+                  "all": "p-xl"
+                }
+              },
+              "theme": "inherit"
+            },
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "__PLACEHOLDER__"
+              ]
+            }
+          },
+          "visibility": {
+            "value": false
+          }
+        },
+        "b_ywFXn": {
+          "component": {
+            "componentType": "Typography",
+            "content": {
+              "type": "PLAIN_TEXT",
+              "value": "Tickets"
+            },
+            "appearance": {
+              "weight": "semi-bold",
+              "variant": "text-xl",
+              "color": "text-primary",
+              "align": "left"
+            },
+            "slots": {}
+          },
+          "id": "b_ywFXn",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "displayName": "Tickets_heading",
+          "dpOn": [],
+          "dataSourceIds": [],
+          "parentId": "b_fGNL2"
+        }
+      },
+      "flags": {
+        "shouldUseBuiltDependencies": true
+      },
+      "pageVariables": {},
+      "dependencies": {
+        "documentTitle": {
+          "dpOn": []
+        }
+      },
+      "layout": {
+        "body": "root_id",
+        "header": "header_id",
+        "footer": "footer_id"
+      },
+      "interfaceType": "application",
+      "name": "Tickets",
+      "interfaceId": "zz-af-team-desk",
+      "documentTitle": "Tickets",
+      "dataSources": {},
+      "slug": "tickets"
+    },
+    "standard": false,
+    "version": 5
+  }
+}

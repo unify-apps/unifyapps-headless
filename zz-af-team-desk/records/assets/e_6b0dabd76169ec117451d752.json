@@ -1,0 +1,19 @@
+{
+  "createdTime": 1796058071601,
+  "deleted": false,
+  "entityType": "solution_linked_assets",
+  "id": "e_6b0dabd76169ec117451d752",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796058071601,
+  "modifiedTime": 1796058071601,
+  "ownerUserId": 509520,
+  "properties": {
+    "asset_class": "e_interface",
+    "asset_id": "zz-af-team-desk",
+    "state": "COMPLETED",
+    "solution_id": "e_6b0d8beb6e722b2130100d89"
+  },
+  "standard": false,
+  "version": 0
+}

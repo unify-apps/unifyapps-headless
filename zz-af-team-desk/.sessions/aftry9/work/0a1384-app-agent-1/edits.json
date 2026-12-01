@@ -1,0 +1,20 @@
+{
+  "pageId": "e_6b0dac536169ec117451ddcf",
+  "expectedVersions": { "e_6b0dac536169ec117451ddcf": 5 },
+  "knowledgeTokens": ["blocks/typography@8ff481", "concepts/blocks@b85fa5"],
+  "steps": [
+    {
+      "tool": "update_blocks",
+      "args": {
+        "edits": [
+          {
+            "blockId": "b_ywFXn",
+            "ops": [
+              { "op": "set", "path": "content.value", "value": "Team tickets" }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

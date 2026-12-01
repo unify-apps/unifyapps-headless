@@ -1,0 +1,45 @@
+{
+  "tasks": [
+    {
+      "id": "t1",
+      "status": "ok",
+      "change": "updated",
+      "ids": {
+        "entity": "e_6b0dac536169ec117451ddcf",
+        "app": "zz-af-team-desk",
+        "block.heading": "b_ywFXn"
+      },
+      "readBack": [
+        "Tickets e_6b0dac536169ec117451ddcf: get_blocks b_ywFXn version 6 — component.content.value = \"Team tickets\", content.type PLAIN_TEXT, appearance weight semi-bold / variant text-xl / color text-primary / align left (unchanged), displayName Tickets_heading, parentId b_fGNL2, dpOn [] dataSourceIds []",
+        "Tickets e_6b0dac536169ec117451ddcf: get_page_outlines view tree version 6 blockCount 8 — Tickets_heading text \"Team tickets\"; Tickets_loading, Tickets_error and Tickets_table still under Tickets_body b_fGNL2, each still naming dataSourceIds e_6b0dac926e722b213011eea3",
+        "Tickets: apply_page_edits answered ok:true, updated [{id b_ywFXn, Typography, Tickets_heading, parentId b_fGNL2}], created [], deleted [], versions {e_6b0dac536169ec117451ddcf: 6, zz-af-team-desk: 8}",
+        "Tickets: ua-browser check passed twice — finalUrl https://platform.engineering.unifyapps.com/p/0/interfaces/zz-af-team-desk/preview/tickets, HTTP 200, screenshots .sessions/aftry9/work/shots-t1/page-1440.png and .sessions/aftry9/work/shots-t1/page-1366.png"
+      ],
+      "unverified": [],
+      "notes": [
+        "Change check: Tickets · heading block b_ywFXn content.value \"Tickets\" → \"Team tickets\" · read by the page render only (dpOn [] and dataSourceIds [] on the block; no other block binds it) · kept level/style/size/position (PLAIN_TEXT, semi-bold, text-xl, text-primary, left, parent b_fGNL2)",
+        "Ripple: only this — the page version moved 5 → 6 and the app version 7 → 8; the table b_nHjWq, its two columns (Title TEXT properties.title, Status TAG properties.status), its data source e_6b0dac926e722b213011eea3, the Loader b_C1zBq and the Alert b_OrpB9 are untouched in the read-back",
+        "handover: Tickets heading block id b_ywFXn (displayName Tickets_heading, parent b_fGNL2); page e_6b0dac536169ec117451ddcf now at version 6, app zz-af-team-desk at version 8",
+        "speed: 95s and 15 tool calls",
+        "friction: the first apply_page_edits was refused for unread sheets with the advice \"send the same call again, unchanged: the bridge has put those tokens on your list\". Through scripts/tool-calls.mjs every call is a fresh process, so the bridge's in-memory token list is gone and the unchanged resend is refused identically; the fix was to carry the sheets.tokens values on the call's own top-level knowledgeTokens. The refusal's wording is misleading for a CLI caller.",
+        "friction: ua-browser passed at both widths but each run logged console errors (a 500 and UAFetchError MQTT:PLATFORM:0 not found on /api/mqtt/connectionDetails); the page still rendered its row, so no effect on the shots"
+      ],
+      "error": "",
+      "design": {
+        "regions": [
+          {
+            "region": "body",
+            "seen": "One heading at top left reading \"Team tickets\" in semi-bold text-xl, and under it the unchanged Title/Status table: header row Title, Status, a single row \"hello\" with a soft grey \"new\" tag, and the footer \"Showing 1-1 of 1 rows\" with the pager \"1 of 1\". The app bar above shows the app name \"zz af team desk\", the Tickets menu selector and Open in Builder. No loader or error alert is drawn; nothing else changed."
+          }
+        ],
+        "shots": [
+          { "width": 1440, "file": ".sessions/aftry9/work/shots-t1/page-1440.png" },
+          { "width": 1366, "file": ".sessions/aftry9/work/shots-t1/page-1366.png" }
+        ],
+        "firstSeen": "The heading \"Team tickets\" at the top left, the page's only title, above the table it names",
+        "signals": "No signals in this task: the page shows no status, count or state value that this change touches. The table's own signal, the single row's Status tag \"new\" in soft grey, still renders in its Status column at both widths",
+        "dataOrder": "Complete and unchanged: one row, \"hello\" under Title and \"new\" under Status, in that column order, with \"Showing 1-1 of 1 rows\" and pager 1 of 1 — the same row the data source e_6b0dac926e722b213011eea3 served before the change"
+      }
+    }
+  ]
+}
