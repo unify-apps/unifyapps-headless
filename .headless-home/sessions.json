@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "lastTenant": "ai-factory.engineering.unifyapps.com",
+  "tenantMcpUrls": {},
+  "tenantStorage": {
+    "ai-factory.engineering.unifyapps.com": {
+      "storage": "platform",
+      "missing": [],
+      "checkedAt": "2026-12-01T08:47:47.721Z"
+    }
+  },
+  "tenantBindings": {},
+  "sessions": {},
+  "signIns": {
+    "aftry8": {
+      "cwd": "/sandbox/workspace/zz-af-team-desk",
+      "tenant": "ai-factory.engineering.unifyapps.com",
+      "at": "2026-12-01T08:47:47.740Z"
+    }
+  },
+  "workspaces": {}
+}
