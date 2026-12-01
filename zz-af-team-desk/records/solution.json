@@ -1,0 +1,23 @@
+{
+  "createdTime": 1796049899338,
+  "deleted": false,
+  "entityType": "e_solution",
+  "id": "e_6b0d8beb6e722b2130100d89",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796134650747,
+  "modifiedTime": 1796134650747,
+  "ownerUserId": 509520,
+  "properties": {
+    "name": "zz-headless-af-try",
+    "description": "A caller gives the automation zz af try ticket intake a title. It writes one record into the object zz_af_try_ticket with that title and status new.",
+    "planId": "e_6b0ed6fa89670720810d4ec2",
+    "status": "planning"
+  },
+  "standard": false,
+  "tags": [
+    "Nebula",
+    "UnifyApps Headless"
+  ],
+  "version": 12
+}

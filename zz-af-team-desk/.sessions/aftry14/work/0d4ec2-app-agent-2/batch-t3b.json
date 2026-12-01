@@ -1,0 +1,49 @@
+[
+  {
+    "tool": "get_app_builder_knowledge",
+    "args": {
+      "nodes": ["blocks/table", "blocks/table/columns/common", "blocks/table/columns/text", "concepts/blocks", "ai-editing/batch-edits"],
+      "agent": "0d4ec2-app-agent-2",
+      "have": []
+    }
+  },
+  {
+    "tool": "apply_page_edits",
+    "args": {
+      "host": "https://ai-factory.engineering.unifyapps.com",
+      "interfaceId": "zz-af-team-desk",
+      "pageId": "e_6b0dac536169ec117451ddcf",
+      "expectedVersions": { "e_6b0dac536169ec117451ddcf": 7 },
+      "agent": "0d4ec2-app-agent-2",
+      "knowledgeTokens": ["blocks/table@219dcc", "blocks/table/columns/common@043122", "blocks/table/columns/text@612a35", "concepts/blocks@b85fa5", "ai-editing/batch-edits@c9442b"],
+      "steps": [
+        {
+          "tool": "update_blocks",
+          "args": {
+            "edits": [
+              {
+                "blockId": "b_nHjWq",
+                "ops": [
+                  {
+                    "op": "insert",
+                    "path": "content.columns",
+                    "index": 3,
+                    "value": {
+                      "id": "_a8s4v",
+                      "label": "Assignee",
+                      "type": "TEXT",
+                      "fieldKey": { "path": "properties.assignee", "key": "assignee" },
+                      "columnComponentProps": {
+                        "appearance": { "width": 200, "align": "left", "weight": "regular" }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+]

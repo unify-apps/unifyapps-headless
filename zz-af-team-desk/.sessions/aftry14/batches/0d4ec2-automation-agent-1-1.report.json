@@ -1,0 +1,30 @@
+{
+  "tasks": [
+    {
+      "id": "t2",
+      "status": "ok",
+      "change": "updated",
+      "ids": { "entity": "6b0d9f2002888121f0f07753" },
+      "readBack": [
+        "zz af chat ticket intake 6b0d9f2002888121f0f07753: open_workflow returned version 3, setup.properties [title{string,Title}, priority{string,Priority}, assignee{string,Assignee}], required [\"title\"] — assignee added as an optional string input of the same shape as priority; the trigger, the result {recordId} and the other inputs are unchanged.",
+        "zz af chat ticket intake 6b0d9f2002888121f0f07753: describe_callable_workflow returned parameters [title (required true), priority (required false), assignee (required false)], count 3, outputs [recordId] and schema required [\"title\"] — its live contract now names assignee.",
+        "zz af chat ticket intake 6b0d9f2002888121f0f07753: create-record mapping on node n_no52z (storage_by_unifyapps_create_record, object_type obj_wdeis) reads title: t.title, status: \"new\", priority: `=IF(ISBLANK(t.priority), \"medium\", t.priority)` (all unchanged) and assignee: `=IF(ISBLANK(t.assignee), \"unassigned\", IF(LEN(t.assignee) = 0, \"unassigned\", t.assignee))`; the respond node returns recordId unchanged.",
+        "zz af chat ticket intake 6b0d9f2002888121f0f07753: trigger_workflow_run runType workflow_test run 6b0ed7e3f2e15a2777203a75 (title, priority high, assignee dana) status COMPLETED, 58 ms; fetch_storage_records obj_wdeis shows record e_6b0ed7e3331ccc395ae394ae properties {title: \"zz t2 v3 assignee given\", status: \"new\", priority: \"high\", assignee: \"dana\"}.",
+        "zz af chat ticket intake 6b0d9f2002888121f0f07753: trigger_workflow_run run 6b0ed7e4f835f8665f6e93ef (title, priority medium, assignee key absent) status COMPLETED; fetch_storage_records shows record e_6b0ed7e489670720810d5d8d properties assignee \"unassigned\", status \"new\", priority \"medium\".",
+        "zz af chat ticket intake 6b0d9f2002888121f0f07753: trigger_workflow_run run 6b0ed7e47668cb5ee0287c8c (title, priority low, assignee \"\") status COMPLETED; fetch_storage_records shows record e_6b0ed7e56169ec11745bb941 properties assignee \"unassigned\", status \"new\", priority \"low\" — an empty string falls back too.",
+        "zz af chat ticket intake 6b0d9f2002888121f0f07753: get_workflow_best_practice_report returned version 3, score 100 (83 of 84 checks), categories performance 100, usability 98, security 100."
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: zz af chat ticket intake · waits: its caller (a callable intake invoked by an app or agent) · runs: no live runs yet (list_workflow_runs runType workflow returned total 0 over this session) · test runs 64 ms middle (before none, new) · slowest step: trigger n_wwuc5 27-68 ms of the ~60 ms run, the single create-record write n_no52z 5-10 ms · reads: none (the automation performs one write and returns)",
+        "Change check: zz af chat ticket intake 6b0d9f2002888121f0f07753 · trigger setup input `assignee` and the create-record `assignee` mapping · read by no caller found (see the reads below) · kept the trigger CALLABLE from callables_from_automation, inputs title and priority with required [title], the result {recordId}, the create mapping for title t.title / status \"new\" / priority `=IF(ISBLANK(t.priority), \"medium\", t.priority)` and the respond node, all quoted unchanged from open_workflow version 3.",
+        "Ripple: only this · the intake's other three nodes and its output are byte-identical in the version 3 read; the change is one optional input and one field in one create-record mapping.",
+        "Readers checked (impact automation 6b0d9f2002888121f0f07753 --change input reported 0 found, 0 not affected, 3 not checked): automation 6b0d94cd02888121f0efc89b is gone — get_workflow_dependencies answered `WORKFLOW_DEFINITION with id 6b0d94cd02888121f0efc89b not found` (HTTP 500); ai-agent zz af team helper e_6b0dae83331ccc395ada16f2 was read with get_agent and holds 0 tools and 0 tasks, so it cannot call this automation; ai-agent zz af ticket graph helper e_6b0ecf60331ccc395ae32ada calls only automation 6b0ecf109a36612d58ead4ef (its SearchContextGraph action), not this one. get_workflow_dependencies on the intake itself returned triggers [], executes [], uses [], count 0. No live caller of this intake exists on the tenant.",
+        "best practice exception: CHECK_71 Use 'Is Not Present' instead of LEN()=0 · Create record (n_no52z) · score already 90 or more",
+        "Concurrency note: open_workflow first returned version 1 with no assignee input; compile_and_save_workflow with expectedVersion 1 was refused `Version changed: expected 1, found 2. Nothing was written.` Version 2 (saved by another writer after my read) already carried the optional assignee input with an ISBLANK-only mapping. I re-read at version 2 and saved only this task's change on it (compile_and_save_workflow `Compared with the last saved version, this changed 1 statement (line 53)`), which is version 3.",
+        "handover: automation zz af chat ticket intake is now version 3 with optional input assignee (string) and mapping assignee = IF(ISBLANK(input),\"unassigned\",IF(LEN(input)=0,\"unassigned\",input)); any later task that reads its contract or its create-record mapping must build on version 3."
+      ],
+      "error": ""
+    }
+  ]
+}

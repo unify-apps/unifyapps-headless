@@ -1,0 +1,60 @@
+{
+  "tasks": [
+    {
+      "id": "t4",
+      "status": "ok",
+      "ids": {
+        "entity": "e_6b0dac536169ec117451ddcf",
+        "app": "zz-af-team-desk",
+        "block.table": "b_nHjWq",
+        "column.assignee": "_a8s4v",
+        "pageVersion": "8"
+      },
+      "readBack": [
+        "Tickets e_6b0dac536169ec117451ddcf: cache outline returned version 8, total 8 blocks (header_id, root_id, b_fGNL2 Tickets_body, b_ywFXn Tickets_heading, b_C1zBq Tickets_loading, b_OrpB9 Tickets_error, b_nHjWq Tickets_table, footer_id) — this is the page version judged.",
+        "Tickets e_6b0dac536169ec117451ddcf: cache blocks on Tickets_table (b_nHjWq) at version 8 returned columns [Title TEXT {properties.title} w320 medium; Status TAG {properties.status} w160 showDot soft; Priority TAG {properties.priority} w160 showDot soft with colorMapping low/medium/high; Assignee TEXT fieldKey {\"path\":\"properties.assignee\",\"key\":\"assignee\"} w200 regular] — the Assignee column is present in the stored config as columns[3] with id _a8s4v.",
+        "Tickets e_6b0dac536169ec117451ddcf: ua-browser check at 1680x945 and 1440x834 both outcome passed, finalUrl https://platform.engineering.unifyapps.com/p/0/interfaces/zz-af-team-desk/preview/tickets, title \"Tickets | zz af team desk | Application\", screenshots .sessions/aftry14/work/shots-review-t4/page-1680.png (1680x945) and page-1440.png (1440x834) — both shots read: header row Title | Status | Priority | Assignee and 9 data rows, Assignee reading dana in 2 rows, unassigned in 3 rows and empty in 4 rows.",
+        "Tickets e_6b0dac536169ec117451ddcf: judged the 1680px and 1440px shots against its job and design — verdict pass, 2 polish findings (1 states, 1 consistency), no blocking finding."
+      ],
+      "unverified": [
+        "The 4 tickets whose Assignee cell is empty in the shots (rows titled zz t2 proof assignee blank, zz af t2 proof none, zz af t2 proof high, hello) were created before the assignee field existed; whether their zz_af_chat_ticket records hold an empty string or were never written is not visible from the shots — a read of the zz_af_chat_ticket records would settle it.",
+        "The page's empty state and error state are not shown by the shots; the outline holds a block for each (b_C1zBq Tickets_loading, b_OrpB9 Tickets_error), so neither is judged a finding."
+      ],
+      "notes": [
+        "speed: about 145 seconds and 12 read/tool calls for this look review (cookie file, 2 ua-browser shots, 2 image reads, cache outline/blocks/events/ds, 2 feedback/context reads).",
+        "Review method: two ua-browser shots at 1680x945 and 1440x834 via the platform view host, page version 8 — not the builder's shots, and not the platform browser at one width.",
+        "Preview console errors on both shots are platform-level and not from this page: \"Failed to load resource: the server responded with a status of 500\" and \"UAFetchError: PLATFORM with id MQTT:PLATFORM:0 not found .../api/mqtt/connectionDetails?resourceTypes=PLATFORM\". No pageErrors.",
+        "feedback:\nBug: The page-reviewer brief's step-2 view-cookie command failed on its first run with EISDIR and succeeded on an identical retry about two minutes later.\nContext: Operation: writing $UA_HOME/view-cookie.txt for a look review, using the brief's step-2 node script that calls auth.readCookie(process.env.T) from scripts/platform/auth.mjs. State: same UA_HOME (/sandbox/workspace/.headless-home), same tenant, same session; other builders were running beside this one.\nWhere: UnifyApps Headless\nEvidence: First run printed `Error: EISDIR: illegal operation on a directory, read / at readFileSync (node:fs:440:20) / at readCookieFile (file:///sandbox/workspace/scripts/platform/auth.mjs:29:16) / at Module.readCookie (file:///sandbox/workspace/scripts/platform/auth.mjs:41:18)` and exited non-zero; the same command run again printed `cookie file written`. At 14:35 $UA_HOME/session/cookies/ai-factory.engineering.unifyapps.com was a regular file of 41 bytes.\nCause: Unknown — next check: whether $UA_HOME/session/cookies/<tenant> existed as a directory, or was being rewritten by a concurrent process, at the moment of the first run; readCookieFile only swallows ENOENT, so any other error surfaces as a failure.\nRegression: On a fresh UA_HOME, run the brief's step-2 command once and check that it prints \"cookie file written\" rather than EISDIR."
+      ],
+      "error": "",
+      "review": {
+        "verdict": "pass",
+        "qualities": {
+          "hierarchy": "pass",
+          "grouping": "pass",
+          "alignment": "pass",
+          "contrast": "pass",
+          "readability": "pass",
+          "consistency": "fix",
+          "states": "fix"
+        },
+        "findings": [
+          {
+            "where": "the header row and all 9 rows, to the right of the Assignee column, in both the 1680px and 1440px shots",
+            "what": "a fifth unlabelled column fills the table's remaining width: its header cell carries no label and every row under it is empty, closed by a vertical grid line just right of Assignee and the table's own right border at the page edge",
+            "job": "design: the lead region, \"ticket table: the list of tickets with a column for each ticket field\"",
+            "severity": "polish",
+            "quality": "states"
+          },
+          {
+            "where": "the Assignee column, 4 of 9 rows (zz t2 proof assignee blank, zz af t2 proof none, zz af t2 proof high, hello), in both shots",
+            "what": "the Assignee cell is empty, while 3 other rows read the word unassigned for the same no-owner case, so the same meaning is shown two ways and an empty cell is indistinguishable from a value that did not load",
+            "job": "answers, question 2 \"who owns each ticket\" (job signals: assignee changes where a ticket is assigned)",
+            "severity": "polish",
+            "quality": "consistency"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"host":"https://ai-factory.engineering.unifyapps.com","expectedVersions":{"obj_wdeis":1},"steps":[{"tool":"apply_object_edits","args":{"objectId":"obj_wdeis","edits":[{"op":"add_fields","fields":{"assignee":{"type":"string","title":"Assignee"}}}]}}]}

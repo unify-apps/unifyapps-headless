@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "interfaceId": "app-b6eba5761d34",
+  "validatedAt": "2026-12-01T14:18:42.069Z",
+  "retiredKeys": [],
+  "members": [
+    {
+      "key": "e_interface:app-b6eba5761d34",
+      "entityType": "e_interface",
+      "id": "app-b6eba5761d34",
+      "parentKey": null
+    },
+    {
+      "key": "e_component:e_global_app-b6eba5761d34",
+      "entityType": "e_component",
+      "id": "e_global_app-b6eba5761d34",
+      "parentKey": "e_interface:app-b6eba5761d34"
+    }
+  ]
+}

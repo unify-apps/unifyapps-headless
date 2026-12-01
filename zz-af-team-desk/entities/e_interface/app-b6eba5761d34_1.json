@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "key": "e_interface:app-b6eba5761d34",
+  "entityType": "e_interface",
+  "id": "app-b6eba5761d34",
+  "version": 1,
+  "cachedAt": "2026-12-01T14:16:08.688Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796129767079,
+    "deleted": false,
+    "entityType": "e_interface",
+    "grants": {
+      "configs": [
+        {
+          "permissions": [
+            "A",
+            "C",
+            "S",
+            "VI",
+            "D",
+            "T",
+            "E",
+            "V",
+            "M_L"
+          ],
+          "principalIds": [
+            "509520"
+          ],
+          "principalType": "USER"
+        }
+      ]
+    },
+    "id": "app-b6eba5761d34",
+    "lastModifiedBy": 509520,
+    "lastPlatformUpdateBy": 509520,
+    "lastPlatformUpdateOn": 1796129767339,
+    "modifiedTime": 1796129767339,
+    "ownerUserId": 509520,
+    "properties": {
+      "standard": false,
+      "deviceDetails": {
+        "base": "desktop"
+      },
+      "metadata": {
+        "logo": {
+          "small": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg",
+          "large": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-lg-4.svg",
+          "favicon": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg"
+        },
+        "_counter": {
+          "_mqttTopicCounter": 0,
+          "_pageCount": 0,
+          "_moduleCount": 0,
+          "_templateComponentCount": 0
+        }
+      },
+      "solutionApp": false,
+      "manifest": {
+        "type": "WEB",
+        "mode": "code"
+      },
+      "flags": {
+        "shouldReEvaluateUsingEntityIds": true,
+        "shouldSkipReEvaluationOnServer": true
+      },
+      "type": "application",
+      "locale": {
+        "defaultLocale": "en-US"
+      },
+      "navigation": {
+        "secondary": [],
+        "defaultPageId": "",
+        "primary": []
+      },
+      "interfacePageIdVsSlugMap": {
+        "e_global_app-b6eba5761d34": "global-page-of-app-b6eba5761d34"
+      },
+      "name": "zz af hello code",
+      "theme": {
+        "defaultThemeId": "UNIFYAPPS_DEFAULT_THEME"
+      },
+      "provisionApp": false,
+      "integrations": {
+        "appAnalytics": {
+          "enabled": true
+        }
+      },
+      "entityDetailsMap": {
+        "e_global_app-b6eba5761d34": {
+          "slug": "global-page-of-app-b6eba5761d34",
+          "isPublic": false,
+          "type": "PAGE"
+        }
+      }
+    },
+    "standard": false,
+    "tags": [],
+    "version": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "createdTime": 1796120266431,
+  "deleted": false,
+  "entityType": "solution_spec",
+  "id": "e_6b0e9eca331ccc395ae0be2a",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796120266681,
+  "modifiedTime": 1796120266681,
+  "ownerUserId": 509520,
+  "properties": {
+    "spec_md": "---\nnebula: 3\nmode: \"sonic\"\nformat: \"spec\"\ntitle: \"Change the Tickets page heading text to \\\"Team tickets\\\"\"\ntouches: [{\"kind\":\"page\",\"name\":\"Tickets\",\"id\":\"e_6b0dac536169ec117451ddcf\"}]\naskBeforeDeploy: true\nreleaseYes: []\nacceptedAt: \"2026-12-01T10:17:46.366Z\"\nacceptedBy: {\"clientId\":\"c63360ed-c555-439e-aa89-044e1077639e\"}\nplanIds: [\"e_6b0e9eca89670720810a1384\"]\nlatestPlanId: \"e_6b0e9eca89670720810a1384\"\nplanId: \"e_6b0e9eca89670720810a1384\"\n---\n# Change the Tickets page heading text to \"Team tickets\"\n\n## Requested outcome\nOn page Tickets (id e_6b0dac536169ec117451ddcf) in app zz-af-team-desk, the heading text reads \"Tickets\" today. It must read \"Team tickets\". Nothing else on the page changes: same heading position, style, size and level, same table, same data, same everything else.\n\n## Touches\n- page · Tickets · e_6b0dac536169ec117451ddcf\n\n## Ready when\nThe page Tickets' heading text is \"Team tickets\", and the rest of the page is unchanged (the Title/Status table with its one row \"hello\" / \"new\" still shows). Two screenshots of the page preview at widths 1440 and 1366 exist and were read, and the task is recorded with the design block.\n",
+    "solutionId": "e_6b0d8beb6e722b2130100d89",
+    "spec_html": ""
+  },
+  "standard": false,
+  "version": 1
+}

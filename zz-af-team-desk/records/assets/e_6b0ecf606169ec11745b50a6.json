@@ -1,0 +1,19 @@
+{
+  "createdTime": 1796132704599,
+  "deleted": false,
+  "entityType": "solution_linked_assets",
+  "id": "e_6b0ecf606169ec11745b50a6",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796132704599,
+  "modifiedTime": 1796132704599,
+  "ownerUserId": 509520,
+  "properties": {
+    "asset_class": "ai_agent",
+    "asset_id": "e_6b0ecf60331ccc395ae32ada",
+    "state": "COMPLETED",
+    "solution_id": "e_6b0d8beb6e722b2130100d89"
+  },
+  "standard": false,
+  "version": 0
+}

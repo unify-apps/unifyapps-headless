@@ -1,0 +1,32 @@
+{
+  "pageId": "e_6b0dac536169ec117451ddcf",
+  "expectedVersions": { "e_6b0dac536169ec117451ddcf": 7 },
+  "steps": [
+    {
+      "tool": "update_blocks",
+      "args": {
+        "edits": [
+          {
+            "blockId": "b_nHjWq",
+            "ops": [
+              {
+                "op": "insert",
+                "path": "content.columns",
+                "index": 3,
+                "value": {
+                  "id": "_a8s4v",
+                  "label": "Assignee",
+                  "type": "TEXT",
+                  "fieldKey": { "path": "properties.assignee", "key": "assignee" },
+                  "columnComponentProps": {
+                    "appearance": { "width": 200, "align": "left", "weight": "regular" }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "entities": [
+    {
+      "kind": "app",
+      "id": "zz-af-team-desk",
+      "name": "zz af team desk",
+      "version": 9,
+      "stale": false
+    },
+    {
+      "kind": "page",
+      "id": "e_global_zz-af-team-desk",
+      "name": "global-page-of-zz-af-team-desk",
+      "version": 0,
+      "stale": false,
+      "appId": "zz-af-team-desk",
+      "dataSources": []
+    },
+    {
+      "kind": "page",
+      "id": "e_6b0dac536169ec117451ddcf",
+      "name": "Tickets",
+      "version": 7,
+      "stale": false,
+      "appId": "zz-af-team-desk",
+      "dataSources": [
+        {
+          "id": "e_6b0dac926e722b213011eea3",
+          "name": "ticketsFetch"
+        }
+      ]
+    },
+    {
+      "kind": "app",
+      "id": "app-b6eba5761d34",
+      "name": "zz af hello code",
+      "version": 1,
+      "stale": false
+    },
+    {
+      "kind": "page",
+      "id": "e_global_app-b6eba5761d34",
+      "name": "global-page-of-app-b6eba5761d34",
+      "version": 0,
+      "stale": false,
+      "appId": "app-b6eba5761d34",
+      "dataSources": []
+    },
+    {
+      "kind": "automation",
+      "id": "6b0d8fdeb08114489581493f",
+      "name": "zz af try ticket intake",
+      "version": 0,
+      "stale": false
+    },
+    {
+      "kind": "automation",
+      "id": "6b0d93d242c91b76d3465b99",
+      "name": "zz af team echo",
+      "version": 0,
+      "stale": false
+    },
+    {
+      "kind": "automation",
+      "id": "6b0d94cd02888121f0efc89b",
+      "name": null,
+      "version": null,
+      "stale": true
+    },
+    {
+      "kind": "automation",
+      "id": "6b0d9f2002888121f0f07753",
+      "name": "zz af chat ticket intake",
+      "version": 1,
+      "stale": false
+    },
+    {
+      "kind": "object",
+      "id": "obj_o8t8x",
+      "name": "zz_af_try_ticket",
+      "version": 0,
+      "stale": false
+    },
+    {
+      "kind": "object",
+      "id": "obj_8ihei",
+      "name": "zz_af_team_ticket",
+      "version": 0,
+      "stale": false
+    },
+    {
+      "kind": "object",
+      "id": "obj_wdeis",
+      "name": null,
+      "version": null,
+      "stale": true
+    },
+    {
+      "kind": "ai-agent",
+      "id": "e_6b0dae83331ccc395ada16f2",
+      "name": "zz af team helper",
+      "version": 1,
+      "stale": false
+    },
+    {
+      "kind": "ai-agent",
+      "id": "e_6b0ecf60331ccc395ae32ada",
+      "name": "zz af ticket graph helper",
+      "version": 1,
+      "stale": false
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "kind": "page",
+        "id": "e_6b0dac536169ec117451ddcf",
+        "name": "Tickets",
+        "part": "data source ticketsFetch"
+      },
+      "to": {
+        "kind": "object",
+        "id": "obj_wdeis",
+        "name": null
+      },
+      "via": "storage read",
+      "fields": []
+    },
+    {
+      "from": {
+        "kind": "automation",
+        "id": "6b0d8fdeb08114489581493f",
+        "name": "zz af try ticket intake",
+        "part": "node Storage by UnifyApps"
+      },
+      "to": {
+        "kind": "object",
+        "id": "obj_o8t8x",
+        "name": "zz_af_try_ticket"
+      },
+      "via": "storage write",
+      "fields": []
+    },
+    {
+      "from": {
+        "kind": "automation",
+        "id": "6b0d9f2002888121f0f07753",
+        "name": "zz af chat ticket intake",
+        "part": "node Storage by UnifyApps"
+      },
+      "to": {
+        "kind": "object",
+        "id": "obj_wdeis",
+        "name": null
+      },
+      "via": "storage write",
+      "fields": []
+    }
+  ],
+  "unknown": [
+    {
+      "kind": "automation",
+      "id": "6b0d94cd02888121f0efc89b",
+      "name": null,
+      "reason": "entity-not-cached"
+    },
+    {
+      "kind": "object",
+      "id": "obj_wdeis",
+      "name": null,
+      "reason": "entity-write"
+    },
+    {
+      "kind": "ai-agent",
+      "id": "e_6b0dae83331ccc395ada16f2",
+      "name": "zz af team helper",
+      "reason": "its tools are not in the cache (get_agent)"
+    },
+    {
+      "kind": "ai-agent",
+      "id": "e_6b0ecf60331ccc395ae32ada",
+      "name": "zz af ticket graph helper",
+      "reason": "its tools are not in the cache (get_agent)"
+    }
+  ]
+}

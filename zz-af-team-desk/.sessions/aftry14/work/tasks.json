@@ -1,0 +1,56 @@
+[
+  {
+    "id": "t1",
+    "kind": "object",
+    "entity": {
+      "kind": "object",
+      "name": "zz_af_chat_ticket"
+    },
+    "title": "Add text field assignee to object zz_af_chat_ticket",
+    "body": "Object zz_af_chat_ticket (id obj_wdeis, version 1) is on tenant ai-factory.engineering.unifyapps.com in solution zz-af-team-desk.\nAdd ONE new field to it: name assignee, type text (single line string), not required, no default value.\nChange nothing else about the object: do not touch title, status, priority, their types or the required list (title stays the only required field).\nBefore writing, read the object live and check what reads its fields (impact object obj_wdeis --change field-rename) so the addition is known safe.\nWrite with the version you read (expectedVersion). If the version changed, read again and redo only this addition.\nAfter writing, read the object back live and confirm the assignee field exists with type text and the other three fields are unchanged.",
+    "proof": "A live read of object obj_wdeis showing field assignee with type text, and title, status, priority unchanged.",
+    "dependsOn": []
+  },
+  {
+    "id": "t2",
+    "kind": "automation",
+    "entity": {
+      "kind": "automation",
+      "name": "zz af chat ticket intake"
+    },
+    "title": "Intake automation accepts an assignee, defaults to unassigned",
+    "body": "Automation zz af chat ticket intake (id 6b0d9f2002888121f0f07753) on tenant ai-factory.engineering.unifyapps.com in solution zz-af-team-desk.\nThe object zz_af_chat_ticket (obj_wdeis) has just gained a text field assignee (task t1).\nAdd an optional input named assignee to the automation's trigger/inputs, of the same shape as its existing ticket inputs.\nIn the step that creates the ticket record, map that input to the object's assignee field, and when the input is empty or missing store the literal text unassigned.\nChange nothing else: the existing trigger, the existing inputs, the existing create-record mapping for title, status and priority and any downstream steps must keep working exactly as before.\nBefore writing, read the automation live and run impact automation 6b0d9f2002888121f0f07753 --change input to name every reader.\nWrite on the version you read; if it changed, read again and redo only this change.\nAfter writing, read it back and report the new input and the mapping.",
+    "proof": "A live read of automation 6b0d9f2002888121f0f07753 showing the assignee input and the create-record mapping with the unassigned fallback, with its other inputs unchanged.",
+    "dependsOn": [
+      "t1"
+    ]
+  },
+  {
+    "id": "t3",
+    "kind": "page-bind",
+    "entity": {
+      "kind": "page",
+      "name": "Tickets"
+    },
+    "title": "Tickets page shows an Assignee column",
+    "body": "App zz-af-team-desk (interface id zz-af-team-desk, component e_6b0dac536169ec117451ddcf, version 7) on tenant ai-factory.engineering.unifyapps.com, solution zz-af-team-desk.\nPage Tickets, id e_6b0dac536169ec117451ddcf, has a table of tickets.\nAdd one column to that table: header Assignee, bound to the assignee field of the ticket data source (the object zz_af_chat_ticket, obj_wdeis, has just gained a text field assignee in task t1).\nChange nothing else on the page: do not rename, reorder or restyle existing columns, data sources, variables or event chains; do not publish the app.\nBefore writing, read the page live and run the dependency reads the skill names (cache deps, cache events, or get_dependency_graph focused on the table) to find every reader of the table.\nWrite on the version you read (expectedVersions); if the version changed, read again and redo only this column.\nAfter writing, read the page back live and report the new column and what else reads the table.",
+    "proof": "A live read of page Tickets (e_6b0dac536169ec117451ddcf) showing an Assignee column bound to the ticket assignee field, with the other columns unchanged.",
+    "dependsOn": [
+      "t1"
+    ]
+  },
+  {
+    "id": "t4",
+    "kind": "page-review",
+    "entity": {
+      "kind": "page",
+      "name": "Tickets"
+    },
+    "title": "Reviewer look review of the Tickets page",
+    "body": "App zz-af-team-desk (interface id zz-af-team-desk) on tenant ai-factory.engineering.unifyapps.com, solution zz-af-team-desk.\nThe page Tickets (id e_6b0dac536169ec117451ddcf) has just gained an Assignee column bound to the ticket assignee field (task t3).\nDo a look review of that page: open it and look at it as a person would, at the layout the platform serves.\nCheck the Assignee column is visible and reads real values, the existing columns and the page's other parts still look and work as before, and the page has no obvious layout break.\nReport your findings as findings lines; read only, change nothing.\nThis is a review of the finished work of the page task, so name the page version you looked at.",
+    "proof": "The reviewer's findings for page Tickets (e_6b0dac536169ec117451ddcf), naming the version looked at.",
+    "dependsOn": [
+      "t3"
+    ]
+  }
+]
