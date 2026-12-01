@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "startedAt": "2026-12-01T20:07:46.913Z",
+  "pid": 1578,
+  "solutionId": "e_6b0f280d6169ec11745eb254",
+  "tenant": "ai-factory.engineering.unifyapps.com",
+  "solutionName": "zz-pizza-delivery",
+  "endedAt": "2026-12-01T20:07:47.382Z",
+  "changed": 0,
+  "failed": 0,
+  "error": null,
+  "reason": null
+}

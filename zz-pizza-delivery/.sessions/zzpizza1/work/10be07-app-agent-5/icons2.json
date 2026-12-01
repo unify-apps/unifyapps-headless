@@ -1,0 +1,206 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "query": "arrow right",
+      "total": 4,
+      "icons": [
+        {
+          "id": "ArrowRight",
+          "label": "Arrow Right",
+          "category": "ARROWS"
+        },
+        {
+          "id": "ArrowRightToLine",
+          "label": "Arrow Right To Line",
+          "category": "ARROWS"
+        },
+        {
+          "id": "ArrowNarrowRight",
+          "label": "Arrow Narrow Right",
+          "category": "ARROWS"
+        },
+        {
+          "id": "SvgChevronNarrowRightSm",
+          "label": "Chevron Narrow Right Small",
+          "category": "GENERAL"
+        }
+      ]
+    },
+    {
+      "query": "check circle",
+      "total": 3,
+      "icons": [
+        {
+          "id": "CheckCircleBroken",
+          "label": "Check Circle Broken",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgCheckCircle",
+          "label": "Check Circle",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgCheckCircleSolidSuccess",
+          "label": "Check Circle Solid Success",
+          "category": "GENERAL",
+          "colored": true
+        }
+      ]
+    },
+    {
+      "query": "clock",
+      "total": 14,
+      "icons": [
+        {
+          "id": "Clock",
+          "label": "Clock",
+          "category": "TIME"
+        },
+        {
+          "id": "ClockFastForward",
+          "label": "Clock Fast Forward",
+          "category": "TIME"
+        },
+        {
+          "id": "ClockRefresh",
+          "label": "Clock Refresh",
+          "category": "TIME"
+        },
+        {
+          "id": "ClockRefresh2",
+          "label": "Clock Refresh 2",
+          "category": "TIME"
+        },
+        {
+          "id": "ClockStopwatch",
+          "label": "Stopwatch",
+          "category": "TIME"
+        },
+        {
+          "id": "SvgClock",
+          "label": "Clock",
+          "category": "TIME"
+        },
+        {
+          "id": "SvgClockCheck",
+          "label": "Clock Check",
+          "category": "TIME"
+        },
+        {
+          "id": "SvgClockFastForward",
+          "label": "Clock Fast Forward",
+          "category": "TIME"
+        },
+        {
+          "id": "SvgClockFastForwardSolid",
+          "label": "Clock Fast Forward",
+          "category": "TIME"
+        },
+        {
+          "id": "SvgClockRewind",
+          "label": "Clock Rewind",
+          "category": "TIME"
+        },
+        {
+          "id": "SvgClockRewindSolid",
+          "label": "Clock Rewind",
+          "category": "TIME"
+        },
+        {
+          "id": "AlarmClock",
+          "label": "Alarm Clock",
+          "category": "TIME"
+        }
+      ],
+      "exactMatch": "Clock",
+      "truncated": true
+    },
+    {
+      "query": "truck",
+      "total": 1,
+      "icons": [
+        {
+          "id": "SvgTruck02",
+          "label": "Truck 2",
+          "category": "GENERAL"
+        }
+      ]
+    },
+    {
+      "query": "circle",
+      "total": 28,
+      "icons": [
+        {
+          "id": "SlashCircle01",
+          "label": "Circle Slash",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgCircleDotted",
+          "label": "Circle Dotted",
+          "category": "GENERAL",
+          "colored": true
+        },
+        {
+          "id": "AlertCircle",
+          "label": "Alert Circle",
+          "category": "ALERTS_AND_FEEDBACK"
+        },
+        {
+          "id": "ArrowCircleBrokenDownRight",
+          "label": "Arrow Circle Down Right",
+          "category": "ARROWS"
+        },
+        {
+          "id": "ArrowCircleBrokenRight",
+          "label": "Arrow Circle Broken Right",
+          "category": "ARROWS"
+        },
+        {
+          "id": "ArrowCircleBrokenUpRight",
+          "label": "Arrow Circle Up Right",
+          "category": "ARROWS"
+        },
+        {
+          "id": "ArrowCircleRight",
+          "label": "Arrow Circle Right",
+          "category": "ARROWS"
+        },
+        {
+          "id": "ArrowCircleUpLeft",
+          "label": "Arrow Circle Up Left",
+          "category": "ARROWS"
+        },
+        {
+          "id": "ChatSolid",
+          "label": "Message Chat Circle Solid",
+          "category": "COMMUNICATION"
+        },
+        {
+          "id": "CheckCircleBroken",
+          "label": "Check Circle Broken",
+          "category": "GENERAL"
+        },
+        {
+          "id": "HelpCircle",
+          "label": "Help",
+          "category": "GENERAL"
+        },
+        {
+          "id": "InfoCircle",
+          "label": "Info Circle",
+          "category": "GENERAL"
+        }
+      ],
+      "truncated": true
+    }
+  ],
+  "notFound": [
+    {
+      "query": "pizza",
+      "hint": "no icon name or label contains 'pizza' — try the concrete object the glyph depicts rather than the action it performs (a bin is 'trash', not 'delete'), or pass a category on its own to browse it: GENERAL, ALERTS_AND_FEEDBACK, ARROWS, CHARTS, COMMUNICATION, DEVELOPMENT, EDUCATION, EDITOR, FILES, FINANCE, IMAGES, LAYOUT, MEDIA_AND_DEVICES, SECURITY, TIME, TRAVEL, USERS, COMPONENTS, LOGOS, AI, CUSTOM, UNCATEGORIZED"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "host": "https://ai-factory.engineering.unifyapps.com",
+  "objectId": "obj_4dia4",
+  "edits": [
+    {
+      "op": "create",
+      "properties": {
+        "customerName": "Sample Customer",
+        "address": "12 Test Street Dubai",
+        "phone": "0500000000",
+        "status": "placed",
+        "paymentStatus": "mocked_paid",
+        "total": 40.00,
+        "placedAt": 1796156595397
+      }
+    }
+  ]
+}

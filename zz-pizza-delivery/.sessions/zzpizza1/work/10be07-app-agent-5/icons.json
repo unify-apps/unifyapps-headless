@@ -1,0 +1,374 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "query": "circle",
+      "total": 28,
+      "icons": [
+        {
+          "id": "SlashCircle01",
+          "label": "Circle Slash",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgCircleDotted",
+          "label": "Circle Dotted",
+          "category": "GENERAL",
+          "colored": true
+        },
+        {
+          "id": "AlertCircle",
+          "label": "Alert Circle",
+          "category": "ALERTS_AND_FEEDBACK"
+        },
+        {
+          "id": "ArrowCircleBrokenDownRight",
+          "label": "Arrow Circle Down Right",
+          "category": "ARROWS"
+        },
+        {
+          "id": "ArrowCircleBrokenRight",
+          "label": "Arrow Circle Broken Right",
+          "category": "ARROWS"
+        },
+        {
+          "id": "ArrowCircleBrokenUpRight",
+          "label": "Arrow Circle Up Right",
+          "category": "ARROWS"
+        },
+        {
+          "id": "ArrowCircleRight",
+          "label": "Arrow Circle Right",
+          "category": "ARROWS"
+        },
+        {
+          "id": "ArrowCircleUpLeft",
+          "label": "Arrow Circle Up Left",
+          "category": "ARROWS"
+        },
+        {
+          "id": "ChatSolid",
+          "label": "Message Chat Circle Solid",
+          "category": "COMMUNICATION"
+        },
+        {
+          "id": "CheckCircleBroken",
+          "label": "Check Circle Broken",
+          "category": "GENERAL"
+        },
+        {
+          "id": "HelpCircle",
+          "label": "Help",
+          "category": "GENERAL"
+        },
+        {
+          "id": "InfoCircle",
+          "label": "Info Circle",
+          "category": "GENERAL"
+        },
+        {
+          "id": "IntersectCircle",
+          "label": "Intersect Circle",
+          "category": "LAYOUT"
+        },
+        {
+          "id": "PlayCircle",
+          "label": "Play Circle",
+          "category": "MEDIA_AND_DEVICES"
+        },
+        {
+          "id": "SvgAlertCircleSolid",
+          "label": "Alert Circle Solid",
+          "category": "GENERAL",
+          "colored": true
+        },
+        {
+          "id": "SvgChartBreakoutCircle1",
+          "label": "Chart Breakout Circle",
+          "category": "CHARTS"
+        },
+        {
+          "id": "SvgCheckCircle",
+          "label": "Check Circle",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgCheckCircleSolidSuccess",
+          "label": "Check Circle Solid Success",
+          "category": "GENERAL",
+          "colored": true
+        },
+        {
+          "id": "SvgCircle",
+          "label": "SvgCircle",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgCodeCircle01",
+          "label": "Code Circle",
+          "category": "DEVELOPMENT"
+        },
+        {
+          "id": "SvgCurrencyDollarCircle",
+          "label": "Dollar Circle",
+          "category": "FINANCE"
+        },
+        {
+          "id": "SvgDottedCircle",
+          "label": "Dotted Circle",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgMinusCircleSolidGray",
+          "label": "Minus Circle Solid Gray",
+          "category": "GENERAL",
+          "colored": true
+        },
+        {
+          "id": "SvgPauseCircle",
+          "label": "Pause Circle",
+          "category": "MEDIA_AND_DEVICES"
+        },
+        {
+          "id": "SvgPlayCircle",
+          "label": "Play Circle",
+          "category": "MEDIA_AND_DEVICES"
+        }
+      ],
+      "truncated": true
+    },
+    {
+      "query": "check",
+      "total": 29,
+      "icons": [
+        {
+          "id": "CheckCircleBroken",
+          "label": "Check Circle Broken",
+          "category": "GENERAL"
+        },
+        {
+          "id": "CheckHeart",
+          "label": "Check Heart",
+          "category": "GENERAL"
+        },
+        {
+          "id": "CheckSquare",
+          "label": "Check Square",
+          "category": "GENERAL"
+        },
+        {
+          "id": "NoCodeCheckBox",
+          "label": "Checkbox",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgCheck",
+          "label": "Check",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgCheckboxGroup",
+          "label": "Checkbox Group",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgCheckCircle",
+          "label": "Check Circle",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgCheckCircleSolidSuccess",
+          "label": "Check Circle Solid Success",
+          "category": "GENERAL",
+          "colored": true
+        },
+        {
+          "id": "SvgCheckDone01",
+          "label": "Check Done",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgCheckSlim",
+          "label": "Check Slim",
+          "category": "FILES"
+        },
+        {
+          "id": "SvgCheckSquare",
+          "label": "Check Square",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgNoCodeColorCheckbox",
+          "label": "Checkbox Color",
+          "category": "COMPONENTS",
+          "colored": true
+        },
+        {
+          "id": "BookmarkCheckSolid",
+          "label": "Bookmark Check Solid",
+          "category": "GENERAL"
+        },
+        {
+          "id": "BracketsCheck",
+          "label": "Brackets Check",
+          "category": "DEVELOPMENT"
+        },
+        {
+          "id": "ClipboardCheckSolid",
+          "label": "Clipboard Check Solid",
+          "category": "FILES"
+        },
+        {
+          "id": "FileCheck02",
+          "label": "File Check 2",
+          "category": "FILES"
+        },
+        {
+          "id": "PackageCheck",
+          "label": "Package Check",
+          "category": "DEVELOPMENT"
+        },
+        {
+          "id": "SuccessCheck",
+          "label": "Success Check",
+          "category": "GENERAL",
+          "colored": true
+        },
+        {
+          "id": "SvgAlarmClockCheck",
+          "label": "Alarm Clock Check",
+          "category": "TIME"
+        },
+        {
+          "id": "SvgCalendarCheck01",
+          "label": "Calendar Check",
+          "category": "TIME"
+        },
+        {
+          "id": "SvgCheckVerified02",
+          "label": "Verified Check",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgClipboardCheck",
+          "label": "Clipboard Check",
+          "category": "FILES"
+        },
+        {
+          "id": "SvgClockCheck",
+          "label": "Clock Check",
+          "category": "TIME"
+        },
+        {
+          "id": "SvgFileCheck02",
+          "label": "File Check 2",
+          "category": "FILES"
+        },
+        {
+          "id": "SvgFileCheck03",
+          "label": "File Check 3",
+          "category": "FILES"
+        }
+      ],
+      "truncated": true
+    },
+    {
+      "query": "clock",
+      "total": 14,
+      "icons": [
+        {
+          "id": "Clock",
+          "label": "Clock",
+          "category": "TIME"
+        },
+        {
+          "id": "ClockFastForward",
+          "label": "Clock Fast Forward",
+          "category": "TIME"
+        },
+        {
+          "id": "ClockRefresh",
+          "label": "Clock Refresh",
+          "category": "TIME"
+        },
+        {
+          "id": "ClockRefresh2",
+          "label": "Clock Refresh 2",
+          "category": "TIME"
+        },
+        {
+          "id": "ClockStopwatch",
+          "label": "Stopwatch",
+          "category": "TIME"
+        },
+        {
+          "id": "SvgClock",
+          "label": "Clock",
+          "category": "TIME"
+        },
+        {
+          "id": "SvgClockCheck",
+          "label": "Clock Check",
+          "category": "TIME"
+        },
+        {
+          "id": "SvgClockFastForward",
+          "label": "Clock Fast Forward",
+          "category": "TIME"
+        },
+        {
+          "id": "SvgClockFastForwardSolid",
+          "label": "Clock Fast Forward",
+          "category": "TIME"
+        },
+        {
+          "id": "SvgClockRewind",
+          "label": "Clock Rewind",
+          "category": "TIME"
+        },
+        {
+          "id": "SvgClockRewindSolid",
+          "label": "Clock Rewind",
+          "category": "TIME"
+        },
+        {
+          "id": "AlarmClock",
+          "label": "Alarm Clock",
+          "category": "TIME"
+        },
+        {
+          "id": "SvgAlarmClockCheck",
+          "label": "Alarm Clock Check",
+          "category": "TIME"
+        },
+        {
+          "id": "SvgCalendarClock",
+          "label": "Calendar Clock",
+          "category": "TIME"
+        }
+      ],
+      "exactMatch": "Clock"
+    },
+    {
+      "query": "truck",
+      "total": 1,
+      "icons": [
+        {
+          "id": "SvgTruck02",
+          "label": "Truck 2",
+          "category": "GENERAL"
+        }
+      ]
+    }
+  ],
+  "notFound": [
+    {
+      "query": "arrow-right",
+      "hint": "no icon name or label contains 'arrow-right' — try the concrete object the glyph depicts rather than the action it performs (a bin is 'trash', not 'delete'), or pass a category on its own to browse it: GENERAL, ALERTS_AND_FEEDBACK, ARROWS, CHARTS, COMMUNICATION, DEVELOPMENT, EDUCATION, EDITOR, FILES, FINANCE, IMAGES, LAYOUT, MEDIA_AND_DEVICES, SECURITY, TIME, TRAVEL, USERS, COMPONENTS, LOGOS, AI, CUSTOM, UNCATEGORIZED"
+    },
+    {
+      "query": "pizza",
+      "hint": "no icon name or label contains 'pizza' — try the concrete object the glyph depicts rather than the action it performs (a bin is 'trash', not 'delete'), or pass a category on its own to browse it: GENERAL, ALERTS_AND_FEEDBACK, ARROWS, CHARTS, COMMUNICATION, DEVELOPMENT, EDUCATION, EDITOR, FILES, FINANCE, IMAGES, LAYOUT, MEDIA_AND_DEVICES, SECURITY, TIME, TRAVEL, USERS, COMPONENTS, LOGOS, AI, CUSTOM, UNCATEGORIZED"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "tasks": [
+    {
+      "id": "t1",
+      "status": "ok",
+      "change": "created",
+      "ids": { "entity": "obj_cstw1" },
+      "readBack": [
+        "zz-pizza-pizzas obj_cstw1: get_objects parts fields/fieldDefinitions/picklists/settings/indexes returned name=zz-pizza-pizzas, fields name,size,price,description,available, required [name], unmirroredFields [].",
+        "zz-pizza-pizzas obj_cstw1: size field type string format single-select, picklists.size [Small, Medium, Large]; price type number; description type string format textarea; available type boolean default true; name type string nameField true.",
+        "zz-pizza-pizzas obj_cstw1: settings.details.description \"Pizzas on the zz-pizza menu, one row per size. Prices are in AED.\", store MONGO, index available_name status SUCCESS."
+      ],
+      "unverified": [],
+      "notes": [
+        "handover: zz-pizza-pizzas obj_cstw1 (t3's pizza lookup points at this id)",
+        "speed: zz-pizza-pizzas · 0 records, grows one row per pizza per size (tens, slow) · reads: menu list filter available=true sort name → index available_name ; add-to-cart/lookup by pizza name → none · indexes: available_name SUCCESS · left without an index: name lookup by exact name (tens of rows at 100x)"
+      ],
+      "error": ""
+    },
+    {
+      "id": "t2",
+      "status": "ok",
+      "change": "created",
+      "ids": { "entity": "obj_4dia4" },
+      "readBack": [
+        "zz-pizza-orders obj_4dia4: get_objects parts fields/fieldDefinitions/picklists/settings/indexes returned fields customerName,address,phone,status,total,paymentStatus,placedAt, required [customerName,address,phone], unmirroredFields [].",
+        "zz-pizza-orders obj_4dia4: status picklist codes [placed, preparing, out_for_delivery, delivered] default placed; paymentStatus codes [mocked_paid, unpaid] default mocked_paid; total type number; placedAt type integer format date-time dateFormat epoch.",
+        "zz-pizza-orders obj_4dia4: settings.details.description \"Customer orders placed through the zz-pizza app.\", store MONGO, index status_placedAt status SUCCESS."
+      ],
+      "unverified": [],
+      "notes": [
+        "handover: zz-pizza-orders obj_4dia4 (t3's order lookup points at this id)",
+        "speed: zz-pizza-orders · 0 records, grows one row per order (slow) · reads: tracking reads one order by id → none needed ; order list filter status sort placedAt → index status_placedAt ; order-items read by order id (on the child) · indexes: status_placedAt SUCCESS · left without an index: none"
+      ],
+      "error": ""
+    },
+    {
+      "id": "t3",
+      "status": "ok",
+      "change": "created",
+      "ids": { "entity": "obj_v78te" },
+      "readBack": [
+        "zz-pizza-order-items obj_v78te: get_objects parts fields/fieldDefinitions/picklists/settings/indexes returned fields order,pizza,quantity,unitPrice,lineTotal, required [order,pizza,quantity], unmirroredFields [].",
+        "zz-pizza-order-items obj_v78te: order lookup type string format single-select foreignKey reference ENTITY_ID:obj_4dia4 (zz-pizza-orders); pizza lookup foreignKey reference ENTITY_ID:obj_cstw1 (zz-pizza-pizzas).",
+        "zz-pizza-order-items obj_v78te: quantity type number default 1; unitPrice type number; lineTotal type number; store MONGO; index order_pizza status SUCCESS."
+      ],
+      "unverified": [],
+      "notes": [
+        "handover: zz-pizza-order-items obj_v78te",
+        "speed: zz-pizza-order-items · 0 records, grows one row per pizza in an order (order count x lines, moderate) · reads: cart/order summary filter order = <id> → index order_pizza ; pizza usage filter pizza = <id> → index order_pizza (second field, partial) · indexes: order_pizza SUCCESS · left without an index: read by pizza alone (order_pizza leads with order; small at 100x)"
+      ],
+      "error": ""
+    }
+  ]
+}

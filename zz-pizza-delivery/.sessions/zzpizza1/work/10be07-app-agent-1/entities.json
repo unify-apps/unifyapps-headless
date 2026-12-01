@@ -1,0 +1,404 @@
+{
+  "ok": true,
+  "result": "ok",
+  "appId": "zz-pizza-app",
+  "tree": {
+    "dependentEntities": [
+      {
+        "dependentEntities": [],
+        "entityId": "e_global_zz-pizza-app",
+        "entityType": "e_component"
+      }
+    ],
+    "entityId": "zz-pizza-app",
+    "entityType": "e_interface"
+  },
+  "entities": [
+    {
+      "createdTime": 1796155820373,
+      "deleted": false,
+      "entityType": "e_interface",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "A",
+              "C",
+              "S",
+              "VI",
+              "D",
+              "T",
+              "E",
+              "V",
+              "M_L"
+            ],
+            "principalIds": [
+              "509520"
+            ],
+            "principalType": "USER"
+          }
+        ]
+      },
+      "id": "zz-pizza-app",
+      "lastModifiedBy": 509520,
+      "lastPlatformUpdateBy": 509520,
+      "lastPlatformUpdateOn": 1796155840912,
+      "modifiedTime": 1796155840912,
+      "ownerUserId": 509520,
+      "properties": {
+        "standard": false,
+        "deviceDetails": {
+          "base": "desktop"
+        },
+        "metadata": {
+          "logo": {
+            "small": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg",
+            "large": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-lg-4.svg",
+            "favicon": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg"
+          },
+          "_counter": {
+            "_mqttTopicCounter": 0,
+            "_pageCount": 0,
+            "_moduleCount": 0,
+            "_templateComponentCount": 0
+          }
+        },
+        "solutionApp": false,
+        "manifest": {
+          "type": "WEB"
+        },
+        "flags": {
+          "shouldReEvaluateUsingEntityIds": true,
+          "shouldSkipReEvaluationOnServer": true
+        },
+        "description": "Pizza delivery app: menu, cart, checkout and order tracking.",
+        "type": "application",
+        "locale": {
+          "defaultLocale": "en-US"
+        },
+        "navigation": {
+          "secondary": [],
+          "defaultPageId": "",
+          "appearance": {
+            "SM": {
+              "primary": [],
+              "navigationItem": {
+                "selectionVariant": "stroke",
+                "labelVariant": "none"
+              },
+              "navigationBar": {
+                "overflowDetails": {
+                  "icon": "Menu01",
+                  "label": "More"
+                },
+                "position": "bottom",
+                "type": "fixed",
+                "navigatorType": "BottomTabsNavigator"
+              },
+              "styles": {
+                "width": "w-auto",
+                "height": {
+                  "custom": "56px"
+                },
+                "borderWidth": {
+                  "t": "border-t"
+                },
+                "borderColor": "border-secondary",
+                "borderRadius": {
+                  "all": "rounded-none"
+                },
+                "padding": {
+                  "all": "p-0"
+                }
+              }
+            },
+            "LG": {
+              "primary": [],
+              "navigationItem": {
+                "selectionVariant": "stroke",
+                "labelVariant": "none"
+              },
+              "navigationBar": {
+                "overflowDetails": {
+                  "icon": "Menu01",
+                  "label": "More"
+                },
+                "position": "start",
+                "type": "fixed",
+                "navigatorType": "Standard"
+              },
+              "styles": {
+                "width": {
+                  "custom": "56px"
+                },
+                "height": "h-auto",
+                "borderWidth": {
+                  "r": "border-e"
+                },
+                "borderColor": "border-secondary",
+                "borderRadius": {
+                  "all": "rounded-none"
+                },
+                "gap": {
+                  "y": "gap-y-3xl"
+                },
+                "padding": {
+                  "t": "pt-lg"
+                },
+                "gapSecondary": {
+                  "y": "gap-y-lg"
+                }
+              }
+            },
+            "XL": {
+              "primary": [],
+              "navigationItem": {
+                "selectionVariant": "stroke",
+                "labelVariant": "expandable"
+              },
+              "navigationBar": {
+                "overflowDetails": {
+                  "icon": "Menu01",
+                  "label": "More"
+                },
+                "position": "start",
+                "type": "fixed",
+                "navigatorType": "Standard"
+              },
+              "styles": {
+                "width": {
+                  "custom": "56px"
+                },
+                "height": "h-auto",
+                "borderWidth": {
+                  "r": "border-e"
+                },
+                "borderColor": "border-secondary",
+                "borderRadius": {
+                  "all": "rounded-none"
+                },
+                "gap": {
+                  "y": "gap-y-3xl"
+                },
+                "padding": {
+                  "t": "pt-lg"
+                },
+                "gapSecondary": {
+                  "y": "gap-y-lg"
+                }
+              }
+            },
+            "MD": {
+              "primary": [],
+              "navigationItem": {
+                "selectionVariant": "stroke",
+                "labelVariant": "none"
+              },
+              "navigationBar": {
+                "overflowDetails": {
+                  "icon": "Menu01",
+                  "label": "More"
+                },
+                "position": "start",
+                "type": "fixed",
+                "navigatorType": "Standard"
+              },
+              "styles": {
+                "width": {
+                  "custom": "56px"
+                },
+                "height": "h-auto",
+                "borderWidth": {
+                  "r": "border-e"
+                },
+                "borderColor": "border-secondary",
+                "borderRadius": {
+                  "all": "rounded-none"
+                },
+                "gap": {
+                  "y": "gap-y-3xl"
+                },
+                "padding": {
+                  "t": "pt-lg"
+                },
+                "gapSecondary": {
+                  "y": "gap-y-lg"
+                }
+              }
+            }
+          },
+          "primary": []
+        },
+        "interfacePageIdVsSlugMap": {
+          "e_global_zz-pizza-app": "global-page-of-zz-pizza-app"
+        },
+        "name": "zz-pizza-app",
+        "theme": {
+          "defaultThemeId": "e_6b0f29c06169ec11745ebdbb"
+        },
+        "provisionApp": false,
+        "entityDetailsMap": {
+          "e_global_zz-pizza-app": {
+            "slug": "global-page-of-zz-pizza-app",
+            "isPublic": false,
+            "type": "PAGE"
+          }
+        }
+      },
+      "standard": false,
+      "tags": [
+        "UnifyApps Headless"
+      ],
+      "version": 2
+    },
+    {
+      "createdTime": 1796155820582,
+      "deleted": false,
+      "entityType": "e_component",
+      "id": "e_global_zz-pizza-app",
+      "lastModifiedBy": 509520,
+      "lastPlatformUpdateBy": 509520,
+      "lastPlatformUpdateOn": 1796155820582,
+      "modifiedTime": 1796155820582,
+      "ownerUserId": 509520,
+      "properties": {
+        "layout": {
+          "body": "root_id",
+          "header": "header_id",
+          "footer": "footer_id"
+        },
+        "interfaceType": "application",
+        "componentType": "PAGE",
+        "metadata": {
+          "_version": 2
+        },
+        "blocks": {
+          "header_id": {
+            "additional": {
+              "isRootBlock": true
+            },
+            "id": "header_id",
+            "displayName": "header",
+            "dataSourceIds": [],
+            "dpOn": [],
+            "component": {
+              "appearance": {
+                "direction": "row",
+                "alignItems": "stretch",
+                "justifyContent": "flex-start",
+                "reverseOrder": false,
+                "styles": {
+                  "width": "w-full",
+                  "flexWrap": "flex-nowrap",
+                  "gap": {
+                    "all": "gap-xl"
+                  },
+                  "padding": {
+                    "all": "p-xl"
+                  }
+                },
+                "theme": "inherit"
+              },
+              "componentType": "Stack",
+              "content": {
+                "blockIds": [
+                  "__PLACEHOLDER__"
+                ]
+              }
+            },
+            "visibility": {
+              "value": false
+            }
+          },
+          "root_id": {
+            "dataSourceIds": [],
+            "dpOn": [],
+            "additional": {
+              "isRootBlock": true
+            },
+            "id": "root_id",
+            "displayName": "body",
+            "component": {
+              "appearance": {
+                "direction": "column",
+                "alignItems": "stretch",
+                "justifyContent": "flex-start",
+                "wrapContent": false,
+                "reverseOrder": false,
+                "styles": {
+                  "height": "h-full",
+                  "width": "w-full",
+                  "flexWrap": "flex-nowrap",
+                  "gap": {
+                    "all": "gap-md"
+                  },
+                  "backgroundColor": "bg-workspace",
+                  "padding": {
+                    "all": "p-xl"
+                  }
+                },
+                "theme": "inherit"
+              },
+              "componentType": "Stack",
+              "content": {
+                "blockIds": [
+                  "__PLACEHOLDER__"
+                ]
+              }
+            },
+            "visibility": {
+              "value": true
+            }
+          },
+          "footer_id": {
+            "dataSourceIds": [],
+            "dpOn": [],
+            "additional": {
+              "isRootBlock": true
+            },
+            "id": "footer_id",
+            "displayName": "footer",
+            "component": {
+              "appearance": {
+                "direction": "row",
+                "alignItems": "stretch",
+                "justifyContent": "flex-start",
+                "reverseOrder": false,
+                "styles": {
+                  "width": "w-full",
+                  "flexWrap": "flex-nowrap",
+                  "gap": {
+                    "all": "gap-md"
+                  },
+                  "padding": {
+                    "all": "p-xl"
+                  }
+                },
+                "theme": "inherit"
+              },
+              "componentType": "Stack",
+              "content": {
+                "blockIds": [
+                  "__PLACEHOLDER__"
+                ]
+              }
+            },
+            "visibility": {
+              "value": false
+            }
+          }
+        },
+        "flags": {
+          "shouldUseBuiltDependencies": true
+        },
+        "name": "global-page-of-zz-pizza-app",
+        "interfaceId": "zz-pizza-app",
+        "dataSources": {},
+        "slug": "global-page-of-zz-pizza-app",
+        "pageVariables": {}
+      },
+      "standard": false,
+      "version": 0
+    }
+  ]
+}

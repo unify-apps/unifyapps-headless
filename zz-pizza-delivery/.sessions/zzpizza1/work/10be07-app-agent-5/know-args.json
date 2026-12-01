@@ -1,0 +1,22 @@
+{
+  "nodes": [
+    "ai-editing/batch-edits",
+    "ai-editing/creating-blocks",
+    "ai-editing/condition-objects",
+    "concepts/blocks",
+    "blocks/stack",
+    "blocks/typography",
+    "blocks/icon",
+    "blocks/card",
+    "blocks/repeatable",
+    "blocks/button",
+    "blocks/loader",
+    "blocks/divider",
+    "concepts/appearance-styles",
+    "concepts/pages/page-settings",
+    "concepts/pages/creating-a-page",
+    "blocks/tag"
+  ],
+  "have": [],
+  "agent": "10be07-app-agent-5"
+}

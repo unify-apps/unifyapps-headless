@@ -1,0 +1,105 @@
+{
+  "appId": "zz-pizza-app",
+  "version": 2,
+  "panels": {
+    "general": {
+      "values": {
+        "name": "zz-pizza-app",
+        "description": "Pizza delivery app: menu, cart, checkout and order tracking.",
+        "tags": [
+          "UnifyApps Headless"
+        ],
+        "id": "zz-pizza-app",
+        "baseDeviceVariant": "desktop",
+        "logoSmall": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg",
+        "logoLarge": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-lg-4.svg",
+        "favicon": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg"
+      },
+      "unset": [
+        "projectId"
+      ]
+    },
+    "security": {
+      "values": {},
+      "unset": [
+        "type"
+      ]
+    },
+    "csp": {
+      "values": {},
+      "unset": [
+        "enforceCSP",
+        "resourceControl",
+        "frameAncestors"
+      ]
+    },
+    "customCode": {
+      "values": {},
+      "unset": [
+        "header",
+        "footer",
+        "htmlAttributes"
+      ]
+    },
+    "locale": {
+      "values": {
+        "defaultLocale": "en-US"
+      },
+      "unset": [
+        "userDefaultLocale",
+        "supportedLocales",
+        "ignoreBrowserLocale"
+      ]
+    },
+    "theme": {
+      "values": {
+        "defaultThemeId": "e_6b0f29c06169ec11745ebdbb"
+      },
+      "unset": [
+        "defaultScheme",
+        "output"
+      ]
+    },
+    "brandAssets": {
+      "values": {},
+      "unset": []
+    },
+    "splashScreen": {
+      "values": {},
+      "unset": []
+    },
+    "pushNotifications": {
+      "values": {},
+      "unset": []
+    },
+    "flags": {
+      "values": {
+        "shouldReEvaluateUsingEntityIds": true,
+        "shouldSkipReEvaluationOnServer": true
+      },
+      "unset": [
+        "allowReadWriteExpressions",
+        "switchDeviceOnResize",
+        "showBreadcrumbsInEmbeddedApp",
+        "enableAutomationTemplates"
+      ]
+    },
+    "fileManagement": {
+      "values": {},
+      "unset": [
+        "defaultFileVisibility"
+      ]
+    },
+    "locationTracking": {
+      "values": {},
+      "unset": [
+        "enable",
+        "liveTracking"
+      ]
+    },
+    "secureView": {
+      "values": {},
+      "unset": []
+    }
+  }
+}

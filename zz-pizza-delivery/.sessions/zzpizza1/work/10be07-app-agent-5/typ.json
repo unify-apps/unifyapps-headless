@@ -1,0 +1,139 @@
+{
+  "ok": true,
+  "total": 21,
+  "sizes": [
+    {
+      "id": "display-2xl",
+      "title": "Heading 1",
+      "sizeSource": "var(--fontSize-display-2xl)",
+      "availability": "block-panel"
+    },
+    {
+      "id": "display-xl",
+      "title": "Heading 2",
+      "sizeSource": "var(--fontSize-display-xl)",
+      "availability": "block-panel"
+    },
+    {
+      "id": "display-lg",
+      "title": "Heading 3",
+      "sizeSource": "var(--fontSize-display-lg)",
+      "availability": "block-panel"
+    },
+    {
+      "id": "display-md",
+      "title": "Heading 4",
+      "sizeSource": "var(--fontSize-display-md)",
+      "availability": "block-panel"
+    },
+    {
+      "id": "display-sm",
+      "title": "Subtitle 1",
+      "sizeSource": "var(--fontSize-display-sm)",
+      "availability": "block-panel"
+    },
+    {
+      "id": "display-xs",
+      "title": "Subtitle 2",
+      "sizeSource": "var(--fontSize-display-xs)",
+      "availability": "block-panel"
+    },
+    {
+      "id": "text-xl",
+      "title": "Body 1",
+      "sizeSource": "var(--fontSize-text-xl)",
+      "availability": "block-panel"
+    },
+    {
+      "id": "text-lg",
+      "title": "Body 2",
+      "sizeSource": "var(--fontSize-text-lg)",
+      "availability": "block-panel"
+    },
+    {
+      "id": "text-md",
+      "title": "Body 3",
+      "sizeSource": "var(--fontSize-text-md)",
+      "availability": "block-panel"
+    },
+    {
+      "id": "text-sm",
+      "title": "Body 4",
+      "sizeSource": "var(--fontSize-text-sm)",
+      "availability": "block-panel"
+    },
+    {
+      "id": "text-xsm",
+      "title": "Body 5",
+      "sizeSource": "var(--fontSize-text-xsm)",
+      "availability": "block-panel"
+    },
+    {
+      "id": "text-xs",
+      "title": "Body 6",
+      "sizeSource": "var(--fontSize-text-xs)",
+      "availability": "block-panel"
+    },
+    {
+      "id": "text-xxs",
+      "title": "Body 7",
+      "sizeSource": "var(--fontSize-text-xxs)",
+      "availability": "block-panel"
+    },
+    {
+      "id": "text-xxxs",
+      "title": "Body 8",
+      "sizeSource": "var(--fontSize-text-xxxs)",
+      "availability": "block-panel"
+    },
+    {
+      "id": "text-code-xs",
+      "title": "Code 1",
+      "sizeSource": "var(--fontSize-text-code-xs)",
+      "availability": "theme-manager-only"
+    },
+    {
+      "id": "text-code-xxs",
+      "title": "Code 2",
+      "sizeSource": "var(--fontSize-text-code-xxs)",
+      "availability": "theme-manager-only"
+    },
+    {
+      "id": "text-code-xxxs",
+      "title": "Code 3",
+      "sizeSource": "var(--fontSize-text-code-xxxs)",
+      "availability": "theme-manager-only"
+    },
+    {
+      "id": "para-md",
+      "title": "Para 1",
+      "sizeSource": "var(--fontSize-para-md)",
+      "availability": "block-panel"
+    },
+    {
+      "id": "para-xmd",
+      "sizeSource": "var(--fontSize-para-xmd)",
+      "availability": "no-picker"
+    },
+    {
+      "id": "para-sm",
+      "title": "Para 2",
+      "sizeSource": "var(--fontSize-para-sm)",
+      "availability": "block-panel"
+    },
+    {
+      "id": "para-xs",
+      "title": "Para 3",
+      "sizeSource": "var(--fontSize-para-xs)",
+      "availability": "block-panel"
+    }
+  ],
+  "notFound": [],
+  "keys": [
+    "fontSize",
+    "variant",
+    "size",
+    "textVariant"
+  ],
+  "note": "Store `id` verbatim — it is the whole value, and it is also the CSS class that paints the size, so it is never wrapped in an object and never carries a unit. THE ID IS NOT A PIXEL FIGURE and there is no px to write instead: how big each renders is decided by the tenant's theme through the token in `sizeSource`, so one id is two different sizes on two apps. That makes `title` the only ordering that travels: the list comes back grouped by family — Heading, Subtitle, Body, Code, Para — largest first WITHIN each family, so a Body is not comparable to a Para by position alone. Read the numbered rung rather than the id when you need bigger or smaller — Body 4 is `text-sm` and Body 5 is `text-xsm`, which is SMALLER despite the longer name. ALL of these render, whatever `availability` says: 'block-panel' is offered wherever a block's own appearance is edited, 'theme-manager-only' only in the theme manager's text-formatting panels, and 'no-picker' nowhere at all while still painting — so an id missing from a panel you have seen is not an illegal id. An id nothing recognises is not refused and does not fall back to a default: it emits no size class, so the text silently keeps whatever size it inherited from its parent. The same list serves every typography-size key — fontSize, variant, size, textVariant — so resolve it here once, whichever spelling the key uses."
+}

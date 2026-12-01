@@ -1,0 +1,26 @@
+{
+  "version": 5,
+  "lastTenant": "ai-factory.engineering.unifyapps.com",
+  "tenantMcpUrls": {},
+  "tenantStorage": {
+    "ai-factory.engineering.unifyapps.com": {
+      "storage": "platform",
+      "missing": [],
+      "checkedAt": "2026-12-01T20:03:16.150Z"
+    }
+  },
+  "tenantBindings": {},
+  "sessions": {
+    "zzpizza1": {
+      "path": "/sandbox/workspace/zz-pizza-delivery",
+      "cwd": "/sandbox/workspace/zz-pizza-delivery",
+      "tenant": "ai-factory.engineering.unifyapps.com",
+      "solutionId": "e_6b0f280d6169ec11745eb254",
+      "solutionName": "zz-pizza-delivery",
+      "lastUsedAt": "2026-12-01T20:03:29.527Z",
+      "storage": "platform"
+    }
+  },
+  "signIns": {},
+  "workspaces": {}
+}

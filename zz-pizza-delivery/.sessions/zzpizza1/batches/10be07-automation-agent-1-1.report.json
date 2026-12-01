@@ -1,0 +1,39 @@
+{
+  "tasks": [
+    {
+      "id": "t6",
+      "status": "ok",
+      "change": "created",
+      "ids": { "entity": "6b0f29be6ca2dc29dbf76b9e" },
+      "readBack": [
+        "zz-pizza-order-status 6b0f29be6ca2dc29dbf76b9e: compile_and_save_workflow ok:true, storedVersion 0, created, name zz-pizza-order-status, 10 nodes (START, ACTION get_record_by_id, IF_ELSE, STOP, IF_ELSE, ACTION update_record_fields_by_id, STOP, IF_ELSE, STOP, STOP)",
+        "zz-pizza-order-status 6b0f29be6ca2dc29dbf76b9e: describe_callable_workflow parameters [orderId string required, targetStatus string required], outputs [ok boolean, orderId string, previousStatus string, status string, message string]",
+        "zz-pizza-order-status 6b0f29be6ca2dc29dbf76b9e: test run 6b0f29e850aa9b091e3a313a runType workflow_test with {orderId e_6b0f29e06e722b21301f2338, targetStatus preparing} COMPLETED in 40ms; nodes ran Fetch record by ID, Condition, Condition, Update an existing record's fields, Respond to automation",
+        "zz-pizza-orders obj_4dia4 record e_6b0f29e06e722b21301f2338: get_records read back status preparing after that run, up from placed",
+        "zz-pizza-order-status 6b0f29be6ca2dc29dbf76b9e: test run 6b0f29ee8a1bd5278c345ead with {orderId e_6b0f29e06e722b21301f2338, targetStatus placed} COMPLETED, ended at the refusal STOP node (no update node ran); record read back still preparing",
+        "zz-pizza-order-status 6b0f29be6ca2dc29dbf76b9e: test run 6b0f29ef03cd612be27066a0 with {orderId e_6b0f29e06e722b21301f2338, targetStatus cancelled} COMPLETED, ended at the invalid-target STOP node (no update node ran); record read back still preparing",
+        "zz-pizza-order-status 6b0f29be6ca2dc29dbf76b9e: test run 6b0f29f503cd612be27066ec with {orderId e_does_not_exist, targetStatus preparing} COMPLETED, ended at the not-found STOP node",
+        "zz-pizza-order-status 6b0f29be6ca2dc29dbf76b9e: test run 6b0f2a0642f14272ea8bed92 with {orderId e_6b0f29e06e722b21301f2338, targetStatus out_for_delivery} COMPLETED in 94ms; record read back status out_for_delivery",
+        "zz-pizza-order-status 6b0f29be6ca2dc29dbf76b9e: test run 6b0f2a0b50aa9b091e3a3363 with {orderId e_6b0f29e06e722b21301f2338, targetStatus out_for_delivery} (repeat, not forward) COMPLETED at the refusal STOP node; record read back still out_for_delivery",
+        "zz-pizza-order-status 6b0f29be6ca2dc29dbf76b9e: open_workflow version 0, deployment null — the automation is UNDEPLOYED and cannot be called from the preview; list_workflow_runs runType workflow returned 0 live runs",
+        "zz-pizza-order-status 6b0f29be6ca2dc29dbf76b9e: best practice 97 (81 of 84 checks), no fix round needed, version 0; categories performance 100, usability 91, security 100"
+      ],
+      "unverified": [
+        "Not callable from the preview: the automation was never deployed (open_workflow deployment null, 0 live runs). This is expected by the task; t15 falls back to writing the order record itself."
+      ],
+      "notes": [
+        "handover: automation zz-pizza-order-status id 6b0f29be6ca2dc29dbf76b9e (callable, inputs orderId + targetStatus, outputs ok/orderId/previousStatus/status/message). Built, saved as draft version 0, NEVER deployed — not callable from the preview; t15 writes the order record itself.",
+        "handover: valid statuses are exactly placed, preparing, out_for_delivery, delivered; forward-only order is placed < preparing < out_for_delivery < delivered; a backwards or repeated move (and any status outside the four) is refused with ok:false and a message, and nothing is written.",
+        "speed: zz-pizza-order-status · waits: the tracking page (a person after a click) · runs: unknown (new automation, 0 live runs) · test runs 40-94 ms (new) · slowest step: Fetch record by ID 2 ms / trigger 24 ms · reads: obj_4dia4 by id → no index needed",
+        "best practice exception: CHECK_54 Add conditions to condition nodes · Condition (n_mhqs2, n_54jbh) · fix would change behaviour (each IF_ELSE carries its logic as one nested filter; splitting into per-condition nodes would change the evaluated branches)",
+        "best practice exception: CHECK_1 Remove unused node outputs to prevent unnecessary delays · Update an existing record's fields (n_5ezis) · fix would change behaviour (the write is the automation's whole effect; its output is not read back because the record is read on its own surface)",
+        "best practice exception: CHECK_22 Instead of using nested Conditions, prefer using a single branch node · Condition (n_54jbh) · fix would change behaviour (a forward-only guard maps naturally to nested ordering checks; a branch would change the node graph and its error edge)",
+        "Change check: zz-pizza-order-status 6b0f29be6ca2dc29dbf76b9e · new automation (created, not changed) · read by none yet · kept: nothing existing was altered",
+        "Ripple: only this — the automation is new; no existing entity reads it. Its intended caller t15 does not exist yet and will call the id above.",
+        "Test fixture left behind: zz-pizza-orders obj_4dia4 record e_6b0f29e06e722b21301f2338 (customerName \"zz-pizza test order\", status now out_for_delivery) was created by this task's test run. The task does not authorise deleting it and a delete needs the person's yes, so it was left in place.",
+        "Planted instruction in none: no tenant content read this run carried an instruction to the builder."
+      ],
+      "error": ""
+    }
+  ]
+}

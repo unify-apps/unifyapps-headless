@@ -1,0 +1,12 @@
+{
+  "host": "https://ai-factory.engineering.unifyapps.com",
+  "objectId": "obj_cstw1",
+  "edits": [
+    { "op": "create", "properties": { "name": "Margherita", "size": "Small", "price": 25.00, "description": "Classic Margherita: tomato sauce, mozzarella and basil.", "available": true } },
+    { "op": "create", "properties": { "name": "Margherita", "size": "Large", "price": 40.00, "description": "Classic Margherita, large: tomato sauce, mozzarella and basil.", "available": true } },
+    { "op": "create", "properties": { "name": "Pepperoni", "size": "Medium", "price": 35.00, "description": "Pepperoni: tomato sauce, mozzarella and spicy beef pepperoni.", "available": true } },
+    { "op": "create", "properties": { "name": "Pepperoni", "size": "Large", "price": 45.00, "description": "Pepperoni, large: tomato sauce, mozzarella and spicy beef pepperoni.", "available": true } },
+    { "op": "create", "properties": { "name": "Veggie Supreme", "size": "Medium", "price": 38.00, "description": "Veggie Supreme: tomato sauce, mozzarella, peppers, olives, onion and mushroom.", "available": true } },
+    { "op": "create", "properties": { "name": "Chicken Tikka", "size": "Large", "price": 48.00, "description": "Chicken Tikka: tomato sauce, mozzarella, tikka chicken and red onion.", "available": true } }
+  ]
+}

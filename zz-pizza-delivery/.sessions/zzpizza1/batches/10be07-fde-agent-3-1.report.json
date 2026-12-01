@@ -1,0 +1,25 @@
+{
+  "tasks": [
+    {
+      "id": "t5",
+      "status": "ok",
+      "change": "created",
+      "ids": {
+        "entity": "e_6b0f2cbb896707208110dcb0",
+        "order": "e_6b0f2cbb896707208110dcb0",
+        "item": "e_6b0f2cc0896707208110dcca"
+      },
+      "readBack": [
+        "zz-pizza-orders e_6b0f2cbb896707208110dcb0: status=placed, total=40, paymentStatus=mocked_paid, customerName=Sample Customer, address=12 Test Street Dubai, phone=0500000000, placedAt=1796156595397",
+        "zz-pizza-order-items e_6b0f2cc0896707208110dcca: order=e_6b0f2cbb896707208110dcb0, pizza=e_6b0f2970896707208110c04e, quantity=1, unitPrice=40, lineTotal=40"
+      ],
+      "unverified": [],
+      "notes": [
+        "handover: sample order id e_6b0f2cbb896707208110dcb0 on zz-pizza-orders obj_4dia4 (status placed, total 40) and its item id e_6b0f2cc0896707208110dcca on zz-pizza-order-items obj_v78te (pizza e_6b0f2970896707208110c04e Large Margherita, quantity 1, unitPrice 40, lineTotal 40) — the tracking page should use order id e_6b0f2cbb896707208110dcb0",
+        "zz-pizza-orders obj_4dia4 now holds total 2 rows: a pre-existing row e_6b0f29e06e722b21301f2338 (customerName 'zz-pizza test order', status out_for_delivery, total 42) made by an earlier run, plus this task's sample order e_6b0f2cbb896707208110dcb0. This task created exactly one order, as its body says.",
+        "speed: 4 tool calls, about 40 seconds (2 creates, 2 read-backs); no object schema change, so no index work was needed"
+      ],
+      "error": ""
+    }
+  ]
+}

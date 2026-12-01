@@ -1,0 +1,16 @@
+{
+  "host": "https://ai-factory.engineering.unifyapps.com",
+  "objectId": "obj_v78te",
+  "edits": [
+    {
+      "op": "create",
+      "properties": {
+        "order": "e_6b0f2cbb896707208110dcb0",
+        "pizza": "e_6b0f2970896707208110c04e",
+        "quantity": 1,
+        "unitPrice": 40.00,
+        "lineTotal": 40.00
+      }
+    }
+  ]
+}

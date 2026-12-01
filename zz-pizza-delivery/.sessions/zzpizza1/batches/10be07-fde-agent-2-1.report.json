@@ -1,0 +1,36 @@
+{
+  "tasks": [
+    {
+      "id": "t4",
+      "status": "ok",
+      "change": "created",
+      "ids": {
+        "object": "obj_cstw1",
+        "records": [
+          "e_6b0f2970896707208110c04d",
+          "e_6b0f2970896707208110c04e",
+          "e_6b0f2970896707208110c04f",
+          "e_6b0f2970896707208110c050",
+          "e_6b0f2970896707208110c051",
+          "e_6b0f2970896707208110c052"
+        ]
+      },
+      "readBack": [
+        "zz-pizza-pizzas sample rows obj_cstw1: zz-pizza-pizzas e_6b0f2970896707208110c04d: name=Margherita, size=Small, price=25, available=true",
+        "zz-pizza-pizzas sample rows obj_cstw1: zz-pizza-pizzas e_6b0f2970896707208110c04e: name=Margherita, size=Large, price=40, available=true",
+        "zz-pizza-pizzas sample rows obj_cstw1: zz-pizza-pizzas e_6b0f2970896707208110c04f: name=Pepperoni, size=Medium, price=35, available=true",
+        "zz-pizza-pizzas sample rows obj_cstw1: zz-pizza-pizzas e_6b0f2970896707208110c050: name=Pepperoni, size=Large, price=45, available=true",
+        "zz-pizza-pizzas sample rows obj_cstw1: zz-pizza-pizzas e_6b0f2970896707208110c051: name=Veggie Supreme, size=Medium, price=38, available=true",
+        "zz-pizza-pizzas sample rows obj_cstw1: zz-pizza-pizzas e_6b0f2970896707208110c052: name=Chicken Tikka, size=Large, price=48, available=true"
+      ],
+      "unverified": [],
+      "notes": [
+        "handover: Large Margherita record id e_6b0f2970896707208110c04e (name=Margherita, size=Large, price=40 AED) — this is the Large Margherita row t5 and the tracking page need",
+        "handover: small Margherita e_6b0f2970896707208110c04d; Pepperoni Medium e_6b0f2970896707208110c04f; Pepperoni Large e_6b0f2970896707208110c050; Veggie Supreme Medium e_6b0f2970896707208110c051; Chicken Tikka Large e_6b0f2970896707208110c052",
+        "handover: all six rows are on object zz-pizza-pizzas obj_cstw1, size uses the existing picklist codes Small/Medium/Large; prices stored in AED; object fields unchanged",
+        "speed: 4 calls over ~35s (1 get_objects schema read, 1 get_records pre-read total=0, 1 apply_record_edits with 6 creates all ok:true, 1 get_records read-back by id for all six)"
+      ],
+      "error": ""
+    }
+  ]
+}

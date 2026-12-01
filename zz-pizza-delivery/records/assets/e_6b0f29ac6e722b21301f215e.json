@@ -1,0 +1,19 @@
+{
+  "createdTime": 1796155820714,
+  "deleted": false,
+  "entityType": "solution_linked_assets",
+  "id": "e_6b0f29ac6e722b21301f215e",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796155820714,
+  "modifiedTime": 1796155820714,
+  "ownerUserId": 509520,
+  "properties": {
+    "asset_class": "e_interface",
+    "asset_id": "zz-pizza-app",
+    "state": "COMPLETED",
+    "solution_id": "e_6b0f280d6169ec11745eb254"
+  },
+  "standard": false,
+  "version": 0
+}

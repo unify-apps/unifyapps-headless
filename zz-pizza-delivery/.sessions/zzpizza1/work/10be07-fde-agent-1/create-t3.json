@@ -1,0 +1,39 @@
+{
+  "host": "https://ai-factory.engineering.unifyapps.com",
+  "steps": [
+    {
+      "tool": "create_object",
+      "args": {
+        "name": "zz-pizza-order-items",
+        "description": "One row is one pizza in one order, with its quantity. The cart holds these rows until checkout writes them.",
+        "fields": {
+          "order": {
+            "type": "string",
+            "format": "single-select",
+            "title": "Order",
+            "foreignKey": { "reference": "ENTITY_ID:obj_4dia4" }
+          },
+          "pizza": {
+            "type": "string",
+            "format": "single-select",
+            "title": "Pizza",
+            "foreignKey": { "reference": "ENTITY_ID:obj_cstw1" }
+          },
+          "quantity": { "type": "number", "title": "Quantity", "default": 1 },
+          "unitPrice": { "type": "number", "title": "Unit price (AED)" },
+          "lineTotal": { "type": "number", "title": "Line total (AED)" }
+        },
+        "required": ["order", "pizza", "quantity"],
+        "indexes": [
+          {
+            "name": "order_pizza",
+            "fields": [
+              { "field": "order", "direction": "ASC" },
+              { "field": "pizza", "direction": "ASC" }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

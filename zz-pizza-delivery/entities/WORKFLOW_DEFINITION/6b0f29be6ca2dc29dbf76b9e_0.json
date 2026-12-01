@@ -1,0 +1,700 @@
+{
+  "schemaVersion": 1,
+  "key": "WORKFLOW_DEFINITION:6b0f29be6ca2dc29dbf76b9e",
+  "entityType": "WORKFLOW_DEFINITION",
+  "id": "6b0f29be6ca2dc29dbf76b9e",
+  "version": 0,
+  "cachedAt": "2026-12-01T20:12:12.767Z",
+  "source": {
+    "sessionId": "zzpizza1",
+    "planId": "e_6b0f2913896707208110be07",
+    "taskId": "t6",
+    "phase": "write-readback"
+  },
+  "ref": {
+    "kind": "automation",
+    "name": "zz-pizza-order-status",
+    "id": "6b0f29be6ca2dc29dbf76b9e"
+  },
+  "entity": {
+    "appsUsed": [],
+    "createdTime": 1796155838333,
+    "deleted": false,
+    "description": "Moves one zz-pizza order forward through placed -> preparing -> out_for_delivery -> delivered. Refuses a backwards or repeated move, and any status outside those four, with a clear message.",
+    "edges": [
+      {
+        "fromNodeId": "n_2z4ps",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_nro0o",
+        "type": "next"
+      },
+      {
+        "fromNodeId": "n_nro0o",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_z9ljs",
+        "type": "next"
+      },
+      {
+        "fromNodeId": "n_z9ljs",
+        "name": "yes",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_9bbd3",
+        "type": "if"
+      },
+      {
+        "fromNodeId": "n_z9ljs",
+        "name": "no",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_mhqs2",
+        "type": "next"
+      },
+      {
+        "fromNodeId": "n_mhqs2",
+        "name": "yes",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_5ezis",
+        "type": "if"
+      },
+      {
+        "fromNodeId": "n_mhqs2",
+        "name": "no",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_54jbh",
+        "type": "next"
+      },
+      {
+        "fromNodeId": "n_5ezis",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_rlt9d",
+        "type": "next"
+      },
+      {
+        "fromNodeId": "n_54jbh",
+        "name": "yes",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_flqlp",
+        "type": "if"
+      },
+      {
+        "fromNodeId": "n_54jbh",
+        "name": "no",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_1k3yk",
+        "type": "next"
+      }
+    ],
+    "id": "6b0f29be6ca2dc29dbf76b9e",
+    "lastModifiedBy": 509520,
+    "lastPlatformUpdateBy": 509520,
+    "lastPlatformUpdateOn": 1796155838333,
+    "lcName": "zz-pizza-order-status",
+    "modifiedTime": 1796155838333,
+    "name": "zz-pizza-order-status",
+    "nodes": [
+      {
+        "context": {
+          "appName": "callables",
+          "resourceName": "callables_from_automation"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "uu323-1",
+        "id": "n_2z4ps",
+        "index": 1,
+        "inputs": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "type": "boolean",
+                "description": "True only when the order was moved."
+              },
+              "orderId": {
+                "type": "string"
+              },
+              "previousStatus": {
+                "type": "string",
+                "description": "Status the order held before this call."
+              },
+              "status": {
+                "type": "string",
+                "description": "Status on the order after this call."
+              },
+              "message": {
+                "type": "string",
+                "description": "Plain-language outcome."
+              }
+            }
+          },
+          "setup": {
+            "type": "object",
+            "properties": {
+              "orderId": {
+                "type": "string",
+                "description": "Id of the zz-pizza-orders record to move."
+              },
+              "targetStatus": {
+                "type": "string",
+                "description": "One of placed, preparing, out_for_delivery, delivered."
+              }
+            },
+            "required": [
+              "orderId",
+              "targetStatus"
+            ]
+          }
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Callable",
+        "title": "Trigger from automation",
+        "trigger": {
+          "type": "CALLABLE"
+        },
+        "type": "START"
+      },
+      {
+        "context": {
+          "appName": "storage_by_unifyapps",
+          "resourceName": "storage_by_unifyapps_get_record_by_id",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "uu323-1",
+        "id": "n_nro0o",
+        "index": 2,
+        "inputs": {
+          "object_type": "obj_4dia4",
+          "includeRoleMappings": false,
+          "includeCurrentUserPermissions": false,
+          "translationsOption": "DEFAULT",
+          "id": "{{ n_2z4ps.outputs.orderId }}",
+          "readThroughSessionVariables": false
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Read the order the caller named",
+        "title": "Fetch record by ID",
+        "type": "ACTION"
+      },
+      {
+        "context": {
+          "appName": "if_else",
+          "resourceName": "if_else_condition",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "uu323-1",
+        "id": "n_z9ljs",
+        "index": 3,
+        "inputs": {
+          "filters": [
+            {
+              "property": "{{ n_nro0o.outputs.id }}",
+              "filter": {
+                "operator": "MISSING"
+              }
+            }
+          ],
+          "operator": "AND"
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Nothing to move when the order does not exist.",
+        "title": "Condition",
+        "type": "IF_ELSE"
+      },
+      {
+        "context": {
+          "appName": "callables",
+          "resourceName": "callables_return_to_automation",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "n_z9ljs@uu323-1@y",
+        "id": "n_9bbd3",
+        "index": 4,
+        "inputs": {
+          "result": {
+            "ok": false,
+            "orderId": "{{ n_2z4ps.outputs.orderId }}",
+            "previousStatus": "=\"\"",
+            "status": "=\"\"",
+            "message": "Order not found."
+          }
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Callable",
+        "title": "Respond to automation",
+        "type": "STOP"
+      },
+      {
+        "context": {
+          "appName": "if_else",
+          "resourceName": "if_else_condition",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "n_z9ljs@uu323-1@n",
+        "id": "n_mhqs2",
+        "index": 5,
+        "inputs": {
+          "filters": [
+            {
+              "operator": "OR",
+              "filters": [
+                {
+                  "operator": "OR",
+                  "filters": [
+                    {
+                      "property": "{{ n_2z4ps.outputs.targetStatus }}",
+                      "filter": {
+                        "operator": "EQUAL",
+                        "value": "placed"
+                      }
+                    },
+                    {
+                      "property": "{{ n_2z4ps.outputs.targetStatus }}",
+                      "filter": {
+                        "operator": "EQUAL",
+                        "value": "preparing"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "operator": "OR",
+                  "filters": [
+                    {
+                      "property": "{{ n_2z4ps.outputs.targetStatus }}",
+                      "filter": {
+                        "operator": "EQUAL",
+                        "value": "out_for_delivery"
+                      }
+                    },
+                    {
+                      "property": "{{ n_2z4ps.outputs.targetStatus }}",
+                      "filter": {
+                        "operator": "EQUAL",
+                        "value": "delivered"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "operator": "AND",
+              "filters": [
+                {
+                  "operator": "OR",
+                  "filters": [
+                    {
+                      "operator": "OR",
+                      "filters": [
+                        {
+                          "property": "{{ n_nro0o.outputs.properties.status }}",
+                          "filter": {
+                            "operator": "EQUAL",
+                            "value": "placed"
+                          }
+                        },
+                        {
+                          "property": "{{ n_nro0o.outputs.properties.status }}",
+                          "filter": {
+                            "operator": "EQUAL",
+                            "value": "preparing"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "operator": "OR",
+                      "filters": [
+                        {
+                          "property": "{{ n_nro0o.outputs.properties.status }}",
+                          "filter": {
+                            "operator": "EQUAL",
+                            "value": "out_for_delivery"
+                          }
+                        },
+                        {
+                          "property": "{{ n_nro0o.outputs.properties.status }}",
+                          "filter": {
+                            "operator": "EQUAL",
+                            "value": "delivered"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "operator": "OR",
+                  "filters": [
+                    {
+                      "operator": "AND",
+                      "filters": [
+                        {
+                          "property": "{{ n_nro0o.outputs.properties.status }}",
+                          "filter": {
+                            "operator": "EQUAL",
+                            "value": "placed"
+                          }
+                        },
+                        {
+                          "operator": "OR",
+                          "filters": [
+                            {
+                              "operator": "OR",
+                              "filters": [
+                                {
+                                  "property": "{{ n_2z4ps.outputs.targetStatus }}",
+                                  "filter": {
+                                    "operator": "EQUAL",
+                                    "value": "preparing"
+                                  }
+                                },
+                                {
+                                  "property": "{{ n_2z4ps.outputs.targetStatus }}",
+                                  "filter": {
+                                    "operator": "EQUAL",
+                                    "value": "out_for_delivery"
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "property": "{{ n_2z4ps.outputs.targetStatus }}",
+                              "filter": {
+                                "operator": "EQUAL",
+                                "value": "delivered"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "operator": "OR",
+                      "filters": [
+                        {
+                          "operator": "AND",
+                          "filters": [
+                            {
+                              "property": "{{ n_nro0o.outputs.properties.status }}",
+                              "filter": {
+                                "operator": "EQUAL",
+                                "value": "preparing"
+                              }
+                            },
+                            {
+                              "operator": "OR",
+                              "filters": [
+                                {
+                                  "property": "{{ n_2z4ps.outputs.targetStatus }}",
+                                  "filter": {
+                                    "operator": "EQUAL",
+                                    "value": "out_for_delivery"
+                                  }
+                                },
+                                {
+                                  "property": "{{ n_2z4ps.outputs.targetStatus }}",
+                                  "filter": {
+                                    "operator": "EQUAL",
+                                    "value": "delivered"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "operator": "AND",
+                          "filters": [
+                            {
+                              "property": "{{ n_nro0o.outputs.properties.status }}",
+                              "filter": {
+                                "operator": "EQUAL",
+                                "value": "out_for_delivery"
+                              }
+                            },
+                            {
+                              "property": "{{ n_2z4ps.outputs.targetStatus }}",
+                              "filter": {
+                                "operator": "EQUAL",
+                                "value": "delivered"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "operator": "AND"
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Condition",
+        "title": "Condition",
+        "type": "IF_ELSE"
+      },
+      {
+        "context": {
+          "appName": "storage_by_unifyapps",
+          "resourceName": "storage_by_unifyapps_update_record_fields_by_id",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "n_mhqs2@n_z9ljs@uu323-1@n@y",
+        "id": "n_5ezis",
+        "index": 6,
+        "inputs": {
+          "recordId": "{{ n_2z4ps.outputs.orderId }}",
+          "writeThroughSessionVariables": false,
+          "object_type": "obj_4dia4",
+          "skipIfBlank": false,
+          "skipPermissionCheck": false,
+          "updateFields": [
+            {
+              "fieldName": "properties.status",
+              "actionType": "SET",
+              "setValue": "{{ n_2z4ps.outputs.targetStatus }}"
+            }
+          ],
+          "skipSchemaValidation": true,
+          "unsetIfNull": false
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Set the order's new status",
+        "title": "Update an existing record's fields",
+        "type": "ACTION"
+      },
+      {
+        "context": {
+          "appName": "callables",
+          "resourceName": "callables_return_to_automation",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "n_mhqs2@n_z9ljs@uu323-1@n@y",
+        "id": "n_rlt9d",
+        "index": 7,
+        "inputs": {
+          "result": {
+            "ok": true,
+            "orderId": "{{ n_2z4ps.outputs.orderId }}",
+            "previousStatus": "{{ n_nro0o.outputs.properties.status }}",
+            "status": "{{ n_2z4ps.outputs.targetStatus }}",
+            "message": "Order status updated."
+          }
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Callable",
+        "title": "Respond to automation",
+        "type": "STOP"
+      },
+      {
+        "context": {
+          "appName": "if_else",
+          "resourceName": "if_else_condition",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "n_mhqs2@n_z9ljs@uu323-1@n@n",
+        "id": "n_54jbh",
+        "index": 8,
+        "inputs": {
+          "filters": [
+            {
+              "operator": "OR",
+              "filters": [
+                {
+                  "property": "{{ n_2z4ps.outputs.targetStatus }}",
+                  "filter": {
+                    "operator": "EQUAL",
+                    "value": "placed"
+                  }
+                },
+                {
+                  "property": "{{ n_2z4ps.outputs.targetStatus }}",
+                  "filter": {
+                    "operator": "EQUAL",
+                    "value": "preparing"
+                  }
+                }
+              ]
+            },
+            {
+              "operator": "OR",
+              "filters": [
+                {
+                  "property": "{{ n_2z4ps.outputs.targetStatus }}",
+                  "filter": {
+                    "operator": "EQUAL",
+                    "value": "out_for_delivery"
+                  }
+                },
+                {
+                  "property": "{{ n_2z4ps.outputs.targetStatus }}",
+                  "filter": {
+                    "operator": "EQUAL",
+                    "value": "delivered"
+                  }
+                }
+              ]
+            }
+          ],
+          "operator": "OR"
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Condition",
+        "title": "Condition",
+        "type": "IF_ELSE"
+      },
+      {
+        "context": {
+          "appName": "callables",
+          "resourceName": "callables_return_to_automation",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "n_54jbh@n_mhqs2@n_z9ljs@uu323-1@n@n@y",
+        "id": "n_flqlp",
+        "index": 9,
+        "inputs": {
+          "result": {
+            "ok": false,
+            "orderId": "{{ n_2z4ps.outputs.orderId }}",
+            "previousStatus": "{{ n_nro0o.outputs.properties.status }}",
+            "status": "{{ n_nro0o.outputs.properties.status }}",
+            "message": "Refused: an order only moves forward through placed, preparing, out_for_delivery, delivered."
+          }
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "The target was one of the four, so the refusal is about the move itself.",
+        "title": "Respond to automation",
+        "type": "STOP"
+      },
+      {
+        "context": {
+          "appName": "callables",
+          "resourceName": "callables_return_to_automation",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "n_54jbh@n_mhqs2@n_z9ljs@uu323-1@n@n@n",
+        "id": "n_1k3yk",
+        "index": 10,
+        "inputs": {
+          "result": {
+            "ok": false,
+            "orderId": "{{ n_2z4ps.outputs.orderId }}",
+            "previousStatus": "{{ n_nro0o.outputs.properties.status }}",
+            "status": "{{ n_nro0o.outputs.properties.status }}",
+            "message": "Refused: target status must be one of placed, preparing, out_for_delivery, delivered."
+          }
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "The target is not one of the four statuses.",
+        "title": "Respond to automation",
+        "type": "STOP"
+      }
+    ],
+    "ownerUserId": 509520,
+    "settings": {
+      "enableNodeLevelLogging": true,
+      "enableRunLogging": true,
+      "enableVariableLogging": true,
+      "route": {
+        "default": false,
+        "tierName": "global"
+      }
+    },
+    "standard": false,
+    "tags": [
+      "AI Generated",
+      "UnifyApps Headless"
+    ],
+    "version": 0,
+    "entityType": "WORKFLOW_DEFINITION"
+  }
+}

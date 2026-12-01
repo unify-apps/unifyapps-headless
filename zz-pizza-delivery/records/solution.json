@@ -1,0 +1,23 @@
+{
+  "createdTime": 1796155405548,
+  "deleted": false,
+  "entityType": "e_solution",
+  "id": "e_6b0f280d6169ec11745eb254",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796155667870,
+  "modifiedTime": 1796155667870,
+  "ownerUserId": 509520,
+  "properties": {
+    "name": "zz-pizza-delivery",
+    "description": "A pizza delivery app for the tenant: a Menu of pizzas with name, size and price; a Cart that adds\npizzas, changes quantity and shows the total; a Checkout that takes name, address and phone with\npayment mocked (no real payment); and Order tracking where an order moves through the statuses\nplaced, preparing, out for delivery and delivered. A few sample pizzas and one sample order are\ncreated as test data. Prices are in AED. Nothing is published and nothing is deployed.",
+    "planId": "e_6b0f2913896707208110be07",
+    "status": "planning"
+  },
+  "standard": false,
+  "tags": [
+    "Nebula",
+    "UnifyApps Headless"
+  ],
+  "version": 3
+}

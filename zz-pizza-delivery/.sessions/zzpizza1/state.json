@@ -1,0 +1,31 @@
+{
+  "claudeSessionId": "zzpizza1",
+  "tenant": "ai-factory.engineering.unifyapps.com",
+  "solutionId": "e_6b0f280d6169ec11745eb254",
+  "solutionName": "zz-pizza-delivery",
+  "key": "zz-pizza-delivery--ai-factory.engineering.unifyapps.com--e_6b0f280d6169ec11745eb254",
+  "mode": "sonic",
+  "storage": "platform",
+  "openingRequest": null,
+  "userEmail": "shailendra.singh@unifyapps.com",
+  "userId": "509520",
+  "environment": "uat",
+  "startedAt": "2026-12-01T20:03:29.518Z",
+  "planIds": [
+    "e_6b0f2913896707208110be07"
+  ],
+  "pendingSave": null,
+  "planCreates": {},
+  "noResume": true,
+  "agentNames": [
+    "10be07-fde-agent-1",
+    "10be07-fde-agent-2",
+    "10be07-automation-agent-1",
+    "10be07-app-agent-1",
+    "10be07-fde-agent-3",
+    "10be07-app-agent-2",
+    "10be07-app-agent-3",
+    "10be07-app-agent-4",
+    "10be07-app-agent-5"
+  ]
+}

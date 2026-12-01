@@ -1,0 +1,574 @@
+{"ok":true,"tokens":["concepts/interface-record/app-settings@c35c0d","concepts/global-page@20fb7f","concepts/data-sources@982ade"],"alreadyHeld":[],"docs":[{"id":"concepts/interface-record/app-settings","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":1},{"id":"concepts/global-page","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":2},{"id":"concepts/data-sources","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":3}],"omitted":{},"notFound":[]}=== concepts/interface-record/app-settings ===
+---
+title: 'App settings on the interface record — what lives there and who writes it'
+type: reference
+surface: concept
+---
+
+# App settings on the interface record — what lives there and who writes it
+
+Every page in an app belongs to ONE app-level entity: the interface record.
+It is a separate entity with `entityType: "e_interface"` and a flat
+properties bag at `properties.*`.
+
+Page tools never show these fields, and nothing on a page mirrors them. If a
+request is about the whole app — its languages, its menu, its theme, its
+privacy, a third-party integration, code injected on every page — the answer
+is on this record, not on any page.
+
+A real record is SMALL. The one read for this sheet carried 14 property keys
+in total: `standard, deviceDetails, metadata, publicPageIds, manifest,
+pagePermissions, type, locale, navigation, interfacePageIdVsSlugMap, paths,
+name, theme, entityDetailsMap`. Everything else in the
+type is optional and simply absent until someone configures it. An absent key
+is normal, not a broken record.
+
+Live read path: `get_app_overview` returns the record id, the app name,
+`manifest.type`, the locale block with its computed enabled set, and a
+component census. It is the cheapest orienting read on an app.
+`get_app_settings` reads the settings panels (name, description, logos,
+favicon, custom code, theme pointers, locale, security, CSP, flags and the
+rest) key for key as `update_app_settings` writes them, so read a panel
+there before you change it and after.
+
+## Who writes each key — the split that matters
+
+Some keys on this record are BOOKKEEPING the builder maintains for you.
+Others are genuine product choices. Writing a bookkeeping key by hand
+produces a record that looks right and is quietly inconsistent with the
+pages it indexes.
+
+| Key | Written by | What that means in practice |
+|---|---|---|
+| `metadata` and everything under it, above all `metadata._counter.*` | the tool | Counters back the auto-generated names of pages, variables, functions, data sources, MQTT topics and custom events. Never hand-write, never "fix", never copy a counter from another record. Creating one of those things bumps its counter as part of the same operation. |
+| `deviceDetails.base` | the tool | Seeded at creation. Its stored values are LOWERCASE (`desktop`/`tablet`/`mobile`), not the uppercase enum member names. |
+| `entityDetailsMap`, `interfacePageIdVsSlugMap`, `publicPageIds`, `paths` | the tool | Derived from the live page list at save time. See `concepts/interface-record/app-navigation`. |
+| `pagePermissions` | the tool | Written by `apply_permission_edits` and `update_page_settings`, one page at a time, from the requirements you pass. Never hand-write it. |
+| `pageTransitionBehavior` | the tool | A MOBILE page's own default transition, keyed by page id (`{ "<pageId>": "adaptive_sheet" }`). Written by `update_page_settings` (`pageTransitionBehavior`), one page at a time; never hand-write it. A navigation's own transition wins over it. See `concepts/pages/mobile-navigation-patterns`. |
+| nav item `.slug` / `.path`, `navigation.appearance`, new nav item ids | the tool | Derived from the linked page and from the canonical item lists. See `concepts/interface-record/app-navigation`. |
+| `standard`, `isOverridden`, `chatSessionId`, `basePath`, `parentInterfaceId` | neither | Set once at creation or derived by the backend. There is no edit surface for them in the settings panels. |
+| `locale.supportedLocales`, `locale.userDefaultLocale` | the agent | A product choice. Legal values below. |
+| `locale.defaultLocale` | the agent, on an app that has none | The build language. An app already holding one keeps it: `update_app_settings` refuses a change or a clear, because the app's source strings are stored under that locale. Below. |
+| `theme.defaultThemeId` | the agent | The agent picks WHICH theme; the theme's own contents live on a different entity. |
+| `manifest.type` | the agent, at creation | The single most consequential choice on the record — it gates almost every other setting. |
+| `manifest.launcher`, `integrations.*`, `customCode.*`, `security.*`, `appVariants.*`, `customEvents`, `mqttTopics`, `realtimeEvents`, `notifications.*`, `flags.*` | the agent | Real settings-panel choices, one sheet each below. |
+| `navigation.primary` / `.secondary` item CONTENT, `navigation.defaultPageId` | the agent | What the menu says and where the app opens. The derived halves above still belong to the tool. |
+| `name`, `description`, `type` (`InterfaceType`) | the agent | See `concepts/interface-record/identity-and-type`. |
+
+## Languages / locales
+
+- Stored at `properties.locale`, like this.
+
+```json
+"locale": { "defaultLocale": "en-US",
+            "supportedLocales": ["fr-FR", "de-DE", "es-ES", "ar-AE"] }
+```
+
+- `defaultLocale` is required inside the block; `supportedLocales` is
+  OPTIONAL and often absent — many real apps ship only `defaultLocale`.
+  An absent or empty list means the app can only ever
+  display its default locale; a language switcher built anyway would silently
+  do nothing.
+
+- The ENABLED set — the only locales the app can display or switch to — is
+  the union of `defaultLocale` and `supportedLocales`.
+  `supportedLocales` alone may omit the default — never
+  treat it as the full set.
+
+- `defaultLocale` is the BUILD language: block text is typed in it, and the
+  builder writes its namespace on every save. Once set it can never change,
+  and `update_app_settings` refuses a change or a clear. Moving it would
+  write the block text into another language's namespace and lose those
+  translations.
+
+- `userDefaultLocale` is the language end users see first. Set it to show
+  Arabic first in an app built in English. It must be an ENABLED locale; add
+  it to `supportedLocales` in the same write if it is not. Writing it never
+  touches a namespace. Once set, it beats the visitor's browser language;
+  only the visitor's own choice wins over it: `?locale=`, the language they
+  set, or their saved user language. `null` clears it, and then the browser
+  language decides, then `defaultLocale`. With it set, `ignoreBrowserLocale`
+  has no effect. It is app level only; there is no page-level default.
+
+```json
+"locale": { "defaultLocale": "en-US",
+            "supportedLocales": ["ar-AE"],
+            "userDefaultLocale": "ar-AE" }
+```
+
+- A mobile app ships the user default as its first language only in a NEW
+  store build, and only when its client config was never saved. A saved
+  client config keeps its own `defaultLocale`; change it there.
+
+- `get_app_overview` returns `locale.defaultLocale`, `locale.supportedLocales`, `locale.userDefaultLocale`
+  and the computed `locale.enabledLocales`. Never invent locale codes from
+  world knowledge; the app-wide list of codes the platform recognizes at all
+  is `LocaleEnum`.
+
+- Switching language at runtime is a `controlUser` action with
+  `userControlAction: "setLanguage"` — sheet: `actions/control-user`.
+
+- **Dead lookalikes:** `metadata.locale` and `metadata.supportedLocales`
+  exist on the type but nothing reads them.
+  The live block is
+  `properties.locale`.
+
+## `manifest.type` gates almost everything else
+
+`manifest.type` is `WEB | MOBILE | COPILOT | DISPLAY`.
+Most settings on
+this record only make sense for one of them, and the gating is enforced by
+the settings UI ALONE — the stored type has no per-app-type validation and
+neither does the backend.
+
+The practical rule: writing an off-type setting is not rejected, it is just a
+combination no human could ever have produced through the builder, and often
+nothing reads it at runtime. So an off-type write goes through with a plain
+warning that says which app type the setting belongs to — not a refusal.
+Each sheet below names its own gate.
+
+## Two names one letter apart
+
+`appVariables` and `appVariants` are different systems and the difference is
+one character. Always spell either one out in full.
+
+- `appVariants` is a live feature: named business variants of the app
+  (see `concepts/interface-record/application-variants`).
+- `appVariables` and `appFunctions` are declared on the record type
+  and **nothing
+  writes or reads them there**. App-level variables and functions actually
+  live on the app's GLOBAL PAGE, as `properties.pageVariables` and
+  `properties.pageFunctions` on the page entity whose id is
+  `e_global_<appId>`.
+  `get_app_overview`
+  reports them from the global page for exactly this reason. This is the
+  sharpest trap on the whole entity: the type signature points at the wrong
+  home.
+
+## Keys with no live surface
+
+`embeds`, `disableMqtt` and `offlineMode` are declared on the type with no
+settings panel that writes them
+(unconfirmed — the platform may not support this).
+Treat a request that would need one of them as unsupported and say so, rather
+than inventing a shape.
+
+## Common mistakes
+
+- **Looking for app-level settings on a page.** Menus, locales, theme,
+  privacy, integrations and app-wide custom code are all on this record.
+- **Hand-writing a counter or a routing map.** Those are derived. A
+  hand-written `metadata._counter` or `entityDetailsMap` disagrees with the
+  pages it is supposed to index.
+- **Writing `DESKTOP` into `deviceDetails.base`.** The stored value is
+  lowercase `desktop`.
+- **Creating app variables on this record.** They belong on the global page.
+- **Refusing an off-type setting.** The gate is a UI convention. Warn and
+  write; do not refuse.
+- **Treating an absent key as damage.** Most of this record is optional.
+
+## See also
+
+- `concepts/interface-record/identity-and-type` — the four different `type`
+  fields and the authoring-mode gate.
+- `concepts/interface-record/app-navigation` — the menu, the home page, and the
+  routing maps.
+- `concepts/interface-record/security-and-privacy` — who can open the app, and mobile Secure View.
+- `concepts/interface-record/custom-code` — app-wide header/footer injection.
+- `concepts/interface-record/integrations` — third-party app integrations.
+- `concepts/interface-record/launcher-config` — the CoPilot chat bubble.
+- `concepts/interface-record/application-variants` — named app variants.
+- `concepts/data-binding/interface-record` — the runtime view of this record:
+  which of these keys a `{{ }}` expression can actually read, and under what
+  paths.
+- `ai-editing/page-settings` — the page half of the shared page/record save.
+=== concepts/global-page ===
+---
+title: "The global page — the app-level page holding app-wide variables, functions and data sources"
+type: reference
+surface: concept
+---
+
+# The global page — the app-level page holding app-wide variables, functions and data sources
+
+What an app owns app-wide lives on one page: the **global page**. App-level
+variables, app-level functions and app-level data sources are all held there,
+and every page can read them.
+
+It holds `blocks` too, because it is an ordinary page entity — but those blocks
+are never rendered. See "Its blocks render NOWHERE" below before putting
+anything in them.
+
+## Its id
+
+`e_global_<interfaceId>`.
+The id is derived from the
+app id, so it can be built without a lookup.
+
+Its slug is `global-page-of-<interfaceId>`,
+and its `properties.name` is that same
+string.
+
+## It is an ordinary page entity
+
+Same entity type, same properties, same everything:
+
+- `entityType: 'e_component'`
+- `properties.componentType: 'PAGE'`
+- `properties.layout` with `header`, `body` and `footer`
+- real blocks in `properties.blocks`
+- `properties.pageVariables`, `properties.pageFunctions`, `properties.folders`
+- a slug
+
+There is no separate "app variables" entity and no separate app-config shape to
+learn. Anything true of a page is true of this page.
+
+The id is derived, but the page itself is created lazily: a freshly created app
+does not have one yet. Membership in the app record's page maps is the
+authoritative signal that it exists.
+
+## Its blocks render NOWHERE
+
+The global page carries app-level **variables, functions and data sources**. Its
+`blocks` are not app-wide chrome and are never drawn on any screen.
+
+One hook merges its blocks with the active page's — `useAppBaseDeviceBlocks`
+[CODE `packages/carbon/src/no-code/stores/InterfaceStore/hooks.ts:114-121`] — and
+every consumer of it is builder bookkeeping, never a renderer: name-uniqueness
+validation (`useGetValidateEntityName`), the developer tool that renames
+duplicates (`useMakeEntityNamesUnique`), and the two that feed variable
+autocomplete (`useEntityNameIdMap`, `useEntityCompletionIconMap`). Its blocks
+exist so a block name is unique across the app and so autocomplete can offer it —
+that is the whole of it.
+
+So a header, nav or footer placed here is dead config: it stores cleanly, the
+builder shows it, and no visitor ever sees it. **Shared chrome is not built on
+this page.** A layout repeated across pages is built per page, or embedded as a
+MODULE (`create_modules`), which is the platform's mechanism for one thing
+appearing in many places.
+
+What DOES appear on every screen is the app's navigation, which lives in the
+interface record's `navigation`, not here.
+
+## Every page verb addresses it by id
+
+`get_page_outlines` reads it; `apply_page_edits` writes it; every step that works
+on a page works on this one, unchanged.
+
+`get_app_overview` lists the global page flagged `global: true`, and reports its
+variables and functions as `appVariables` / `appFunctions`.
+
+## Data-source scope is the same fact
+
+A data source is app-scoped exactly when its `properties.interfacePageId` is the
+global page id. There is no separate scope flag on the entity.
+
+`get_data_sources` labels each source `scope: 'app' | 'page'`, and a page's list
+includes the app-level ones alongside that page's own. `create_data_sources`
+takes `scope: 'page' | 'app'` and points `interfacePageId` at the right page.
+
+## A public page cannot read any of it
+
+A page anyone can open without signing in is loaded without the global page.
+So on a public page every app variable, app function and app-level data source
+resolves to nothing — no error, the binding is just empty.
+
+Declare what a public page needs on that page itself: its constants, its
+validator, its data sources. When two public pages need the same constant,
+each declares its own copy. Only an app whose pages all need a signed-in
+person can share constants through the global page
+(`concepts/data-layer.md`).
+
+## Where app-level variables are NOT
+
+The app record's type carries `Interface.appVariables` and
+`Interface.appFunctions`.
+The builder neither
+reads nor writes app-level variables and functions there. The global page's
+`pageVariables` and `pageFunctions` are where they live.
+
+## See also
+
+- `concepts/pages/page-variables.md` — the declaration shape, and the reachability
+  fence that decides which bindings can read a global-page variable.
+- `concepts/functions.md` — the same for functions.
+- `concepts/data-layer.md` — where a page's constants and validator go, and
+  why a public page keeps its own.
+- `concepts/data-sources.md` — the entity whose `interfacePageId` decides its
+  scope.
+- `concepts/folders.md` — the `folders` map this page carries like any other.
+- `concepts/interface-record/app-settings.md` — the app record itself, the
+  entity this page is NOT.
+=== concepts/data-sources ===
+---
+title: "Data sources — the entity that fetches and sends data"
+type: reference
+surface: concept
+---
+
+# Data sources — the entity that fetches and sends data
+
+## What a data source is
+
+A data source is how a page talks to the outside world: it calls a backend
+automation, a resource, or an API endpoint, and hands the result back to the
+page. Blocks bind to its result (`{{ e_<dsId>['data']… }}`) and actions
+trigger it (`controlDataSource`).
+
+A data source is its OWN entity with its own JSON and its own id — it is NOT
+part of the page. One data source can be used by many pages. Because it is
+shared, treat every change to an existing one as risky: another page may
+depend on its current shape (see concepts/data-source-output-schema.md).
+
+## The entity shape
+
+```
+{
+  "id": "e_692b0ff16577c74bfe467938",
+  "entityType": "e_data_source_deployed",
+  "properties": { … see below … }
+}
+```
+
+Everything the agent cares about lives under `properties`.
+
+`entityType` is one of two literals: `e_data_source_deployed` (a published
+data source) or `e_data_source` (a draft). The agent never sets this — the
+create tool stamps `e_data_source`. A source only carries `_deployed` once
+published; every real EXPORT (the example above) is of an already-published
+app, which is why exports always show `_deployed` even though CREATE always
+writes the draft literal [VERIFIED live 2026-08-25 — `_deployed` on create
+is refused by the entity API].
+
+### Backend-managed top-level fields (agent never writes)
+
+Sitting next to `id`/`entityType`/`properties`, the platform stores its own
+bookkeeping: `createdTime`, `modifiedTime`, `deleted`, `standard`, `version`,
+`entityVersion`, `deployedEntityVersion`, `deploymentState`, `ownerUserId`,
+`lastModifiedBy`, `lastPlatformUpdateBy`, `lastPlatformUpdateOn`. These are
+set by the backend on save. Do not read intent into them and never write
+them.
+
+## `properties.*` — every key
+
+| Key | Who sets it | What it holds |
+|---|---|---|
+| `name` | tool (uniqueness) | Display name, e.g. `dataSource1`. Agent may propose one; the tool makes it unique. |
+| `type` | agent (on create) | `APPLICATION`, `QUERY_BY_UA`, or `API_ENDPOINT`. |
+| `inputs` | agent | The call's parameters/bindings. Shape depends on `type` (see below). |
+| `context` | agent | Which backend thing to call — app/resource identifiers. |
+| `advancedOptions` | agent | Run behaviour, timing, retries, refetch. |
+| `callbacks` | tool (`update_event_actions`) | `successEvents` / `failureEvents`. See concepts/data-source-events.md. |
+| `options` | agent (rare) | `NodeOptions` — the caching policy (`cacheConfig`) and the post-run transform code (`transformerConfig`). Both in concepts/data-source-settings.md. |
+| `outputSchema` | run-produced | JSON Schema of what a run returns. See concepts/data-source-output-schema.md. |
+| `interfacePageId` | tool/platform | The page this data source is mapped to. Always present. |
+| `dP`, `dpOn` | tool (computed) | Dependency ledger. See concepts/dependency-bookkeeping.md. |
+| `metadata` | platform | `{ isManuallyRenamed }` — stops auto-rename from overriding a hand-set name. |
+| `standardDataSourceId` | platform | Marks a built-in/standard data source. |
+| `tags` | platform | e.g. `Streaming`; picked from the resource. |
+| `parentId` | platform | Parent folder id in the interface explorer. |
+
+The `type` value is a string-literal union, not a named enum — the authoritative
+list of allowed values is the `DataSource` union itself.
+Every real export in these apps is `APPLICATION` (124×); the other two are
+type-legal but unseen in fixtures — do not assume their `inputs` shape without
+checking the resource.
+
+### What `inputs` holds (depends on `type`)
+
+`inputs` mirrors the parameters of the thing being called, so its keys are
+resource-specific — never invent them. Two real `APPLICATION` shapes:
+
+- Automation call: `{ automationId, parameters: {…}, runtimeConnections,
+  version, synchronous }` — each value in `parameters` is usually a binding
+  like `"{{ b_FzudK['data']['F_bWorw']['F_SPXuw'] }}"`.
+- Record fetch: `{ object_type, triggerInputCondition, searchField, sortBy,
+  page, numberOfRecordsToFetch, includeTotalCount, … }` — here
+  `numberOfRecordsToFetch` is `"SINGLE"` vs `"MULTIPLE"`, which decides whether
+  a run returns one record or a list (see concepts/data-source-output-schema.md).
+  `page.limit` is how many rows one run returns. Left out, a MULTIPLE fetch
+  returns the default of 20 rows and nothing says the rest exist, so set it to
+  the number of rows the page needs; `prepare_data_source` notes when it is
+  missing.
+
+### Filtering a list of Storage records
+
+A record fetch (`storage_by_unifyapps_fetch_records`) narrows its rows on the
+server through two of its `inputs`. A block bound to the rows filters nothing on
+its own. There are three routes:
+
+1. **Conditions: `inputs.triggerInputCondition`.** It holds a wrapper, and the
+   condition tree sits at `resolvedFilter.filter`, in the shape
+   ai-editing/data-filters.md sets out (field ids such as `properties_status`):
+
+   ```json
+   "triggerInputCondition": {
+     "operator": "AND",
+     "filters": [{ "resolvedFilter": { "filter": "{{ b_<filtersId>['state']['filter'] }}" } }]
+   }
+   ```
+
+   Bind `filter` to what a Filters block publishes (`['state']['filter']`) or
+   to a Table toolbar's applied filter (`['filters']['filter']`), so what a
+   user picks reaches the server. `resolvedFilter.filter` must be a STRING:
+   a plain object there is refused (`RESOLVED_FILTER_VALUE_MUST_BE_STRING`),
+   so a fixed tree goes inside one binding, `"{{ ({ op: 'AND', values: [ … ] }) }}"`.
+   A tree sent to the server takes an `IN` list flat, `"values": ["A", "B"]`;
+   the doubly nested form returns zero rows. A leaf in `filters` takes a literal list too:
+   `{ "property": "properties_status", "filter": { "operator": "IN", "value": ["A", "B"] } }`
+   — `prepare_data_source` accepts it on a data source, though an automation
+   node refuses the same leaf. A fixed condition can also sit
+   in `filters` directly as a leaf in the show/hide grammar,
+   `{ "property": "properties_status", "filter": { "operator": "EQUAL", "value": "OPEN" } }`
+   (ai-editing/condition-objects.md). A Table whose `content.data` names the object directly (an
+   entity-backed table) builds this input for itself from
+   `content.inputs.filters`; see blocks/table/toolbar.md.
+2. **Search text: `inputs.searchField`.**
+   `{ "fields": ["properties_name"], "expression": "{{ b_<filtersId>['state']['search'] }}" }`.
+   `fields` are ids from the `searchable` list that
+   `get_data_source_resource_shape` returns; `expression` is the text to find.
+3. **A bound expression, over rows already fetched.** For a Repeatable:
+   `"content.data": "{{ e_<dsId>['data']['objects'].filter((row) => row['properties']['status'] === 'OPEN') }}"`.
+   It only sees the rows the fetch returned, one page of `inputs.page.limit`,
+   so a matching record past that page never shows. Use it for a short list,
+   and route 1 or 2 when the list is long.
+
+### What `context` holds
+
+`NodeContextType`: `{ type, appName, resourceName, resourceVersion,
+connectionId, runTimeConnectionEnabled, scopeNodeId }`. It names WHICH backend
+app/resource this data source calls. In practice `appName` +
+`resourceName` + `resourceVersion` are the ones that carry the identity.
+These come from picking a real resource — the agent copies them from the
+chosen resource, it does not make them up.
+
+### What `advancedOptions` holds
+
+`ApplicationAdvancedOptionsType`. The one the agent touches most:
+`runBehaviour` — `"manual"` (runs only when a `controlDataSource` action
+triggers it) or `"automatic"`. Also here: `timing`
+(`runQueryOnPageLoad`, `runQueryPeriodically`, `runQueryPeriodInterval`),
+`refetchOnWindowFocus`, `queryDisabled`/`queryDisabledMessage`, and retry
+settings (`retryEnabled`, `retryCount`, `retryDelay`, `retryBackoffFactor`).
+
+A data source with NO `runBehaviour` set runs like `automatic`; `manual` means it
+never runs on its own.
+
+### Keys you may see but should not write
+
+A few fixtures carry keys not in the current type: a lowercase `dp` (same
+shape as `dP`, ~20% of exports), a `target: "page"`, and a `standard` inside
+`properties`. Treat these as unexplained — read past them, never add
+them to a new write. (unconfirmed — the platform may not support this)
+
+## Creating / updating / deleting (the tool flow)
+
+For the common case — building a new source, or changing an existing one's
+`inputs` — start with **`prepare_data_source`**. It sequences the catalogue and
+field-shape reads into one tool you call repeatedly until it answers
+`ready_to_create` or `ready_to_update`, so the ordering and the "is enough known
+yet" question stop being yours to re-derive. It writes nothing: its `preview`
+is one entry you then send to `create_data_sources` or `update_data_sources`. See
+`ai-editing/prepare-data-source.md`.
+
+**Three choices have no default.** `create_data_sources` refuses a call without
+`scope` (`page` or `app`) or without `properties.advancedOptions.runBehaviour`
+(`manual` or `automatic`; unset used to behave as `automatic`, which runs the
+source on every page load). `update_data_sources` and `delete_data_sources`
+refuse a call without `pageIds`, the pages to scan for references; an empty
+list is allowed.
+
+**`update_data_sources` writes `set.properties` as `{op, path, value}` ops**, the
+ops `update_blocks` takes. `op: "set"` writes `value` at the dotted `path`
+(`inputs.page.limit`); `op: "unset"` drops that key and takes no value. A
+`{path, value}` with no `op` is a set.
+
+**Paging inputs make the source page-scoped.** An app-level source cannot read a
+block's live pagination state from one page. If its limit or offset binds to a
+Table's `content.page.size` / `content.page.offset`, or a Repeatable's
+`pagination.pageSize` / `pagination.offset`, create it with `scope: "page"` and
+that page's id.
+
+**Fetch-records MULTIPLE returns a request-state wrapper even when its saved
+schema is partial.** Read rows at `{{ e_<id>['data']['objects'] }}` and the total
+at `{{ e_<id>['data']['total'] }}`. Each row is
+`{ "id": "…", "properties": { … } }`; the keys inside `properties` come from
+the selected object. Request state sits beside `data`, not inside it:
+`{{ e_<id>['isLoading'] }}` is the first load, `{{ e_<id>['error'] }}` is the
+failure, and an infinite source adds `{{ e_<id>['isFetchingNextPage'] }}` for a
+bottom loader plus `{{ e_<id>['hasNextPage'] }}`. `isLoading` does not turn true
+again for page 2.
+
+The three verbs below stay exactly as they are, and remain the right choice
+for manual control, for deleting a source, for a page-scoped one, and for
+re-pointing an existing source at a different resource. The agent supplies the
+meaningful config; the tools mint identity and keep the dependency ledger
+correct.
+
+**Create** — supply `type` (required) plus the `properties` you want
+(`inputs`, `context`, `advancedOptions`, …). Optionally propose a `name`. The
+tool mints the `id`, stamps `entityType: e_data_source` (the draft literal —
+see above), resolves a
+unique `name` (yours made unique, or an auto `dataSource<N>` from the app
+counter), and computes `dpOn`/`dP`. It returns the full new entity in the
+result envelope.
+
+**Update** — pass `set: { name?, settings?, transformer?, properties? }`. Renaming
+re-uniques the name and reports any name-based references to the OLD name (the
+rename can orphan `{{ oldName… }}` bindings — the tool lists them, it does not
+rewrite them). `properties` is a LIST of `{path, value}` writes, never an object:
+`[{ "path": "inputs.numberOfRecordsToFetch", "value": 50 }]`. Each `path` is a
+dotted PATH that edits the nested value; it does not create a literal dotted
+key. An object keyed by path is refused. `dpOn`/`dP` are recomputed on every
+update.
+
+**Delete** — the tool validates the id, reports references that would dangle
+(blocks/functions pointing at this data source by id), and always proceeds —
+it reports, it does not refuse. The actual file removal is done by the tool
+layer once the delete is confirmed.
+
+### Tool-side vs agent-side (who owns what)
+
+- **Tool owns (agent never writes):** `id`, `entityType`, `dpOn`/`dP`, name
+  uniqueness + the app-level `_dataSourceCounter`, and the backend-managed
+  top-level fields. Events under `callbacks` are edited through
+  `update_event_actions`, not by hand (see concepts/data-source-events.md).
+- **Agent owns (supply on create/update):** `type`, `inputs` (the real
+  parameters/bindings), `context` (which resource), `advancedOptions`
+  (run behaviour, timing, retries). `outputSchema` is produced by running the
+  data source — never hand-write it.
+
+## Naming and id rules
+
+- **Name:** auto-generated as `dataSource<N>` from an app-scoped counter when
+  you don't give one; a name you supply is made unique against the page,
+  the app page, and all existing data-source names.
+- **Id:** real ids are backend-minted 24-character hex mongo ids with an `e`
+  prefix (e.g. `e_692b0ff16577c74bfe467938`). The agent never picks an id.
+  (unconfirmed — the platform may not support this)
+
+## Common mistakes
+
+- **Inventing `inputs`/`context` keys.** They mirror a real resource, and you
+  can read that resource's real fields BEFORE writing anything with
+  `get_data_source_resource_shape` — see
+  ai-editing/data-source-resource-shape.md. Do not create a source and inspect
+  what landed, and do not guess a parameter name. That sheet also carries the
+  confirm-before-write rule for any id you resolved by searching, and the trap
+  that a filter/sort/search field name is the platform's internal name
+  (`properties_name`), not the object's declared one (`name`).
+- **Hand-writing `dpOn`/`dP`/`callbacks`.** All tool-managed. See
+  concepts/dependency-bookkeeping.md and concepts/data-source-events.md.
+- **Editing a shared data source silently.** Its result shape may be relied
+  on by other pages. Confirm before reconfiguring (e.g. flipping
+  `numberOfRecordsToFetch` SINGLE↔MULTIPLE). See
+  concepts/data-source-output-schema.md.
+- **Expecting a manual data source to run on its own.** `runBehaviour: manual`
+  runs only via a `controlDataSource` trigger.
+- **Binding to a result path you can't confirm.** No `outputSchema` = you
+  cannot confirm any path. See concepts/data-source-output-schema.md.
+- **Reading a source's result through `dataSourcesMeta`.** That name is keyed by
+  source id like `e_<dsId>` is, but it holds what the platform worked out ABOUT
+  a source, never what the source returned. The result stays on
+  `{{ e_<dsId>['data'] }}`. See concepts/data-binding/data-sources-meta.md.
+

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "interfaceId": "zz-pizza-app",
+  "validatedAt": "2026-12-01T20:22:33.396Z",
+  "retiredKeys": [],
+  "members": [
+    {
+      "key": "e_interface:zz-pizza-app",
+      "entityType": "e_interface",
+      "id": "zz-pizza-app",
+      "parentKey": null
+    },
+    {
+      "key": "e_component:e_global_zz-pizza-app",
+      "entityType": "e_component",
+      "id": "e_global_zz-pizza-app",
+      "parentKey": "e_interface:zz-pizza-app"
+    }
+  ]
+}

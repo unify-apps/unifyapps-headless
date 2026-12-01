@@ -1,0 +1,19 @@
+{
+  "result": "ok",
+  "entity": {
+    "id": "obj_v78te",
+    "kind": "object",
+    "name": "zz-pizza-order-items"
+  },
+  "candidates": [],
+  "notFound": false,
+  "direct": [
+    {
+      "id": "e_6b0f280d6169ec11745eb254",
+      "name": "zz-pizza-delivery"
+    }
+  ],
+  "suggested": [],
+  "warnings": [],
+  "message": "1 solution holds it; 0 more hold what is linked to it."
+}

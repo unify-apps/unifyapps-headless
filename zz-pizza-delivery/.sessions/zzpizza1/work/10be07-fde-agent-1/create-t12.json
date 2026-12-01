@@ -1,0 +1,84 @@
+{
+  "host": "https://ai-factory.engineering.unifyapps.com",
+  "steps": [
+    {
+      "tool": "create_object",
+      "args": {
+        "name": "zz-pizza-pizzas",
+        "description": "Pizzas on the zz-pizza menu, one row per size. Prices are in AED.",
+        "fields": {
+          "name": { "type": "string", "title": "Name", "nameField": true, "sortable": true },
+          "size": {
+            "type": "string",
+            "format": "single-select",
+            "title": "Size",
+            "oneOf": [
+              { "const": "Small", "title": "Small" },
+              { "const": "Medium", "title": "Medium" },
+              { "const": "Large", "title": "Large" }
+            ]
+          },
+          "price": { "type": "number", "title": "Price (AED)" },
+          "description": { "type": "string", "format": "textarea", "title": "Description" },
+          "available": { "type": "boolean", "title": "Available", "default": true }
+        },
+        "required": ["name"],
+        "indexes": [
+          {
+            "name": "available_name",
+            "fields": [
+              { "field": "available", "direction": "ASC" },
+              { "field": "name", "direction": "ASC" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tool": "create_object",
+      "args": {
+        "name": "zz-pizza-orders",
+        "description": "Customer orders placed through the zz-pizza app.",
+        "fields": {
+          "customerName": { "type": "string", "title": "Customer name", "nameField": true, "sortable": true },
+          "address": { "type": "string", "title": "Address" },
+          "phone": { "type": "string", "title": "Phone" },
+          "status": {
+            "type": "string",
+            "format": "single-select",
+            "title": "Status",
+            "default": "placed",
+            "oneOf": [
+              { "const": "placed", "title": "Placed" },
+              { "const": "preparing", "title": "Preparing" },
+              { "const": "out_for_delivery", "title": "Out for delivery" },
+              { "const": "delivered", "title": "Delivered" }
+            ]
+          },
+          "total": { "type": "number", "title": "Total (AED)" },
+          "paymentStatus": {
+            "type": "string",
+            "format": "single-select",
+            "title": "Payment status",
+            "default": "mocked_paid",
+            "oneOf": [
+              { "const": "mocked_paid", "title": "Mocked paid" },
+              { "const": "unpaid", "title": "Unpaid" }
+            ]
+          },
+          "placedAt": { "type": "integer", "format": "date-time", "dateFormat": "epoch", "title": "Placed at", "sortable": true }
+        },
+        "required": ["customerName", "address", "phone"],
+        "indexes": [
+          {
+            "name": "status_placedAt",
+            "fields": [
+              { "field": "status", "direction": "ASC" },
+              { "field": "placedAt", "direction": "DESC" }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

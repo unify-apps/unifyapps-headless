@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "version": 2,
+  "legacyFlatMode": true,
+  "note": "this app has no page-path tree, so every page is one flat slug and a nested address 404s. The first update_page_paths creates the root and moves the app into tree mode.",
+  "tree": [],
+  "pages": [
+    {
+      "pageId": "e_global_zz-pizza-app",
+      "slug": "global-page-of-zz-pizza-app",
+      "address": null,
+      "params": [],
+      "reason": "this app has no page-path tree, so every page is one flat slug and no page takes address parameters"
+    }
+  ],
+  "problems": []
+}
