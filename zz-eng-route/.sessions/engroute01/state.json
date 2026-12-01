@@ -1,0 +1,23 @@
+{
+  "claudeSessionId": "engroute01",
+  "tenant": "ai-factory.engineering.unifyapps.com",
+  "solutionId": "e_6b0f4b606169ec11745fa302",
+  "solutionName": "zz-eng-route",
+  "key": "zz-eng-route--ai-factory.engineering.unifyapps.com--e_6b0f4b606169ec11745fa302",
+  "mode": "sonic",
+  "storage": "platform",
+  "openingRequest": null,
+  "userEmail": "shailendra.singh@unifyapps.com",
+  "userId": "509520",
+  "environment": "uat",
+  "startedAt": "2026-12-01T22:34:10.888Z",
+  "planIds": [
+    "e_6b0f4b6c896707208111bbbe"
+  ],
+  "pendingSave": null,
+  "planCreates": {},
+  "noResume": true,
+  "agentNames": [
+    "11bbbe-fde-agent-1"
+  ]
+}

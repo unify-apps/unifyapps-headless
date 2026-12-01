@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "startedAt": "2026-12-01T22:34:10.886Z",
+  "pid": 2447,
+  "solutionId": "e_6b0f4b606169ec11745fa302",
+  "tenant": "ai-factory.engineering.unifyapps.com",
+  "solutionName": "zz-eng-route",
+  "endedAt": "2026-12-01T22:34:10.901Z",
+  "changed": 0,
+  "failed": 0,
+  "error": null,
+  "reason": null
+}

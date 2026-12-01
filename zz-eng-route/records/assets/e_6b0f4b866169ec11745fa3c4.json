@@ -1,0 +1,19 @@
+{
+  "createdTime": 1796164486054,
+  "deleted": false,
+  "entityType": "solution_linked_assets",
+  "id": "e_6b0f4b866169ec11745fa3c4",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796164486054,
+  "modifiedTime": 1796164486054,
+  "ownerUserId": 509520,
+  "properties": {
+    "asset_class": "ENTITY_TYPE",
+    "asset_id": "obj_jpcw7",
+    "state": "COMPLETED",
+    "solution_id": "e_6b0f4b606169ec11745fa302"
+  },
+  "standard": false,
+  "version": 0
+}

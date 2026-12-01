@@ -1,0 +1,23 @@
+{
+  "createdTime": 1796164448177,
+  "deleted": false,
+  "entityType": "e_solution",
+  "id": "e_6b0f4b606169ec11745fa302",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796164460414,
+  "modifiedTime": 1796164460414,
+  "ownerUserId": 509520,
+  "properties": {
+    "name": "zz-eng-route",
+    "description": "A new custom object named zz-eng-route-test exists in the zz-eng-route solution on tenant ai-factory.engineering.unifyapps.com, holding exactly one field: a text field named note. Nothing else on the tenant changes.",
+    "planId": "e_6b0f4b6c896707208111bbbe",
+    "status": "planning"
+  },
+  "standard": false,
+  "tags": [
+    "Nebula",
+    "UnifyApps Headless"
+  ],
+  "version": 3
+}

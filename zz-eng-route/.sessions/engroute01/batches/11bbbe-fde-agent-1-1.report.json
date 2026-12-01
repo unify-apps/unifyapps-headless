@@ -1,0 +1,22 @@
+{
+  "tasks": [
+    {
+      "id": "t1",
+      "status": "ok",
+      "change": "created",
+      "ids": { "entity": "obj_jpcw7" },
+      "readBack": [
+        "zz-eng-route-test: get_objects returned id \"obj_jpcw7\", name \"zz-eng-route-test\", pluralName \"zz-eng-route-tests\", store \"MONGO\", fields [\"note\"], unmirroredFields []",
+        "zz-eng-route-test: apply_object_batch create_object returned wrote:true, step status ok, objectId \"obj_jpcw7\"",
+        "zz-eng-route-test: the only custom field read back is note (type string, title \"Note\", nameField true); no other custom field.",
+        "zz-eng-route-test: get_records returned total 0"
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: zz-eng-route-test · 0 records, growth slow (a hand-made test object, no writer named) · reads: none named yet → none · indexes: none on the object ([\"indexes\": []]) · left without an index: none",
+        "handover: object zz-eng-route-test has obj_ id obj_jpcw7, exactly one text field note"
+      ],
+      "error": ""
+    }
+  ]
+}

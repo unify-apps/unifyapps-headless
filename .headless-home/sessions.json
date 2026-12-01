@@ -1,0 +1,26 @@
+{
+  "version": 5,
+  "lastTenant": "ai-factory.engineering.unifyapps.com",
+  "tenantMcpUrls": {},
+  "tenantStorage": {
+    "ai-factory.engineering.unifyapps.com": {
+      "storage": "platform",
+      "missing": [],
+      "checkedAt": "2026-12-01T22:33:41.531Z"
+    }
+  },
+  "tenantBindings": {},
+  "sessions": {
+    "engroute01": {
+      "path": "/sandbox/workspace/zz-eng-route",
+      "cwd": "/sandbox/workspace/zz-eng-route",
+      "tenant": "ai-factory.engineering.unifyapps.com",
+      "solutionId": "e_6b0f4b606169ec11745fa302",
+      "solutionName": "zz-eng-route",
+      "lastUsedAt": "2026-12-01T22:34:10.897Z",
+      "storage": "platform"
+    }
+  },
+  "signIns": {},
+  "workspaces": {}
+}

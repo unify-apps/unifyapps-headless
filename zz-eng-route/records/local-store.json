@@ -1,0 +1,84 @@
+{
+  "records": {
+    "e_6b0f4b606169ec11745fa302": {
+      "createdTime": 1796164448177,
+      "deleted": false,
+      "entityType": "e_solution",
+      "id": "e_6b0f4b606169ec11745fa302",
+      "lastModifiedBy": 509520,
+      "lastPlatformUpdateBy": 509520,
+      "lastPlatformUpdateOn": 1796164460414,
+      "modifiedTime": 1796164460414,
+      "ownerUserId": 509520,
+      "properties": {
+        "name": "zz-eng-route",
+        "description": "A new custom object named zz-eng-route-test exists in the zz-eng-route solution on tenant ai-factory.engineering.unifyapps.com, holding exactly one field: a text field named note. Nothing else on the tenant changes.",
+        "planId": "e_6b0f4b6c896707208111bbbe",
+        "status": "planning"
+      },
+      "standard": false,
+      "tags": [
+        "Nebula",
+        "UnifyApps Headless"
+      ],
+      "version": 3
+    },
+    "e_6b0f4b6c896707208111bbbb": {
+      "createdTime": 1796164460060,
+      "deleted": false,
+      "entityType": "solution_spec",
+      "id": "e_6b0f4b6c896707208111bbbb",
+      "lastModifiedBy": 509520,
+      "lastPlatformUpdateBy": 509520,
+      "lastPlatformUpdateOn": 1796164460353,
+      "modifiedTime": 1796164460353,
+      "ownerUserId": 509520,
+      "properties": {
+        "spec_html": "",
+        "spec_md": "---\nnebula: 3\nmode: \"sonic\"\nformat: \"spec\"\ntitle: \"zz-eng-route-test object on ai-factory.engineering.unifyapps.com\"\ntouches: [{\"kind\":\"object\",\"name\":\"zz-eng-route-test\"}]\naskBeforeDeploy: true\nreleaseYes: []\nacceptedAt: \"2026-12-01T22:34:19.988Z\"\nacceptedBy: {\"clientId\":\"29e9abd7-a123-471d-97bf-efa79a503b5f\"}\nplanIds: [\"e_6b0f4b6c896707208111bbbe\"]\nlatestPlanId: \"e_6b0f4b6c896707208111bbbe\"\nplanId: \"e_6b0f4b6c896707208111bbbe\"\n---\n# zz-eng-route-test object on ai-factory.engineering.unifyapps.com\n\n## Requested outcome\nA new custom object named zz-eng-route-test exists in the zz-eng-route solution on tenant ai-factory.engineering.unifyapps.com, holding exactly one field: a text field named note. Nothing else on the tenant changes.\n\n## Touches\n- object · zz-eng-route-test · new\n\n## Ready when\n- The object zz-eng-route-test is created in solution zz-eng-route and answers back with its obj_ id.\n- The object holds one text field named note and no other custom field.\n- A read-back of the object shows name zz-eng-route-test, the note text field, and its obj_ id.\n",
+        "solutionId": "e_6b0f4b606169ec11745fa302"
+      },
+      "standard": false,
+      "version": 1
+    },
+    "e_6b0f4b6c896707208111bbbe": {
+      "createdTime": 1796164460240,
+      "deleted": false,
+      "entityType": "solution_builder_plan",
+      "id": "e_6b0f4b6c896707208111bbbe",
+      "lastModifiedBy": 509520,
+      "lastPlatformUpdateBy": 509520,
+      "lastPlatformUpdateOn": 1796164503199,
+      "modifiedTime": 1796164503199,
+      "ownerUserId": 509520,
+      "properties": {
+        "specId": "e_6b0f4b6c896707208111bbbb",
+        "solutionId": "e_6b0f4b606169ec11745fa302",
+        "plan": "---\nnebula: 3\nspecId: \"e_6b0f4b6c896707208111bbbb\"\nmode: \"sonic\"\ntitle: \"zz-eng-route-test object on ai-factory.engineering.unifyapps.com\"\nowner: {\"clientId\":\"29e9abd7-a123-471d-97bf-efa79a503b5f\",\"email\":\"shailendra.singh@unifyapps.com\",\"userId\":509520}\naskBeforeDeploy: true\nreleaseYes: []\ntouches: [{\"kind\":\"object\",\"name\":\"zz-eng-route-test\"}]\nreviewEvidence: []\nrevision: 1\nrevisionHistory: []\ncreationId: \"3df045d7-9edf-4193-9dc7-55ad60ffd864\"\npageDesign: 2\ncreatedAt: \"2026-12-01T22:34:20.224Z\"\nrunningAt: \"2026-12-01T22:34:20.489Z\"\nrunner: {\"clientId\":\"29e9abd7-a123-471d-97bf-efa79a503b5f\",\"email\":\"shailendra.singh@unifyapps.com\",\"claudeSessionId\":\"engroute01\"}\n---\n<!-- nebula:status -->\n## Status\nFinished. All tasks completed.\n<!-- /nebula:status -->\n\n## Plan\n\nGoal: zz-eng-route-test object on ai-factory.engineering.unifyapps.com\n\n| id | kind | entity | dependsOn | status | attempts |\n|---|---|---|---|---|---:|\n| t1 | object | zz-eng-route-test |  | done | 1 |\n\n### t1 · Create object zz-eng-route-test with one text field note\n\nBody:\nCreate a new custom object named zz-eng-route-test in the zz-eng-route solution on tenant ai-factory.engineering.unifyapps.com.\nThe object must hold exactly one custom field: a text (string) field named note.\nUse the solution/object MCP tools to create it; do not create a second object of the same name.\nRead back the created object after saving and record its obj_ id.\nConfirm the only custom field is the text field note and report the object name, its obj_ id and the field.\n\nProof: A read-back of the object shows name zz-eng-route-test, its obj_ id, and exactly one custom field: note, of text type.\nResult IDs: {\"entity\":\"obj_jpcw7\"}\nRead back: zz-eng-route-test: get_objects returned id \"obj_jpcw7\", name \"zz-eng-route-test\", pluralName \"zz-eng-route-tests\", store \"MONGO\", fields [\"note\"], unmirroredFields []\nRead back: zz-eng-route-test: apply_object_batch create_object returned wrote:true, step status ok, objectId \"obj_jpcw7\"\nRead back: zz-eng-route-test: the only custom field read back is note (type string, title \"Note\", nameField true); no other custom field.\nRead back: zz-eng-route-test: get_records returned total 0\nNote: speed: zz-eng-route-test · 0 records, growth slow (a hand-made test object, no writer named) · reads: none named yet → none · indexes: none on the object ([\"indexes\": []]) · left without an index: none\nNote: handover: object zz-eng-route-test has obj_ id obj_jpcw7, exactly one text field note\n\n```json nebula-tasks\n[\n  {\n    \"id\": \"t1\",\n    \"kind\": \"object\",\n    \"entity\": {\n      \"kind\": \"object\",\n      \"name\": \"zz-eng-route-test\",\n      \"id\": \"obj_jpcw7\"\n    },\n    \"title\": \"Create object zz-eng-route-test with one text field note\",\n    \"body\": \"Create a new custom object named zz-eng-route-test in the zz-eng-route solution on tenant ai-factory.engineering.unifyapps.com.\\nThe object must hold exactly one custom field: a text (string) field named note.\\nUse the solution/object MCP tools to create it; do not create a second object of the same name.\\nRead back the created object after saving and record its obj_ id.\\nConfirm the only custom field is the text field note and report the object name, its obj_ id and the field.\",\n    \"proof\": \"A read-back of the object shows name zz-eng-route-test, its obj_ id, and exactly one custom field: note, of text type.\",\n    \"dependsOn\": [],\n    \"agent\": \"fde-agent\",\n    \"status\": \"done\",\n    \"attempts\": 1,\n    \"visual\": false,\n    \"result\": {\n      \"ids\": {\n        \"entity\": \"obj_jpcw7\"\n      },\n      \"readBack\": [\n        \"zz-eng-route-test: get_objects returned id \\\"obj_jpcw7\\\", name \\\"zz-eng-route-test\\\", pluralName \\\"zz-eng-route-tests\\\", store \\\"MONGO\\\", fields [\\\"note\\\"], unmirroredFields []\",\n        \"zz-eng-route-test: apply_object_batch create_object returned wrote:true, step status ok, objectId \\\"obj_jpcw7\\\"\",\n        \"zz-eng-route-test: the only custom field read back is note (type string, title \\\"Note\\\", nameField true); no other custom field.\",\n        \"zz-eng-route-test: get_records returned total 0\"\n      ],\n      \"unverified\": [],\n      \"notes\": [\n        \"speed: zz-eng-route-test · 0 records, growth slow (a hand-made test object, no writer named) · reads: none named yet → none · indexes: none on the object ([\\\"indexes\\\": []]) · left without an index: none\",\n        \"handover: object zz-eng-route-test has obj_ id obj_jpcw7, exactly one text field note\"\n      ],\n      \"change\": \"created\"\n    },\n    \"agentName\": \"11bbbe-fde-agent-1\",\n    \"startedAt\": \"2026-12-01T22:34:22.832Z\",\n    \"moves\": [\n      \"2026-12-01T22:34:22Z running by a mark for 11bbbe-fde-agent-1\",\n      \"2026-12-01T22:34:53Z done by 11bbbe-fde-agent-1's own report\"\n    ],\n    \"endedAt\": \"2026-12-01T22:34:53.105Z\"\n  }\n]\n```\n",
+        "status": "implemented"
+      },
+      "standard": false,
+      "version": 5
+    },
+    "e_6b0f4b866169ec11745fa3c4": {
+      "createdTime": 1796164486054,
+      "deleted": false,
+      "entityType": "solution_linked_assets",
+      "id": "e_6b0f4b866169ec11745fa3c4",
+      "lastModifiedBy": 509520,
+      "lastPlatformUpdateBy": 509520,
+      "lastPlatformUpdateOn": 1796164486054,
+      "modifiedTime": 1796164486054,
+      "ownerUserId": 509520,
+      "properties": {
+        "asset_id": "obj_jpcw7",
+        "state": "COMPLETED",
+        "solution_id": "e_6b0f4b606169ec11745fa302",
+        "asset_class": "ENTITY_TYPE"
+      },
+      "standard": false,
+      "version": 0
+    }
+  },
+  "counters": {}
+}

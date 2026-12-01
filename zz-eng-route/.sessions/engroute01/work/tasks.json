@@ -1,0 +1,11 @@
+[
+  {
+    "id": "t1",
+    "kind": "object",
+    "entity": { "kind": "object", "name": "zz-eng-route-test" },
+    "title": "Create object zz-eng-route-test with one text field note",
+    "body": "Create a new custom object named zz-eng-route-test in the zz-eng-route solution on tenant ai-factory.engineering.unifyapps.com.\nThe object must hold exactly one custom field: a text (string) field named note.\nUse the solution/object MCP tools to create it; do not create a second object of the same name.\nRead back the created object after saving and record its obj_ id.\nConfirm the only custom field is the text field note and report the object name, its obj_ id and the field.",
+    "proof": "A read-back of the object shows name zz-eng-route-test, its obj_ id, and exactly one custom field: note, of text type.",
+    "dependsOn": []
+  }
+]

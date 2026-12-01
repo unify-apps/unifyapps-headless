@@ -1,0 +1,18 @@
+{
+  "createdTime": 1796164460060,
+  "deleted": false,
+  "entityType": "solution_spec",
+  "id": "e_6b0f4b6c896707208111bbbb",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796164460353,
+  "modifiedTime": 1796164460353,
+  "ownerUserId": 509520,
+  "properties": {
+    "spec_html": "",
+    "spec_md": "---\nnebula: 3\nmode: \"sonic\"\nformat: \"spec\"\ntitle: \"zz-eng-route-test object on ai-factory.engineering.unifyapps.com\"\ntouches: [{\"kind\":\"object\",\"name\":\"zz-eng-route-test\"}]\naskBeforeDeploy: true\nreleaseYes: []\nacceptedAt: \"2026-12-01T22:34:19.988Z\"\nacceptedBy: {\"clientId\":\"29e9abd7-a123-471d-97bf-efa79a503b5f\"}\nplanIds: [\"e_6b0f4b6c896707208111bbbe\"]\nlatestPlanId: \"e_6b0f4b6c896707208111bbbe\"\nplanId: \"e_6b0f4b6c896707208111bbbe\"\n---\n# zz-eng-route-test object on ai-factory.engineering.unifyapps.com\n\n## Requested outcome\nA new custom object named zz-eng-route-test exists in the zz-eng-route solution on tenant ai-factory.engineering.unifyapps.com, holding exactly one field: a text field named note. Nothing else on the tenant changes.\n\n## Touches\n- object · zz-eng-route-test · new\n\n## Ready when\n- The object zz-eng-route-test is created in solution zz-eng-route and answers back with its obj_ id.\n- The object holds one text field named note and no other custom field.\n- A read-back of the object shows name zz-eng-route-test, the note text field, and its obj_ id.\n",
+    "solutionId": "e_6b0f4b606169ec11745fa302"
+  },
+  "standard": false,
+  "version": 1
+}
