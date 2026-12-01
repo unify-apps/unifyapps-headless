@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "key": "ai_agent:e_6b0dae83331ccc395ada16f2",
+  "entityType": "ai_agent",
+  "id": "e_6b0dae83331ccc395ada16f2",
+  "version": 1,
+  "cachedAt": "2026-12-01T08:57:35.850Z",
+  "source": "solution-refresh",
+  "ref": {
+    "id": "e_6b0dae83331ccc395ada16f2",
+    "type": "ai_agent",
+    "state": "COMPLETED"
+  },
+  "entity": {
+    "createdTime": 1796058755134,
+    "deleted": false,
+    "entityType": "ai_agent",
+    "id": "e_6b0dae83331ccc395ada16f2",
+    "lastModifiedBy": 509520,
+    "lastPlatformUpdateBy": 509520,
+    "lastPlatformUpdateOn": 1796058755180,
+    "modifiedTime": 1796058755180,
+    "ownerUserId": 509520,
+    "properties": {
+      "mcpEnabled": false,
+      "instructions": "Answer questions about support tickets in one short paragraph.",
+      "indexAttachmentDisabled": false,
+      "agentType": "ai-agent",
+      "copilotAttachmentGuardrails": false,
+      "disableDefaultTools": false,
+      "useSessionIdAuth": false,
+      "userConnectionRuntimeCheck": false,
+      "archived": false,
+      "useAgentCore": true,
+      "summarise": false,
+      "secureRuns": false,
+      "adminOverride": false,
+      "responseGenerationSettings": {
+        "answerGenerationModel": "e_c0d1be0c0000000000030033"
+      },
+      "disableAsyncFileIndexing": false,
+      "enableCostCalculation": false,
+      "topicExecutionSettings": {
+        "topicSelectionModel": "e_c0d1be0c0000000000030033",
+        "topicExecutionModel": "e_c0d1be0c0000000000030033"
+      },
+      "disableUserContext": false,
+      "fileUploadFlowDisabled": false,
+      "artifactCommentsToAgent": true,
+      "suppressPlatformProtocol": false,
+      "feedbackIndexingEnabled": false,
+      "systemPromptVerbatim": false,
+      "enableDocumentVisionByDefault": false,
+      "shouldSummarise": false,
+      "defaultToolsNotNeeded": false,
+      "useAgentSpecificRuntimeConnection": false,
+      "name": "zz af team helper",
+      "dateTimeGroundingDisabled": false,
+      "repoInstructionsDisabled": false,
+      "deferToolLoading": false,
+      "appendSummaryMessage": false
+    },
+    "standard": false,
+    "tags": [
+      "UnifyApps Headless"
+    ],
+    "version": 1
+  }
+}
