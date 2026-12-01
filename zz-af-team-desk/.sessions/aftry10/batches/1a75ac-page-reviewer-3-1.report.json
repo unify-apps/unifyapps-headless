@@ -1,0 +1,65 @@
+{
+  "tasks": [
+    {
+      "id": "t4",
+      "status": "ok",
+      "change": "updated",
+      "ids": {
+        "entity": "e_6b0dac536169ec117451ddcf"
+      },
+      "readBack": [
+        "Tickets e_6b0dac536169ec117451ddcf: took and read my own two ua-browser shots at 1680 and 1440 px (page-1680.png and page-1440.png, outcome passed, finalUrl on the app's /p/0/interfaces/zz-af-team-desk/preview/tickets path, title 'Tickets | zz af team desk | Application') and the page outline (8 of 8 blocks: Typography Tickets_heading b_ywFXn, Loader Tickets_loading b_C1zBq, Alert Tickets_error b_OrpB9, Table Tickets_table b_nHjWq) -> verdict pass, 1 finding (0 blocking, polish)",
+        "Tickets e_6b0dac536169ec117451ddcf: the outline names the block behind what I see, Table Tickets_table [b_nHjWq], whose three columns are Title _k7m2p (TEXT, 320), Status _q4w9z (TAG, 160) and the new Priority _p7n3x (TAG, 160, colorMapping low blue / medium warning / high error, labelMapping Low/Medium/High); the heading b_ywFXn, the loader b_C1zBq and the error alert b_OrpB9 sit on the same data source e_6b0dac926e722b213011eea3",
+        "Tickets e_6b0dac536169ec117451ddcf: in both shots the table header reads 'Title | Status | Priority' and the loaded rows show 'zz af t2 proof none / new / Medium (yellow dot)', 'zz af t2 proof high / new / High (red dot)', 'hello / new / (empty)', with 'Showing 1-3 of 3 rows' and the pager '1 of 1' whole and inside the panel's right border at both widths"
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: about 9 minutes, 10 calls (2 ua-browser check shots, 2 image reads, 3 cache reads, claim, cookie, report)",
+        "the tenant's own preview URL https://ai-factory.engineering.unifyapps.com/p/0/interfaces/zz-af-team-desk/preview/tickets lands on the AI Factory home page ('New chat - AI Factory', finalUrl .../) and is not the app: the look host for this tenant is platform.engineering.unifyapps.com, and my two shots come from there",
+        "handover: earlier finding about the pager cut at 1366px is withdrawn - at 1680 and 1440 the pager '1 of 1' is whole; the platform's desktop frame is never narrower than 1440px",
+        "handover: the earlier finding of a blank trailing column to the right of Priority is still there in the new shots, and the outline shows the table configures exactly three columns (Title 320, Status 160, Priority 160), so the blank band is unused table width, not a fourth column"
+      ],
+      "error": "",
+      "review": {
+        "verdict": "pass",
+        "qualities": {
+          "hierarchy": "pass",
+          "grouping": "fix",
+          "alignment": "pass",
+          "contrast": "pass",
+          "readability": "pass",
+          "consistency": "pass",
+          "states": "pass"
+        },
+        "findings": [
+          {
+            "where": "the table header row and all three data rows, from the right edge of the Priority column to the table's right border, in both the 1680px and the 1440px shot",
+            "what": "a blank band of unused table width, roughly the right half of the table (the header's line and the row rules run to the panel's right border, but there is no header label and no value after the Priority cell); the outline shows the table configures exactly three columns, Title 320px, Status 160px and Priority 160px, and each stretches to fill the full window, so this is empty trailing width, not a fourth column",
+            "job": "design · lead region 'ticket list': 'the paged table of tickets with its title, status and priority columns' - the design names three columns, and the blank half of every row leaves the lead region looking unfinished and left over, with the real values packed into the left 40% of the table",
+            "severity": "polish",
+            "quality": "grouping"
+          }
+        ]
+      },
+      "design": {
+        "regions": [
+          {
+            "region": "heading",
+            "seen": "Typography Tickets_heading b_ywFXn, drawn as 'Team tickets' in a bold dark heading over the list at both widths; it reads as the page title and tells the reader which screen this is"
+          },
+          {
+            "region": "ticket list",
+            "seen": "Table Tickets_table b_nHjWq with its header 'Title | Status | Priority', three loaded rows ('zz af t2 proof none' new Medium, 'zz af t2 proof high' new High, 'hello' new with priority still empty), the footer 'Showing 1-3 of 3 rows' and the pager '1 of 1'; the loader b_C1zBq and the error alert b_OrpB9 are blocks on the same data source and are not drawn in the loaded state, and the table carries the empty message 'No tickets yet'"
+          }
+        ],
+        "shots": [
+          { "width": 1680, "file": ".sessions/aftry10/work/1a75ac-page-reviewer-3/page-1680.png" },
+          { "width": 1440, "file": ".sessions/aftry10/work/1a75ac-page-reviewer-3/page-1440.png" }
+        ],
+        "firstSeen": "the eye lands on the table's rows under the 'Team tickets' heading, i.e. the lead region 'ticket list', which is what the person came for: which tickets are waiting",
+        "signals": "each row's priority shows as a soft tag with a coloured dot and its word: Medium (yellow, warning) and High (red, error), so the state is not carried by colour alone; the third row's priority is still empty and the cell reads blank, which the task says is not this change's fault; the new Priority column reads the record field priority in every row that has one",
+        "dataOrder": "complete and in the order the page says: Title then Status then Priority, three rows shown of three total, 'Showing 1-3 of 3 rows', one page ('1 of 1'), no row missing a value except the one whose record has no priority yet"
+      }
+    }
+  ]
+}

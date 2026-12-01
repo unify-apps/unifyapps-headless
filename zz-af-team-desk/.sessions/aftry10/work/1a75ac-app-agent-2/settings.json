@@ -1,0 +1,105 @@
+{
+  "appId": "zz-af-team-desk",
+  "version": 9,
+  "panels": {
+    "general": {
+      "values": {
+        "name": "zz af team desk",
+        "tags": [
+          "UnifyApps Headless"
+        ],
+        "id": "zz-af-team-desk",
+        "baseDeviceVariant": "desktop",
+        "logoSmall": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg",
+        "logoLarge": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-lg-4.svg",
+        "favicon": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg"
+      },
+      "unset": [
+        "description",
+        "projectId"
+      ]
+    },
+    "security": {
+      "values": {},
+      "unset": [
+        "type"
+      ]
+    },
+    "csp": {
+      "values": {},
+      "unset": [
+        "enforceCSP",
+        "resourceControl",
+        "frameAncestors"
+      ]
+    },
+    "customCode": {
+      "values": {},
+      "unset": [
+        "header",
+        "footer",
+        "htmlAttributes"
+      ]
+    },
+    "locale": {
+      "values": {
+        "defaultLocale": "en-US"
+      },
+      "unset": [
+        "userDefaultLocale",
+        "supportedLocales",
+        "ignoreBrowserLocale"
+      ]
+    },
+    "theme": {
+      "values": {
+        "defaultThemeId": "UNIFYAPPS_DEFAULT_THEME"
+      },
+      "unset": [
+        "defaultScheme",
+        "output"
+      ]
+    },
+    "brandAssets": {
+      "values": {},
+      "unset": []
+    },
+    "splashScreen": {
+      "values": {},
+      "unset": []
+    },
+    "pushNotifications": {
+      "values": {},
+      "unset": []
+    },
+    "flags": {
+      "values": {
+        "shouldReEvaluateUsingEntityIds": true,
+        "shouldSkipReEvaluationOnServer": true
+      },
+      "unset": [
+        "allowReadWriteExpressions",
+        "switchDeviceOnResize",
+        "showBreadcrumbsInEmbeddedApp",
+        "enableAutomationTemplates"
+      ]
+    },
+    "fileManagement": {
+      "values": {},
+      "unset": [
+        "defaultFileVisibility"
+      ]
+    },
+    "locationTracking": {
+      "values": {},
+      "unset": [
+        "enable",
+        "liveTracking"
+      ]
+    },
+    "secureView": {
+      "values": {},
+      "unset": []
+    }
+  }
+}

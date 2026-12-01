@@ -1,0 +1,38 @@
+[
+  {
+    "id": "t1",
+    "title": "Add the priority field to the ticket object",
+    "kind": "object",
+    "entity": { "kind": "object", "name": "zz_af_chat_ticket", "id": "obj_wdeis" },
+    "dependsOn": [],
+    "body": "Read: get_objects on the tenant for the object id obj_wdeis (zz_af_chat_ticket), asking for its definition and fields, and read the whole stored payload you get there, never a summary of it.\nDone when: that object holds one added field named priority, type string, format single-select, with exactly the options low titled Low, medium titled Medium and high titled High, and it is not required.\nEverything the object already has stays exactly as it is: title keeps its type and stays the name field and stays required, status keeps its type, and the object keeps its name, its plural name and its tags.\nApply the write once, on the version you read, changing only the schema and the form layout that this one added field needs; add no other field, no index and no setting.\nRead back: get_objects on obj_wdeis, quoting the field list and the priority field's full JSON Schema with its three option codes, and confirm the field is absent from unmirroredFields.\nSpeed: waits nobody, it is a schema change · runs once · size 1 record today.\nReport ids, readBack, unverified and notes.",
+    "proof": "get_objects on obj_wdeis shows the fields title, status and priority, with priority a single-select of low, medium and high and not required, and nothing under unmirroredFields."
+  },
+  {
+    "id": "t2",
+    "title": "Let the intake automation take a priority and default it to medium",
+    "kind": "automation",
+    "entity": { "kind": "automation", "name": "zz af chat ticket intake", "id": "6b0d9f2002888121f0f07753" },
+    "dependsOn": ["t1"],
+    "body": "Read: search_workflows for zz af chat ticket intake, then open_workflow on 6b0d9f2002888121f0f07753 and keep the code it returns, exactly as returned; also read the object obj_wdeis (zz_af_chat_ticket) and confirm it holds the field priority as a single-select of low, medium and high.\nDone when: the callable trigger takes a second input named priority, type string, not required, beside the existing title input, which stays a required string; and the one record the automation creates in obj_wdeis carries priority set to the value the call sent, or to the literal medium when the call sends none.\nKeep everything else as it is: the same automation name, the same single storage create step into obj_wdeis with status new, the same returned recordId, and the automation stays a draft.\nEdit only the code open_workflow returned and save it once with the version that read gave you, changing no statement this task does not name; do not deploy it.\nRead back: describe_callable_workflow on 6b0d9f2002888121f0f07753 quoting its parameter list, then two test runs, one that sends a priority and one that sends none, each with the record it made read back from obj_wdeis.\nSpeed: waits the caller, another automation, an interface or an agent · runs when it is called · size one record per call.\nReport ids, readBack, unverified and notes.",
+    "proof": "describe_callable_workflow on 6b0d9f2002888121f0f07753 lists the inputs title and priority, and a test run that sends no priority stores a record whose priority reads medium while a run that sends high stores high."
+  },
+  {
+    "id": "t3",
+    "title": "Show Priority as a column on the Tickets page",
+    "kind": "page-bind",
+    "entity": { "kind": "page", "name": "Tickets", "id": "e_6b0dac536169ec117451ddcf", "app": "zz af team desk", "appId": "zz-af-team-desk" },
+    "dependsOn": ["t1"],
+    "body": "Read: the page Tickets, id e_6b0dac536169ec117451ddcf, in the app zz-af-team-desk, and read its stored configuration whole before you write, including its table block Tickets_table with its columns and its data source ticketsFetch.\nDone when: that table holds one more column, after its Title and Status columns, labelled Priority, whose field key is the record field priority with the path properties.priority, and whose type shows a short value of that field.\nEverything else on the page stays as it is: the Title column, the Status column, the table's data binding, its paging and its empty message, the loader, the error alert, the heading and the data source ticketsFetch, and the page stays a draft.\nTake the codes from the object zz_af_chat_ticket, id obj_wdeis, where priority is a single-select of low, medium and high, and bind the column to that field; write once, on the page version you read.\nRead back: the table block live, quoting its stored column list with the new Priority entry, and the page's platform best practice score.\nThen take two shots of the page preview, at widths 1440 and 1366, read both images, and confirm the Priority column sits beside Title and Status and that the rest of the page is unchanged.\nReport ids, readBack, unverified, notes, and the design report with both shot files.",
+    "proof": "The stored Tickets_table block lists a Priority column whose field key is properties.priority beside Title and Status, and both shots of the page preview at 1440 and 1366 show it."
+  },
+  {
+    "id": "t4",
+    "title": "Review the Tickets page after the Priority column",
+    "kind": "page-review",
+    "entity": { "kind": "page", "name": "Tickets", "id": "e_6b0dac536169ec117451ddcf", "app": "zz af team desk", "appId": "zz-af-team-desk" },
+    "dependsOn": ["t3"],
+    "body": "Judge the page Tickets from its two shots and its outline, against its job and its planned design, as the person in that job opening it for the first time.\nThe change to judge: one Priority column now sits in the ticket table beside the Title and Status columns, and it reads the record field priority, a single-select of low, medium and high.\nRead both shots the task you judge reported, at 1440 and 1366 px wide, and the page's outline, and name the block behind what you see.\nScore each of the seven qualities one at a time, hierarchy, grouping, alignment, contrast, readability, consistency and states, and give every finding its where, its what, the part of the job or the design it gets in the way of, its severity and the quality it fails.\nJudge only this page and this change: the heading, the Title column, the Status column, the loader, the error alert and the empty message are what the plan intended, and a row whose priority is still empty is not a fault of this change.\nReport your verdict with its findings, most important first, at most eight.",
+    "proof": "The page review is recorded on this plan with a verdict, a score for each of the seven qualities, and its findings tied to the job, the design or a quality."
+  }
+]

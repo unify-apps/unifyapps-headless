@@ -1,0 +1,59 @@
+{
+  "wrote": true,
+  "steps": [
+    {
+      "index": 0,
+      "tool": "apply_object_edits",
+      "status": "ok",
+      "objectId": "obj_wdeis",
+      "applied": [
+        "add_fields"
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "obj_wdeis",
+      "write": "update",
+      "changes": {
+        "fields.priority": {
+          "to": {
+            "type": "string",
+            "title": "Priority",
+            "format": "single-select",
+            "oneOf": [
+              {
+                "const": "low",
+                "title": "Low"
+              },
+              {
+                "const": "medium",
+                "title": "Medium"
+              },
+              {
+                "const": "high",
+                "title": "High"
+              }
+            ]
+          }
+        },
+        "fieldOrder": {
+          "from": [
+            "title",
+            "status"
+          ],
+          "to": [
+            "title",
+            "status",
+            "priority"
+          ]
+        }
+      },
+      "unmirroredFields": [],
+      "version": 1
+    }
+  ],
+  "written": [
+    "obj_wdeis"
+  ]
+}

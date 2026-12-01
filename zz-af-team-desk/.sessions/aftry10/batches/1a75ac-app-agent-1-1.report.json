@@ -1,0 +1,60 @@
+{
+  "tasks": [
+    {
+      "id": "t3",
+      "status": "ok",
+      "change": "updated",
+      "ids": {
+        "entity": "e_6b0dac536169ec117451ddcf",
+        "app": "zz-af-team-desk",
+        "block.table": "b_nHjWq",
+        "block.heading": "b_ywFXn",
+        "block.state.loader": "b_C1zBq",
+        "block.state.error": "b_OrpB9",
+        "dataSource.ticketsFetch": "e_6b0dac926e722b213011eea3",
+        "column.priority": "_p7n3x"
+      },
+      "readBack": [
+        "Tickets e_6b0dac536169ec117451ddcf: get_blocks b_nHjWq on the live page (page version 7) shows component.content.columns = [{\"id\":\"_k7m2p\",\"label\":\"Title\",\"type\":\"TEXT\",\"fieldKey\":{\"path\":\"properties.title\",\"key\":\"title\"}}, {\"id\":\"_q4w9z\",\"label\":\"Status\",\"type\":\"TAG\",\"fieldKey\":{\"path\":\"properties.status\",\"key\":\"status\"}}, {\"id\":\"_p7n3x\",\"label\":\"Priority\",\"type\":\"TAG\",\"fieldKey\":{\"path\":\"properties.priority\",\"key\":\"priority\"},\"addOns\":{\"colorMapping\":{\"low\":\"blue\",\"medium\":\"warning\",\"high\":\"error\"},\"labelMapping\":{\"low\":\"Low\",\"medium\":\"Medium\",\"high\":\"High\"}},\"columnComponentProps\":{\"appearance\":{\"width\":160,\"align\":\"left\",\"showDot\":true,\"tagColorvariant\":\"soft\"}}}]",
+        "Tickets e_6b0dac536169ec117451ddcf: the same read shows component.content.data = {{ e_6b0dac926e722b213011eea3['data']['objects'] }}, component.content.addOns.page = {\"type\":\"PAGE\",\"size\":50,\"total\":\"{{ e_6b0dac926e722b213011eea3['data']['total'] }}\"}, component.appearance.emptyMessage = \"No tickets yet\", dataSourceIds = [\"e_6b0dac926e722b213011eea3\"]",
+        "Tickets e_6b0dac536169ec117451ddcf: best practice 98 (156 of 157 checks), no fix round needed (performance 100, usability 100, security 98, issues 100, failing [])",
+        "Tickets e_6b0dac536169ec117451ddcf: get_page_outlines tree blockCount 8 at page version 7 — heading b_ywFXn \"Team tickets\", loader b_C1zBq, alert b_OrpB9, table b_nHjWq with hasBindings true, all under Stack b_fGNL2 in root_id; header_id and footer_id unchanged (draft, not published)"
+      ],
+      "unverified": [],
+      "notes": [
+        "handover: page e_6b0dac536169ec117451ddcf Tickets is now version 7; its table b_nHjWq holds three columns Title (_k7m2p, TEXT, properties.title), Status (_q4w9z, TAG, properties.status) and Priority (_p7n3x, TAG, properties.priority) in that order, all reading data source ticketsFetch e_6b0dac926e722b213011eea3.",
+        "Change check: Tickets page e_6b0dac536169ec117451ddcf · block b_nHjWq Tickets_table · part content.columns (one entry inserted at index 2) · read by data source e_6b0dac926e722b213011eea3 (its dpOn names b_nHjWq for page size/offset) and by the page outline · kept the Title column, the Status column, content.data = {{ e_6b0dac926e722b213011eea3['data']['objects'] }}, content.addOns.page (PAGE, size 50, total binding), appearance.emptyMessage \"No tickets yet\", the loader b_C1zBq, the error alert b_OrpB9, the heading b_ywFXn and the data source ticketsFetch.",
+        "Ripple: only this — the read-back of the table, the page outline (blockCount still 8), the source read (e_6b0dac926e722b213011eea3 unchanged, dpOn still b_nHjWq) and best practice 98 all show nothing else changed.",
+        "rule-check gate: before exit 0, after exit 0 with --baseline before and --touched b_nHjWq; gate.blocking [] .",
+        "design shots: ua-browser check passed at 1440x834 and 1366x709, finalUrl https://platform.engineering.unifyapps.com/p/0/interfaces/zz-af-team-desk/preview/tickets (moved from .../preview/page/e_6b0dac536169ec117451ddcf, which is fine). Console showed an unrelated platform 500 on /api/mqtt/connectionDetails (PLATFORM MQTT not found); the page itself rendered.",
+        "speed: about 1000 s wall, 13 tenant/CLI calls (2 reads, 2 knowledge calls, 1 write, 4 read-backs, 2 gate runs, cookie + 2 shots in one call)."
+      ],
+      "design": {
+        "regions": [
+          {
+            "region": "heading",
+            "seen": "\"Team tickets\" in semi-bold text-xl at the top left of the content area, above the table, on both widths — it reads as the screen name over the list."
+          },
+          {
+            "region": "ticket list",
+            "seen": "A bordered table on both widths with header row Title, Status, Priority, and an empty fourth header cell. Three rows from the t2 proof run: the first two titled with \"t2 proof none\" and \"t2 proof high\", both Status \"new\", showing a soft yellow pill \"Medium\" with a dot and a soft red pill \"High\" with a dot; the third is \"hello\" / \"new\" / blank Priority cell (the record carries no priority, and the column is optional). Below the table \"Showing 1-3 of 3 rows\" and the pager \"1 of 1\". Priority sits immediately after Title and Status. The loader and the error alert are not visible because the fetch succeeded, which is their designed state."
+          }
+        ],
+        "shots": [
+          {
+            "width": 1440,
+            "file": "/sandbox/workspace/zz-af-team-desk/.sessions/aftry10/work/1a75ac-app-agent-1/shots-t3/page-1440.png"
+          },
+          {
+            "width": 1366,
+            "file": "/sandbox/workspace/zz-af-team-desk/.sessions/aftry10/work/1a75ac-app-agent-1/shots-t3/page-1366.png"
+          }
+        ],
+        "firstSeen": "The heading \"Team tickets\" at the top left, then the table header row Title, Status, Priority — which serves knowing which screen this is and then reading the ticket list.",
+        "signals": "Each row's priority shows as a coloured labelled pill in the Priority column (Medium = yellow/soft with a dot, High = red/soft with a dot, no priority = blank cell), so urgency is visible per row; the status column keeps its own grey pill. A newly written ticket with a priority appears as a new row with its own pill after the list refetches.",
+        "dataOrder": "Three rows returned, complete and in storage order, matching \"Showing 1-3 of 3 rows\" and one page of the paged table (size 50, pager 1 of 1); each row carries Title, Status and Priority from the same record."
+      },
+      "error": ""
+    }
+  ]
+}

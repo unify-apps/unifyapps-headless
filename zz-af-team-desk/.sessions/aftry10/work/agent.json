@@ -1,0 +1,81 @@
+{
+  "ok": true,
+  "entityType": "ai_agent",
+  "agent": {
+    "id": "e_6b0dae83331ccc395ada16f2",
+    "name": "zz af team helper",
+    "agentType": "ai-agent",
+    "version": 1,
+    "published": false,
+    "needsPublish": true,
+    "modifiedTime": 1796058755180,
+    "standard": false,
+    "instructions": "Answer questions about support tickets in one short paragraph.",
+    "useAgentCore": true,
+    "memory": false,
+    "conversationStarters": [],
+    "models": {
+      "runs": "e_c0d1be0c0000000000030033",
+      "picksTask": "e_c0d1be0c0000000000030033",
+      "answerGeneration": "e_c0d1be0c0000000000030033"
+    }
+  },
+  "readiness": {
+    "canRun": true,
+    "missing": []
+  },
+  "sharedWith": {
+    "owner": {
+      "id": "509520",
+      "name": "Shailendra",
+      "email": "shailendra.singh@unifyapps.com",
+      "appId": "app-e7c6c98a9fbe"
+    },
+    "people": [],
+    "tenantWide": [
+      {
+        "kind": "group",
+        "id": "6b08a5b734f3087524e3dcc6",
+        "name": "All Application Users",
+        "roles": [
+          {
+            "id": "6b08a5b734f3087524e3dcc5",
+            "name": "Default Role"
+          },
+          {
+            "id": "6ae477ea339cb000ac1b6a17",
+            "name": "Admin role"
+          }
+        ]
+      }
+    ]
+  },
+  "capabilities": [],
+  "skillLoading": {
+    "modelSees": "LoadSkill",
+    "reachable": false,
+    "enabledSkills": 0
+  },
+  "counts": {
+    "tools": 0,
+    "tasks": 0,
+    "prerequisiteActions": 0,
+    "deployments": 0,
+    "guardrails": 0,
+    "prompts": 0,
+    "skills": 0,
+    "knowledgeSets": 0,
+    "memory": 0,
+    "knowledge": 0
+  },
+  "tools": [],
+  "tasks": [],
+  "prerequisiteActions": [],
+  "deployments": [],
+  "guardrails": [],
+  "prompts": [],
+  "skills": [],
+  "knowledgeSets": [],
+  "memory": [],
+  "knowledge": []
+}

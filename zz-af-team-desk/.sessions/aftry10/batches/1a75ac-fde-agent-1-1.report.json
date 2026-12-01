@@ -1,0 +1,28 @@
+{
+  "tasks": [
+    {
+      "id": "t1",
+      "status": "ok",
+      "change": "updated",
+      "ids": {
+        "entity": "obj_wdeis"
+      },
+      "readBack": [
+        "obj_wdeis (zz_af_chat_ticket): get_objects after the write shows fields [\"title\",\"status\",\"priority\"], required [\"title\"], version 1",
+        "obj_wdeis priority: {\"type\":\"string\",\"title\":\"Priority\",\"format\":\"single-select\",\"oneOf\":[{\"const\":\"low\",\"title\":\"Low\"},{\"const\":\"medium\",\"title\":\"Medium\"},{\"const\":\"high\",\"title\":\"High\"}]} in both input and schema halves",
+        "obj_wdeis picklists: {\"priority\":[\"low\",\"medium\",\"high\"]}",
+        "obj_wdeis unmirroredFields: []",
+        "obj_wdeis definition.input.layout ui:order: [\"title\",\"status\",\"priority\"]; columnCounts 3",
+        "obj_wdeis kept: name zz_af_chat_ticket, pluralName zz_af_chat_tickets, tags [\"UnifyApps Headless\"], title still string + nameField true + required, status still string, priority not in required"
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: 2 calls (~2s) · schema change on a 1-record object · no read waits on it, no index needed, no index added",
+        "Change check: zz_af_chat_ticket · priority field · read by none found (impact not run; the solution's ticketsFetch data source and ticket page are later plan tasks) · kept title type/nameField/required, status type, name, pluralName, tags",
+        "Ripple: only this",
+        "handover: obj_wdeis zz_af_chat_ticket now has priority as a single-select over the option consts low, medium, high (titles Low, Medium, High), optional; the form layout ui:order is title, status, priority"
+      ],
+      "error": ""
+    }
+  ]
+}

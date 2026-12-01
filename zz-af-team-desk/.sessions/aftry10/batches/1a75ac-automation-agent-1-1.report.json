@@ -1,0 +1,35 @@
+{
+  "tasks": [
+    {
+      "id": "t2",
+      "status": "ok",
+      "change": "updated",
+      "ids": { "entity": "6b0d9f2002888121f0f07753" },
+      "readBack": [
+        "zz af chat ticket intake 6b0d9f2002888121f0f07753: describe_callable_workflow parameters [{\"name\":\"title\",\"type\":\"string\",\"required\":true},{\"name\":\"priority\",\"type\":\"string\",\"required\":false}], count 2; outputs [{\"name\":\"recordId\",\"type\":\"string\",\"required\":true}]",
+        "zz af chat ticket intake 6b0d9f2002888121f0f07753: compile_and_save_workflow returned ok:true, \"Workflow saved successfully at version 1.\", created false, changes \"this changed 2 statements (lines 16, 49)\"",
+        "zz af chat ticket intake 6b0d9f2002888121f0f07753: search_workflows shows version 1, deployment null (still a draft), nodeCount 3",
+        "zz af chat ticket intake: test run 6b0eb987e6fad9796cf580ab status COMPLETED, 82 ms, STOP output {\"recordId\":\"e_6b0eb988331ccc395ae22684\"}, trigger output {\"title\":\"zz af t2 proof high\",\"priority\":\"high\"}",
+        "zz af chat ticket intake: fetch_storage_records obj_wdeis record e_6b0eb988331ccc395ae22684 properties {\"title\":\"zz af t2 proof high\",\"priority\":\"high\",\"status\":\"new\"}",
+        "zz af chat ticket intake: test run 6b0eb98f7668cb5ee026044a status COMPLETED, 76 ms, STOP output {\"recordId\":\"e_6b0eb98f6169ec11745a480f\"}, trigger output {\"title\":\"zz af t2 proof none\"} (no priority key sent)",
+        "zz af chat ticket intake: fetch_storage_records obj_wdeis record e_6b0eb98f6169ec11745a480f properties {\"title\":\"zz af t2 proof none\",\"priority\":\"medium\",\"status\":\"new\"}",
+        "zz af chat ticket intake 6b0d9f2002888121f0f07753: best practice 100 (84 of 84 checks), no fix round needed, version 1",
+        "zz af chat ticket intake 6b0d9f2002888121f0f07753: open_workflow (version 0) returned code whose only changed statements are the callable setup (added priority string, not required) and the storage record (added priority), the one storage create into obj_wdeis with status new, the returned recordId and the name are unchanged"
+      ],
+      "unverified": [
+        "Not re-checked: automation 6b0d94cd02888121f0efc89b · owner automation-agent · impact automation 6b0d9f2002888121f0f07753 --change input left it unknown (\"entity-not-cached\"); the check that would settle it is reading that automation's definition for a callables_call_automation into zz af chat ticket intake",
+        "Not re-checked: ai-agent zz af team helper e_6b0dae83331ccc395ada16f2 · owner agent-builder · impact left it unknown (\"its tools are not in the cache\"); the check that would settle it is get_agent on e_6b0dae83331ccc395ada16f2 and reading its tool list for this automation's callable inputs"
+      ],
+      "notes": [
+        "speed: zz af chat ticket intake · waits: the caller (another automation, an interface or an agent) · runs: unknown, no deployed runs (deployment null), 2 test runs made · test runs 82 ms (before n/a, new) · slowest step: Trigger from automation 71 ms · reads: none; one obj_wdeis create write by object_type, no read to index",
+        "Change check: zz af chat ticket intake 6b0d9f2002888121f0f07753 · callable setup and the storage create record.priority · read by automation 6b0d94cd02888121f0efc89b and ai-agent zz af team helper e_6b0dae83331ccc395ada16f2 (both unknown, see unverified) · kept name zz af chat ticket intake, description, the single storage_by_unifyapps_create_record into obj_wdeis with status new, the returned recordId, draft state, trigger type CALLABLE",
+        "Ripple: only this (impact found 0 affected readers; the two unknown readers are listed in unverified)",
+        "handover: zz af chat ticket intake 6b0d9f2002888121f0f07753 (version 1, draft) callable inputs are now title (string, required) and priority (string, optional); the storage create sets priority to the sent value, or the literal medium when the call sends none (formula =IF(ISBLANK({{n_wwuc5.outputs.priority}}), \"medium\", {{n_wwuc5.outputs.priority}}))",
+        "handover: the automation is still a draft (deployment null, search_workflows deployment null), so a caller, interface or agent runs the deployed copy, which does not exist yet; the priority input is live only in test runs until a deploy task releases it",
+        "the obj_wdeis create record uses the literal medium default in the record.record.priority formula, and only for a blank/absent input; a caller that sends low or high keeps it",
+        "feedbacks/records.md does not exist in this solution folder, so no feedback record was written"
+      ],
+      "error": ""
+    }
+  ]
+}

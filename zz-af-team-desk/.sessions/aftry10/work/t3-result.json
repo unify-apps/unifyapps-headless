@@ -1,0 +1,28 @@
+{
+  "ids": {
+    "entity": "e_6b0dac536169ec117451ddcf",
+    "app": "zz-af-team-desk",
+    "block.table": "b_nHjWq",
+    "block.heading": "b_ywFXn",
+    "block.state.loader": "b_C1zBq",
+    "block.state.error": "b_OrpB9",
+    "dataSource.ticketsFetch": "e_6b0dac926e722b213011eea3",
+    "column.priority": "_p7n3x"
+  },
+  "readBack": [
+    "Tickets e_6b0dac536169ec117451ddcf: get_blocks b_nHjWq on the live page (page version 7) shows component.content.columns = Title (_k7m2p, TEXT, properties.title), Status (_q4w9z, TAG, properties.status), Priority (_p7n3x, TAG, properties.priority) — exactly three columns, in that order",
+    "Tickets e_6b0dac536169ec117451ddcf: the same live read shows content.data = {{ e_6b0dac926e722b213011eea3['data']['objects'] }}, addOns.page = {\"type\":\"PAGE\",\"size\":50,\"total\":\"{{ e_6b0dac926e722b213011eea3['data']['total'] }}\"}, appearance.emptyMessage = \"No tickets yet\", rowSelection NONE, dataSourceIds [e_6b0dac926e722b213011eea3]",
+    "Tickets e_6b0dac536169ec117451ddcf: get_page_outlines view full shows version 7, blockCount 8 — heading b_ywFXn \"Team tickets\", loader b_C1zBq, alert b_OrpB9 and table b_nHjWq under Stack b_fGNL2; header_id and footer_id unchanged; the page is still a draft",
+    "Tickets e_6b0dac536169ec117451ddcf: best practice 98 of 100 (156 of 157 checks), gate exit 0, as the builder reported for this task"
+  ],
+  "unverified": [
+    "The page review of t3 asked for a fix of the ticket list footer being cut at a 1366px window. The person has confirmed this is the platform's desktop layout, which is never narrower than 1440px, and not a page fault, so no page change was made for it and the finding is left open.",
+    "Not re-checked: the 1366px shot the earlier review judged is no longer one of the widths the person wants the page judged at; the review is re-run at 1680 and 1440."
+  ],
+  "notes": [
+    "handover: page e_6b0dac536169ec117451ddcf Tickets is version 7; its table b_nHjWq holds exactly the three columns Title (_k7m2p, TEXT, properties.title), Status (_q4w9z, TAG, properties.status) and Priority (_p7n3x, TAG, properties.priority) in that order, all reading data source ticketsFetch e_6b0dac926e722b213011eea3; no fourth column exists in the stored config.",
+    "Change check: Tickets page e_6b0dac536169ec117451ddcf · block b_nHjWq Tickets_table · part content.columns (one entry inserted after Title and Status) · read by data source e_6b0dac926e722b213011eea3 (its dpOn names b_nHjWq for page size and offset) and by the page outline · kept the Title column, the Status column, content.data, addOns.page (PAGE, size 50, total binding), emptyMessage \"No tickets yet\", the loader b_C1zBq, the error alert b_OrpB9, the heading b_ywFXn and the data source ticketsFetch.",
+    "Ripple: only this — the live read-back of the table, the page outline (blockCount still 8), the data source (dpOn still b_nHjWq) and the platform score show nothing else changed.",
+    "Recorded by the lead after the person confirmed the cut pager at 1366px is the platform's desktop layout (a desktop page is never narrower than 1440px) and not a page fault; the review is re-run at 1680 and 1440."
+  ]
+}

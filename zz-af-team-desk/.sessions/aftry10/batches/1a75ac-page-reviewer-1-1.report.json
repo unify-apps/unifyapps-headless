@@ -1,0 +1,47 @@
+{
+  "tasks": [
+    {
+      "id": "t4",
+      "status": "ok",
+      "ids": { "entity": "e_6b0dac536169ec117451ddcf" },
+      "readBack": [
+        "Tickets e_6b0dac536169ec117451ddcf: read both shots the task reported, page-1440.png (1440px) and page-1366.png (1366px), and the page outline (8 of 8 blocks: Typography Tickets_heading b_ywFXn, Loader Tickets_loading b_C1zBq, Alert Tickets_error b_OrpB9, Table Tickets_table b_nHjWq) -> verdict fix, 2 findings (1 blocks)",
+        "Tickets e_6b0dac536169ec117451ddcf: the outline names the block behind what I judged, Table Tickets_table [b_nHjWq] with the priority column _p7n3x beside title and status, and the loader b_C1zBq and error alert b_OrpB9 sit on the same data source e_6b0dac926e722b213011eea3"
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: about 4 minutes, 6 calls (page-review takes the shot files as given, opens no browser, runs no tenant tool)",
+        "the outline is the cache copy at page version 7, validated 2026-12-01T12:13:47.261Z"
+      ],
+      "error": "",
+      "review": {
+        "verdict": "fix",
+        "qualities": {
+          "hierarchy": "pass",
+          "grouping": "fix",
+          "alignment": "pass",
+          "contrast": "pass",
+          "readability": "fix",
+          "consistency": "pass",
+          "states": "pass"
+        },
+        "findings": [
+          {
+            "where": "the ticket list footer, right end of the 1366px shot (the pagination '‹ 1 of 1 ›')",
+            "what": "the content is wider than the 1366px window: the table's right border is not in the shot and the pagination runs past the right edge, so only '‹ 1 of' is readable and the page count and the next-page arrow are cut off; in the 1440px shot the same row shows '‹ 1 of 1 ›' whole, inset from the panel's visible right border",
+            "job": "job · Tickets (answers which tickets are waiting; how urgent each one is) — at a 1366px window the reader loses the page count and the next-page control, and the ticket list the design calls the lead region is cut off",
+            "severity": "blocks",
+            "quality": "readability"
+          },
+          {
+            "where": "the table header row and all three data rows, to the right of the Priority column, in both shots",
+            "what": "a fourth table column with an empty header cell and no value in any row, roughly a third of the row width, while every real value is packed into the left half; it is the width that carries the table past a 1366px window",
+            "job": "design · lead region 'ticket list': 'the paged table of tickets with its title, status and priority columns' — the design names three columns, and this unnamed, empty one makes the table look left over and widens it past the window",
+            "severity": "polish",
+            "quality": "grouping"
+          }
+        ]
+      }
+    }
+  ]
+}

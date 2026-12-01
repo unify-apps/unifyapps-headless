@@ -1,0 +1,128 @@
+{
+  "entities": [
+    {
+      "kind": "app",
+      "id": "zz-af-team-desk",
+      "name": "zz af team desk",
+      "version": 8,
+      "stale": false
+    },
+    {
+      "kind": "page",
+      "id": "e_global_zz-af-team-desk",
+      "name": "global-page-of-zz-af-team-desk",
+      "version": 0,
+      "stale": false,
+      "appId": "zz-af-team-desk",
+      "dataSources": []
+    },
+    {
+      "kind": "page",
+      "id": "e_6b0dac536169ec117451ddcf",
+      "name": null,
+      "version": null,
+      "stale": true,
+      "appId": "zz-af-team-desk",
+      "dataSources": []
+    },
+    {
+      "kind": "automation",
+      "id": "6b0d8fdeb08114489581493f",
+      "name": "zz af try ticket intake",
+      "version": 0,
+      "stale": false
+    },
+    {
+      "kind": "automation",
+      "id": "6b0d93d242c91b76d3465b99",
+      "name": "zz af team echo",
+      "version": 0,
+      "stale": false
+    },
+    {
+      "kind": "automation",
+      "id": "6b0d94cd02888121f0efc89b",
+      "name": null,
+      "version": null,
+      "stale": true
+    },
+    {
+      "kind": "automation",
+      "id": "6b0d9f2002888121f0f07753",
+      "name": null,
+      "version": null,
+      "stale": true
+    },
+    {
+      "kind": "object",
+      "id": "obj_o8t8x",
+      "name": "zz_af_try_ticket",
+      "version": 0,
+      "stale": false
+    },
+    {
+      "kind": "object",
+      "id": "obj_8ihei",
+      "name": "zz_af_team_ticket",
+      "version": 0,
+      "stale": false
+    },
+    {
+      "kind": "object",
+      "id": "obj_wdeis",
+      "name": "zz_af_chat_ticket",
+      "version": 1,
+      "stale": false
+    },
+    {
+      "kind": "ai-agent",
+      "id": "e_6b0dae83331ccc395ada16f2",
+      "name": "zz af team helper",
+      "version": 1,
+      "stale": false
+    }
+  ],
+  "edges": [
+    {
+      "from": {
+        "kind": "automation",
+        "id": "6b0d8fdeb08114489581493f",
+        "name": "zz af try ticket intake",
+        "part": "node Storage by UnifyApps"
+      },
+      "to": {
+        "kind": "object",
+        "id": "obj_o8t8x",
+        "name": "zz_af_try_ticket"
+      },
+      "via": "storage write",
+      "fields": []
+    }
+  ],
+  "unknown": [
+    {
+      "kind": "page",
+      "id": "e_6b0dac536169ec117451ddcf",
+      "name": null,
+      "reason": "page-edit"
+    },
+    {
+      "kind": "automation",
+      "id": "6b0d94cd02888121f0efc89b",
+      "name": null,
+      "reason": "entity-not-cached"
+    },
+    {
+      "kind": "automation",
+      "id": "6b0d9f2002888121f0f07753",
+      "name": null,
+      "reason": "entity-write"
+    },
+    {
+      "kind": "ai-agent",
+      "id": "e_6b0dae83331ccc395ada16f2",
+      "name": "zz af team helper",
+      "reason": "its tools are not in the cache (get_agent)"
+    }
+  ]
+}

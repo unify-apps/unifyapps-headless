@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "objectType": "obj_wdeis",
+  "fields": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true,
+      "title": "Title",
+      "values": [],
+      "items": [],
+      "properties": []
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "required": false,
+      "title": "Status",
+      "values": [],
+      "items": [],
+      "properties": []
+    },
+    {
+      "name": "priority",
+      "type": "string",
+      "required": false,
+      "title": "Priority",
+      "values": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "items": [],
+      "properties": []
+    }
+  ],
+  "required": [
+    "title"
+  ],
+  "store": "MONGO",
+  "searchableFields": [
+    "title"
+  ],
+  "filterableFields": [
+    "title",
+    "status",
+    "priority"
+  ],
+  "uniqueKeyFields": [],
+  "reportingEnabled": false,
+  "supportsWebhook": false,
+  "primaryKey": null
+}

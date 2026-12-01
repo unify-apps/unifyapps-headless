@@ -1,0 +1,369 @@
+{
+  "ok": true,
+  "runId": "6b0eb987e6fad9796cf580ab",
+  "assetType": "WORKFLOW",
+  "assetId": "6b0d9f2002888121f0f07753",
+  "workflowId": "6b0d9f2002888121f0f07753",
+  "status": "COMPLETED",
+  "startTime": 1796127112047,
+  "endTime": 1796127112129,
+  "executionTimeMs": 82,
+  "nodeExecutions": [
+    {
+      "nodeId": "n_wwuc5",
+      "name": "Trigger from automation",
+      "type": "START",
+      "status": "COMPLETED",
+      "entryTime": 1796127112047,
+      "exitTime": 1796127112118,
+      "executionTimeMs": 71,
+      "retryCount": 0
+    },
+    {
+      "nodeId": "n_no52z",
+      "name": "Create record",
+      "type": "ACTION",
+      "status": "COMPLETED",
+      "entryTime": 1796127112119,
+      "exitTime": 1796127112129,
+      "executionTimeMs": 10,
+      "retryCount": 0
+    },
+    {
+      "nodeId": "n_oo8pc",
+      "name": "Respond to automation",
+      "type": "STOP",
+      "status": "COMPLETED",
+      "entryTime": 1796127112129,
+      "exitTime": 1796127112129,
+      "executionTimeMs": 0,
+      "retryCount": 0
+    }
+  ],
+  "nodes": [
+    {
+      "id": "n_wwuc5",
+      "name": "Trigger from automation",
+      "type": "START",
+      "appName": "callables",
+      "resourceName": "callables_from_automation",
+      "connectionId": null,
+      "definition": {
+        "input": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "recordId": {
+                "type": "string",
+                "title": "Record Id"
+              }
+            },
+            "required": [
+              "recordId"
+            ]
+          },
+          "setup": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "title": "Title"
+              },
+              "priority": {
+                "type": "string",
+                "title": "Priority"
+              }
+            },
+            "required": [
+              "title"
+            ]
+          }
+        }
+      },
+      "runDetails": {
+        "status": "COMPLETED",
+        "input": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "recordId": {
+                "type": "string",
+                "title": "Record Id"
+              }
+            },
+            "required": [
+              "recordId"
+            ]
+          },
+          "setup": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "title": "Title"
+              },
+              "priority": {
+                "type": "string",
+                "title": "Priority"
+              }
+            },
+            "required": [
+              "title"
+            ]
+          }
+        },
+        "output": {
+          "title": "zz af t2 proof high",
+          "priority": "high"
+        },
+        "state": null,
+        "childRunId": null,
+        "assertions": null
+      },
+      "nodeId": "n_wwuc5",
+      "definitionInput": {
+        "result": {
+          "type": "object",
+          "properties": {
+            "recordId": {
+              "type": "string",
+              "title": "Record Id"
+            }
+          },
+          "required": [
+            "recordId"
+          ]
+        },
+        "setup": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "title": "Title"
+            },
+            "priority": {
+              "type": "string",
+              "title": "Priority"
+            }
+          },
+          "required": [
+            "title"
+          ]
+        }
+      },
+      "status": "COMPLETED",
+      "input": {
+        "result": {
+          "type": "object",
+          "properties": {
+            "recordId": {
+              "type": "string",
+              "title": "Record Id"
+            }
+          },
+          "required": [
+            "recordId"
+          ]
+        },
+        "setup": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "title": "Title"
+            },
+            "priority": {
+              "type": "string",
+              "title": "Priority"
+            }
+          },
+          "required": [
+            "title"
+          ]
+        }
+      },
+      "output": {
+        "title": "zz af t2 proof high",
+        "priority": "high"
+      },
+      "state": null,
+      "childRunId": null,
+      "assertions": null,
+      "error": null
+    },
+    {
+      "id": "n_no52z",
+      "name": "Create record",
+      "type": "ACTION",
+      "appName": "storage_by_unifyapps",
+      "resourceName": "storage_by_unifyapps_create_record",
+      "connectionId": null,
+      "definition": {
+        "input": {
+          "useRawPayload": false,
+          "writeThroughSessionVariables": false,
+          "object_type": "obj_wdeis",
+          "skipIfBlank": false,
+          "inlineRefresh": false,
+          "record": {
+            "title": "{{ n_wwuc5.outputs.title }}",
+            "status": "new",
+            "priority": "=IF(ISBLANK({{ n_wwuc5.outputs.priority }}), \"medium\", {{ n_wwuc5.outputs.priority }})"
+          },
+          "skipSchemaValidation": false,
+          "useUuid": false,
+          "batching": false
+        }
+      },
+      "runDetails": {
+        "status": "COMPLETED",
+        "input": {
+          "useRawPayload": false,
+          "writeThroughSessionVariables": false,
+          "object_type": "obj_wdeis",
+          "skipIfBlank": false,
+          "inlineRefresh": false,
+          "record": {
+            "title": "zz af t2 proof high",
+            "status": "new",
+            "priority": "high"
+          },
+          "skipSchemaValidation": false,
+          "useUuid": false,
+          "batching": false
+        },
+        "output": {
+          "createdTime": 1796127112124,
+          "deleted": false,
+          "entityType": "obj_wdeis",
+          "id": "e_6b0eb988331ccc395ae22684",
+          "lastModifiedBy": 509520,
+          "lastPlatformUpdateBy": 509520,
+          "lastPlatformUpdateOn": 1796127112124,
+          "modifiedTime": 1796127112124,
+          "ownerUserId": 509520,
+          "properties": {
+            "title": "zz af t2 proof high",
+            "priority": "high",
+            "status": "new"
+          },
+          "standard": false,
+          "version": 0
+        },
+        "state": {
+          "sessionBacked": false
+        },
+        "childRunId": null,
+        "assertions": null
+      },
+      "nodeId": "n_no52z",
+      "definitionInput": {
+        "useRawPayload": false,
+        "writeThroughSessionVariables": false,
+        "object_type": "obj_wdeis",
+        "skipIfBlank": false,
+        "inlineRefresh": false,
+        "record": {
+          "title": "{{ n_wwuc5.outputs.title }}",
+          "status": "new",
+          "priority": "=IF(ISBLANK({{ n_wwuc5.outputs.priority }}), \"medium\", {{ n_wwuc5.outputs.priority }})"
+        },
+        "skipSchemaValidation": false,
+        "useUuid": false,
+        "batching": false
+      },
+      "status": "COMPLETED",
+      "input": {
+        "useRawPayload": false,
+        "writeThroughSessionVariables": false,
+        "object_type": "obj_wdeis",
+        "skipIfBlank": false,
+        "inlineRefresh": false,
+        "record": {
+          "title": "zz af t2 proof high",
+          "status": "new",
+          "priority": "high"
+        },
+        "skipSchemaValidation": false,
+        "useUuid": false,
+        "batching": false
+      },
+      "output": {
+        "createdTime": 1796127112124,
+        "deleted": false,
+        "entityType": "obj_wdeis",
+        "id": "e_6b0eb988331ccc395ae22684",
+        "lastModifiedBy": 509520,
+        "lastPlatformUpdateBy": 509520,
+        "lastPlatformUpdateOn": 1796127112124,
+        "modifiedTime": 1796127112124,
+        "ownerUserId": 509520,
+        "properties": {
+          "title": "zz af t2 proof high",
+          "priority": "high",
+          "status": "new"
+        },
+        "standard": false,
+        "version": 0
+      },
+      "state": {
+        "sessionBacked": false
+      },
+      "childRunId": null,
+      "assertions": null,
+      "error": null
+    },
+    {
+      "id": "n_oo8pc",
+      "name": "Respond to automation",
+      "type": "STOP",
+      "appName": "callables",
+      "resourceName": "callables_return_to_automation",
+      "connectionId": null,
+      "definition": {
+        "input": {
+          "result": {
+            "recordId": "{{ n_no52z.outputs.id }}"
+          }
+        }
+      },
+      "runDetails": {
+        "status": "COMPLETED",
+        "input": null,
+        "output": {
+          "recordId": "e_6b0eb988331ccc395ae22684"
+        },
+        "state": null,
+        "childRunId": null,
+        "assertions": null
+      },
+      "nodeId": "n_oo8pc",
+      "definitionInput": {
+        "result": {
+          "recordId": "{{ n_no52z.outputs.id }}"
+        }
+      },
+      "status": "COMPLETED",
+      "input": null,
+      "output": {
+        "recordId": "e_6b0eb988331ccc395ae22684"
+      },
+      "state": null,
+      "childRunId": null,
+      "assertions": null,
+      "error": null
+    }
+  ],
+  "finished": true,
+  "response": {
+    "recordId": "e_6b0eb988331ccc395ae22684"
+  },
+  "runType": "workflow_test",
+  "resultType": "callable",
+  "started": true,
+  "output": {
+    "recordId": "e_6b0eb988331ccc395ae22684"
+  },
+  "connectionBlocked": false,
+  "shortened": []
+}

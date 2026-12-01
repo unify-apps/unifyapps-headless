@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "key": "e_interface:zz-af-team-desk",
+  "entityType": "e_interface",
+  "id": "zz-af-team-desk",
+  "version": 9,
+  "cachedAt": "2026-12-01T12:12:22.359Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796058071116,
+    "deleted": false,
+    "entityType": "e_interface",
+    "grants": {
+      "configs": [
+        {
+          "permissions": [
+            "A",
+            "C",
+            "S",
+            "VI",
+            "D",
+            "T",
+            "E",
+            "V",
+            "M_L"
+          ],
+          "principalIds": [
+            "509520"
+          ],
+          "principalType": "USER"
+        }
+      ]
+    },
+    "id": "zz-af-team-desk",
+    "lastModifiedBy": 509520,
+    "lastPlatformUpdateBy": 509520,
+    "lastPlatformUpdateOn": 1796127132000,
+    "modifiedTime": 1796127132000,
+    "ownerUserId": 509520,
+    "properties": {
+      "standard": false,
+      "deviceDetails": {
+        "base": "desktop"
+      },
+      "metadata": {
+        "logo": {
+          "small": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg",
+          "large": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-lg-4.svg",
+          "favicon": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg"
+        },
+        "_counter": {
+          "_mqttTopicCounter": 0,
+          "_pageCount": 1,
+          "_moduleCount": 0,
+          "_templateComponentCount": 0
+        }
+      },
+      "solutionApp": false,
+      "manifest": {
+        "type": "WEB"
+      },
+      "flags": {
+        "shouldReEvaluateUsingEntityIds": true,
+        "shouldSkipReEvaluationOnServer": true
+      },
+      "type": "application",
+      "locale": {
+        "defaultLocale": "en-US"
+      },
+      "navigation": {
+        "secondary": [],
+        "defaultPageId": "e_6b0dac536169ec117451ddcf",
+        "appearance": {
+          "SM": {
+            "primary": [],
+            "navigationItem": {
+              "selectionVariant": "stroke",
+              "labelVariant": "none"
+            },
+            "navigationBar": {
+              "overflowDetails": {
+                "icon": "Menu01",
+                "label": "More"
+              },
+              "position": "bottom",
+              "type": "fixed",
+              "navigatorType": "BottomTabsNavigator"
+            },
+            "styles": {
+              "width": "w-auto",
+              "height": {
+                "custom": "56px"
+              },
+              "borderWidth": {
+                "t": "border-t"
+              },
+              "borderColor": "border-secondary",
+              "borderRadius": {
+                "all": "rounded-none"
+              },
+              "padding": {
+                "all": "p-0"
+              }
+            },
+            "secondary": []
+          },
+          "LG": {
+            "primary": [],
+            "navigationItem": {
+              "selectionVariant": "stroke",
+              "labelVariant": "none"
+            },
+            "navigationBar": {
+              "overflowDetails": {
+                "icon": "Menu01",
+                "label": "More"
+              },
+              "position": "start",
+              "type": "fixed",
+              "navigatorType": "Standard"
+            },
+            "styles": {
+              "width": {
+                "custom": "56px"
+              },
+              "height": "h-auto",
+              "borderWidth": {
+                "r": "border-e"
+              },
+              "borderColor": "border-secondary",
+              "borderRadius": {
+                "all": "rounded-none"
+              },
+              "gap": {
+                "y": "gap-y-3xl"
+              },
+              "padding": {
+                "t": "pt-lg"
+              },
+              "gapSecondary": {
+                "y": "gap-y-lg"
+              }
+            },
+            "secondary": []
+          },
+          "XL": {
+            "primary": [],
+            "navigationItem": {
+              "selectionVariant": "stroke",
+              "labelVariant": "expandable"
+            },
+            "navigationBar": {
+              "overflowDetails": {
+                "icon": "Menu01",
+                "label": "More"
+              },
+              "position": "start",
+              "type": "fixed",
+              "navigatorType": "Standard"
+            },
+            "styles": {
+              "width": {
+                "custom": "56px"
+              },
+              "height": "h-auto",
+              "borderWidth": {
+                "r": "border-e"
+              },
+              "borderColor": "border-secondary",
+              "borderRadius": {
+                "all": "rounded-none"
+              },
+              "gap": {
+                "y": "gap-y-3xl"
+              },
+              "padding": {
+                "t": "pt-lg"
+              },
+              "gapSecondary": {
+                "y": "gap-y-lg"
+              }
+            },
+            "secondary": []
+          },
+          "MD": {
+            "primary": [],
+            "navigationItem": {
+              "selectionVariant": "stroke",
+              "labelVariant": "none"
+            },
+            "navigationBar": {
+              "overflowDetails": {
+                "icon": "Menu01",
+                "label": "More"
+              },
+              "position": "start",
+              "type": "fixed",
+              "navigatorType": "Standard"
+            },
+            "styles": {
+              "width": {
+                "custom": "56px"
+              },
+              "height": "h-auto",
+              "borderWidth": {
+                "r": "border-e"
+              },
+              "borderColor": "border-secondary",
+              "borderRadius": {
+                "all": "rounded-none"
+              },
+              "gap": {
+                "y": "gap-y-3xl"
+              },
+              "padding": {
+                "t": "pt-lg"
+              },
+              "gapSecondary": {
+                "y": "gap-y-lg"
+              }
+            },
+            "secondary": []
+          }
+        },
+        "primary": []
+      },
+      "interfacePageIdVsSlugMap": {
+        "e_6b0dac536169ec117451ddcf": "tickets",
+        "e_global_zz-af-team-desk": "global-page-of-zz-af-team-desk"
+      },
+      "paths": {
+        "f_root": {
+          "id": "f_root",
+          "segment": "",
+          "children": [
+            "e_global_zz-af-team-desk",
+            "e_6b0dac536169ec117451ddcf"
+          ],
+          "path": "/"
+        }
+      },
+      "name": "zz af team desk",
+      "theme": {
+        "defaultThemeId": "UNIFYAPPS_DEFAULT_THEME"
+      },
+      "provisionApp": false,
+      "entityDetailsMap": {
+        "e_6b0dac536169ec117451ddcf": {
+          "slug": "tickets",
+          "isPublic": false,
+          "type": "PAGE"
+        },
+        "e_global_zz-af-team-desk": {
+          "slug": "global-page-of-zz-af-team-desk",
+          "isPublic": false,
+          "type": "PAGE"
+        }
+      }
+    },
+    "standard": false,
+    "tags": [
+      "UnifyApps Headless"
+    ],
+    "version": 9
+  }
+}

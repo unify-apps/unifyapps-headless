@@ -1,0 +1,133 @@
+{
+  "ok": true,
+  "examples": [
+    {
+      "name": "Shared branch result: keep defaults when an optional branch does not run",
+      "keywords": [
+        "optional operation default variable",
+        "initial value",
+        "missing input",
+        "skipped branch",
+        "fallback value",
+        "create variable",
+        "update variable",
+        "create_variables",
+        "update_variables",
+        "create-update-variable-pattern",
+        "create-update",
+        "create update variable",
+        "variable pattern",
+        "shared branch result",
+        "shared branch result pattern",
+        "shared-branch-result",
+        "callables_from_automation",
+        "Trigger from automation",
+        "variable_by_unifyapps_create_variables",
+        "Create variables",
+        "if_else_condition",
+        "Condition",
+        "code_by_unifyapps_groovy",
+        "Execute Groovy code",
+        "variable_by_unifyapps_update_variables",
+        "Update variables",
+        "callables_return_to_automation",
+        "Respond to automation"
+      ],
+      "code": "import { automation, callable, exists, op } from '@ua/automations';\n\nexport default automation(\n  {\n    name: 'Personalize a greeting when a name is supplied',\n    trigger: callable({\n      setup: { type: 'object', properties: { name: { type: 'string' } } },\n      result: {\n        type: 'object',\n        properties: { greeting: { type: 'string' }, personalized: { type: 'boolean' } },\n      },\n    }),\n  },\n  (t) => {\n    // Creation takes a name-to-value map. These defaults cover the path with no name.\n    const state = op('variable_by_unifyapps', 'variable_by_unifyapps_create_variables', {\n      greeting: 'Hello, guest',\n      personalized: false,\n    });\n    if (exists(t.name)) {\n      const greeting = op('code_by_unifyapps', 'code_by_unifyapps_groovy', {\n        input: { type: 'object', properties: { name: { type: 'string' } } },\n        parameters: { name: t.name },\n        output: { type: 'object', properties: { greeting: { type: 'string' } } },\n        code: \"result = [greeting: 'Hello, ' + name]\",\n      });\n      // Update takes a variables list. Each source points to a slot in the creation node.\n      // One update node can replace several slots; there is no JavaScript assignment.\n      op('variable_by_unifyapps', 'variable_by_unifyapps_update_variables', {\n        variables: [\n          { source: state.greeting, value: greeting.result.greeting },\n          { source: state.personalized, value: true },\n        ],\n      });\n    }\n    // Read from the creation node even after an update. Without a name these are the defaults.\n    return { greeting: state.greeting, personalized: state.personalized };\n  },\n);"
+    },
+    {
+      "name": "Callable trigger: declare inputs and outputs, read t.<field>, return a result",
+      "keywords": [
+        "callable",
+        "trigger",
+        "input",
+        "output",
+        "setup",
+        "result",
+        "return",
+        "parameters",
+        "sub automation",
+        "agent tool",
+        "callables_from_automation",
+        "callables_return_to_automation",
+        "Trigger from automation",
+        "if_else_condition",
+        "Condition",
+        "storage_by_unifyapps_create_record",
+        "Create record",
+        "Respond to automation"
+      ],
+      "code": "import { automation, callable, exists, op } from \"@ua/automations\";\n\nexport default automation(\n  {\n    name: \"Register a customer\",\n    description: \"Called by another automation, an interface or an agent with a customer to register.\",\n    trigger: callable({\n      // `setup` is the JSON Schema of the inputs callers pass. List required fields in `required`.\n      setup: {\n        type: \"object\",\n        properties: {\n          email: { type: \"string\", title: \"Email\" },\n          customer: {\n            type: \"object\",\n            title: \"Customer\",\n            properties: {\n              name: { type: \"string\" },\n              tier: { type: \"string\" },\n            },\n          },\n          tags: { type: \"array\", title: \"Tags\", items: { type: \"string\" } },\n        },\n        required: [\"email\", \"tags\"],\n      },\n      // `result` is the JSON Schema of what every `return { ... }` sends back.\n      result: {\n        type: \"object\",\n        properties: {\n          customerId: { type: \"string\", title: \"Customer Id\" },\n          created: { type: \"boolean\", title: \"Created\" },\n        },\n        required: [\"created\"],\n      },\n    }),\n  },\n  (t) => {\n    // Inputs are read straight off the trigger: t.email, t.customer.name, t.tags.\n    // An optional input the caller left out is empty, so test it with exists().\n    // Did the caller send a customer object?\n    if (exists(t.customer.name)) {\n      // Create the customer record\n      const record = op(\"storage_by_unifyapps\", \"storage_by_unifyapps_create_record\", {\n        object_type: \"customer\",\n        record: {\n          email: t.email,\n          name: t.customer.name,\n          tier: t.customer.tier,\n          tags: t.tags.map((tag) => tag),\n        },\n      });\n\n      // Every path of a callable ends in a return whose keys match `result`.\n      // Return the new id\n      return { customerId: record.id, created: true };\n    }\n\n    // Return without creating\n    return { customerId: \"\", created: false };\n  },\n);"
+    },
+    {
+      "name": "Pass a prepared object as all connector inputs without object spread",
+      "keywords": [
+        "whole object inputs",
+        "dynamic connector inputs",
+        "payload",
+        "object spread",
+        "omit optional fields",
+        "supplied fields",
+        "identity",
+        "node.inputs",
+        "jira update issue",
+        "only plain key value properties",
+        "callables_from_automation",
+        "Trigger from automation",
+        "code_by_unifyapps_groovy",
+        "Execute Groovy code",
+        "jira_update_issue",
+        "Update issue",
+        "callables_return_to_automation",
+        "Respond to automation"
+      ],
+      "code": "import { automation, callable, op } from '@ua/automations';\n\nexport default automation(\n  {\n    name: 'Update supplied Jira fields',\n    trigger: callable({\n      setup: {\n        type: 'object',\n        properties: {\n          issueId: { type: 'string' },\n          projectId: { type: 'string' },\n          issueTypeId: { type: 'string' },\n          summary: { type: 'string' },\n          labels: { type: 'array', items: { type: 'string' } },\n        },\n        required: ['issueId', 'projectId', 'issueTypeId'],\n      },\n      result: { type: 'object', properties: { updated: { type: 'boolean' } } },\n    }),\n  },\n  (t) => {\n    const prepared = op('code_by_unifyapps', 'code_by_unifyapps_groovy', {\n      input: { type: 'object', properties: { submission: { type: 'object' } } },\n      parameters: { submission: t },\n      output: {\n        type: 'object',\n        properties: {\n          payload: {\n            type: 'object',\n            properties: {\n              issueIdOrKey: { type: 'string' },\n              sampleProjectIssueType: {\n                type: 'object',\n                properties: { project: { type: 'string' }, issueType: { type: 'string' } },\n              },\n              summary: { type: 'string' },\n              labels: { type: 'array', items: { type: 'string' } },\n            },\n            required: ['issueIdOrKey', 'sampleProjectIssueType'],\n            additionalProperties: false,\n          },\n        },\n      },\n      code: `\n['issueId', 'projectId', 'issueTypeId'].each { key ->\n  if (!(submission[key] instanceof String) || !submission[key].trim()) throw new IllegalArgumentException(key + ' must be non-empty text')\n}\ndef payload = [issueIdOrKey: submission.issueId, sampleProjectIssueType: [project: submission.projectId, issueType: submission.issueTypeId]]\nif (submission.containsKey('summary')) {\n  if (!(submission.summary instanceof String) || !submission.summary.trim()) throw new IllegalArgumentException('summary must be non-empty text')\n  payload.summary = submission.summary\n}\nif (submission.containsKey('labels')) {\n  if (!(submission.labels instanceof List) || !submission.labels.every { it instanceof String }) throw new IllegalArgumentException('labels must be a list of text')\n  payload.labels = submission.labels\n}\nif (payload.size() == 2) throw new IllegalArgumentException('Supply at least one field to update')\nresult = [payload: payload]\n`,\n    });\n    // Compiler emits {\"ua:type\":\"identity\",\"source\":\"{{ ... }}\"} at inputs.\n    // No spread is needed. Only the prepared object's keys reach the connector.\n    // Resolve a connection before use; production writes also need metadata and permission checks.\n    const updated = op('jira', 'jira_update_issue', prepared.result.payload);\n    return { updated: updated.updated };\n  },\n);"
+    },
+    {
+      "name": "Publish node duration telemetry and custom logs without recording connector payloads",
+      "keywords": [
+        "telemetry",
+        "telemetryConfig",
+        "metricConfigs",
+        "duration metric",
+        "buckets",
+        "tags",
+        "logConfig",
+        "logPolicies",
+        "custom logging",
+        "disableLogging",
+        "exclude input output",
+        "salesforce_execute_soql",
+        "schedule_default",
+        "New recurring event",
+        "Execute SOQL",
+        "stop",
+        "Stop"
+      ],
+      "code": "import { automation, op, schedule, stop } from \"@ua/automations\";\n\n// Pattern fragment. Resolve the metric's Publish If value from METRIC_EVENT_TYPES\n// with WORKFLOW_NODE context and WORKFLOW_NODE_EXECUTION_DURATION selected.\nexport default automation(\n  { name: \"Observe a directory read\", trigger: schedule({ cron: \"INTERVAL\", frequency: \"HOURS\", interval: 1 }) },\n  () => {\n    op(\"salesforce\", \"salesforce_execute_soql\", {\n      query: \"SELECT Id, Name FROM Account ORDER BY Id LIMIT 10\",\n    }, {\n      connectionId: \"<salesforce-connection-id>\",\n      disableLogging: true,\n      telemetryConfig: {\n        enableTelemetry: true,\n        metricConfigs: [{\n          name: \"directory_read_duration\",\n          metricType: \"WORKFLOW_NODE_EXECUTION_DURATION\",\n          eventType: \"<publish-if-from-lookup>\",\n          tags: [{ key: \"operation\", value: \"account_directory\" }],\n          // Bucket bounds are milliseconds.\n          buckets: [100, 500, 1_000, 5_000],\n        }],\n      },\n      logConfig: {\n        enabled: true,\n        logPolicies: [{ level: \"WARN\", message: \"Directory read failed\", onlyOnFailure: true }],\n      },\n    });\n    // Payload suppression does not redact custom messages or telemetry tag values.\n    stop();\n  },\n);"
+    },
+    {
+      "name": "Submit an offline LLM provider batch job and return its ID without waiting in a loop",
+      "keywords": [
+        "performance",
+        "llm",
+        "ai",
+        "openai",
+        "provider batch",
+        "offline",
+        "asynchronous",
+        "jsonl",
+        "custom_id",
+        "openai_batch_upload_input_file",
+        "openai_batch_create",
+        "callables_from_automation",
+        "Trigger from automation",
+        "Upload batch input file",
+        "Create batch job",
+        "callables_return_to_automation",
+        "Respond to automation"
+      ],
+      "code": "import { automation, callable, op } from '@ua/automations';\n\nexport default automation(\n  {\n    name: 'Submit an offline model batch',\n    trigger: callable({\n      setup: {\n        type: 'object',\n        properties: { inputFileUrl: { type: 'string' } },\n        required: ['inputFileUrl'],\n      },\n      result: {\n        type: 'object',\n        properties: { batchId: { type: 'string' }, status: { type: 'string' } },\n      },\n    }),\n  },\n  (t) => {\n    // Use a provider job for work that can finish later. This returns an accepted job,\n    // not model answers. It is different from a synchronous batch callable.\n    // Prepare a bounded UTF-8 JSONL file with one request per line, unique custom_id values\n    // tied to source records, and the same endpoint on every line. For example:\n    // {\"custom_id\":\"doc-42\",\"method\":\"POST\",\"url\":\"/v1/chat/completions\",\"body\":{\"model\":\"<batch-compatible-model>\",\"messages\":[{\"role\":\"user\",\"content\":\"Summarize this short document...\"}]}}\n    // Choose the model and file/job limits from the connected provider configuration.\n    // Bound expected answer bytes too: the collection connector returns the whole result\n    // file as a node output. Split large backfills into several persisted batch jobs.\n    const uploaded = op(\n      'openai',\n      'openai_batch_upload_input_file',\n      { select: 'URL', URL: t.inputFileUrl, file_name: 'documents.jsonl' },\n      { connectionId: '<openai-connection-id>' },\n    );\n\n    const job = op(\n      'openai',\n      'openai_batch_create',\n      { input_file_id: uploaded.id, endpoint: '/v1/chat/completions', completion_window: '24h' },\n      { connectionId: '<openai-connection-id>' },\n    );\n\n    // Persist batchId with the source page/checkpoint. A later scheduled collector reads\n    // its status and reconciles custom_id values. Do not resubmit the same page on each poll.\n    // See provider-llm-batch-collect.ts for one collection attempt.\n    return { batchId: job.id, status: job.status };\n  },\n);"
+    }
+  ]
+}
