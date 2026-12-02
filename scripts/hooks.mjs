@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Local lifecycle checkpoints. Hooks never call the tenant or infer task results.
+import './lib/runtime-path.mjs'; // first: UnifyApps Headless's own runtimes on PATH, for the programs this starts
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

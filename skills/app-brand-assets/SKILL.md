@@ -11,7 +11,7 @@ phone build needs, at the exact size and format each platform asks for, shows th
 their yes puts them on the app. The main session runs it; no builder agent does.
 
 Every command below runs as
-`bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/skills/app-brand-assets/scripts/brand-assets.mjs" <command> ...`
+`node "${CLAUDE_PLUGIN_ROOT}/skills/app-brand-assets/scripts/brand-assets.mjs" <command> ...`
 from the solution folder. Work in `.sessions/<sessionId>/drafts/brand-assets/` (the work
 folder below): the upload reads files only from inside the solution folder.
 

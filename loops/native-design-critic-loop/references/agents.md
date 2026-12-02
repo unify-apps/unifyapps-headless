@@ -15,8 +15,8 @@ Sign-in: <already signed in, never log out | the test account in argent secrets 
 Off limits, never tap: <list>. Core actions allowed with test input: <list | none>. Optional passes: <dark | large text | landscape | none>.
 
 Write RUN/device.md first. Then walk the app breadth first from launch. For every distinct page, before moving on:
-1. Capture it at rest with `SKILL_DIR/scripts/capture.sh --udid <id> --out RUN/pages/NN-slug/screen --screen <W>x<H> --platform <ios|android> --layout` (scroll frames: `--out .../scroll-N`), and add its row to RUN/navmap.md.
-2. Build its control ledger and use the page as in capture.md "Use the page": operate every control, open every hidden surface, perform the allowed core actions and capture every after-action state with `capture.sh --burst 0,1,3`. A surface whose tree matches one already probed: diff, screenshot, and write "same as <path>" instead of probing it again.
+1. Capture it at rest with `node SKILL_DIR/scripts/capture.mjs --udid <id> --out RUN/pages/NN-slug/screen --screen <W>x<H> --platform <ios|android> --layout` (scroll frames: `--out .../scroll-N`), and add its row to RUN/navmap.md.
+2. Build its control ledger and use the page as in capture.md "Use the page": operate every control, open every hidden surface, perform the allowed core actions and capture every after-action state with `capture.mjs --burst 0,1,3`. A surface whose tree matches one already probed: diff, screenshot, and write "same as <path>" instead of probing it again.
 3. Run the probes that fit its page type and each surface; write probes.md. Then time the page as in capture.md "Timing probes" (open, back, every sheet, every allowed core action 3 times) and write timings.md; on an iOS simulator or Android, also do the recording pass. Time cold start first (3 launches, once per run), and calibrate the timing resolution into device.md before any timing.
 4. Try every wrong-looking behaviour a second time on the spot and record `repro 2/2` or `repro 1/2`.
 5. Touch RUN/pages/NN-slug/DONE. Critics start on a page as soon as DONE exists, so write DONE only when ledger.md, probes.md and states/ are final.

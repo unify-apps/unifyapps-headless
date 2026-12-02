@@ -139,6 +139,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { DEVICE_SIZES } from "../../../scripts/lib/page-jobs.mjs";
+import { npmShellEnv } from "../../../scripts/lib/node-launch.mjs";
 import { fullPageSize, hasText, isCodeAppRoute, isTenantRoute, pageShown, recordCalls, wrongLanding } from "./page-checks.mjs";
 
 // `calls` (and anything else here printing JSON) can write to a reader that
@@ -198,7 +199,7 @@ function fail(message, code = 2) {
   process.exit(code);
 }
 
-/** npx from PATH first, then the one installed beside this node, as `run-node.sh` machines have it. */
+/** npx from PATH first, then the one installed beside this node, as a machine with only the private Node has it. */
 function resolveNpx() {
   const name = process.platform === "win32" ? "npx.cmd" : "npx";
   for (const dir of (process.env.PATH ?? "").split(path.delimiter)) {
@@ -277,6 +278,7 @@ function cli(folder, args, { capture = false } = {}) {
     encoding: "utf8",
     stdio: capture ? ["ignore", "pipe", "pipe"] : "inherit",
     shell: process.platform === "win32",
+    env: npmShellEnv(),
   });
 }
 
@@ -308,7 +310,7 @@ export const INSTALL_NOTICE = "Getting Playwright's Chrome for Testing ready for
 function installBrowser(cwd, { progress = false } = {}) {
   if (progress) process.stderr.write(`${INSTALL_NOTICE}\n`);
   const run = spawnSync(resolveNpx(), [...NPX_ARGS, "install-browser", "chrome-for-testing"], {
-    cwd, encoding: "utf8", stdio: progress ? ["ignore", 2, 2] : ["ignore", "pipe", "pipe"], shell: process.platform === "win32",
+    cwd, encoding: "utf8", stdio: progress ? ["ignore", 2, 2] : ["ignore", "pipe", "pipe"], shell: process.platform === "win32", env: npmShellEnv(),
   });
   if (run.error || run.status !== 0) {
     const detail = run.error?.message ?? (progress ? `playwright-cli exited ${run.status}, see its output above` : outputOf(run));

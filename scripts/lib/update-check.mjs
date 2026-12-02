@@ -50,7 +50,9 @@ export function updateCommand(agent = installedBy(), latest = null) {
     codex: 'codex plugin marketplace upgrade unifyapps-headless && codex plugin add ua@unifyapps-headless, then start a new Codex session',
     gemini: 'gemini extensions update unifyapps-headless, then restart Gemini CLI',
     opencode: "opencode plugin remove 'github:unify-apps/unifyapps-headless#semver:*' && rm -rf ~/.cache/opencode/npm/git-unifyapps-headless-* && opencode plugin add 'github:unify-apps/unifyapps-headless#semver:*', then restart OpenCode",
-    installer: 'run the install command again: curl -fsSL https://github.com/unify-apps/unifyapps-headless/releases/latest/download/install.sh | bash',
+    installer: process.platform === 'win32'
+      ? 'run the install command again in PowerShell: irm https://github.com/unify-apps/unifyapps-headless/releases/latest/download/install.ps1 | iex'
+      : 'run the install command again: curl -fsSL https://github.com/unify-apps/unifyapps-headless/releases/latest/download/install.sh | bash',
     checkout: 'git pull in this checkout',
   }[agent] ?? 'reinstall UnifyApps Headless';
 }

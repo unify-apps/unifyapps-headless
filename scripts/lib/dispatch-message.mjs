@@ -51,13 +51,13 @@ export function specLinesFor(sections, name, shown = new Set(), kind = null) {
 
 /** The one command a builder runs to record its own report. */
 export function reportCommand({ folder, pluginRoot, planId, agentName, reportFile, sessionId }) {
-  return `cd "${folder}" && bash "${pluginRoot}/scripts/run-node.sh" "${pluginRoot}/scripts/ua.mjs" plan report ${planId} ` +
+  return `cd "${folder}" && node "${pluginRoot}/scripts/ua.mjs" plan report ${planId} ` +
     `--agent-name ${agentName} --report-file "${reportFile}" --session ${sessionId} --json`;
 }
 
 /** The command a builder runs to read solution memory in full, instead of it being inlined. */
 export function memoryCommand({ folder, pluginRoot, sessionId }) {
-  return `cd "${folder}" && bash "${pluginRoot}/scripts/run-node.sh" "${pluginRoot}/scripts/ua.mjs" memory get --session ${sessionId} --json`;
+  return `cd "${folder}" && node "${pluginRoot}/scripts/ua.mjs" memory get --session ${sessionId} --json`;
 }
 
 const entityText = (entity = {}) => {

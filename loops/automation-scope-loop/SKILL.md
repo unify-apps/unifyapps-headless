@@ -14,7 +14,7 @@ It creates nothing on the tenant: the build loop's first task makes the
 empty automation.
 
 Load `ua-safety` before the first tenant read. `N` is
-`bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`;
+`node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`;
 `T` is `node "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/loop-orchestrator/scripts/loops.mjs" target`.
 
 ## Gate

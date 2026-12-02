@@ -11,7 +11,7 @@ Test design for an agent: the cases are conversations, written from the
 PRD and reviewed in one page, in the same shape and with the same tool as an
 app's cases.
 
-`N` is `bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`;
+`N` is `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`;
 `T` is `node "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/loop-orchestrator/scripts/loops.mjs" target`;
 `C` is `node "${CLAUDE_PLUGIN_ROOT}/loops/app-discover-test-loop/scripts/cases.mjs"`.
 

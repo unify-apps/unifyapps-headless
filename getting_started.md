@@ -5,11 +5,14 @@ UnifyApps Headless installs into Claude Code, Codex, OpenCode, Gemini CLI, GitHu
 1. Run the installer, either way:
    - from GitHub, signed in with `gh auth login`: `gh api -H 'Accept: application/vnd.github.raw' repos/unify-apps/unifyapps-headless/contents/install.sh | bash`
    - from a clone: `bash setup.sh` in that folder
+   - on Windows, in PowerShell: `irm https://github.com/unify-apps/unifyapps-headless/releases/latest/download/install.ps1 | iex`, or `powershell -ExecutionPolicy Bypass -File install.ps1` in a clone
 2. Choose the agents when it asks (numbers, names, `all`, or Enter for every agent found). To skip the question, pass `--agents claude,codex,opencode,gemini,copilot,kiro` or `--yes`.
-3. Exit any running session of those agents and start a new one.
+3. Exit any running session of those agents and start a new one. Copilot reads a plugin's hooks only when it starts: after an install or an update, quit the Copilot app or CLI completely (on Windows, from the tray icon too) before you open it again.
 4. Type `/ua:setup` (in Codex, `$ua:setup`; in Kiro, `/ua-setup`; in Copilot CLI there are no slash commands, so ask for the work in words), alone or followed by what you want to do. It checks the UnifyApps Headless version first, then asks the tenant, signs you in and opens or creates a solution. When it is done it goes straight on with what you asked. In a folder that is already set up, it checks the sign-in, the guide, the sync and the tenant tools, and fixes only what is broken.
 
-`setup.sh` installs a private Node 22 under `UA_HOME/runtime` (default `~/.unifyapps-solutions/runtime`) when Node 22+ is missing, then stages one copy of UnifyApps Headless under `UA_HOME/plugin/<version>` and points every chosen agent at it. It adds the plugin only to coding agents already installed; it never installs an agent. Setup does not use sudo or edit a shell profile. `bash setup.sh --check` (or `--list`) says which agents are here; `--uninstall` removes the plugin from the agents you choose.
+`setup.sh` installs a private Node 22 under `UA_HOME/runtime` (default `~/.unifyapps-solutions/runtime`) when Node 22+ is missing, then stages one copy of UnifyApps Headless under `UA_HOME/plugin/<version>` and points every chosen agent at it. It adds the plugin only to coding agents already installed; it never installs an agent. Setup does not use sudo or edit a shell profile. `bash setup.sh --check` (or `--list`) says which agents are here; `--uninstall` removes the plugin from the agents you choose. `install.ps1` does the same on Windows, with the private Node under `%USERPROFILE%\.unifyapps-solutions\runtime\node`.
+
+Once installed, the plugin needs only Node 22 or newer: every MCP server and hook starts `node` directly, with no shell script in between, so bash is not required on any system. When the installer had to use its own private Node, it writes that Node's full path into the installed copy, since no `PATH` names it.
 
 | Agent | What is installed |
 |---|---|

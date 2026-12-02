@@ -25,7 +25,7 @@ const tomlString = (value) => `"${String(value).replace(/\\/gu, '\\\\').replace(
 export function geminiManifest() {
   const { name, version, description } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const mcpServers = Object.fromEntries(pluginServers().map(([server, config]) => {
-    const { command, args } = resolvedCommand(server, config);
+    const { command, args } = resolvedCommand(server, config, 'node');
     return [server, { command, args: args.map(portable) }];
   }));
   return { name, version, description, mcpServers };

@@ -57,7 +57,7 @@ export function questionAnswers(args, output) {
 }
 
 export function runClaudeHook(event) {
-  spawnSync('bash', [path.join(PLUGIN_ROOT, 'scripts/run-node.sh'), path.join(PLUGIN_ROOT, 'scripts/hooks.mjs')], {
+  spawnSync(process.execPath, [path.join(PLUGIN_ROOT, 'scripts', 'hooks.mjs')], {
     input: JSON.stringify(event), stdio: ['pipe', 'ignore', 'ignore'], timeout: 10_000,
   });
 }

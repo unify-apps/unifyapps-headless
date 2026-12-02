@@ -4,6 +4,7 @@
 // `${CLAUDE_PLUGIN_ROOT}` stays unset in its shell. This tells the model the
 // plugin's folder, what the Claude Code names in the skills mean here, and
 // whether an update is available or required.
+import './lib/runtime-path.mjs'; // first: UnifyApps Headless's own runtimes on PATH, for the programs this starts
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { agentContext } from './lib/agent-context.mjs';

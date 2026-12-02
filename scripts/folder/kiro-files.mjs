@@ -23,6 +23,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pluginAgents, pluginServers, pluginSkills, portableSkill } from './agent-targets.mjs';
 import { GUARDED_MATCHER, KIRO_PREFIX, SUBAGENT_TOOL } from '../kiro/host-events.mjs';
+import { nodeCommand, nodeInvocation } from '../lib/node-launch.mjs';
 
 export const kiroHome = () => path.join(os.homedir(), '.kiro');
 const MARKER = 'UnifyApps Headless. Written by its installer; edits are replaced on the next install.';
@@ -49,11 +50,11 @@ function writeFile(file, text) {
 const mcpFile = (home) => path.join(home, 'settings', 'mcp.json');
 const isOurs = (name, server) => name.startsWith(KIRO_PREFIX) && (server?.args ?? []).some((arg) => String(arg).endsWith('mcp-bridge.mjs'));
 
-/** The servers as Kiro holds them, each started from `pluginRoot`. */
-export function kiroServers(pluginRoot, servers = pluginServers()) {
+/** The servers as Kiro holds them, each started by Node (`nodeCommand`) from `pluginRoot`, with no shell. */
+export function kiroServers(pluginRoot, servers = pluginServers(), command = nodeCommand()) {
   const script = (file) => path.join(pluginRoot, 'scripts', file);
   return Object.fromEntries(servers.map(([name]) => [kiroName(name),
-    { command: 'bash', args: [script('run-node.sh'), script('mcp-bridge.mjs'), `/mcp/${name}`] }]));
+    { command, args: [script('mcp-bridge.mjs'), `/mcp/${name}`] }]));
 }
 
 /** A person's `mcp.json` with this plugin's servers put in, replaced or (`ours` null) taken out. */
@@ -181,8 +182,8 @@ function writeAgents(home, pluginRoot, agents) {
  * the plugin does not have on Kiro. `Stop` is there only to clear the ledger of
  * running builders (`kiro-hooks.mjs`).
  */
-export function kiroHooks(pluginRoot) {
-  const command = `bash "${path.join(pluginRoot, 'scripts', 'run-node.sh')}" "${path.join(pluginRoot, 'scripts', 'kiro-hooks.mjs')}"`;
+export function kiroHooks(pluginRoot, node = nodeCommand()) {
+  const command = `${nodeInvocation(node)} "${path.join(pluginRoot, 'scripts', 'kiro-hooks.mjs')}"`;
   const hook = (trigger, timeout, matcher) => ({ name: `unifyapps-headless-${trigger}`, trigger, ...(matcher ? { matcher } : {}), action: { type: 'command', command }, timeout, enabled: true });
   return {
     version: 'v1',

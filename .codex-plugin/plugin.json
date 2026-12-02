@@ -16,140 +16,167 @@
   ],
   "mcpServers": {
     "application-builder": {
-      "command": "bash",
+      "command": "node",
       "args": [
-        "-c",
-        "r=\"${CODEX_HOME:-$HOME/.codex}/plugins/cache/unifyapps-headless/ua/0.0.9\"; export CLAUDE_PLUGIN_ROOT=\"$r\" UA_AGENT=codex; exec bash \"$r/scripts/run-node.sh\" \"$r/scripts/mcp-bridge.mjs\" \"/mcp/application-builder\""
+        "-e",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.9');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "scripts/mcp-bridge.mjs",
+        "/mcp/application-builder"
       ],
       "env_vars": [
         "CODEX_HOME"
       ]
     },
     "object": {
-      "command": "bash",
+      "command": "node",
       "args": [
-        "-c",
-        "r=\"${CODEX_HOME:-$HOME/.codex}/plugins/cache/unifyapps-headless/ua/0.0.9\"; export CLAUDE_PLUGIN_ROOT=\"$r\" UA_AGENT=codex; exec bash \"$r/scripts/run-node.sh\" \"$r/scripts/mcp-bridge.mjs\" \"/mcp/object\""
+        "-e",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.9');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "scripts/mcp-bridge.mjs",
+        "/mcp/object"
       ],
       "env_vars": [
         "CODEX_HOME"
       ]
     },
     "automation-code": {
-      "command": "bash",
+      "command": "node",
       "args": [
-        "-c",
-        "r=\"${CODEX_HOME:-$HOME/.codex}/plugins/cache/unifyapps-headless/ua/0.0.9\"; export CLAUDE_PLUGIN_ROOT=\"$r\" UA_AGENT=codex; exec bash \"$r/scripts/run-node.sh\" \"$r/scripts/mcp-bridge.mjs\" \"/mcp/automation-code\""
+        "-e",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.9');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "scripts/mcp-bridge.mjs",
+        "/mcp/automation-code"
       ],
       "env_vars": [
         "CODEX_HOME"
       ]
     },
     "agent-builder": {
-      "command": "bash",
+      "command": "node",
       "args": [
-        "-c",
-        "r=\"${CODEX_HOME:-$HOME/.codex}/plugins/cache/unifyapps-headless/ua/0.0.9\"; export CLAUDE_PLUGIN_ROOT=\"$r\" UA_AGENT=codex; exec bash \"$r/scripts/run-node.sh\" \"$r/scripts/mcp-bridge.mjs\" \"/mcp/agent-builder\""
+        "-e",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.9');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "scripts/mcp-bridge.mjs",
+        "/mcp/agent-builder"
       ],
       "env_vars": [
         "CODEX_HOME"
       ]
     },
     "app-testing": {
-      "command": "bash",
+      "command": "node",
       "args": [
-        "-c",
-        "r=\"${CODEX_HOME:-$HOME/.codex}/plugins/cache/unifyapps-headless/ua/0.0.9\"; export CLAUDE_PLUGIN_ROOT=\"$r\" UA_AGENT=codex; exec bash \"$r/scripts/run-node.sh\" \"$r/scripts/mcp-bridge.mjs\" \"/mcp/app-testing\""
+        "-e",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.9');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "scripts/mcp-bridge.mjs",
+        "/mcp/app-testing"
       ],
       "env_vars": [
         "CODEX_HOME"
       ]
     },
     "connection": {
-      "command": "bash",
+      "command": "node",
       "args": [
-        "-c",
-        "r=\"${CODEX_HOME:-$HOME/.codex}/plugins/cache/unifyapps-headless/ua/0.0.9\"; export CLAUDE_PLUGIN_ROOT=\"$r\" UA_AGENT=codex; exec bash \"$r/scripts/run-node.sh\" \"$r/scripts/mcp-bridge.mjs\" \"/mcp/connection\""
+        "-e",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.9');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "scripts/mcp-bridge.mjs",
+        "/mcp/connection"
       ],
       "env_vars": [
         "CODEX_HOME"
       ]
     },
     "solution": {
-      "command": "bash",
+      "command": "node",
       "args": [
-        "-c",
-        "r=\"${CODEX_HOME:-$HOME/.codex}/plugins/cache/unifyapps-headless/ua/0.0.9\"; export CLAUDE_PLUGIN_ROOT=\"$r\" UA_AGENT=codex; exec bash \"$r/scripts/run-node.sh\" \"$r/scripts/mcp-bridge.mjs\" \"/mcp/solution\""
+        "-e",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.9');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "scripts/mcp-bridge.mjs",
+        "/mcp/solution"
       ],
       "env_vars": [
         "CODEX_HOME"
       ]
     },
     "evaluation": {
-      "command": "bash",
+      "command": "node",
       "args": [
-        "-c",
-        "r=\"${CODEX_HOME:-$HOME/.codex}/plugins/cache/unifyapps-headless/ua/0.0.9\"; export CLAUDE_PLUGIN_ROOT=\"$r\" UA_AGENT=codex; exec bash \"$r/scripts/run-node.sh\" \"$r/scripts/mcp-bridge.mjs\" \"/mcp/evaluation\""
+        "-e",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.9');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "scripts/mcp-bridge.mjs",
+        "/mcp/evaluation"
       ],
       "env_vars": [
         "CODEX_HOME"
       ]
     },
     "api-gateway": {
-      "command": "bash",
+      "command": "node",
       "args": [
-        "-c",
-        "r=\"${CODEX_HOME:-$HOME/.codex}/plugins/cache/unifyapps-headless/ua/0.0.9\"; export CLAUDE_PLUGIN_ROOT=\"$r\" UA_AGENT=codex; exec bash \"$r/scripts/run-node.sh\" \"$r/scripts/mcp-bridge.mjs\" \"/mcp/api-gateway\""
+        "-e",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.9');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "scripts/mcp-bridge.mjs",
+        "/mcp/api-gateway"
       ],
       "env_vars": [
         "CODEX_HOME"
       ]
     },
     "connectors-sdk": {
-      "command": "bash",
+      "command": "node",
       "args": [
-        "-c",
-        "r=\"${CODEX_HOME:-$HOME/.codex}/plugins/cache/unifyapps-headless/ua/0.0.9\"; export CLAUDE_PLUGIN_ROOT=\"$r\" UA_AGENT=codex; exec bash \"$r/scripts/run-node.sh\" \"$r/scripts/mcp-bridge.mjs\" \"/mcp/connectors-sdk\""
+        "-e",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.9');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "scripts/mcp-bridge.mjs",
+        "/mcp/connectors-sdk"
       ],
       "env_vars": [
         "CODEX_HOME"
       ]
     },
     "changeset": {
-      "command": "bash",
+      "command": "node",
       "args": [
-        "-c",
-        "r=\"${CODEX_HOME:-$HOME/.codex}/plugins/cache/unifyapps-headless/ua/0.0.9\"; export CLAUDE_PLUGIN_ROOT=\"$r\" UA_AGENT=codex; exec bash \"$r/scripts/run-node.sh\" \"$r/scripts/mcp-bridge.mjs\" \"/mcp/changeset\""
+        "-e",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.9');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "scripts/mcp-bridge.mjs",
+        "/mcp/changeset"
       ],
       "env_vars": [
         "CODEX_HOME"
       ]
     },
     "code-builder": {
-      "command": "bash",
+      "command": "node",
       "args": [
-        "-c",
-        "r=\"${CODEX_HOME:-$HOME/.codex}/plugins/cache/unifyapps-headless/ua/0.0.9\"; export CLAUDE_PLUGIN_ROOT=\"$r\" UA_AGENT=codex; exec bash \"$r/scripts/run-node.sh\" \"$r/scripts/mcp-bridge.mjs\" \"/mcp/code-builder\""
+        "-e",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.9');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "scripts/mcp-bridge.mjs",
+        "/mcp/code-builder"
       ],
       "env_vars": [
         "CODEX_HOME"
       ]
     },
     "context-graph": {
-      "command": "bash",
+      "command": "node",
       "args": [
-        "-c",
-        "r=\"${CODEX_HOME:-$HOME/.codex}/plugins/cache/unifyapps-headless/ua/0.0.9\"; export CLAUDE_PLUGIN_ROOT=\"$r\" UA_AGENT=codex; exec bash \"$r/scripts/run-node.sh\" \"$r/scripts/mcp-bridge.mjs\" \"/mcp/context-graph\""
+        "-e",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.9');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "scripts/mcp-bridge.mjs",
+        "/mcp/context-graph"
       ],
       "env_vars": [
         "CODEX_HOME"
       ]
     },
     "playwright": {
-      "command": "bash",
+      "command": "node",
       "args": [
-        "-c",
-        "r=\"${CODEX_HOME:-$HOME/.codex}/plugins/cache/unifyapps-headless/ua/0.0.9\"; export CLAUDE_PLUGIN_ROOT=\"$r\" UA_AGENT=codex; exec bash \"$r/scripts/playwright-mcp.sh\""
+        "-e",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.9');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "scripts/playwright-mcp.mjs"
       ],
       "env_vars": [
         "CODEX_HOME"

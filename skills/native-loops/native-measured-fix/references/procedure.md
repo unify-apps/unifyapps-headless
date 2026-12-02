@@ -2,7 +2,7 @@
 
 A fix is kept only when the page still does the same thing and the targeted step got better. Anything else is undone. Writes, read-backs and drafts follow [shared rules](../../loop-orchestrator/references/rules.md#ua-ownership).
 
-`UnifyApps Headless` below is UnifyApps Headless's own CLI, `bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`, run from the solution folder.
+`UnifyApps Headless` below is UnifyApps Headless's own CLI, `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`, run from the solution folder.
 
 You need a UnifyApps Headless folder, a reserved simulator with the Preview app ([native-device-pool](../../native-device-pool/SKILL.md)), a test record ([loop-test-data](../../loop-test-data/SKILL.md)), and the fix: what to change, on which blocks, variables or data sources, and the step it should improve. The fix comes from the performance check, [native-logic-review](../../native-logic-review/SKILL.md), a ticket, or the person.
 

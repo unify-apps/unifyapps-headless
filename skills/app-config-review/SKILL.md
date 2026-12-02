@@ -1,7 +1,7 @@
 ---
 name: app-config-review
 description: "Reviews a no-code app's stored config, not the live app, and writes a report in the solution folder: a verdict (ready, polish-before-ship, block-before-ship or not-evaluable), a scorecard by area and P0 to P3 findings, each with its rule, evidence and confidence. Pulls the platform's own page and automation checks first, runs the rulebook's script checks, then per page a config-reviewer agent that also judges how the page is built and a perf reviewer that weighs its speed against record counts and automation run times, a second model to double-check them, and an app-wide pass. `perf` runs the speed review alone, on every page. Changes nothing in the app; offers to fix the findings through app-agent and to write them up as tickets, each only after a yes. Use when the person types /ua:app-config-review, optionally with perf, an app, page names or changed, asks whether an app follows the best practices, or asks why an app or page is slow. A critique of the live app's design or UX is /ua:review-loop."
-allowed-tools: Bash(bash:*), Agent, Read, Write, ToolSearch, Artifact, AskUserQuestion
+allowed-tools: Bash(node:*), Agent, Read, Write, ToolSearch, Artifact, AskUserQuestion
 ---
 
 # App config review
@@ -25,7 +25,7 @@ report, the same record the builder's score panel writes. Nothing else is writte
 outside the solution folder until the person says yes to a fix or to tickets.
 
 `<plugin>` below is the folder `${CLAUDE_PLUGIN_ROOT}` names, and `UnifyApps Headless`
-is `bash "<plugin>/scripts/run-node.sh" "<plugin>/scripts/ua.mjs"`.
+is `node "<plugin>/scripts/ua.mjs"`.
 
 ## Steps
 
@@ -43,7 +43,7 @@ is `bash "<plugin>/scripts/run-node.sh" "<plugin>/scripts/ua.mjs"`.
    local time, and run:
 
    ```bash
-   bash "<plugin>/scripts/run-node.sh" "<plugin>/skills/app-config-review/scripts/collect.mjs" --app-id <app id> --run <run folder> --scope <all|changed|pages> [--pages <id>,…] [--focus perf]
+   node "<plugin>/skills/app-config-review/scripts/collect.mjs" --app-id <app id> --run <run folder> --scope <all|changed|pages> [--pages <id>,…] [--focus perf]
    ```
 
    It writes `raw/` in the run folder and prints the pages in scope, the
@@ -80,7 +80,7 @@ is `bash "<plugin>/scripts/run-node.sh" "<plugin>/scripts/ua.mjs"`.
 6. **Report.** Run:
 
    ```bash
-   bash "<plugin>/scripts/run-node.sh" "<plugin>/skills/app-config-review/scripts/report.mjs" --run <run folder>
+   node "<plugin>/skills/app-config-review/scripts/report.mjs" --run <run folder>
    ```
 
    It merges the platform's, the script's and the reviewers' findings, drops
@@ -122,7 +122,7 @@ is `bash "<plugin>/scripts/run-node.sh" "<plugin>/scripts/ua.mjs"`.
    the builders report, run steps 2 to 6 again on the pages they changed,
    with `Pick pages`, and say per finding: fixed, still there, or new.
 8. **Write the tickets.** `T` is
-   `bash "<plugin>/scripts/run-node.sh" "<plugin>/skills/app-config-review/scripts/tickets.mjs"`.
+   `node "<plugin>/skills/app-config-review/scripts/tickets.mjs"`.
    This plugin ships no issue-tracker tools, so nothing is sent anywhere: the
    run writes a ticket per finding and the person files them where their team
    keeps its work.

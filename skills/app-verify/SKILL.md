@@ -68,7 +68,7 @@ Run it yourself, in the same task that wrote the page, after the read-backs.
 5. Run the builder gate on each page you write, so no P0 or P1 is new on
    what you wrote. From the solution folder, right after the
    `entity context page … --save` read that refreshes the page's cache, run
-   `bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/skills/app-best-practices/scripts/rule-check.mjs" --app-id <interfaceId> --pages <pageId> --session <id> --out .sessions/<id>/gate/<pageId>-<step>.json`
+   `node "${CLAUDE_PLUGIN_ROOT}/skills/app-best-practices/scripts/rule-check.mjs" --app-id <interfaceId> --pages <pageId> --session <id> --out .sessions/<id>/gate/<pageId>-<step>.json`
    twice: `before`, before your first write, and `after`, after your
    read-back, adding `--baseline` with the `before` file and `--touched` with
    every block, data source, variable and function id you created or changed.

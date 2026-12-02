@@ -1,7 +1,7 @@
 ---
 name: give-feedback
 description: Zips and uploads this UnifyApps Headless session's transcript and saves one classified report record per issue to the active solution, which is how a person reports a UnifyApps Headless bug or asks for a UnifyApps Headless feature. Use when the person types /ua:give-feedback with or without a description, or asks in chat to save the session, report a bug in UnifyApps Headless, or request a feature for UnifyApps Headless.
-allowed-tools: Skill, Bash(bash:*), Bash(mktemp:*), Bash(rm:*), Write, Read, AskUserQuestion
+allowed-tools: Skill, Bash(node:*), Bash(mktemp:*), Bash(rm:*), Write, Read, AskUserQuestion
 ---
 
 # Save UnifyApps Headless session
@@ -172,7 +172,7 @@ command. Shell-quote the type, the family and the temporary file path as
 separate arguments. Then run, once per issue:
 
 ```bash
-bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" session save --type <shell-quoted-type> --family <shell-quoted-family> [--suggested-family <shell-quoted-suggestion>] [--plan-id <shell-quoted-plan-id>] --remarks-file <shell-quoted-temp-path> --json
+node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" session save --type <shell-quoted-type> --family <shell-quoted-family> [--suggested-family <shell-quoted-suggestion>] [--plan-id <shell-quoted-plan-id>] --remarks-file <shell-quoted-temp-path> --json
 ```
 
 `--suggested-family` goes only with `--family miscellaneous`, and is required

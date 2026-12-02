@@ -1,7 +1,7 @@
 ---
 name: plan
 description: Makes a plan for a change to a UnifyApps solution, only when the person asks for one or types /ua:plan — first asks Sonic (a quick plan) or Zen (an in-depth plan), then reads what the change touches, asks only what the reads leave unclear, writes a spec and a task graph, shows it and asks one yes, then runs it through the builder agents with ua-change. Every change asked in chat without a plan goes through ua-change, which hands it to the loop that fits or builds it directly when none does.
-allowed-tools: Bash(bash:*), Read, Write, Edit, Task, Skill, AskUserQuestion
+allowed-tools: Bash(node:*), Read, Write, Edit, Task, Skill, AskUserQuestion
 ---
 
 Load `ua-safety` before your first tenant read.
@@ -12,7 +12,7 @@ Nothing is written on the tenant while planning. Say why when you skip a step th
 
 The text after `/ua:plan` is the change the person wants, word for word. With no text, ask what change to plan, in your own words.
 
-Every command runs as `bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" <area> <command> ...` with `--json`.
+Every command runs as `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" <area> <command> ...` with `--json`.
 
 ## Needs a set-up folder
 
@@ -68,7 +68,7 @@ When it passes, show, in this order:
 2. The preview path (`previewPath`) in one line, so a page that did not open is not missed.
 3. The plan, one line per task: `<n>. <what> · <entity> · <agent> · waits on <task numbers, or nothing>`.
 4. The steps that will still ask first (`asks`): a release the preview does not name, and every delete.
-5. When `bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/permissions.mjs" check --json` answers `ok: false`: one line saying that Claude Code's auto mode may refuse the builders' calls while the person is away, until they run `command` from that answer once, in their own terminal (in the desktop app, the Terminal app). Never run it yourself.
+5. When `node "${CLAUDE_PLUGIN_ROOT}/scripts/permissions.mjs" check --json` answers `ok: false`: one line saying that Claude Code's auto mode may refuse the builders' calls while the person is away, until they run `command` from that answer once, in their own terminal (in the desktop app, the Terminal app). Never run it yourself.
 
 Before that, look at `cacheWarnings`: each is a task fact the cache disagrees with (a page id, a block name beside its id, an app type). Fix the task and propose again, or read live when the cache may be old. They never block, so name any you keep in one line.
 

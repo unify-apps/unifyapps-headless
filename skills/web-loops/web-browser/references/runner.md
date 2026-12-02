@@ -15,7 +15,7 @@ device: a WEB test runner holds a browser folder, not a simulator, so it
 reserves nothing, needs no pool and starts in seconds. Below, `B` is
 `node "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser>`,
 `W` is `${CLAUDE_PLUGIN_ROOT}/skills/web-loops/web-browser/scripts`, and `device-pool` is
-`bash "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-device-pool/scripts/device-pool.sh"`,
+`node "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-device-pool/scripts/device-pool.mjs"`,
 whose `queue` commands need no simulator.
 
 ## How many test runners

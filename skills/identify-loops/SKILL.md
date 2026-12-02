@@ -13,7 +13,7 @@ Reads up to five sessions (with none named, the current one), finds the jobs
 in them worth running again, proposes each as a loop, and builds the ones the
 person picks as skills on this solution.
 
-`N` is `bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`,
+`N` is `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`,
 run with `--json`. On `NOT_STARTED` or `NO_SOLUTION`, run `/ua:setup` first:
 the loop is published to the solution open in this folder.
 

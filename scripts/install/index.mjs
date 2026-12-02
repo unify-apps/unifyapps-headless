@@ -21,6 +21,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { copyDistribution } from '../release/distribution.mjs';
 import { UA_HOME } from '../lib/session-paths.mjs';
 import { TARGETS } from './targets.mjs';
+import { pinNode } from '../lib/node-launch.mjs';
 
 const SOURCE = path.resolve(fileURLToPath(new URL('../..', import.meta.url)));
 /** Which agents the last install chose, so an update reaches the same ones. */
@@ -106,13 +107,16 @@ async function choose(rows, options) {
   } finally { ask.close(); terminal.close(); }
 }
 
-/** The one copy every agent uses. A reinstall of the same version replaces it. */
+/** The one copy every agent uses. A reinstall of the same version replaces it.
+ * When the private Node runs this install (the machine had no Node of its own),
+ * no PATH names it, so the copy's servers and hooks are pointed at its full path. */
 function stage(version) {
   const staged = path.join(UA_HOME, 'plugin', version);
   const same = fs.existsSync(staged) && fs.realpathSync(staged) === fs.realpathSync(SOURCE);
   if (!same) {
     fs.rmSync(staged, { recursive: true, force: true });
     copyDistribution(SOURCE, staged);
+    pinNode(staged);
   }
   return staged;
 }

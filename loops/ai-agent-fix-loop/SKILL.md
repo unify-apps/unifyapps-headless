@@ -11,7 +11,7 @@ Fix what is wrong with an agent, one issue at a time, each reproduced before
 it is touched and replayed after.
 
 Load `ua-safety` before the first tenant read. `N` is
-`bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`;
+`node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`;
 `T` is `node "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/loop-orchestrator/scripts/loops.mjs" target`;
 `RUN` is the run folder `ai-agent/<agent slug>/fix-<YYYYMMDD-HHMM>/`.
 

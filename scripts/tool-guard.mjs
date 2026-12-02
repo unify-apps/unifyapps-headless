@@ -11,6 +11,7 @@
 // Hooks in a plugin agent's frontmatter are ignored, so the check lives here.
 // The main session and other agents pass through untouched, except for the one
 // check every caller meets: a copy below the oldest supported version.
+import './lib/runtime-path.mjs'; // first: UnifyApps Headless's own runtimes on PATH, for the programs this starts
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

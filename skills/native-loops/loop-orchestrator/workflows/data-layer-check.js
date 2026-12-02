@@ -12,7 +12,7 @@ export const meta = {
 // args: { tenant, env, solution: {id, name}, uaCli, session, workFolders: {<wfId>: path},
 //         automations: [{ id, name, version, allowedEffects: [...],
 //                         outcomes: [{ name, payload, expect: { status, keys?: [...], values?: {...} } }] }] }
-// uaCli is the full command the briefs run: bash "<plugin>/scripts/run-node.sh" "<plugin>/scripts/ua.mjs".
+// uaCli is the full command the briefs run: node "<plugin>/scripts/ua.mjs".
 // Builders have the tenant tools; this script only briefs them and judges their structured answers.
 // Payloads hold test ids, never a person's details.
 

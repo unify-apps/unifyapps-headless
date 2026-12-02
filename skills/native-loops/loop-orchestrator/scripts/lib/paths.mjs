@@ -18,14 +18,12 @@ export const PLUGIN_ROOT = path.resolve(SCRIPTS_DIR, '..', '..', '..', '..');
 /** The block scripts this CLI wraps (owned by the native-device-pool and loop-preflight blocks). */
 export const BLOCKS = {
   devicePool: path.join(PLUGIN_ROOT, 'skills', 'native-loops', 'native-device-pool', 'scripts', 'device-pool.mjs'),
-  devicePoolSh: path.join(PLUGIN_ROOT, 'skills', 'native-loops', 'native-device-pool', 'scripts', 'device-pool.sh'),
   home: path.join(PLUGIN_ROOT, 'skills', 'native-loops', 'native-device-pool', 'scripts', 'lib', 'home.mjs'),
   preflightHealth: path.join(PLUGIN_ROOT, 'skills', 'native-loops', 'loop-preflight', 'scripts', 'health.mjs'),
   preflightProfile: path.join(PLUGIN_ROOT, 'skills', 'native-loops', 'loop-preflight', 'scripts', 'profile.mjs'),
 };
 
 export const UA = {
-  runNode: path.join(PLUGIN_ROOT, 'scripts', 'run-node.sh'),
   cli: path.join(PLUGIN_ROOT, 'scripts', 'ua.mjs'),
 };
 

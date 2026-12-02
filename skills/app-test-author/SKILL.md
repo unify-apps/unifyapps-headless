@@ -29,7 +29,7 @@ heal, update or reconcile UI test cases for an app.
 ## Requirements
 
 - The `playwright` MCP server the plugin declares (`npx @playwright/mcp`,
-  started through `${CLAUDE_PLUGIN_ROOT}/scripts/playwright-mcp.sh`); its
+  started through `${CLAUDE_PLUGIN_ROOT}/scripts/playwright-mcp.mjs`); its
   `browser_*` tools are the main session's only way to touch the app under
   test. Every session gets its own browser profile, so parallel sessions never
   share or wait on one browser, and every new session starts signed out of the

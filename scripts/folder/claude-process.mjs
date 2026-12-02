@@ -13,7 +13,7 @@ const folder = () => path.join(UA_HOME, 'session', 'claude-processes');
 const validPid = pid => Number.isInteger(pid) && pid > 1;
 const alive = pid => { try { process.kill(pid, 0); return true; } catch (error) { return error.code === 'EPERM'; } };
 
-// A hook runs under a shell that Claude Code starts (`sh -c "bash run-node.sh ..."`),
+// A hook runs under a shell that Claude Code starts (`sh -c "node ..."`),
 // and a shell that runs one command may or may not exec it. So the hook's parent
 // is either Claude Code itself or that shell, and then the shell's parent is.
 export function parentOfShell(pid) {

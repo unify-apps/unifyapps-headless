@@ -45,7 +45,7 @@ export const resolveUaRoot = pluginRoot;
 
 /** Runs one UnifyApps Headless CLI command with --json and returns its data; a miss, stale read or error throws with UnifyApps Headless's own message. */
 export function uaJson(root, args, { cwd = process.cwd() } = {}) {
-  const result = spawnSync('bash', [path.join(root, 'scripts', 'run-node.sh'), path.join(root, 'scripts', 'ua.mjs'), ...args, '--json'], { cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const result = spawnSync(process.execPath, [path.join(root, 'scripts', 'ua.mjs'), ...args, '--json'], { cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   if (result.error) throw new Error(`UnifyApps Headless ${args.join(' ')}: ${result.error.message}`);
   let data;
   try { data = JSON.parse(result.stdout); } catch { throw new Error(`UnifyApps Headless ${args.join(' ')} printed no JSON: ${(result.stderr || result.stdout).trim().slice(0, 300)}`); }

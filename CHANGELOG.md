@@ -4,6 +4,25 @@ Notable changes to UnifyApps Headless.
 
 ## Unreleased
 
+- Bash is no longer needed to run the plugin, on macOS, Linux or Windows: every
+  MCP server and hook starts `node` directly instead of `bash run-node.sh`, the
+  Playwright server's launcher is now `scripts/playwright-mcp.mjs`, and the
+  hooks that run in Claude Code only or in Gemini CLI only check that in Node
+  rather than with a shell `[ -n … ]`. Skills run their scripts as
+  `node "<plugin>/…/x.mjs"`. Node 22 is the only requirement. Run the
+  permissions command once more (`/ua:setup` names it when it is needed) so
+  Claude Code's auto mode allows the `node` spelling.
+- The five skill scripts that were bash are Node now, with the same output and
+  exit codes: the design-critic loops' `wait-pages`, `capture` and `frames`, and
+  `device-pool`, which keeps choosing `LOOPS_NODE` or `config.nodeBin` and still
+  never fails a hook. Skills run them as `node "<path>.mjs"`.
+- macOS: `npx`, which starts the Playwright server and installs its browser,
+  runs the package through zsh instead of `/bin/sh` (bash on macOS), unless
+  `npm_config_script_shell` is set.
+- Windows: `install.ps1` installs from PowerShell, with a private Node 22 when
+  the machine has none, and the installer finds `claude.cmd`-style commands.
+  When the installer used its private Node, it writes that Node's full path
+  into the installed copy, since no `PATH` names it.
 - Kiro: `bash setup.sh --agents kiro` installs UnifyApps Headless into Kiro CLI 3
   and later. The tenant MCP servers, the skills (typed as `/ua-<name>`), the
   builders (`ua-<name>`, each given only its own servers) and the hooks go into
@@ -12,6 +31,24 @@ Notable changes to UnifyApps Headless.
   session to the builder rules from the moment it starts a builder until that
   builder returns. Kiro IDE reads the same skills, builders and servers but not
   the hooks.
+- GitHub Copilot: a hook that cannot start Node no longer refuses every tool
+  call. Copilot denies a call when a PreToolUse hook fails, so on a machine with
+  no `node` on PATH (no Node, or only the private one) a session could not even
+  read a file. Each hook now has its own `bash` and `powershell` form for
+  Copilot, written from its command by `scripts/release/copilot-hooks.mjs`: it
+  finds the private Node first, then `node` on PATH, does nothing when there is
+  none, and exits 0 as Claude Code treats a hook, so only what the hook prints
+  can refuse a call. A new Windows check runs each form under PowerShell 7 and
+  Windows PowerShell 5.1, and `install.ps1` on a machine with no Node.
+- Setup: when `node` is not found it uses the private Node, and when there is no
+  Node at all it says so and gives the one install command instead of retrying.
+  It no longer asks Copilot users to add the MCP servers to
+  `~/.copilot/mcp-config.json`: the plugin brings them, and a second copy runs
+  each server twice. The folder guide names the Node that wrote it, so a machine
+  whose only Node is the private one can run the commands it lists.
+- Setup, plan, change, app-config-review and give-feedback pre-approve `node`
+  commands instead of `bash` ones, since every command they run is `node` now.
+
 - Security: the auto-mode allow rule for `run-node.sh` now names a plugin
   script. The old rule let the launcher run any arguments, so
   `run-node.sh -e "<code>"` ran without a prompt. Run the permissions command

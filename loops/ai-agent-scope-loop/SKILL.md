@@ -13,7 +13,7 @@ builds one at a time. It uses the PRD commands every scope loop shares, the
 PRD commands every scope loop shares, and one plan through UnifyApps Headless for the empty agent.
 
 Load `ua-safety` before the first tenant read. `N` is
-`bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`;
+`node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`;
 `T` is `node "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/loop-orchestrator/scripts/loops.mjs" target`.
 
 ## Gate

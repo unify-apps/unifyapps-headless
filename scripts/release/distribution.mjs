@@ -7,7 +7,7 @@ import { writeCopilotFiles } from './copilot-manifest.mjs';
 const entries = [
   '.claude-plugin', '.codex-plugin', '.github/plugin', '.antigravity-plugin', '.mcp.json', 'mcp_config.json', 'agents',
   'hooks', 'skills', 'loops', 'scripts', 'opencode', 'commands', 'gemini-extension.json',
-  'README.md', 'LICENSE', 'getting_started.md', 'CHANGELOG.md', 'SECURITY.md', 'package.json', 'setup.sh', 'install.sh',
+  'README.md', 'LICENSE', 'getting_started.md', 'CHANGELOG.md', 'SECURITY.md', 'package.json', 'setup.sh', 'install.sh', 'install.ps1',
 ];
 const excluded = new Set(['.git', '.claude', '.codex', '.agents', '.unify', '.nebula', 'UnifyApps Headless', 'node_modules', '.DS_Store', 'dist', 'codex-skills']);
 

@@ -3,7 +3,7 @@
 One simulator per session, held as one file `$LOOPS_HOME/reservations/<udid>.json` that only this session may renew or release. Below, `S="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-device-pool/scripts"`.
 
 ```sh
-bash "$S/device-pool.sh" reserve --task "build Home" [--prefer <udid>] [--profile release] [--wait 90] [--ttl 1800]
+node "$S/device-pool.mjs" reserve --task "build Home" [--prefer <udid>] [--profile release] [--wait 90] [--ttl 1800]
 ```
 
 Prints the reservation: `deviceId`, `udid`, `name`, `bundleId`, `scheme`, `profile`, `provider: local-simctl` and `expiresAt`. Skills use only `deviceId`, `bundleId` and `profile`; the udid is never copied from memory or from an older message, because a reservation can move between runs.

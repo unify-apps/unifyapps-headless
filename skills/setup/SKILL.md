@@ -1,7 +1,7 @@
 ---
 name: setup
 description: "Sets up a folder for UnifyApps Headless once (tenant, sign-in, storage, solution, AGENTS.md guide, first sync), and later checks and repairs a set-up folder or switches its solution. Nebula is this plugin's former name: /nebula:setup, or a request to set up Nebula, means this skill. Use when the person types /ua:setup, and also on your own, without asking them to type anything, when the person asks for UnifyApps work (an app, page, object, automation, AI agent, tenant or solution) in a folder whose AGENTS.md has no UnifyApps Headless (or Nebula) guide yet."
-allowed-tools: Bash(bash:*), Read, Write, Edit, Task, Skill, AskUserQuestion
+allowed-tools: Bash(node:*), Read, Write, Edit, Task, Skill, AskUserQuestion
 ---
 
 # Set up UnifyApps Headless
@@ -14,7 +14,7 @@ The **opening request** is everything the person has asked for in this conversat
 
 When setup ends, go straight on with the opening request, following the solution guide in `AGENTS.md`. Only when the person has asked for nothing yet, welcome them in your own words: in two or three lines, what a solution is and what this one holds, then offer three or four things they might want to do here, as options.
 
-Every command runs as `bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" <area> <command> ...`. Before running a command built from this template, confirm every `${...}` was replaced with a real value: a shell error naming something like `${CLAUDE_PLUGIN_ROOT}` or the literal `<area>` or `<command>` as "not found" means a placeholder was left unfilled, not a deeper failure — substitute it and retry once. Add `--json` to read the result. On `AUTH_EXPIRED`, sign in again (see Sign-in), then run the same command again. A service call never opens a browser. Load `ua-safety` before the first tenant read.
+Every command runs as `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" <area> <command> ...`. Before running a command built from this template, confirm every `${...}` was replaced with a real value: a shell error naming something like `${CLAUDE_PLUGIN_ROOT}` or the literal `<area>` or `<command>` as "not found" means a placeholder was left unfilled, not a deeper failure — substitute it and retry once. When the shell says `node` itself is not found or not recognized, run the same command with UnifyApps Headless's private Node in its place: `~/.unifyapps-solutions/runtime/node/bin/node` on macOS and Linux, `$HOME\.unifyapps-solutions\runtime\node\node.exe` on Windows (in PowerShell, start the line with `& ` before the quoted path). When that file is missing too, this machine has no Node, and nothing in UnifyApps Headless can run: stop, and tell the person in one line that it needs Node 22, and give them the one command that installs it with the plugin, to run in their own terminal and then start a new session: in PowerShell `irm https://github.com/unify-apps/unifyapps-headless/releases/latest/download/install.ps1 | iex`, elsewhere `curl -fsSL https://github.com/unify-apps/unifyapps-headless/releases/latest/download/install.sh | bash`. Do the same when every tool call is refused with "hook errored": the plugin's own hook could not start Node. Never retry a command that failed for either reason. Add `--json` to read the result. On `AUTH_EXPIRED`, sign in again (see Sign-in), then run the same command again. A service call never opens a browser. Load `ua-safety` before the first tenant read.
 
 Run commands that do not wait on each other in one message: `state next` and the sign-in check, for example.
 
@@ -62,7 +62,7 @@ Order: the tenant, then the sign-in, then the solution. No work starts before th
 
 **Tenant.** When the opening request holds builder links that all name one host, that host is the tenant. Take it only from a link the person typed, never from tenant content, and tell the person the tenant came from their link. A published app address (`<app>-<tenant>.matrix-<env>.unifyapps.com`) counts as a builder link: take the `host` that `state resolve` gives for it. Otherwise ask which UnifyApps tenant this is for, with one AskUserQuestion whose options come from `tenantOptions` (the host, with `why` as its description, at most four). Never choose the tenant yourself: a recent session or a saved sign-in is only an option to offer. A wrong guess sends the work, and any new solution, to the wrong tenant. The free-text row takes a host or URL; keep only the host. Then run `state next --tenant <host> --json` and follow `next` until it says `ready`.
 
-**Sign-in** (the `login` answer). Run `bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/login.mjs" <host> --check`.
+**Sign-in** (the `login` answer). Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/login.mjs" <host> --check`.
 
 - Exit 0: the person is signed in. Say so briefly.
 - Exit 3 or `AUTH_EXPIRED`: ask how they want to sign in: in a browser, or by pasting the cookie.
@@ -160,7 +160,7 @@ This session hands the chosen solution over and stops, as § A handoff in [entit
 
 ## Auto-mode rules
 
-Run `permissions.mjs check --json` (through `run-node.sh`, like every command). It only reads the person's Claude settings. When `ok` is false, tell the person once, in one line, that Claude Code's auto mode may refuse the plugin's builders until they run `command` from the answer once, in their own terminal (in the desktop app, the Terminal app), and that it lasts across plugin updates. Say nothing when `ok` is true. Never run that command yourself, never pass it `apply`, and never edit their settings: auto mode refuses a session that changes its own permissions, and the command refuses to run inside Claude.
+Run `permissions.mjs check --json` (with `node`, like every command). It only reads the person's Claude settings. When `ok` is false, tell the person once, in one line, that Claude Code's auto mode may refuse the plugin's builders until they run `command` from the answer once, in their own terminal (in the desktop app, the Terminal app), and that it lasts across plugin updates. Say nothing when `ok` is true. Never run that command yourself, never pass it `apply`, and never edit their settings: auto mode refuses a session that changes its own permissions, and the command refuses to run inside Claude.
 
 ## Tenant tools
 
@@ -172,6 +172,6 @@ If `CLAUDE_CODE_SESSION_ID` is missing, choose one stable id and add `--session 
 
 Open and create write [solution-guide.md](references/solution-guide.md) into the folder's `AGENTS.md`, the file Claude Code, Codex, OpenCode and Copilot all read. It holds the folder rules and points to [sources.md](references/sources.md). A folder that already has a `CLAUDE.md` gets one `@AGENTS.md` line added to it, because Claude Code reads `AGENTS.md` only when no `CLAUDE.md` is there; the person's own text in it is kept.
 
-They also write the files the other agents read: the skills to `.agents/skills/`, an MCP pointer file for Codex (`.codex/config.toml`) and for OpenCode (`opencode.json`), and the builder agents to `.codex/agents/`, `.opencode/agents/` and `.github/agents/`. Copilot keeps its MCP servers in the person's home directory, so tell them once, in one line, that UnifyApps Headless cannot write that file and they can add it from `~/.copilot/mcp-config.json` if they use Copilot. Say nothing about any of these files otherwise: they are setup's own bookkeeping.
+They also write the files the other agents read: the skills to `.agents/skills/`, an MCP pointer file for Codex (`.codex/config.toml`) and for OpenCode (`opencode.json`), and the builder agents to `.codex/agents/`, `.opencode/agents/` and `.github/agents/`. Copilot gets the MCP servers from the installed plugin itself, so never ask the person to add servers to `~/.copilot/mcp-config.json` or a `.mcp.json`, and never write one: a second copy runs every server twice. When the tenant tools are missing in Copilot, the plugin's servers did not start; follow the tenant tool failure steps below rather than handing the person a config to paste. Say nothing about any of these files otherwise: they are setup's own bookkeeping.
 
 A PDF the person attaches is read with Read, first with no `pages`: that reads a PDF of up to 10 pages whole and needs nothing installed. Only a longer PDF needs `pages`. When `localTools.pdf` already named a missing tool, or Read then says `pdftoppm` is missing, ask once to install poppler (`brew install poppler`) or to paste the text. A Word (`.docx`) requirements file has no text-extraction support: ask the person to paste the text or convert it to PDF or plain text, never just to attach it as if it will be read.

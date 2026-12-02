@@ -12,7 +12,7 @@ Usage
   node page-lint.mjs <pageId> --from <dir> [--json] [--rules H1,H2] [--out <file>]
 
 Inputs
-  Live: UnifyApps Headless's CLI from the plugin this script ships in (bash <plugin>/scripts/run-node.sh <plugin>/scripts/ua.mjs
+  Live: UnifyApps Headless's CLI from the plugin this script ships in (node <plugin>/scripts/ua.mjs
   cache <view> … --json), run from the solution folder. --ua-root <dir> points at another checkout (tests only).
   --from <dir>: page.json, outline.json, blocks.json, ds.json, events.json, keys.json; optional nav.json, paths.json,
   entity.json (entity context page), app-ds.json (cache ds --app-id), assets.json, targets/<pageId>/{outline,blocks,events}.json.

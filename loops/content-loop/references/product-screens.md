@@ -35,7 +35,7 @@ Every row is one of three, and the story sheet says which:
 
 The folder must be set up (`/ua:setup`), so the browser signs in as the
 person. `B` is
-`bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" F/build/browser`.
+`node "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" F/build/browser`.
 
 ```bash
 B open-page "https://<host>/p/0/interfaces/<appId>/preview/<path>"

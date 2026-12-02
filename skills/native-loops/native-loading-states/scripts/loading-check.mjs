@@ -20,7 +20,7 @@ Usage
 Inputs
   --video        A screen recording that starts on a still screen, then opens the page and
                  ends once it settled. Frames are taken with ffmpeg at --fps.
-  --frames       PNG frames instead, in name order: f-<seconds>.png (as frames.sh writes them)
+  --frames       PNG frames instead, in name order: f-<seconds>.png (as frames.mjs writes them)
                  or any names, timed by --fps.
 
 Options

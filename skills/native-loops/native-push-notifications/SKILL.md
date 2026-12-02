@@ -12,7 +12,7 @@ app does not have yet, checks each answer before the tenant sees it, and on the 
 every write and reads it back. The main session runs it; no builder agent does.
 
 Every command below runs from the solution folder as
-`bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-push-notifications/scripts/push-notifications.mjs" <command> ...`.
+`node "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-push-notifications/scripts/push-notifications.mjs" <command> ...`.
 Work in `.sessions/<sessionId>/drafts/push-notifications/` (the work folder below).
 
 ## What it sets
