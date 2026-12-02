@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "lastTenant": "assurant-uat.uat.unifyapps.com",
+  "tenantMcpUrls": {},
+  "tenantStorage": {
+    "assurant-uat.uat.unifyapps.com": {
+      "storage": "platform",
+      "missing": [],
+      "checkedAt": "2026-12-02T11:47:24.703Z"
+    }
+  },
+  "tenantBindings": {},
+  "sessions": {},
+  "signIns": {
+    "assurant-uat-audit": {
+      "cwd": "/sandbox/workspace/assurant-uat-audit",
+      "tenant": "assurant-uat.uat.unifyapps.com",
+      "at": "2026-12-02T11:47:24.723Z"
+    }
+  },
+  "workspaces": {}
+}

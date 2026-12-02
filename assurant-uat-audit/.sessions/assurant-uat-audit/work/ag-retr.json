@@ -1,0 +1,2739 @@
+{
+  "ok": true,
+  "entityType": "ai_agent",
+  "agent": {
+    "id": "e_6b0e752bf778261c39deef7c",
+    "name": "Assurant RBAC | Document Retriever",
+    "description": "Never chat with, share or attach this agent. It only holds the knowledges and embedding settings that the Search Documents tool searches.",
+    "agentType": "ai-agent",
+    "version": 1,
+    "published": false,
+    "needsPublish": true,
+    "modifiedTime": 1796109611397,
+    "standard": false,
+    "role": "Retrieval holder for the Assurant RBAC documents.",
+    "goal": "Holds the document knowledges for the Assurant RBAC | Search Documents tool.",
+    "instructions": "This agent is a retrieval holder and is never chatted with. Do not answer questions.",
+    "useAgentCore": true,
+    "memory": false,
+    "conversationStarters": [],
+    "models": {
+      "runs": "e_6a5a0b37752c8e4398d37934",
+      "picksTask": "e_6a5a0b37752c8e4398d37934",
+      "answerGeneration": "e_6a5a0b37752c8e4398d37934"
+    }
+  },
+  "readiness": {
+    "canRun": true,
+    "missing": []
+  },
+  "sharedWith": {
+    "owner": {
+      "id": "109033",
+      "name": "assurant-uat",
+      "email": "ab@unifyapps.com",
+      "username": "assurant-uat"
+    },
+    "people": [],
+    "tenantWide": [
+      {
+        "kind": "group",
+        "id": "6a9b1a74c17f1b7757c50cf1",
+        "name": "All Users",
+        "roles": [
+          {
+            "id": "6a9b1a748dbbbbedc308cbaa",
+            "name": "Member"
+          },
+          {
+            "id": "6a9b1a748dbbbbedc308cba8",
+            "name": "Admin"
+          },
+          {
+            "id": "6a9b1a748dbbbbedc308cba6",
+            "name": "Owner"
+          },
+          {
+            "id": "6a9b1a748dbbbbedc308cba9",
+            "name": "Editor"
+          }
+        ]
+      }
+    ]
+  },
+  "capabilities": [],
+  "skillLoading": {
+    "modelSees": "LoadSkill",
+    "reachable": false,
+    "enabledSkills": 0
+  },
+  "counts": {
+    "tools": 0,
+    "tasks": 0,
+    "prerequisiteActions": 0,
+    "deployments": 0,
+    "guardrails": 0,
+    "prompts": 0,
+    "skills": 0,
+    "knowledgeSets": 0,
+    "memory": 0,
+    "knowledge": 28
+  },
+  "tools": [],
+  "tasks": [],
+  "prerequisiteActions": [],
+  "deployments": [],
+  "guardrails": [],
+  "prompts": [],
+  "skills": [],
+  "knowledgeSets": [],
+  "memory": [],
+  "knowledge": [
+    {
+      "createdTime": 1796202166074,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0fdeb6dfeb7c2b38ec7e93",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796202177948,
+      "modifiedTime": 1796212070283,
+      "ownerUserId": 109033,
+      "properties": {
+        "readVersion": 1,
+        "lastSyncTime": 1796202177860,
+        "knowledgeScheduleEnabled": false,
+        "cursorObject": {},
+        "enabled": true,
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "realtimeIndexingEnabled": false,
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "Canada Claims Hub Facilities Update Memo.pdf",
+          "source": "user-uploads/11000/1796201965759/d797b5e5-ff3f-43d1-84a4-3a09cbef8983.pdf",
+          "size": 17259,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "name": "Canada Claims Hub Facilities Update Memo",
+        "indexingVersion": 1,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "COMPLETED",
+        "refreshDetails": {
+          "lastRefreshStatus": "COMPLETED"
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796201761921,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0fdd21f778261c390148b3",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796201814627,
+      "modifiedTime": 1796212070283,
+      "ownerUserId": 109033,
+      "properties": {
+        "readVersion": 1,
+        "lastSyncTime": 1796201814506,
+        "knowledgeScheduleEnabled": false,
+        "cursorObject": {},
+        "enabled": true,
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "realtimeIndexingEnabled": false,
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "ServiceNow doc.docx",
+          "source": "user-uploads/11000/1796059722368/4355b5e7-6f3c-4c22-95ea-f88aac4941de.docx",
+          "size": 15052,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        },
+        "enterpriseSearchKnowledge": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "name": "ServiceNow doc",
+        "indexingVersion": 1,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "COMPLETED",
+        "refreshDetails": {
+          "lastRefreshStatus": "COMPLETED"
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796201761278,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0fdd21466277122d96d9a9",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796201814657,
+      "modifiedTime": 1796212070283,
+      "ownerUserId": 109033,
+      "properties": {
+        "readVersion": 1,
+        "lastSyncTime": 1796201814506,
+        "knowledgeScheduleEnabled": false,
+        "cursorObject": {},
+        "enabled": true,
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "realtimeIndexingEnabled": false,
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "hbh.png",
+          "source": "user-uploads/11000/1796116318079/2419d6ba-aca3-43cd-84c6-6f868b5445ff.png",
+          "size": 2245639,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "image/png"
+        },
+        "enterpriseSearchKnowledge": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "name": "hbh",
+        "indexingVersion": 1,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "COMPLETED",
+        "refreshDetails": {
+          "lastRefreshStatus": "COMPLETED"
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796201760850,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0fdd20f778261c390148af",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796201814725,
+      "modifiedTime": 1796212070220,
+      "ownerUserId": 109033,
+      "properties": {
+        "readVersion": 1,
+        "lastSyncTime": 1796201814506,
+        "knowledgeScheduleEnabled": false,
+        "cursorObject": {},
+        "enabled": true,
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "realtimeIndexingEnabled": false,
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "REID_v2_doc pre finall.docx",
+          "source": "user-uploads/11000/1796126052990/916f8479-c14f-485a-b98f-49aa835998d6.docx",
+          "size": 20430,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        },
+        "enterpriseSearchKnowledge": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "name": "REID_v2_doc pre finall",
+        "indexingVersion": 1,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "COMPLETED",
+        "refreshDetails": {
+          "lastRefreshStatus": "COMPLETED"
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796201760481,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0fdd20f778261c390148aa",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796201814534,
+      "modifiedTime": 1796212070167,
+      "ownerUserId": 109033,
+      "properties": {
+        "readVersion": 1,
+        "lastSyncTime": 1796201814506,
+        "knowledgeScheduleEnabled": false,
+        "cursorObject": {},
+        "enabled": true,
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "realtimeIndexingEnabled": false,
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "Canada Claims Hub Office Interior Guide.pdf",
+          "source": "user-uploads/11000/1796197593126/599043ae-5f38-4136-8813-10bbedacc062.pdf",
+          "size": 17684,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "name": "Canada Claims Hub Office Interior Guide",
+        "indexingVersion": 1,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "COMPLETED",
+        "refreshDetails": {
+          "lastRefreshStatus": "COMPLETED"
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796200197959,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0fd705466277122d969e93",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796200251671,
+      "modifiedTime": 1796212070167,
+      "ownerUserId": 109033,
+      "properties": {
+        "readVersion": 1,
+        "lastSyncTime": 1796200251628,
+        "knowledgeScheduleEnabled": false,
+        "cursorObject": {},
+        "enabled": true,
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "realtimeIndexingEnabled": false,
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "ZZ_TEST Everyone.pdf",
+          "source": "user-uploads/11000/1796128798505/e998b6a6-cc9b-479c-90c3-6f804bb34559.pdf",
+          "size": 75145,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "name": "ZZ_TEST Everyone",
+        "indexingVersion": 1,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "COMPLETED",
+        "refreshDetails": {
+          "lastRefreshStatus": "COMPLETED"
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796199867161,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0fd5bbdfeb7c2b38ebf951",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796201761940,
+      "modifiedTime": 1796212070168,
+      "ownerUserId": -1,
+      "properties": {
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "ServiceNow doc.docx",
+          "source": "user-uploads/11000/1796059722368/4355b5e7-6f3c-4c22-95ea-f88aac4941de.docx",
+          "size": 15052,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        },
+        "enterpriseSearchKnowledge": false,
+        "knowledgeScheduleEnabled": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "enabled": false,
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "name": "ServiceNow doc",
+        "indexingVersion": 1,
+        "realtimeIndexingEnabled": false,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "SYNCING"
+      },
+      "standard": false,
+      "version": 4
+    },
+    {
+      "createdTime": 1796199867162,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0fd5bb466277122d969048",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796201760507,
+      "modifiedTime": 1796212070167,
+      "ownerUserId": -1,
+      "properties": {
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "Canada Claims Hub Office Interior Guide.pdf",
+          "source": "user-uploads/11000/1796197593126/599043ae-5f38-4136-8813-10bbedacc062.pdf",
+          "size": 17684,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "knowledgeScheduleEnabled": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "enabled": false,
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "name": "Canada Claims Hub Office Interior Guide",
+        "indexingVersion": 1,
+        "realtimeIndexingEnabled": false,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "SYNCING"
+      },
+      "standard": false,
+      "version": 4
+    },
+    {
+      "createdTime": 1796199867161,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0fd5bb466277122d969047",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796201760869,
+      "modifiedTime": 1796212070167,
+      "ownerUserId": -1,
+      "properties": {
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "REID_v2_doc pre finall.docx",
+          "source": "user-uploads/11000/1796126052990/916f8479-c14f-485a-b98f-49aa835998d6.docx",
+          "size": 20430,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        },
+        "enterpriseSearchKnowledge": false,
+        "knowledgeScheduleEnabled": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "enabled": false,
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "name": "REID_v2_doc pre finall",
+        "indexingVersion": 1,
+        "realtimeIndexingEnabled": false,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "SYNCING"
+      },
+      "standard": false,
+      "version": 4
+    },
+    {
+      "createdTime": 1796199867161,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0fd5bb466277122d969046",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796201761297,
+      "modifiedTime": 1796212070154,
+      "ownerUserId": -1,
+      "properties": {
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "hbh.png",
+          "source": "user-uploads/11000/1796116318079/2419d6ba-aca3-43cd-84c6-6f868b5445ff.png",
+          "size": 2245639,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "image/png"
+        },
+        "enterpriseSearchKnowledge": false,
+        "knowledgeScheduleEnabled": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "enabled": false,
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "name": "hbh",
+        "indexingVersion": 1,
+        "realtimeIndexingEnabled": false,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "SYNCING"
+      },
+      "standard": false,
+      "version": 4
+    },
+    {
+      "createdTime": 1796129670961,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0ec386dfeb7c2b38daabb7",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796129812109,
+      "modifiedTime": 1796212070096,
+      "ownerUserId": 109033,
+      "properties": {
+        "readVersion": 1,
+        "lastSyncTime": 1796129812080,
+        "knowledgeScheduleEnabled": false,
+        "cursorObject": {},
+        "enabled": true,
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "realtimeIndexingEnabled": false,
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "Mexico Operations Office Interior Guide.pdf",
+          "source": "user-uploads/11000/1796129189268/f66c598b-b6a3-4d13-b0fd-c21021d7e146.pdf",
+          "size": 17892,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "name": "Mexico Operations Office Interior Guide",
+        "indexingVersion": 1,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "COMPLETED",
+        "refreshDetails": {
+          "lastRefreshStatus": "COMPLETED"
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796128836347,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0ec044466277122d84e3f1",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796128845862,
+      "modifiedTime": 1796212070096,
+      "ownerUserId": 109033,
+      "properties": {
+        "readVersion": 1,
+        "lastSyncTime": 1796125761508,
+        "knowledgeScheduleEnabled": false,
+        "cursorObject": {},
+        "enabled": true,
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "realtimeIndexingEnabled": false,
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "CEO-Award_Q4-2026_Nominations.pdf",
+          "source": "user-uploads/11000/1796128798505/e998b6a6-cc9b-479c-90c3-6f804bb34559.pdf",
+          "size": 75145,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "name": "CEO-Award_Q4-2026_Nominations",
+        "indexingVersion": 1,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "COMPLETED",
+        "refreshDetails": {
+          "lastRefreshStatus": "COMPLETED"
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796125602736,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0eb3a2466277122d8450c6",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796125761536,
+      "modifiedTime": 1796212070096,
+      "ownerUserId": 109033,
+      "properties": {
+        "readVersion": 1,
+        "lastSyncTime": 1796125761508,
+        "knowledgeScheduleEnabled": false,
+        "cursorObject": {},
+        "enabled": true,
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "realtimeIndexingEnabled": false,
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "Brazil TEch facilities.pdf",
+          "source": "user-uploads/11000/1796123109532/9a27de73-833a-4dab-868b-b49e66ac0b7e.pdf",
+          "size": 18022,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "name": "Brazil TEch facilities",
+        "indexingVersion": 1,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "COMPLETED",
+        "refreshDetails": {
+          "lastRefreshStatus": "COMPLETED"
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796121602393,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0ea402466277122d80ec43",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796121701259,
+      "modifiedTime": 1796212070096,
+      "ownerUserId": 109033,
+      "properties": {
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "US Finance Facilities Update Memo.pdf",
+          "source": "/api/file/download/__UNIFY_ENCR_UNIFYAPPS__V1__jutURUCu5xkZQsJ1ObcSft4igxj1UM_7JmAz_uexPledPTHnN-RbRvBPEjorg6IAJB7u5YoRZb4PzWgRtEB9_b1CtEMXHW6joKSZNpkn",
+          "size": 17225,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "knowledgeScheduleEnabled": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "enabled": true,
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "name": "US Finance Facilities Update Memo",
+        "indexingVersion": 1,
+        "realtimeIndexingEnabled": false,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "FAILED",
+        "refreshDetails": {
+          "lastRefreshStatus": "FAILED",
+          "errorCount": 1
+        },
+        "errorDetails": {
+          "error": {
+            "errorMessage": "The specified key does not exist. (Service: S3, Status Code: 404, Request ID: PZECXEE02T6BX5NE, Extended Request ID: EPnc/Pe0t5Xr1oV4TUyXErjqTFqwHWSsmIbKQhHRYAw7PinUpcwVN0yIDyUqDeWAXmE15ycUWKw=) (SDK Attempt Count: 1)",
+            "exceptionClass": "software.amazon.awssdk.services.s3.model.NoSuchKeyException"
+          }
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796121599468,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0ea3ff466277122d80ec3b",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796121701259,
+      "modifiedTime": 1796212070096,
+      "ownerUserId": 109033,
+      "properties": {
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "US Finance Office Interior Guide.pdf",
+          "source": "/api/file/download/__UNIFY_ENCR_UNIFYAPPS__V1__jutURUCu5xkZQsJ1ObcSft4igxj1UJPyKW88r-DiPlLIOmfnN-IMTPAXFG8tg6cGdETu64ZAYesJxmgRtECg0sFVBxu6fz6ZR4L5uVej",
+          "size": 18020,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "knowledgeScheduleEnabled": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "enabled": true,
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "name": "US Finance Office Interior Guide",
+        "indexingVersion": 1,
+        "realtimeIndexingEnabled": false,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "FAILED",
+        "refreshDetails": {
+          "lastRefreshStatus": "FAILED",
+          "errorCount": 1
+        },
+        "errorDetails": {
+          "error": {
+            "errorMessage": "The specified key does not exist. (Service: S3, Status Code: 404, Request ID: PZE7GPCZA8WWTDP7, Extended Request ID: AsAKj8NiInAd7Yd2Nj1FvWiP9iDpvwqjOqINXLm+WUScmMQEvM53QxuBaP60JdC0s6qaTAke7QU=) (SDK Attempt Count: 1)",
+            "exceptionClass": "software.amazon.awssdk.services.s3.model.NoSuchKeyException"
+          }
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796121596861,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0ea3fc466277122d80ec32",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796121701255,
+      "modifiedTime": 1796212070096,
+      "ownerUserId": 109033,
+      "properties": {
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "Brazil Technology Facilities Update Memo.pdf",
+          "source": "/api/file/download/__UNIFY_ENCR_UNIFYAPPS__V1__jutURUCu5xkZQsJ1ObcSft4igxj1UJyuKTo_qObsPlfGaDfnN7ILSfBPRTl-g6NSJUbu6ocdYbpezmgRtEDgyOLhi8StdTkb0xmjYVJQ",
+          "size": 18022,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "knowledgeScheduleEnabled": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "enabled": true,
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "name": "Brazil Technology Facilities Update Memo",
+        "indexingVersion": 1,
+        "realtimeIndexingEnabled": false,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "FAILED",
+        "refreshDetails": {
+          "lastRefreshStatus": "FAILED",
+          "errorCount": 1
+        },
+        "errorDetails": {
+          "error": {
+            "errorMessage": "The specified key does not exist. (Service: S3, Status Code: 404, Request ID: PZE7G3G1PGXWA6MT, Extended Request ID: UtFEQf4aj6cLGGAttvSqPC2rj9Li4FNfubZdNgnr/MNertCGPUVbhM+PIzb6CToyCpgckCtaFBE=) (SDK Attempt Count: 1)",
+            "exceptionClass": "software.amazon.awssdk.services.s3.model.NoSuchKeyException"
+          }
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796121593999,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0ea3f9dfeb7c2b38d3fc0d",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796121701254,
+      "modifiedTime": 1796212070028,
+      "ownerUserId": 109033,
+      "properties": {
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "Brazil Technology Office Interior Guide.pdf",
+          "source": "/api/file/download/__UNIFY_ENCR_UNIFYAPPS__V1__jutURUCu5xkZQsJ1ObcSft4igxj1UJyuLjoyqeHkPgXJPGfnN7ZdTPBPEWsrg6EGI0bp7ooXMekMn2gRtEDG2BG0jgfPd5OLoacysuEI",
+          "size": 18287,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "knowledgeScheduleEnabled": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "enabled": true,
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "name": "Brazil Technology Office Interior Guide",
+        "indexingVersion": 1,
+        "realtimeIndexingEnabled": false,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "FAILED",
+        "refreshDetails": {
+          "lastRefreshStatus": "FAILED",
+          "errorCount": 1
+        },
+        "errorDetails": {
+          "error": {
+            "errorMessage": "The specified key does not exist. (Service: S3, Status Code: 404, Request ID: PZE5AB4Z9Z8E6K0P, Extended Request ID: YPxFLSFIObrxE1CDw6EyimOyE6Ojs8m9QQMjnnNpJ6BDg9ZZjl6C2XD4fz8jGi7WtObzWEf9Ywk=) (SDK Attempt Count: 1)",
+            "exceptionClass": "software.amazon.awssdk.services.s3.model.NoSuchKeyException"
+          }
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796121591582,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0ea3f7f778261c39e7812b",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796121701255,
+      "modifiedTime": 1796212070028,
+      "ownerUserId": 109033,
+      "properties": {
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "Mexico Operations Facilities Update Memo.pdf",
+          "source": "/api/file/download/__UNIFY_ENCR_UNIFYAPPS__V1__jutURUCu5xkZQsJ1ObcSft4igxj1UJr-eDxro-qxPgWdbjTnN7EPTPBPGDcvg6FRcB7uuYEWYbRYm2gRtEC5AQCTEQVXbzWOWw7Cgt_q",
+          "size": 17618,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "knowledgeScheduleEnabled": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "enabled": true,
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "name": "Mexico Operations Facilities Update Memo",
+        "indexingVersion": 1,
+        "realtimeIndexingEnabled": false,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "FAILED",
+        "refreshDetails": {
+          "lastRefreshStatus": "FAILED",
+          "errorCount": 1
+        },
+        "errorDetails": {
+          "error": {
+            "errorMessage": "The specified key does not exist. (Service: S3, Status Code: 404, Request ID: PZE04TWB93D6SMKD, Extended Request ID: cJTrTI4UsUT14zVvg6vcZiQ9pe/khkC/EPoEtuXDuEjYnZJBWa2Erelt9yk/gWAeeweuj+IAInc=) (SDK Attempt Count: 1)",
+            "exceptionClass": "software.amazon.awssdk.services.s3.model.NoSuchKeyException"
+          }
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796121588880,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0ea3f4dfeb7c2b38d3fbcb",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796121701255,
+      "modifiedTime": 1796212070028,
+      "ownerUserId": 109033,
+      "properties": {
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "Mexico Operations Office Interior Guide.pdf",
+          "source": "/api/file/download/__UNIFY_ENCR_UNIFYAPPS__V1__jutURUCu5xkZQsJ1ObcSft4igxj1UJ79eDs4oufiPgaYbzPnN-AMSPAXEW8vg6RReEXrvIJEMbwMyWgRtEBJxKimsmR5Oum5XJvOHUY0",
+          "size": 17892,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "knowledgeScheduleEnabled": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "enabled": true,
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "name": "Mexico Operations Office Interior Guide",
+        "indexingVersion": 1,
+        "realtimeIndexingEnabled": false,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "FAILED",
+        "refreshDetails": {
+          "lastRefreshStatus": "FAILED",
+          "errorCount": 1
+        },
+        "errorDetails": {
+          "error": {
+            "errorMessage": "The specified key does not exist. (Service: S3, Status Code: 404, Request ID: PZEA3K5ENEBHNTCD, Extended Request ID: qpMLgMhHnXHRVc2MTFb0NOs6ilIKAUdPsh+FnjwyEkyJkyU2obJWJ/NgiEOoW06XAZbdv1oNMcI=) (SDK Attempt Count: 1)",
+            "exceptionClass": "software.amazon.awssdk.services.s3.model.NoSuchKeyException"
+          }
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796121586228,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0ea3f2f778261c39e78116",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796121701273,
+      "modifiedTime": 1796212070028,
+      "ownerUserId": 109033,
+      "properties": {
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "Canada Claims Hub Facilities Update Memo.pdf",
+          "source": "/api/file/download/__UNIFY_ENCR_UNIFYAPPS__V1__jutURUCu5xkZQsJ1ObcSft4igxj1UJP_f2puo-HsPlfHPzfnN-RbGfBORW17g6EAIx7uuYARYbpbnGgRtEAEZACobHCd6JFu_x6tHRNq",
+          "size": 17259,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "knowledgeScheduleEnabled": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "enabled": true,
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "name": "Canada Claims Hub Facilities Update Memo",
+        "indexingVersion": 1,
+        "realtimeIndexingEnabled": false,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "FAILED",
+        "refreshDetails": {
+          "lastRefreshStatus": "FAILED",
+          "errorCount": 1
+        },
+        "errorDetails": {
+          "error": {
+            "errorMessage": "The specified key does not exist. (Service: S3, Status Code: 404, Request ID: PZE0VVBRD41C4WDE, Extended Request ID: T0FQZEpSggASWrr3M7ZOcrCUtX/4VXNa0dI/k2shkoPYMGNCamIeo4PMf6zo5Xfbc8L5NH3kHCo=) (SDK Attempt Count: 1)",
+            "exceptionClass": "software.amazon.awssdk.services.s3.model.NoSuchKeyException"
+          }
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796121578171,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0ea3eaf778261c39e780c8",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796121701254,
+      "modifiedTime": 1796212070028,
+      "ownerUserId": 109033,
+      "properties": {
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "Canada Claims Hub Office Interior Guide.pdf",
+          "source": "/api/file/download/__UNIFY_ENCR_UNIFYAPPS__V1__jutURUCu5xkZQsJ1ObcSft4igxj1UM-tfGw7ruLjPgzObmbnN-VSTvBOQzwtg_RTIx7ouIERYekOymgRtEB_6GuEHffhPPnkbwS8T2Db",
+          "size": 17684,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "knowledgeScheduleEnabled": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "enabled": true,
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "name": "Canada Claims Hub Office Interior Guide",
+        "indexingVersion": 1,
+        "realtimeIndexingEnabled": false,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "FAILED",
+        "refreshDetails": {
+          "lastRefreshStatus": "FAILED",
+          "errorCount": 1
+        },
+        "errorDetails": {
+          "error": {
+            "errorMessage": "The specified key does not exist. (Service: S3, Status Code: 404, Request ID: PZE51G123W06WN26, Extended Request ID: SvmyvlFcfdsjjF2vLAm1hxszN11lmdLFoJOLodyv03ZW231d7c5fkASoutMOgOwIqqxJPOJR8E4=) (SDK Attempt Count: 1)",
+            "exceptionClass": "software.amazon.awssdk.services.s3.model.NoSuchKeyException"
+          }
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796112930650,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0e8222f778261c39df8619",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796112958816,
+      "modifiedTime": 1796212070028,
+      "ownerUserId": 109033,
+      "properties": {
+        "readVersion": 1,
+        "lastSyncTime": 1796112590899,
+        "knowledgeScheduleEnabled": false,
+        "cursorObject": {},
+        "enabled": true,
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "realtimeIndexingEnabled": false,
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "ZZ_LOOP_build AR-04 sample.pdf",
+          "source": "user-uploads/11000/1795867784099/c534244d-beeb-44a9-9fae-8e3d6296501f.pdf",
+          "size": 608,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "name": "ZZ_LOOP_build AR-04 sample",
+        "indexingVersion": 1,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "COMPLETED",
+        "refreshDetails": {
+          "lastRefreshStatus": "COMPLETED"
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796112930650,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0e8222dfeb7c2b38cd0430",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796112958632,
+      "modifiedTime": 1796212069960,
+      "ownerUserId": 109033,
+      "properties": {
+        "readVersion": 1,
+        "lastSyncTime": 1796112590899,
+        "knowledgeScheduleEnabled": false,
+        "cursorObject": {},
+        "enabled": true,
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "realtimeIndexingEnabled": false,
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "ZZ_LOOP_build AR-03 sample.pdf",
+          "source": "user-uploads/11000/1795867760415/f1127644-77bc-4247-a4dd-1850536559ae.pdf",
+          "size": 608,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "name": "ZZ_LOOP_build AR-03 sample",
+        "indexingVersion": 1,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "COMPLETED",
+        "refreshDetails": {
+          "lastRefreshStatus": "COMPLETED"
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796112930602,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0e8222dfeb7c2b38cd042d",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796112958519,
+      "modifiedTime": 1796212069960,
+      "ownerUserId": 109033,
+      "properties": {
+        "readVersion": 1,
+        "lastSyncTime": 1796112590899,
+        "knowledgeScheduleEnabled": false,
+        "cursorObject": {},
+        "enabled": true,
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "realtimeIndexingEnabled": false,
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "ZZ_LOOP_build AR-02 sample.pdf",
+          "source": "user-uploads/11000/1795867735877/326f816a-c0c8-4a4f-8956-958cd75acb0d.pdf",
+          "size": 608,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "name": "ZZ_LOOP_build AR-02 sample",
+        "indexingVersion": 1,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "COMPLETED",
+        "refreshDetails": {
+          "lastRefreshStatus": "COMPLETED"
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796112930726,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0e8222466277122d7958af",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796112959091,
+      "modifiedTime": 1796212069960,
+      "ownerUserId": 109033,
+      "properties": {
+        "readVersion": 1,
+        "lastSyncTime": 1796112959059,
+        "knowledgeScheduleEnabled": false,
+        "cursorObject": {},
+        "enabled": true,
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "realtimeIndexingEnabled": false,
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "ZZ_LOOP_build all-employees sample.pdf",
+          "source": "user-uploads/11000/1796031024645/5cdbba02-1582-409b-a37b-aaa0bc8a1d5f.pdf",
+          "size": 608,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "name": "ZZ_LOOP_build all-employees sample",
+        "indexingVersion": 1,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "COMPLETED",
+        "refreshDetails": {
+          "lastRefreshStatus": "COMPLETED"
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796112930650,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0e8222466277122d7958ac",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796112958667,
+      "modifiedTime": 1796212069960,
+      "ownerUserId": 109033,
+      "properties": {
+        "readVersion": 1,
+        "lastSyncTime": 1796112590899,
+        "knowledgeScheduleEnabled": false,
+        "cursorObject": {},
+        "enabled": true,
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "realtimeIndexingEnabled": false,
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "ZZ_LOOP_build AR-05 sample.pdf",
+          "source": "user-uploads/11000/1795867808178/5a723683-a83a-4bde-a66f-d5be22139f2a.pdf",
+          "size": 608,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "name": "ZZ_LOOP_build AR-05 sample",
+        "indexingVersion": 1,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "COMPLETED",
+        "refreshDetails": {
+          "lastRefreshStatus": "COMPLETED"
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796112925117,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0e821d466277122d7958a1",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796112958711,
+      "modifiedTime": 1796212069960,
+      "ownerUserId": 109033,
+      "properties": {
+        "readVersion": 1,
+        "lastSyncTime": 1796112590899,
+        "knowledgeScheduleEnabled": false,
+        "cursorObject": {},
+        "enabled": true,
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "realtimeIndexingEnabled": false,
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "ZZ_LOOP_build AR-01 sample.pdf",
+          "source": "user-uploads/11000/1795867587931/8d4fb485-96ec-4952-a70d-1cd0c99652a9.pdf",
+          "size": 608,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "name": "ZZ_LOOP_build AR-01 sample",
+        "indexingVersion": 1,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "COMPLETED",
+        "refreshDetails": {
+          "lastRefreshStatus": "COMPLETED"
+        }
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796110238898,
+      "deleted": false,
+      "entityType": "knowledge",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "V"
+            ],
+            "principalIds": [
+              "6b0abf41fc0d3b7d9ef11670"
+            ],
+            "principalType": "USER_GROUPS"
+          }
+        ]
+      },
+      "id": "e_6b0e779edfeb7c2b38cc93c5",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796110457133,
+      "modifiedTime": 1796212069960,
+      "ownerUserId": 109033,
+      "properties": {
+        "enableHighlight": false,
+        "settings": {
+          "contextualRetrievalSettings": {
+            "enable": false
+          },
+          "enrichment": {
+            "enabled": false
+          },
+          "enrichmentStrategiesEnabled": false,
+          "indexingStrategySettings": {
+            "deepIndexingSettings": {
+              "enableDeepIndexing": false
+            },
+            "graphRagSettings": {
+              "enable": false
+            }
+          },
+          "piiMasking": {
+            "enabled": false
+          }
+        },
+        "fileDetails": {
+          "name": "ZZ_LOOP_sync test A1.pdf",
+          "source": "user-uploads/11000/1796031024645/5cdbba02-1582-409b-a37b-aaa0bc8a1d5f.pdf",
+          "size": 608,
+          "sourceType": "CLOUD_STORAGE",
+          "fileType": "application/pdf"
+        },
+        "enterpriseSearchKnowledge": false,
+        "knowledgeScheduleEnabled": false,
+        "additionalDetails": {
+          "metadataFilterEnabled": false,
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe",
+          "loadTestingEnabled": false,
+          "excludeFromSharingDetail": false
+        },
+        "skipSourceRBAC": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0e752bf778261c39deef7c"
+        ],
+        "enabled": false,
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "name": "ZZ_LOOP_sync test A1",
+        "indexingVersion": 1,
+        "realtimeIndexingEnabled": false,
+        "skipIndexRBAC": false,
+        "retentionConfig": {
+          "enabled": false
+        },
+        "websiteImportInfo": {
+          "includeDocuments": false,
+          "html_to_markdown_settings": {
+            "enableAgenticProcessing": false
+          }
+        },
+        "status": "FAILED",
+        "refreshDetails": {
+          "lastRefreshStatus": "FAILED",
+          "errorCount": 1
+        },
+        "errorDetails": {
+          "error": {
+            "rootCauseMessage": "[rootCauseMessage:You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/., errorCode:-1, errorId:f15d0bef-6cbc-448f-9cf0-88b6860ce507, message:You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.]",
+            "errorCode": -1,
+            "errorId": "27fa5260-7488-43af-895e-b218c0406660",
+            "message": "[rootCauseMessage:You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/., errorCode:-1, errorId:f15d0bef-6cbc-448f-9cf0-88b6860ce507, message:You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.]"
+          }
+        }
+      },
+      "standard": false,
+      "version": 8
+    }
+  ]
+}

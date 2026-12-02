@@ -1,0 +1,756 @@
+{
+  "objectId": "OBJ_rbac_document",
+  "records": [
+    {
+      "createdTime": 1796202001317,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0fde11466277122d970832",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796203976438,
+      "modifiedTime": 1796203976438,
+      "ownerUserId": 118925,
+      "properties": {
+        "title": "Canada Claims Hub Facilities Update Memo",
+        "status": "ACTIVE",
+        "userGroupIds": [
+          "e_6b0ea367466277122d80e608",
+          "e_6b0ea368dfeb7c2b38d3f4a5"
+        ],
+        "customConditions": [],
+        "accessGroupIds": [
+          "g_02652103d49b1ac2",
+          "g_3c0c946cd88a287a"
+        ],
+        "customAccessGroupIds": [],
+        "category": "documents",
+        "uploadedBy": "riyan.shaikh@unifyapps.com",
+        "updatedBy": "riyan.shaikh@unifyapps.com"
+      },
+      "standard": false,
+      "version": 6
+    },
+    {
+      "createdTime": 1796200197431,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0fd705f778261c390114d3",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796200225636,
+      "modifiedTime": 1796200225636,
+      "ownerUserId": 109033,
+      "properties": {
+        "title": "ZZ_TEST Everyone",
+        "status": "ACTIVE",
+        "userGroupIds": [],
+        "customConditions": [
+          {
+            "__allEmployees__": true
+          }
+        ],
+        "accessGroupIds": [
+          "g_64579431b6124660"
+        ],
+        "customAccessGroupIds": [
+          "g_64579431b6124660"
+        ],
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 3
+    },
+    {
+      "createdTime": 1796197656584,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0fcd18f778261c3900aee7",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796203976755,
+      "modifiedTime": 1796203976755,
+      "ownerUserId": 118925,
+      "properties": {
+        "title": "Canada Claims Hub Office Interior Guide",
+        "status": "ACTIVE",
+        "userGroupIds": [
+          "e_6b0ea367466277122d80e608"
+        ],
+        "customConditions": [],
+        "accessGroupIds": [
+          "g_02652103d49b1ac2"
+        ],
+        "customAccessGroupIds": [],
+        "category": "documents",
+        "uploadedBy": "riyan.shaikh@unifyapps.com",
+        "updatedBy": "riyan.shaikh@unifyapps.com"
+      },
+      "standard": false,
+      "version": 8
+    },
+    {
+      "createdTime": 1796129226762,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0ec1cadfeb7c2b38da902e",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796203976961,
+      "modifiedTime": 1796203976961,
+      "ownerUserId": 118925,
+      "properties": {
+        "title": "Mexico Operations Office Interior Guide",
+        "status": "ACTIVE",
+        "userGroupIds": [
+          "e_6b0ea368dfeb7c2b38d3f4a5",
+          "e_6b0acbf6dfeb7c2b38527f30"
+        ],
+        "customConditions": [],
+        "accessGroupIds": [
+          "g_3c0c946cd88a287a",
+          "g_0c3c7fe5792a1785"
+        ],
+        "customAccessGroupIds": [],
+        "category": "documents",
+        "uploadedBy": "riyan.shaikh@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1796128836103,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0ec044f778261c39edd187",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796128836408,
+      "modifiedTime": 1796128836408,
+      "ownerUserId": 109033,
+      "properties": {
+        "title": "CEO-Award_Q4-2026_Nominations",
+        "status": "ACTIVE",
+        "userGroupIds": [],
+        "customConditions": [
+          {
+            "__allEmployees__": true
+          }
+        ],
+        "accessGroupIds": [
+          "g_64579431b6124660"
+        ],
+        "customAccessGroupIds": [
+          "g_64579431b6124660"
+        ],
+        "category": "leave",
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 2
+    },
+    {
+      "createdTime": 1796126168687,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0eb5d8f778261c39ed5f11",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796203977157,
+      "modifiedTime": 1796203977157,
+      "ownerUserId": 118925,
+      "properties": {
+        "title": "REID_v2_doc pre finall",
+        "status": "ACTIVE",
+        "userGroupIds": [
+          "e_6b0eb5d8466277122d846f93"
+        ],
+        "customConditions": [],
+        "accessGroupIds": [
+          "g_eb13401a9633898a"
+        ],
+        "customAccessGroupIds": [],
+        "category": "benefits",
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 8
+    },
+    {
+      "createdTime": 1796123171185,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0eaa23466277122d81ce33",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796203977317,
+      "modifiedTime": 1796203977317,
+      "ownerUserId": 118925,
+      "properties": {
+        "title": "Brazil TEch facilities",
+        "status": "ACTIVE",
+        "userGroupIds": [
+          "e_6b0ea369466277122d80e612"
+        ],
+        "customConditions": [],
+        "accessGroupIds": [
+          "g_df7bf848afc00d4c"
+        ],
+        "customAccessGroupIds": [],
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 4
+    },
+    {
+      "createdTime": 1796121602121,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0ea402f778261c39e78158",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796121602468,
+      "modifiedTime": 1796121602468,
+      "ownerUserId": 109033,
+      "properties": {
+        "title": "US Finance Facilities Update Memo",
+        "status": "ACTIVE",
+        "userGroupIds": [
+          "e_6b0ea36a466277122d80e615"
+        ],
+        "customConditions": [],
+        "accessGroupIds": [
+          "g_65eb90e1f9782d17"
+        ],
+        "customAccessGroupIds": [],
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 1
+    },
+    {
+      "createdTime": 1796121599169,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0ea3ff466277122d80ec37",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796121599548,
+      "modifiedTime": 1796121599548,
+      "ownerUserId": 109033,
+      "properties": {
+        "title": "US Finance Office Interior Guide",
+        "status": "ACTIVE",
+        "userGroupIds": [
+          "e_6b0ea36a466277122d80e615"
+        ],
+        "customConditions": [],
+        "accessGroupIds": [
+          "g_65eb90e1f9782d17"
+        ],
+        "customAccessGroupIds": [],
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 1
+    },
+    {
+      "createdTime": 1796121596562,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0ea3fcdfeb7c2b38d3fc84",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796121596878,
+      "modifiedTime": 1796121596878,
+      "ownerUserId": 109033,
+      "properties": {
+        "title": "Brazil Technology Facilities Update Memo",
+        "status": "ACTIVE",
+        "userGroupIds": [
+          "e_6b0ea369466277122d80e612"
+        ],
+        "customConditions": [],
+        "accessGroupIds": [
+          "g_df7bf848afc00d4c"
+        ],
+        "customAccessGroupIds": [],
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 1
+    },
+    {
+      "createdTime": 1796121593759,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0ea3f9dfeb7c2b38d3fc0b",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796121594071,
+      "modifiedTime": 1796121594071,
+      "ownerUserId": 109033,
+      "properties": {
+        "title": "Brazil Technology Office Interior Guide",
+        "status": "ACTIVE",
+        "userGroupIds": [
+          "e_6b0ea369466277122d80e612"
+        ],
+        "customConditions": [],
+        "accessGroupIds": [
+          "g_df7bf848afc00d4c"
+        ],
+        "customAccessGroupIds": [],
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 1
+    },
+    {
+      "createdTime": 1796121591320,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0ea3f7dfeb7c2b38d3fbd8",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796121591669,
+      "modifiedTime": 1796121591669,
+      "ownerUserId": 109033,
+      "properties": {
+        "title": "Mexico Operations Facilities Update Memo",
+        "status": "ACTIVE",
+        "userGroupIds": [
+          "e_6b0ea368dfeb7c2b38d3f4a5"
+        ],
+        "customConditions": [],
+        "accessGroupIds": [
+          "g_3c0c946cd88a287a"
+        ],
+        "customAccessGroupIds": [],
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 1
+    },
+    {
+      "createdTime": 1796121588654,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0ea3f4dfeb7c2b38d3fbca",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796121588965,
+      "modifiedTime": 1796121588965,
+      "ownerUserId": 109033,
+      "properties": {
+        "title": "Mexico Operations Office Interior Guide",
+        "status": "ACTIVE",
+        "userGroupIds": [
+          "e_6b0ea368dfeb7c2b38d3f4a5"
+        ],
+        "customConditions": [],
+        "accessGroupIds": [
+          "g_3c0c946cd88a287a"
+        ],
+        "customAccessGroupIds": [],
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 1
+    },
+    {
+      "createdTime": 1796121585961,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0ea3f1dfeb7c2b38d3fbc3",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796121586275,
+      "modifiedTime": 1796121586275,
+      "ownerUserId": 109033,
+      "properties": {
+        "title": "Canada Claims Hub Facilities Update Memo",
+        "status": "ACTIVE",
+        "userGroupIds": [
+          "e_6b0ea367466277122d80e608"
+        ],
+        "customConditions": [],
+        "accessGroupIds": [
+          "g_02652103d49b1ac2"
+        ],
+        "customAccessGroupIds": [],
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 1
+    },
+    {
+      "createdTime": 1796121577718,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0ea3e9f778261c39e780c6",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796121578477,
+      "modifiedTime": 1796121578477,
+      "ownerUserId": 109033,
+      "properties": {
+        "title": "Canada Claims Hub Office Interior Guide",
+        "status": "ACTIVE",
+        "userGroupIds": [
+          "e_6b0ea367466277122d80e608"
+        ],
+        "customConditions": [],
+        "accessGroupIds": [
+          "g_02652103d49b1ac2"
+        ],
+        "customAccessGroupIds": [],
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 1
+    },
+    {
+      "createdTime": 1796116337352,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0e8f71466277122d7a1520",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796203977459,
+      "modifiedTime": 1796203977459,
+      "ownerUserId": 118925,
+      "properties": {
+        "title": "hbh",
+        "status": "ACTIVE",
+        "userGroupIds": [],
+        "customConditions": [
+          {
+            "__allEmployees__": true
+          }
+        ],
+        "accessGroupIds": [
+          "g_64579431b6124660"
+        ],
+        "customAccessGroupIds": [
+          "g_64579431b6124660"
+        ],
+        "uploadedBy": "riyan.shaikh@unifyapps.com",
+        "updatedBy": "riyan.shaikh@unifyapps.com"
+      },
+      "standard": false,
+      "version": 6
+    },
+    {
+      "createdTime": 1796110238623,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0e779edfeb7c2b38cc93c3",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796110258826,
+      "modifiedTime": 1796110258826,
+      "ownerUserId": 109033,
+      "properties": {
+        "title": "ZZ_LOOP_sync test A1",
+        "status": "DELETED",
+        "userGroupIds": [],
+        "customConditions": [
+          {
+            "__allEmployees__": true
+          }
+        ],
+        "accessGroupIds": [
+          "g_64579431b6124660"
+        ],
+        "customAccessGroupIds": [
+          "g_64579431b6124660"
+        ],
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 3
+    },
+    {
+      "createdTime": 1796059760392,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0db270dfeb7c2b38c01916",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796203977653,
+      "modifiedTime": 1796203977653,
+      "ownerUserId": 118925,
+      "properties": {
+        "title": "ServiceNow doc",
+        "status": "ACTIVE",
+        "userGroupIds": [
+          "e_6b0acbf6dfeb7c2b38527f30",
+          "e_6b0d321a466277122de4322f"
+        ],
+        "customConditions": [],
+        "accessGroupIds": [
+          "g_0c3c7fe5792a1785",
+          "g_94c737030695b5da",
+          "g_006746ee7f76104d"
+        ],
+        "customAccessGroupIds": [],
+        "uploadedBy": "riyan.shaikh@unifyapps.com",
+        "updatedBy": "riyan.shaikh@unifyapps.com"
+      },
+      "standard": false,
+      "version": 6
+    },
+    {
+      "createdTime": 1796047061564,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0d80d5466277122d66db24",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796047090087,
+      "modifiedTime": 1796047090087,
+      "ownerUserId": 109033,
+      "properties": {
+        "title": "ZZ_LOOP_sync test",
+        "status": "DELETED",
+        "userGroupIds": [],
+        "customConditions": [
+          {
+            "__allEmployees__": true
+          }
+        ],
+        "accessGroupIds": [
+          "g_64579431b6124660"
+        ],
+        "customAccessGroupIds": [
+          "g_64579431b6124660"
+        ],
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 3
+    },
+    {
+      "createdTime": 1796031183089,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0d42cfdfeb7c2b388821ea",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796124533123,
+      "modifiedTime": 1796124533123,
+      "ownerUserId": 109033,
+      "properties": {
+        "title": "ZZ_LOOP_build all-employees sample",
+        "status": "ACTIVE",
+        "userGroupIds": [],
+        "customConditions": [
+          {
+            "__allEmployees__": true
+          }
+        ],
+        "accessGroupIds": [
+          "g_64579431b6124660"
+        ],
+        "customAccessGroupIds": [
+          "g_64579431b6124660"
+        ],
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 6
+    },
+    {
+      "createdTime": 1795869686632,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0acbf6dfeb7c2b38527f31",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1795869686632,
+      "modifiedTime": 1795869686632,
+      "ownerUserId": 109033,
+      "properties": {
+        "title": "Assurant Workday Fields for REID v2 MVP",
+        "status": "ACTIVE",
+        "userGroupIds": [
+          "e_6b0acbf6dfeb7c2b38527f30"
+        ],
+        "customConditions": [],
+        "accessGroupIds": [
+          "g_0c3c7fe5792a1785"
+        ],
+        "customAccessGroupIds": [],
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1795867816651,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0ac4a8f778261c395664cb",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796112930666,
+      "modifiedTime": 1796112930666,
+      "ownerUserId": 109033,
+      "properties": {
+        "title": "ZZ_LOOP_build AR-05 sample",
+        "status": "ACTIVE",
+        "userGroupIds": [
+          "e_6b0abf57dfeb7c2b38511356"
+        ],
+        "customConditions": [],
+        "accessGroupIds": [
+          "g_4c16e0d2d5bcf72e"
+        ],
+        "customAccessGroupIds": [],
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 4
+    },
+    {
+      "createdTime": 1795867792996,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0ac490466277122da31c3a",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796112930666,
+      "modifiedTime": 1796112930666,
+      "ownerUserId": 109033,
+      "properties": {
+        "title": "ZZ_LOOP_build AR-04 sample",
+        "status": "ACTIVE",
+        "userGroupIds": [
+          "e_6b0abf55f778261c3955b527"
+        ],
+        "customConditions": [],
+        "accessGroupIds": [
+          "g_dbb9ee14e3e31683",
+          "g_c6b4d1eea91fd9c2"
+        ],
+        "customAccessGroupIds": [],
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 4
+    },
+    {
+      "createdTime": 1795867768667,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0ac478f778261c39565ae1",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796112930666,
+      "modifiedTime": 1796112930666,
+      "ownerUserId": 109033,
+      "properties": {
+        "title": "ZZ_LOOP_build AR-03 sample",
+        "status": "ACTIVE",
+        "userGroupIds": [
+          "e_6b0abf52f778261c3955b1ce"
+        ],
+        "customConditions": [],
+        "accessGroupIds": [
+          "g_9956ce0a6d66da1e",
+          "g_c6b4d1eea91fd9c2"
+        ],
+        "customAccessGroupIds": [],
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 4
+    },
+    {
+      "createdTime": 1795867744507,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0ac460dfeb7c2b38518027",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796113151370,
+      "modifiedTime": 1796113151370,
+      "ownerUserId": 109033,
+      "properties": {
+        "title": "ZZ_LOOP_build AR-02 sample",
+        "status": "ACTIVE",
+        "userGroupIds": [
+          "e_6b0abf4fdfeb7c2b38510c3d"
+        ],
+        "customConditions": [],
+        "accessGroupIds": [
+          "g_359e008460e89199",
+          "g_c6b4d1eea91fd9c2"
+        ],
+        "customAccessGroupIds": [],
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 10
+    },
+    {
+      "createdTime": 1795867603439,
+      "deleted": false,
+      "entityType": "OBJ_rbac_document",
+      "id": "e_6b0ac3d3f778261c39564d07",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796112925164,
+      "modifiedTime": 1796112925164,
+      "ownerUserId": 109033,
+      "properties": {
+        "title": "ZZ_LOOP_build AR-01 sample",
+        "status": "ACTIVE",
+        "userGroupIds": [
+          "e_6b0abf4bf778261c3955ae67"
+        ],
+        "customConditions": [],
+        "accessGroupIds": [
+          "g_5f49e5d00f0cab3d",
+          "g_c6b4d1eea91fd9c2"
+        ],
+        "customAccessGroupIds": [],
+        "uploadedBy": "ab@unifyapps.com",
+        "updatedBy": "ab@unifyapps.com"
+      },
+      "standard": false,
+      "version": 4
+    }
+  ],
+  "total": 26,
+  "query": {
+    "page": {
+      "offset": 0,
+      "limit": 40
+    },
+    "includeTotalHits": true
+  },
+  "note": "Each record is one row: `id` plus the values under `properties`. A field is filtered and sorted by its plain name here and stored as `properties_<name>`, so read the names back off `get_objects` rather than the row."
+}

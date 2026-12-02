@@ -1,0 +1,299 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_rbac_document",
+      "name": "Assurant RBAC | Document",
+      "version": 5,
+      "fields": [
+        "title",
+        "description",
+        "file",
+        "source",
+        "sourceRef",
+        "userGroupIds",
+        "customConditions",
+        "customAccessGroupIds",
+        "accessGroupIds",
+        "status",
+        "uploadedBy",
+        "updatedBy",
+        "knowledgeId",
+        "indexedFileSource",
+        "knowledgeSyncStatus",
+        "knowledgeSyncError",
+        "category",
+        "knowledgeRetryCount"
+      ],
+      "required": [
+        "title"
+      ],
+      "unmirroredFields": []
+    },
+    {
+      "id": "OBJ_rbac_user_access",
+      "name": "Assurant RBAC | User Access",
+      "version": 2,
+      "fields": [
+        "email",
+        "attributes",
+        "groupIds",
+        "status",
+        "computedAt",
+        "lastSource",
+        "platformUserId"
+      ],
+      "required": [
+        "email"
+      ],
+      "unmirroredFields": []
+    },
+    {
+      "id": "OBJ_rbac_access_group",
+      "name": "Assurant RBAC | Access Group",
+      "version": 0,
+      "fields": [
+        "groupId",
+        "groupKey",
+        "rule",
+        "isPublic",
+        "attributeCount"
+      ],
+      "required": [
+        "groupId",
+        "groupKey"
+      ],
+      "unmirroredFields": []
+    },
+    {
+      "id": "OBJ_rbac_user_group",
+      "name": "Assurant RBAC | User Group",
+      "version": 0,
+      "fields": [
+        "name",
+        "nameKey",
+        "description",
+        "conditions",
+        "accessGroupIds",
+        "status",
+        "createdBy",
+        "updatedBy"
+      ],
+      "required": [
+        "name",
+        "nameKey"
+      ],
+      "unmirroredFields": []
+    },
+    {
+      "id": "OBJ_rbac_field_catalogue",
+      "name": "Assurant RBAC | Field Catalogue",
+      "version": 0,
+      "fields": [
+        "fieldKey",
+        "label",
+        "values",
+        "aliases",
+        "order",
+        "derivedFrom",
+        "bands"
+      ],
+      "required": [
+        "fieldKey",
+        "label"
+      ],
+      "unmirroredFields": []
+    },
+    {
+      "id": "OBJ_rbac_intake_category",
+      "name": "Assurant RBAC | Intake Category",
+      "version": 2,
+      "fields": [
+        "categoryKey",
+        "label",
+        "order",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ],
+      "required": [
+        "categoryKey",
+        "label",
+        "order",
+        "status"
+      ],
+      "unmirroredFields": []
+    },
+    {
+      "id": "OBJ_rbac_intake_question",
+      "name": "Assurant RBAC | Intake Question",
+      "version": 2,
+      "fields": [
+        "categoryKey",
+        "text",
+        "answerType",
+        "choices",
+        "country",
+        "mandatory",
+        "order",
+        "live",
+        "isLive",
+        "pendingDelete",
+        "status",
+        "createdBy",
+        "updatedBy",
+        "publishedBy",
+        "createdAt",
+        "updatedAt",
+        "publishedAt"
+      ],
+      "required": [
+        "categoryKey",
+        "text",
+        "answerType",
+        "country",
+        "mandatory",
+        "order",
+        "isLive",
+        "pendingDelete",
+        "status"
+      ],
+      "unmirroredFields": []
+    },
+    {
+      "id": "OBJ_rbac_knowledge_issue",
+      "name": "Assurant RBAC | Knowledge Issue",
+      "version": 1,
+      "fields": [
+        "title",
+        "issueType",
+        "detail",
+        "articleRefs",
+        "documentId",
+        "category",
+        "country",
+        "ownerTeam",
+        "raisedByType",
+        "raisedByName",
+        "raisedByEmail",
+        "question",
+        "caseId",
+        "assignedToName",
+        "assignedToEmail",
+        "status",
+        "dueAt",
+        "resolvedAt",
+        "resolvedBy"
+      ],
+      "required": [
+        "title",
+        "issueType",
+        "status",
+        "raisedByType"
+      ],
+      "unmirroredFields": []
+    },
+    {
+      "id": "OBJ_erin_case",
+      "name": "Assurant Astra | Case",
+      "version": 3,
+      "fields": [
+        "caseNumber",
+        "title",
+        "description",
+        "categoryKey",
+        "subcategory",
+        "queue",
+        "routingWhy",
+        "labels",
+        "country",
+        "status",
+        "employeeEmail",
+        "employeeName",
+        "raisedByEmail",
+        "raisedByName",
+        "ownerEmail",
+        "ownerName",
+        "notifyEmployee",
+        "intakeAnswers",
+        "lastMessageBy",
+        "targetAt",
+        "createdAt",
+        "updatedAt",
+        "resolvedAt",
+        "team"
+      ],
+      "required": [
+        "caseNumber",
+        "title",
+        "categoryKey",
+        "queue",
+        "status",
+        "employeeEmail",
+        "raisedByEmail",
+        "notifyEmployee"
+      ],
+      "unmirroredFields": []
+    },
+    {
+      "id": "OBJ_erin_case_team",
+      "name": "Assurant Astra | Case Team",
+      "version": 1,
+      "fields": [
+        "categoryKey",
+        "teamName",
+        "members",
+        "status",
+        "updatedBy",
+        "updatedAt"
+      ],
+      "required": [
+        "categoryKey",
+        "teamName",
+        "status"
+      ],
+      "unmirroredFields": []
+    },
+    {
+      "id": "OBJ_erin_case_message",
+      "name": "Assurant Astra | Case Message",
+      "version": 2,
+      "fields": [
+        "caseId",
+        "authorType",
+        "authorEmail",
+        "authorName",
+        "text",
+        "sources",
+        "createdAt",
+        "attachments"
+      ],
+      "required": [
+        "caseId",
+        "authorType",
+        "text",
+        "createdAt"
+      ],
+      "unmirroredFields": []
+    },
+    {
+      "id": "OBJ_erin_reporting_line",
+      "name": "Assurant Astra | Reporting Line",
+      "version": 2,
+      "fields": [
+        "managerEmail",
+        "reportEmail",
+        "reportName",
+        "reportCountry",
+        "status"
+      ],
+      "required": [
+        "managerEmail",
+        "reportEmail",
+        "reportName",
+        "status"
+      ],
+      "unmirroredFields": []
+    }
+  ],
+  "missing": []
+}

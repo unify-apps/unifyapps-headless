@@ -1,0 +1,653 @@
+[
+ {
+  "id": "e_6b0feff3466277122d9b8560",
+  "name": "Raise Knowledge Issue",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0fef218aca6776f92dc1a4",
+  "sync": true,
+  "params": [
+   "caseId",
+   "issueType",
+   "title",
+   "detail",
+   "category",
+   "country",
+   "documentId"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0fe4b7dfeb7c2b38ecf969",
+  "name": "Raise Knowledge Gap",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0fe1628aca6776f929851d",
+  "sync": true,
+  "params": [
+   "caseId",
+   "gap",
+   "documentId"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0fe4b6dfeb7c2b38ecf93a",
+  "name": "List Similar Resolved Cases",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0fe1c43e3f290caa3363a5",
+  "sync": true,
+  "params": [
+   "caseId"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0fdac1f778261c39013662",
+  "name": "Ask About Case",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0fd937d635070c8309329c",
+  "sync": true,
+  "params": [
+   "caseId",
+   "question"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0fdac1466277122d96c079",
+  "name": "List Employee Earlier Cases",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0fd8208aca6776f9280143",
+  "sync": true,
+  "params": [
+   "caseId"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0fdac0f778261c3901365f",
+  "name": "Suggest Case Answer",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0fd936acd2e9181dd30f50",
+  "sync": true,
+  "params": [
+   "caseId"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0fd874f778261c39011dd0",
+  "name": "List Knowledge Issues",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0fd708d405d842d97113e3",
+  "sync": true,
+  "params": [
+   "includeDone"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0fd874dfeb7c2b38ec23ec",
+  "name": "Update Knowledge Issue",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0fd75fd635070c8308fd85",
+  "sync": true,
+  "params": [
+   "id",
+   "action",
+   "assignedToEmail",
+   "assignedToName",
+   "status"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0eb03bf778261c39e8d01e",
+  "name": "Set Document Category",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0eaf468aca6776f9ddbc2a",
+  "sync": true,
+  "params": [
+   "id",
+   "category"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0eb03b466277122d826107",
+  "name": "List Admin Documents",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0eaf45d635070c83b0d07c",
+  "sync": true,
+  "params": [
+   "search"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0e77a2f778261c39df0bed",
+  "name": "Prefill Intake Answers",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0e7722acd2e9181d70586b",
+  "sync": true,
+  "params": [
+   "categoryKey",
+   "text"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0e6df9dfeb7c2b38cc2b1a",
+  "name": "Save Case Team",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0e6b1c70af0021a7272147",
+  "sync": true,
+  "params": [
+   "categoryKey",
+   "teamName",
+   "members"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0e6df9dfeb7c2b38cc2b15",
+  "name": "List Case Teams",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0e6b198aca6776f9cf81b5",
+  "sync": true,
+  "params": [],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0db709f778261c39cfac3d",
+  "name": "Post Case Message With Files",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0db66d4a6f1c3f7b3f1907",
+  "sync": true,
+  "params": [
+   "caseId",
+   "text",
+   "internal",
+   "attachments"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0d82d6466277122d670990",
+  "name": "Update Case",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0d7d5e7020df4e2fabc316",
+  "sync": true,
+  "params": [
+   "caseId",
+   "action",
+   "status",
+   "categoryKey",
+   "queue",
+   "labels",
+   "reason"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0d82d6466277122d67098a",
+  "name": "List PEC Cases",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0d7d5e7020df4e2fabc311",
+  "sync": true,
+  "params": [
+   "scope",
+   "search"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0d806bdfeb7c2b38bac02a",
+  "name": "Get Live Intake Questions",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0d7d2c4ed50472960ee371",
+  "sync": true,
+  "params": [
+   "categoryKey"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0d806bdfeb7c2b38bac027",
+  "name": "List My Direct Reports",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0d7d5df3ecf84ca0bad26a",
+  "sync": true,
+  "params": [],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0d806bdfeb7c2b38bac024",
+  "name": "Post Case Message",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0d7d5d1df1be43d0e26a5a",
+  "sync": true,
+  "params": [
+   "caseId",
+   "text",
+   "internal"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0d806adfeb7c2b38bac021",
+  "name": "Get Case",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0d7d5c4a6f1c3f7b374fdc",
+  "sync": true,
+  "params": [
+   "caseId"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0d806adfeb7c2b38bac01e",
+  "name": "List My Cases",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0d7d5c4ed50472960ef0c4",
+  "sync": true,
+  "params": [],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0d806adfeb7c2b38bac01b",
+  "name": "Raise Case",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0d7d5bf3ecf84ca0bad233",
+  "sync": true,
+  "params": [
+   "title",
+   "description",
+   "categoryKey",
+   "forEmail",
+   "intakeAnswers",
+   "notifyEmployee",
+   "transcript"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0d8069f778261c39ca6da3",
+  "name": "Ask ERIN",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0d7d5bf3ecf84ca0bad229",
+  "sync": true,
+  "params": [
+   "text"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0d7e23466277122d66a3c0",
+  "name": "Get My Role",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0d7d267020df4e2fabbd6e",
+  "sync": true,
+  "params": [],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0d7468f778261c39c9b9d7",
+  "name": "Delete Intake Question",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0d7381458f40575eb8fb74",
+  "sync": true,
+  "params": [
+   "id"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0d7468dfeb7c2b38b9f192",
+  "name": "Discard Intake Changes",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0d7382e649d20c92c84aed",
+  "sync": true,
+  "params": [],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0d7468466277122d662888",
+  "name": "Publish Intake Questions",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0d73821df1be43d0e1127c",
+  "sync": true,
+  "params": [],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0d7467f778261c39c9b9d4",
+  "name": "Reorder Intake Questions",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0d7381cc51037ef4ead793",
+  "sync": true,
+  "params": [
+   "categoryKey",
+   "questionIds"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0d7467466277122d662880",
+  "name": "Save Intake Question",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0d73794ed50472960d4642",
+  "sync": true,
+  "params": [
+   "id",
+   "categoryKey",
+   "text",
+   "answerType",
+   "choices",
+   "country",
+   "mandatory"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0d7466466277122d66287b",
+  "name": "List Intake Questions",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0d7375cc51037ef4ead3ab",
+  "sync": true,
+  "params": [],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0d3a64466277122df2f797",
+  "name": "Get Document",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 47,
+  "auto": "6b0d38f6be8a322db747ac6c",
+  "sync": true,
+  "params": [
+   "id"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0ac25af778261c395619d3",
+  "name": "Delete User Group",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 46,
+  "auto": "6b0abb2e71721a18bf1b2f26",
+  "sync": true,
+  "params": [
+   "id"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0ac25adfeb7c2b38515788",
+  "name": "Save User Group",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 46,
+  "auto": "6b0abb027eb7be149348ca75",
+  "sync": true,
+  "params": [
+   "id",
+   "name",
+   "description",
+   "conditions"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0ac169f778261c3955f83e",
+  "name": "Get Catalogue",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 46,
+  "auto": "6b0aba3b7eb7be149348be73",
+  "sync": true,
+  "params": [],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0ac169dfeb7c2b385146dd",
+  "name": "Save Catalogue Value",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 46,
+  "auto": "6b0aba88fd688001f383611e",
+  "sync": true,
+  "params": [
+   "fieldKey",
+   "value",
+   "label",
+   "active"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0ac169dfeb7c2b385146da",
+  "name": "List User Groups",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 46,
+  "auto": "6b0abaac7eb7be149348c70f",
+  "sync": true,
+  "params": [],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0ac168dfeb7c2b385146d7",
+  "name": "Delete Document",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 46,
+  "auto": "6b0abb44e70017387a98f203",
+  "sync": true,
+  "params": [
+   "id"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0ac168466277122da2c009",
+  "name": "Save Document",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 46,
+  "auto": "6b0abb8ca37eb04e26889956",
+  "sync": true,
+  "params": [
+   "id",
+   "title",
+   "description",
+   "file",
+   "userGroupIds",
+   "customConditions",
+   "saveCustomAsGroup"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0abfb3dfeb7c2b3851208c",
+  "name": "Get Document Preview",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 46,
+  "auto": "6b0abc0c7eb7be149348df60",
+  "sync": true,
+  "params": [
+   "documentId",
+   "viewAsEmail"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0abfb3466277122da2a70c",
+  "name": "List My Documents",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 46,
+  "auto": "6b0abbe5e70017387a98fe1a",
+  "sync": true,
+  "params": [
+   "viewAsEmail",
+   "search"
+  ],
+  "rc": [],
+  "dp": "[]"
+ },
+ {
+  "id": "e_6b0abfb2466277122da2a6e0",
+  "name": "Ensure My Access",
+  "type": "APPLICATION",
+  "app": "callables",
+  "res": "callables_call_automation",
+  "ver": 46,
+  "auto": "6b0abba40c6c6c1ca0f7a463",
+  "sync": true,
+  "params": [],
+  "rc": [],
+  "dp": "[]"
+ }
+]

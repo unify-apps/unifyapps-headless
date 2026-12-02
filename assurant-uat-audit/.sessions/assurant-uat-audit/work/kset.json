@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "entityType": "knowledge_set",
+  "sets": [
+    {
+      "id": "e_6b0d7dfef778261c39ca2c79",
+      "name": "Assurant RBAC | Documents",
+      "description": "Documents managed in the Assurant RBAC app. Access is enforced by Assurant RBAC | Knowledge Chunk Filter; never share this set.",
+      "tags": [
+        "UnifyApps Headless"
+      ],
+      "agents": [],
+      "version": 2,
+      "settings": {
+        "indexing": {
+          "defaultStrategy": {
+            "documentParsingConfig": {
+              "type": "APPLICATION"
+            },
+            "contentTypeConfig": {
+              "image": {
+                "processingMethod": "ImageToText"
+              },
+              "tabularData": {
+                "indexingType": "textIndexing"
+              },
+              "text": {
+                "chunkingAlgorithm": "TOKEN_TEXT_SPLITTER",
+                "delimiters": [],
+                "enableSummarize": false,
+                "language": "JAVA",
+                "embeddingModel": "e_6a1402b4a2c65428acbba69a",
+                "summarizingModel": "e_6a520d1e6808bd2a0a3df68d",
+                "maxChunkSize": 512,
+                "thresholdType": "standard_deviation"
+              },
+              "audio": {
+                "chunkingAlgorithm": "TOKEN_TEXT_SPLITTER",
+                "delimiters": [],
+                "processingMethod": "AudioToText",
+                "enableSummarize": false,
+                "language": "JAVA",
+                "embeddingModel": "e_6a1402b4a2c65428acbba69a",
+                "summarizingModel": "e_6a520d1e6808bd2a0a3df68d",
+                "maxChunkSize": 512,
+                "thresholdType": "standard_deviation"
+              }
+            }
+          },
+          "mimeTypeOverride": [],
+          "graphRagSettings": {
+            "enable": false
+          }
+        },
+        "enrichment": [],
+        "embeddingModel": "e_68c1da4aaaf70b56245d54fe"
+      },
+      "sources": []
+    }
+  ]
+}

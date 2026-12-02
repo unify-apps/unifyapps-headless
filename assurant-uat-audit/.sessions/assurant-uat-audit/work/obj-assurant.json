@@ -1,0 +1,148 @@
+{
+  "kind": "object",
+  "entityType": "EntityType",
+  "total": 12,
+  "hasMore": false,
+  "results": [
+    {
+      "standard": false,
+      "columns": 19,
+      "mTm": 1796207081965,
+      "name": "Assurant RBAC | Knowledge Issue",
+      "description": "One row per knowledge problem that needs attention: a conflict between articles, a review overdue or due, missing metadata, missing coverage (a question with no article) or an outdated document. Raised by Astra or a PEC expert. Read and written through automations only; the platform permission filter stays on.",
+      "id": "OBJ_rbac_knowledge_issue",
+      "tags": [
+        "UnifyApps Headless",
+        "Erin"
+      ]
+    },
+    {
+      "standard": false,
+      "columns": 5,
+      "mTm": 1796207081896,
+      "name": "Assurant Astra | Reporting Line",
+      "description": "Mock Workday reporting lines, used for raise-for-someone. Admins and service only.",
+      "id": "OBJ_erin_reporting_line",
+      "tags": [
+        "Erin",
+        "UnifyApps Headless"
+      ]
+    },
+    {
+      "standard": false,
+      "columns": 6,
+      "mTm": 1796207081848,
+      "name": "Assurant Astra | Case Team",
+      "description": "One team of PEC experts per case category (categoryKey matches Assurant RBAC | Intake Category). Members match by lowercased email. Knowledge Managers and service only, through automations.",
+      "id": "OBJ_erin_case_team",
+      "tags": [
+        "Erin",
+        "UnifyApps Headless"
+      ]
+    },
+    {
+      "standard": false,
+      "columns": 8,
+      "mTm": 1796207081785,
+      "name": "Assurant Astra | Case Message",
+      "description": "One row per message in a case thread. INTERNAL_NOTE rows are PEC only.",
+      "id": "OBJ_erin_case_message",
+      "tags": [
+        "Erin",
+        "UnifyApps Headless"
+      ]
+    },
+    {
+      "standard": false,
+      "columns": 24,
+      "mTm": 1796207081684,
+      "name": "Assurant Astra | Case",
+      "description": "One row per case an employee raises through Astra. Employees reach only their own cases through automations; PEC experts all.",
+      "id": "OBJ_erin_case",
+      "tags": [
+        "Erin",
+        "UnifyApps Headless"
+      ]
+    },
+    {
+      "standard": false,
+      "columns": 18,
+      "mTm": 1796200353766,
+      "name": "Assurant RBAC | Document",
+      "description": "One row per document. Audience is userGroupIds plus customConditions; accessGroupIds is the access group ids a user must overlap to see it. Admins and service only.",
+      "id": "OBJ_rbac_document",
+      "tags": [
+        "UnifyApps Headless"
+      ]
+    },
+    {
+      "standard": false,
+      "columns": 7,
+      "mTm": 1796193490261,
+      "name": "Assurant RBAC | User Access",
+      "description": "One row per employee: normalised attributes and the access group ids they match. email is stored lowercased and is unique. Holds sensitive personal data (gender, age). Admins and service only.",
+      "id": "OBJ_rbac_user_access",
+      "tags": [
+        "UnifyApps Headless"
+      ]
+    },
+    {
+      "standard": false,
+      "columns": 6,
+      "mTm": 1796048036629,
+      "name": "Assurant RBAC | Intake Category",
+      "description": "One row per intake case category, the same list ERIN classifies into. categoryKey is the primary key. Admins and service only.",
+      "id": "OBJ_rbac_intake_category",
+      "tags": [
+        "UnifyApps Headless",
+        "Erin"
+      ]
+    },
+    {
+      "standard": false,
+      "columns": 17,
+      "mTm": 1796048036557,
+      "name": "Assurant RBAC | Intake Question",
+      "description": "One row per intake question. Draft fields are what admins edit; live is the published copy ERIN uses. Admins and service only.",
+      "id": "OBJ_rbac_intake_question",
+      "tags": [
+        "UnifyApps Headless",
+        "Erin"
+      ]
+    },
+    {
+      "standard": false,
+      "columns": 8,
+      "mTm": 1795864028765,
+      "name": "Assurant RBAC | User Group",
+      "description": "An admin-named audience: conditions is a list of {fieldKey: [values]} objects (AND inside one object, OR across objects), accessGroupIds holds one access group id per condition. nameKey (trimmed lowercased name) is unique. Admins and service only.",
+      "id": "OBJ_rbac_user_group",
+      "tags": [
+        "UnifyApps Headless"
+      ]
+    },
+    {
+      "standard": false,
+      "columns": 7,
+      "mTm": 1795864028666,
+      "name": "Assurant RBAC | Field Catalogue",
+      "description": "One row per user attribute the RBAC model knows. fieldKey (the attribute key exactly as given, e.g. MCOM_Leader) is the primary key. values holds the allowed values as {value: trimmed lowercased, label: as typed, active}; aliases maps an alias to a value. Admins and service only.",
+      "id": "OBJ_rbac_field_catalogue",
+      "tags": [
+        "UnifyApps Headless"
+      ]
+    },
+    {
+      "standard": false,
+      "columns": 5,
+      "mTm": 1795811076076,
+      "name": "Assurant RBAC | Access Group",
+      "description": "One row per distinct normalised access rule. groupId (g_ + 16 hex of SHA-256 of groupKey) is the primary key; groupKey is the canonical rule text, unique. Admins and service only.",
+      "id": "OBJ_rbac_access_group",
+      "tags": [
+        "UnifyApps Headless"
+      ]
+    }
+  ],
+  "note": "Each result is one row of the EntityType list, keyed by the fields this kind projects. `id` is the value to pass to `get`. A query is matched against the name as a contains, and against the id as an exact match, so passing a whole id finds exactly that one row. `tags`, where this kind carries one, matches a row that holds ANY of the given tags, and combines with `query` as AND. An empty list means nothing matched OR nothing this session may see — the api does not separate the two."
+}

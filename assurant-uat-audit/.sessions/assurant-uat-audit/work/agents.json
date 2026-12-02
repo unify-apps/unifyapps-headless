@@ -1,0 +1,4 @@
+{
+  "ok": false,
+  "error": "Narrow the search first — pass `nameContains`, `kind`, or `ids`. This tenant has thousands of agents and an unfiltered list would be an arbitrary slice."
+}

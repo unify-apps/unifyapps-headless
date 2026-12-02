@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "entityType": "ai_agent",
+  "agents": [
+    {
+      "id": "e_6b0e752bf778261c39deef7c",
+      "name": "Assurant RBAC | Document Retriever",
+      "description": "Never chat with, share or attach this agent. It only holds the knowledges and embedding settings that the Search Documents tool searches.",
+      "agentType": "ai-agent",
+      "version": 1,
+      "published": false,
+      "needsPublish": true,
+      "modifiedTime": 1796109611397,
+      "standard": false
+    },
+    {
+      "id": "e_6b0d5380dfeb7c2b38a396c4",
+      "name": "Assurant RBAC | Document Assistant",
+      "agentType": "ai-agent",
+      "version": 4,
+      "published": true,
+      "publishedVersion": 4,
+      "needsPublish": false,
+      "modifiedTime": 1796110518934,
+      "standard": false
+    }
+  ],
+  "hasMore": false
+}

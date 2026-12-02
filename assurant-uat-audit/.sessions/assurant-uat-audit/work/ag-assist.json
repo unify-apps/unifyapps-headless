@@ -1,0 +1,268 @@
+{
+  "ok": true,
+  "entityType": "ai_agent",
+  "agent": {
+    "id": "e_6b0d5380dfeb7c2b38a396c4",
+    "name": "Assurant RBAC | Document Assistant",
+    "agentType": "ai-agent",
+    "version": 4,
+    "published": true,
+    "publishedVersion": 4,
+    "needsPublish": false,
+    "modifiedTime": 1796110518934,
+    "standard": false,
+    "role": "Answers questions from the Assurant documents the asking person is allowed to see.",
+    "goal": "Answer employee questions using only the documents shared with them, citing those documents.",
+    "instructions": "Always call the Search_Documents tool with the user's question before answering. Answer only from the passages it returns, and name the documents you used by title. If the tool returns no passages, or a message that no documents match, say that you could not find anything in the documents available to you; never answer from general knowledge and never guess. Do not mention documents, groups or access rules beyond what the tool returned.",
+    "useAgentCore": true,
+    "memory": false,
+    "conversationStarters": [],
+    "models": {
+      "runs": "e_6a5a0b37752c8e4398d37934",
+      "picksTask": "e_6a5a0b37752c8e4398d37934",
+      "answerGeneration": "e_6a5a0b37752c8e4398d37934"
+    }
+  },
+  "readiness": {
+    "canRun": true,
+    "missing": []
+  },
+  "sharedWith": {
+    "owner": {
+      "id": "109033",
+      "name": "assurant-uat",
+      "email": "ab@unifyapps.com",
+      "username": "assurant-uat"
+    },
+    "people": [],
+    "tenantWide": [
+      {
+        "kind": "group",
+        "id": "6a9b1a74c17f1b7757c50cf1",
+        "name": "All Users",
+        "roles": [
+          {
+            "id": "6a9b1a748dbbbbedc308cbaa",
+            "name": "Member"
+          },
+          {
+            "id": "6a9b1a748dbbbbedc308cba8",
+            "name": "Admin"
+          },
+          {
+            "id": "6a9b1a748dbbbbedc308cba6",
+            "name": "Owner"
+          },
+          {
+            "id": "6a9b1a748dbbbbedc308cba9",
+            "name": "Editor"
+          }
+        ]
+      }
+    ]
+  },
+  "capabilities": [],
+  "skillLoading": {
+    "modelSees": "LoadSkill",
+    "reachable": false,
+    "enabledSkills": 0
+  },
+  "counts": {
+    "tools": 1,
+    "tasks": 0,
+    "prerequisiteActions": 0,
+    "deployments": 1,
+    "guardrails": 1,
+    "prompts": 0,
+    "skills": 0,
+    "knowledgeSets": 0,
+    "memory": 0,
+    "knowledge": 1
+  },
+  "tools": [
+    {
+      "createdTime": 1796110038184,
+      "deleted": false,
+      "deploymentState": {
+        "deployedAt": 1796110518890,
+        "deployedBy": 109033,
+        "entityVersion": 0,
+        "version": 3
+      },
+      "entityType": "e_action_ai_agent",
+      "id": "e_6b0e76d6466277122d78da35",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796110518894,
+      "modifiedTime": 1796110518894,
+      "ownerUserId": 109033,
+      "properties": {
+        "inputs": {
+          "automationId": "6b0e75dd7e83be583bae682a",
+          "runtimeConnections": {},
+          "parameters": {},
+          "version": "-1",
+          "synchronous": true
+        },
+        "description": "Searches the Assurant documents this user is allowed to see and returns the most relevant passages with document titles. Use it for questions about Assurant policies and documents. Pass the user's question as query, and optionally limit (default 8, max 20).",
+        "runTimeConnectionEnabled": false,
+        "enabled": true,
+        "enableBatching": false,
+        "topicId": "GLOBAL",
+        "isStandardAction": false,
+        "name": "Search_Documents",
+        "context": {
+          "appName": "callables",
+          "resourceName": "callables_call_automation"
+        },
+        "enableToolSearch": false,
+        "aiAgentId": "e_6b0d5380dfeb7c2b38a396c4",
+        "deferToolLoading": false,
+        "excludeInputOutputFromTrace": false
+      },
+      "standard": false,
+      "version": 0
+    }
+  ],
+  "tasks": [],
+  "prerequisiteActions": [],
+  "deployments": [
+    {
+      "createdTime": 1796057777952,
+      "deleted": false,
+      "deploymentState": {
+        "deployedAt": 1796110518876,
+        "deployedBy": 109033,
+        "entityVersion": 0,
+        "version": 3
+      },
+      "entityType": "ai_agent_deployment",
+      "id": "e_6b0daab1f778261c39ceb39e",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796110518882,
+      "modifiedTime": 1796110518882,
+      "ownerUserId": 109033,
+      "properties": {
+        "isDeployed": true,
+        "name": "Assurant RBAC | Document Assistant",
+        "agentVersion": "1",
+        "trigger": {
+          "context": {
+            "appName": "unify_ai"
+          }
+        },
+        "aiAgentId": "e_6b0d5380dfeb7c2b38a396c4",
+        "strategy": "FULL_DEPLOYMENT",
+        "type": "COPILOT"
+      },
+      "standard": false,
+      "version": 0
+    }
+  ],
+  "guardrails": [
+    {
+      "createdTime": 1796043433982,
+      "deleted": false,
+      "deploymentState": {
+        "deployedAt": 1796110518904,
+        "deployedBy": 109033,
+        "entityVersion": 0,
+        "version": 3
+      },
+      "entityType": "gaurd_rail",
+      "id": "e_6b0d72a9f778261c39c9aae4",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796110518909,
+      "modifiedTime": 1796110518909,
+      "ownerUserId": 109033,
+      "properties": {
+        "Hallucinations": {
+          "llmModel": "e_6a520d1e6808bd2a0a3df68d"
+        },
+        "DeniedTopics": {
+          "llmModel": "e_6a520d1e6808bd2a0a3df68d"
+        },
+        "aiAgentId": "e_6b0d5380dfeb7c2b38a396c4",
+        "runInNewFlow": false,
+        "enabled": false,
+        "runInAsync": false,
+        "contentFilters": {
+          "llmModel": "e_6a520d1e6808bd2a0a3df68d"
+        }
+      },
+      "standard": false,
+      "version": 0
+    }
+  ],
+  "prompts": [],
+  "skills": [],
+  "knowledgeSets": [],
+  "memory": [],
+  "knowledge": [
+    {
+      "createdTime": 1796035477720,
+      "deleted": false,
+      "deploymentState": {
+        "deployedAt": 1796110518916,
+        "deployedBy": 109033,
+        "entityVersion": 8,
+        "version": 3
+      },
+      "entityType": "knowledge",
+      "id": "e_6b0d5395f778261c39adfed1",
+      "lastModifiedBy": 109033,
+      "lastPlatformUpdateBy": 109033,
+      "lastPlatformUpdateOn": 1796110518920,
+      "modifiedTime": 1796110518920,
+      "ownerUserId": 109033,
+      "properties": {
+        "enableHighlight": false,
+        "fileDetails": {
+          "size": 608,
+          "sourceType": "URL",
+          "fileExtension": "pdf",
+          "name": "ZZ_LOOP_build AR-05 sample.pdf",
+          "source": "/api/file/download/__UNIFY_ENCR_UNIFYAPPS__V1__jutURUCu5xkZQsJ1ObcSft4igxj1UMj-fW5pq7fiPgXLPD3nN-RZSfAXE20tg_FTJhe764ccMbsLnGgRtEDleD65d9g8B7QMKACo5Cit",
+          "fileType": "application/pdf",
+          "url": "/api/file/download/__UNIFY_ENCR_UNIFYAPPS__V1__jutURUCu5xkZQsJ1ObcSft4igxj1UMj-fW5pq7fiPgXLPD3nN-RZSfAXE20tg_FTJhe764ccMbsLnGgRtEDleD65d9g8B7QMKACo5Cit"
+        },
+        "enterpriseSearchKnowledge": false,
+        "knowledgeScheduleEnabled": false,
+        "additionalDetails": {
+          "embeddingModel": "e_68c1da4aaaf70b56245d54fe"
+        },
+        "skipSourceRBAC": false,
+        "enabled": false,
+        "accessibleTo": [
+          "ai_agent/e_6b0d5380dfeb7c2b38a396c4"
+        ],
+        "forwardGrabberScheduled": false,
+        "newIndexingFlowEnabled": false,
+        "sourceType": "FILE",
+        "userConnectionEnabled": false,
+        "maskFile": false,
+        "name": "ZZ_LOOP_build AR-05 sample",
+        "realtimeIndexingEnabled": false,
+        "aiAgentId": "e_6b0d5380dfeb7c2b38a396c4",
+        "skipIndexRBAC": false,
+        "status": "DRAFT",
+        "refreshDetails": {
+          "lastRefreshStatus": "FAILED",
+          "errorCount": 1
+        },
+        "errorDetails": {
+          "error": {
+            "rootCauseMessage": "[rootCauseMessage:You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/., errorCode:-1, errorId:6e631fab-7203-42d6-9cb6-6cb43e530cd4, message:You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.]",
+            "errorCode": -1,
+            "errorId": "87170189-5476-4bdf-bfff-dee34e0efd12",
+            "message": "[rootCauseMessage:You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/., errorCode:-1, errorId:6e631fab-7203-42d6-9cb6-6cb43e530cd4, message:You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.]"
+          }
+        }
+      },
+      "standard": false,
+      "version": 8
+    }
+  ]
+}

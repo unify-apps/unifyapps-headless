@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "appId": "app-c8c2b6752bc4",
+  "name": "Assurant RBAC | Documents",
+  "interfaceRecord": {
+    "exists": true,
+    "version": 50,
+    "mode": "code",
+    "security": "PRIVATE"
+  },
+  "defaultBranch": "main",
+  "head": {
+    "sha": "7ebc3ea4be051d15fbc09c3cdeee6e829c9b9173",
+    "message": "Drop Review due, PEC-only gaps, Missing coverage without article, light theme every sign-in",
+    "date": "2026-12-02T11:16:27Z"
+  },
+  "gitLinked": false,
+  "branchRule": "Not linked to a git repository: work only on main.",
+  "busy": false,
+  "deployment": {
+    "deployed": true,
+    "commitHash": "7ebc3ea4be051d15fbc09c3cdeee6e829c9b9173",
+    "version": "v44",
+    "entityVersion": 50
+  }
+}

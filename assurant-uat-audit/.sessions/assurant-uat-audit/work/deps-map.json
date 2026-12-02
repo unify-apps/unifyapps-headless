@@ -1,0 +1,3342 @@
+{
+ "6b09e72a71721a18bf03101b": {
+  "name": "Assurant RBAC | Match Rules",
+  "triggers": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09eb47529db658ae9bc762",
+    "assetName": "Assurant RBAC | Nightly Reconcile",
+    "versions": [
+     "LAST_SAVED"
+    ],
+    "deployed": false
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09eb05529db658ae9bc1f9",
+    "assetName": "Assurant RBAC | New Group Backfill",
+    "versions": [
+     "LAST_SAVED",
+     "1"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09eacd529db658ae9bbccb",
+    "assetName": "Assurant RBAC | Compute User Access",
+    "versions": [
+     "1",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   }
+  ],
+  "executes": [],
+  "uses": []
+ },
+ "6b09e72a7eb7be14932f30ad": {
+  "name": "Assurant RBAC | Get User Attributes",
+  "triggers": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d2c4ed50472960ee371",
+    "assetName": "Assurant Astra | Get Live Intake Questions",
+    "versions": [
+     "4",
+     "2",
+     "3",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d5bf3ecf84ca0bad233",
+    "assetName": "Assurant Astra | Raise Case",
+    "versions": [
+     "LAST_SAVED",
+     "5",
+     "4",
+     "3",
+     "2"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d5c4a6f1c3f7b374fdc",
+    "assetName": "Assurant Astra | Get Case",
+    "versions": [
+     "LAST_SAVED",
+     "5",
+     "4",
+     "3",
+     "2",
+     "6"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fffe92d96403e19db8b9b",
+    "assetName": "ZZ_TEST Get Case dummy facts (delete me)",
+    "versions": [
+     "LAST_SAVED"
+    ],
+    "deployed": false
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09eacd529db658ae9bbccb",
+    "assetName": "Assurant RBAC | Compute User Access",
+    "versions": [
+     "1",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09eb47529db658ae9bc762",
+    "assetName": "Assurant RBAC | Nightly Reconcile",
+    "versions": [
+     "LAST_SAVED"
+    ],
+    "deployed": false
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0feb902d96403e19d8988c",
+    "assetName": "Assurant ERIN | Get Live Intake Questions TEST COPY (delete me)",
+    "versions": [
+     "LAST_SAVED",
+     "1"
+    ],
+    "deployed": true
+   }
+  ],
+  "executes": [],
+  "uses": [
+   {
+    "assetClass": "e_env_variables",
+    "assetId": "RBAC_ADMIN_EMAILS",
+    "assetName": "RBAC_ADMIN_EMAILS",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b09e7e4529db658ae9b7064": {
+  "name": "Assurant RBAC | Normalize Attributes",
+  "triggers": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09eb47529db658ae9bc762",
+    "assetName": "Assurant RBAC | Nightly Reconcile",
+    "versions": [
+     "LAST_SAVED"
+    ],
+    "deployed": false
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09ea65a37eb04e26647d31",
+    "assetName": "Assurant RBAC | Resolve Document Group",
+    "versions": [
+     "1",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09eacd529db658ae9bbccb",
+    "assetName": "Assurant RBAC | Compute User Access",
+    "versions": [
+     "1",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   }
+  ],
+  "executes": [],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_field_catalogue",
+    "assetName": "Assurant RBAC | Field Catalogue",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b09ea65a37eb04e26647d31": {
+  "name": "Assurant RBAC | Resolve Document Group",
+  "triggers": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64ea37eb04e2687fb8b",
+    "assetName": "Assurant RBAC | Resolve Conditions",
+    "versions": [
+     "LAST_SAVED",
+     "1",
+     "2"
+    ],
+    "deployed": true
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09e7e4529db658ae9b7064",
+    "assetName": "Assurant RBAC | Normalize Attributes",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_access_group",
+    "assetName": "Assurant RBAC | Access Group",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b09eacd529db658ae9bbccb": {
+  "name": "Assurant RBAC | Compute User Access",
+  "triggers": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7ec5a58a576b8dd9c167",
+    "assetName": "Assurant RBAC | Knowledge Chunk Filter",
+    "versions": [
+     "LAST_SAVED",
+     "1"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0e75dd7e83be583bae682a",
+    "assetName": "Assurant RBAC | Search Documents",
+    "versions": [
+     "LAST_SAVED",
+     "2",
+     "1"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0abbe5e70017387a98fe1a",
+    "assetName": "Assurant RBAC | List My Documents",
+    "versions": [
+     "LAST_SAVED",
+     "1"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0abba40c6c6c1ca0f7a463",
+    "assetName": "Assurant RBAC | Ensure My Access",
+    "versions": [
+     "2",
+     "1",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d80377020df4e2fac03b9",
+    "assetName": "Assurant RBAC | Knowledge Chunk Filter Test Copy",
+    "versions": [
+     "LAST_SAVED"
+    ],
+    "deployed": false
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0e75de2d96403e199b7d51",
+    "assetName": "Assurant RBAC | Search Documents Test Copy",
+    "versions": [
+     "LAST_SAVED"
+    ],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09e72a7eb7be14932f30ad",
+    "assetName": "Assurant RBAC | Get User Attributes",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09e7e4529db658ae9b7064",
+    "assetName": "Assurant RBAC | Normalize Attributes",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09e72a71721a18bf03101b",
+    "assetName": "Assurant RBAC | Match Rules",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_access_group",
+    "assetName": "Assurant RBAC | Access Group",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_user_access",
+    "assetName": "Assurant RBAC | User Access",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b09eb05529db658ae9bc1f9": {
+  "name": "Assurant RBAC | New Group Backfill",
+  "triggers": [],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09e72a71721a18bf03101b",
+    "assetName": "Assurant RBAC | Match Rules",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_access_group",
+    "assetName": "Assurant RBAC | Access Group",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_user_access",
+    "assetName": "Assurant RBAC | User Access",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b09eb47529db658ae9bc762": {
+  "name": "Assurant RBAC | Nightly Reconcile",
+  "triggers": [],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09e72a7eb7be14932f30ad",
+    "assetName": "Assurant RBAC | Get User Attributes",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09e7e4529db658ae9b7064",
+    "assetName": "Assurant RBAC | Normalize Attributes",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09e72a71721a18bf03101b",
+    "assetName": "Assurant RBAC | Match Rules",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_access_group",
+    "assetName": "Assurant RBAC | Access Group",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_user_access",
+    "assetName": "Assurant RBAC | User Access",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0ab64de70017387a98830f": {
+  "name": "Assurant RBAC | Assert Admin",
+  "triggers": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7381458f40575eb8fb74",
+    "assetName": "Assurant RBAC | Delete Intake Question",
+    "versions": [
+     "LAST_SAVED",
+     "4",
+     "5",
+     "3"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0abaac7eb7be149348c70f",
+    "assetName": "Assurant RBAC | List User Groups",
+    "versions": [
+     "1",
+     "2",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7ec5a58a576b8dd9c167",
+    "assetName": "Assurant RBAC | Knowledge Chunk Filter",
+    "versions": [
+     "1",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fd75fd635070c8308fd85",
+    "assetName": "Assurant RBAC | Update Knowledge Issue",
+    "versions": [
+     "LAST_SAVED",
+     "1"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7382e649d20c92c84aed",
+    "assetName": "Assurant RBAC | Discard Intake Changes",
+    "versions": [
+     "3",
+     "4",
+     "5",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0eaf468aca6776f9ddbc2a",
+    "assetName": "Assurant RBAC | Set Document Category",
+    "versions": [
+     "1",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0abb027eb7be149348ca75",
+    "assetName": "Assurant RBAC | Save User Group",
+    "versions": [
+     "2",
+     "1",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d80377020df4e2fac03b9",
+    "assetName": "Assurant RBAC | Knowledge Chunk Filter Test Copy",
+    "versions": [
+     "LAST_SAVED"
+    ],
+    "deployed": false
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0abb2e71721a18bf1b2f26",
+    "assetName": "Assurant RBAC | Delete User Group",
+    "versions": [
+     "LAST_SAVED",
+     "1",
+     "2"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fd708d405d842d97113e3",
+    "assetName": "Assurant RBAC | List Knowledge Issues",
+    "versions": [
+     "LAST_SAVED",
+     "1",
+     "2",
+     "3"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0abc0c7eb7be149348df60",
+    "assetName": "Assurant RBAC | Get Document Preview",
+    "versions": [
+     "LAST_SAVED",
+     "1"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0aba88fd688001f383611e",
+    "assetName": "Assurant RBAC | Save Catalogue Value",
+    "versions": [
+     "LAST_SAVED",
+     "1"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0e75dd7e83be583bae682a",
+    "assetName": "Assurant RBAC | Search Documents",
+    "versions": [
+     "LAST_SAVED",
+     "2",
+     "1"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0abbe5e70017387a98fe1a",
+    "assetName": "Assurant RBAC | List My Documents",
+    "versions": [
+     "LAST_SAVED",
+     "1"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d38f6be8a322db747ac6c",
+    "assetName": "Assurant RBAC | Get Document",
+    "versions": [
+     "1",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0eaf45d635070c83b0d07c",
+    "assetName": "Assurant RBAC | List Admin Documents",
+    "versions": [
+     "1",
+     "2",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0aba3b7eb7be149348be73",
+    "assetName": "Assurant RBAC | Get Catalogue",
+    "versions": [
+     "1",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0abb44e70017387a98f203",
+    "assetName": "Assurant RBAC | Delete Document",
+    "versions": [
+     "LAST_SAVED",
+     "1"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7375cc51037ef4ead3ab",
+    "assetName": "Assurant RBAC | List Intake Questions",
+    "versions": [
+     "LAST_SAVED",
+     "5",
+     "4",
+     "3"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d73821df1be43d0e1127c",
+    "assetName": "Assurant RBAC | Publish Intake Questions",
+    "versions": [
+     "LAST_SAVED",
+     "3",
+     "5",
+     "4"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0abb8ca37eb04e26889956",
+    "assetName": "Assurant RBAC | Save Document",
+    "versions": [
+     "2",
+     "1",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7381cc51037ef4ead793",
+    "assetName": "Assurant RBAC | Reorder Intake Questions",
+    "versions": [
+     "3",
+     "5",
+     "4",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d73794ed50472960d4642",
+    "assetName": "Assurant RBAC | Save Intake Question",
+    "versions": [
+     "LAST_SAVED",
+     "4",
+     "3",
+     "5"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0e75de2d96403e199b7d51",
+    "assetName": "Assurant RBAC | Search Documents Test Copy",
+    "versions": [
+     "LAST_SAVED"
+    ],
+    "deployed": false
+   }
+  ],
+  "executes": [],
+  "uses": []
+ },
+ "6b0ab64ea37eb04e2687fb8b": {
+  "name": "Assurant RBAC | Resolve Conditions",
+  "triggers": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0abb027eb7be149348ca75",
+    "assetName": "Assurant RBAC | Save User Group",
+    "versions": [
+     "LAST_SAVED",
+     "2",
+     "1"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0abb8ca37eb04e26889956",
+    "assetName": "Assurant RBAC | Save Document",
+    "versions": [
+     "LAST_SAVED",
+     "2",
+     "1"
+    ],
+    "deployed": true
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09ea65a37eb04e26647d31",
+    "assetName": "Assurant RBAC | Resolve Document Group",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": []
+ },
+ "6b0aba3b7eb7be149348be73": {
+  "name": "Assurant RBAC | Get Catalogue",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "e_interface",
+    "assetId": "assurant-rbac-documents-clone",
+    "assetName": "Assurant RBAC | Documents (Clone)",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_field_catalogue",
+    "assetName": "Assurant RBAC | Field Catalogue",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0aba88fd688001f383611e": {
+  "name": "Assurant RBAC | Save Catalogue Value",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "e_interface",
+    "assetId": "assurant-rbac-documents-clone",
+    "assetName": "Assurant RBAC | Documents (Clone)",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_field_catalogue",
+    "assetName": "Assurant RBAC | Field Catalogue",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0abaac7eb7be149348c70f": {
+  "name": "Assurant RBAC | List User Groups",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "e_interface",
+    "assetId": "assurant-rbac-documents-clone",
+    "assetName": "Assurant RBAC | Documents (Clone)",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_user_group",
+    "assetName": "Assurant RBAC | User Group",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0abb027eb7be149348ca75": {
+  "name": "Assurant RBAC | Save User Group",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "e_interface",
+    "assetId": "assurant-rbac-documents-clone",
+    "assetName": "Assurant RBAC | Documents (Clone)",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64ea37eb04e2687fb8b",
+    "assetName": "Assurant RBAC | Resolve Conditions",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_document",
+    "assetName": "Assurant RBAC | Document",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_user_group",
+    "assetName": "Assurant RBAC | User Group",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0abb2e71721a18bf1b2f26": {
+  "name": "Assurant RBAC | Delete User Group",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "e_interface",
+    "assetId": "assurant-rbac-documents-clone",
+    "assetName": "Assurant RBAC | Documents (Clone)",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_document",
+    "assetName": "Assurant RBAC | Document",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_user_group",
+    "assetName": "Assurant RBAC | User Group",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0abb44e70017387a98f203": {
+  "name": "Assurant RBAC | Delete Document",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "e_interface",
+    "assetId": "assurant-rbac-documents-clone",
+    "assetName": "Assurant RBAC | Documents (Clone)",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_document",
+    "assetName": "Assurant RBAC | Document",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0abb8ca37eb04e26889956": {
+  "name": "Assurant RBAC | Save Document",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "e_interface",
+    "assetId": "assurant-rbac-documents-clone",
+    "assetName": "Assurant RBAC | Documents (Clone)",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64ea37eb04e2687fb8b",
+    "assetName": "Assurant RBAC | Resolve Conditions",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_document",
+    "assetName": "Assurant RBAC | Document",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_user_group",
+    "assetName": "Assurant RBAC | User Group",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0abba40c6c6c1ca0f7a463": {
+  "name": "Assurant RBAC | Ensure My Access",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09eacd529db658ae9bbccb",
+    "assetName": "Assurant RBAC | Compute User Access",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_user_access",
+    "assetName": "Assurant RBAC | User Access",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0abbe5e70017387a98fe1a": {
+  "name": "Assurant RBAC | List My Documents",
+  "triggers": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d5bf3ecf84ca0bad229",
+    "assetName": "Assurant Astra | Ask Astra",
+    "versions": [
+     "LAST_SAVED",
+     "2",
+     "3"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "e_interface",
+    "assetId": "assurant-rbac-documents-clone",
+    "assetName": "Assurant RBAC | Documents (Clone)",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09eacd529db658ae9bbccb",
+    "assetName": "Assurant RBAC | Compute User Access",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_document",
+    "assetName": "Assurant RBAC | Document",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_user_access",
+    "assetName": "Assurant RBAC | User Access",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0abc0c7eb7be149348df60": {
+  "name": "Assurant RBAC | Get Document Preview",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "e_interface",
+    "assetId": "assurant-rbac-documents-clone",
+    "assetName": "Assurant RBAC | Documents (Clone)",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_document",
+    "assetName": "Assurant RBAC | Document",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_user_access",
+    "assetName": "Assurant RBAC | User Access",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0d38f6be8a322db747ac6c": {
+  "name": "Assurant RBAC | Get Document",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "e_interface",
+    "assetId": "assurant-rbac-documents-clone",
+    "assetName": "Assurant RBAC | Documents (Clone)",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_document",
+    "assetName": "Assurant RBAC | Document",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_user_group",
+    "assetName": "Assurant RBAC | User Group",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0d53e3b9bd974fae879487": {
+  "name": "Assurant RBAC | Spike Chunk Filter",
+  "triggers": [],
+  "executes": [],
+  "uses": [
+   {
+    "assetClass": "CALLABLE_INTERFACE",
+    "assetId": "69b010bfbfbae7087f011979",
+    "assetName": "Chunk Post Retrieval Filtering",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0d7375cc51037ef4ead3ab": {
+  "name": "Assurant RBAC | List Intake Questions",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_field_catalogue",
+    "assetName": "Assurant RBAC | Field Catalogue",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_intake_question",
+    "assetName": "Assurant RBAC | Intake Question",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_intake_category",
+    "assetName": "Assurant RBAC | Intake Category",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0d73794ed50472960d4642": {
+  "name": "Assurant RBAC | Save Intake Question",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_field_catalogue",
+    "assetName": "Assurant RBAC | Field Catalogue",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_intake_question",
+    "assetName": "Assurant RBAC | Intake Question",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_intake_category",
+    "assetName": "Assurant RBAC | Intake Category",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0d7381cc51037ef4ead793": {
+  "name": "Assurant RBAC | Reorder Intake Questions",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_intake_question",
+    "assetName": "Assurant RBAC | Intake Question",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0d7381458f40575eb8fb74": {
+  "name": "Assurant RBAC | Delete Intake Question",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_intake_question",
+    "assetName": "Assurant RBAC | Intake Question",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0d73821df1be43d0e1127c": {
+  "name": "Assurant RBAC | Publish Intake Questions",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_intake_question",
+    "assetName": "Assurant RBAC | Intake Question",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0d7382e649d20c92c84aed": {
+  "name": "Assurant RBAC | Discard Intake Changes",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_intake_question",
+    "assetName": "Assurant RBAC | Intake Question",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0d7d267020df4e2fabbd6e": {
+  "name": "Assurant Astra | Get My Role",
+  "triggers": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d2c4ed50472960ee371",
+    "assetName": "Assurant Astra | Get Live Intake Questions",
+    "versions": [
+     "4",
+     "2",
+     "3",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0e6b1c70af0021a7272147",
+    "assetName": "Assurant Astra | Save Case Team",
+    "versions": [
+     "3",
+     "2",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d5c4a6f1c3f7b374fdc",
+    "assetName": "Assurant Astra | Get Case",
+    "versions": [
+     "LAST_SAVED",
+     "5",
+     "4",
+     "3",
+     "2",
+     "6"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d5d1df1be43d0e26a5a",
+    "assetName": "Assurant Astra | Post Case Message",
+    "versions": [
+     "5",
+     "6",
+     "3",
+     "4",
+     "2",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d5bf3ecf84ca0bad229",
+    "assetName": "Assurant Astra | Ask Astra",
+    "versions": [
+     "2",
+     "3",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fd936acd2e9181dd30f50",
+    "assetName": "Assurant Astra | Suggest Case Answer",
+    "versions": [
+     "LAST_SAVED",
+     "3",
+     "1",
+     "2"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fe1628aca6776f929851d",
+    "assetName": "Assurant ERIN | Raise Knowledge Gap",
+    "versions": [
+     "1",
+     "2",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d5df3ecf84ca0bad26a",
+    "assetName": "Assurant Astra | List My Direct Reports",
+    "versions": [
+     "LAST_SAVED",
+     "2",
+     "3"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d5e7020df4e2fabc316",
+    "assetName": "Assurant Astra | Update Case",
+    "versions": [
+     "LAST_SAVED",
+     "6",
+     "3",
+     "2",
+     "5",
+     "4"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d5bf3ecf84ca0bad233",
+    "assetName": "Assurant Astra | Raise Case",
+    "versions": [
+     "LAST_SAVED",
+     "5",
+     "4",
+     "3",
+     "2"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0e6b198aca6776f9cf81b5",
+    "assetName": "Assurant Astra | List Case Teams",
+    "versions": [
+     "3",
+     "2",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ffb502e46ef202c08fa70",
+    "assetName": "ZZ_TEST List PEC Cases dates (delete me)",
+    "versions": [
+     "LAST_SAVED",
+     "1"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d5c4ed50472960ef0c4",
+    "assetName": "Assurant ERIN | List My Cases",
+    "versions": [
+     "2",
+     "3",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fd8208aca6776f9280143",
+    "assetName": "Assurant ERIN | List Employee Earlier Cases",
+    "versions": [
+     "1",
+     "2",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ffd7f2d96403e19db2be7",
+    "assetName": "ZZ_TEST Raise Knowledge Issue PEC role (delete me)",
+    "versions": [
+     "LAST_SAVED"
+    ],
+    "deployed": false
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d5e7020df4e2fabc311",
+    "assetName": "Assurant Astra | List PEC Cases",
+    "versions": [
+     "LAST_SAVED",
+     "4",
+     "3",
+     "6",
+     "5",
+     "2"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fef218aca6776f92dc1a4",
+    "assetName": "Assurant Astra | Raise Knowledge Issue",
+    "versions": [
+     "LAST_SAVED",
+     "2",
+     "3",
+     "1"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fd937d635070c8309329c",
+    "assetName": "Assurant Astra | Ask About Case",
+    "versions": [
+     "3",
+     "1",
+     "2",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fe1cdacd2e9181dd44d0d",
+    "assetName": "Assurant ERIN | TEST similar cases (delete me)",
+    "versions": [
+     "1",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fffe92d96403e19db8b9b",
+    "assetName": "ZZ_TEST Get Case dummy facts (delete me)",
+    "versions": [
+     "LAST_SAVED"
+    ],
+    "deployed": false
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fe1c43e3f290caa3363a5",
+    "assetName": "Assurant ERIN | List Similar Resolved Cases",
+    "versions": [
+     "1",
+     "2",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [],
+  "uses": []
+ },
+ "6b0d7d2c4ed50472960ee371": {
+  "name": "Assurant Astra | Get Live Intake Questions",
+  "triggers": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0e7722acd2e9181d70586b",
+    "assetName": "Assurant Astra | Prefill Intake Answers",
+    "versions": [
+     "3",
+     "2",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d267020df4e2fabbd6e",
+    "assetName": "Assurant Astra | Get My Role",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09e72a7eb7be14932f30ad",
+    "assetName": "Assurant RBAC | Get User Attributes",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_intake_question",
+    "assetName": "Assurant RBAC | Intake Question",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_reporting_line",
+    "assetName": "Assurant Astra | Reporting Line",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0d7d5bf3ecf84ca0bad229": {
+  "name": "Assurant Astra | Ask Astra",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0abbe5e70017387a98fe1a",
+    "assetName": "Assurant RBAC | List My Documents",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d267020df4e2fabbd6e",
+    "assetName": "Assurant Astra | Get My Role",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_intake_category",
+    "assetName": "Assurant RBAC | Intake Category",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0d7d5bf3ecf84ca0bad233": {
+  "name": "Assurant Astra | Raise Case",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d267020df4e2fabbd6e",
+    "assetName": "Assurant Astra | Get My Role",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09e72a7eb7be14932f30ad",
+    "assetName": "Assurant RBAC | Get User Attributes",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case_team",
+    "assetName": "Assurant Astra | Case Team",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_intake_question",
+    "assetName": "Assurant RBAC | Intake Question",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_reporting_line",
+    "assetName": "Assurant Astra | Reporting Line",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_intake_category",
+    "assetName": "Assurant RBAC | Intake Category",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case",
+    "assetName": "Assurant Astra | Case",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case_message",
+    "assetName": "Assurant Astra | Case Message",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0d7d5c4ed50472960ef0c4": {
+  "name": "Assurant Astra | List My Cases",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "e_interface",
+    "assetId": "assurant-rbac-documents-no-code",
+    "assetName": "Assurant RBAC | Documents (No-code)",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d267020df4e2fabbd6e",
+    "assetName": "Assurant Astra | Get My Role",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case",
+    "assetName": "Assurant Astra | Case",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0d7d5c4a6f1c3f7b374fdc": {
+  "name": "Assurant Astra | Get Case",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "e_interface",
+    "assetId": "assurant-rbac-documents-no-code",
+    "assetName": "Assurant RBAC | Documents (No-code)",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d267020df4e2fabbd6e",
+    "assetName": "Assurant Astra | Get My Role",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09e72a7eb7be14932f30ad",
+    "assetName": "Assurant RBAC | Get User Attributes",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0e6b16d635070c83a2c774",
+    "assetName": "Assurant Astra | Get My Case Teams",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case",
+    "assetName": "Assurant Astra | Case",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case_message",
+    "assetName": "Assurant Astra | Case Message",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0d7d5d1df1be43d0e26a5a": {
+  "name": "Assurant Astra | Post Case Message",
+  "triggers": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0db66d4a6f1c3f7b3f1907",
+    "assetName": "Assurant Astra | Post Case Message With Files",
+    "versions": [
+     "2",
+     "LAST_SAVED",
+     "1"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d267020df4e2fabbd6e",
+    "assetName": "Assurant Astra | Get My Role",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0e6b16d635070c83a2c774",
+    "assetName": "Assurant Astra | Get My Case Teams",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case",
+    "assetName": "Assurant Astra | Case",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case_message",
+    "assetName": "Assurant Astra | Case Message",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0d7d5df3ecf84ca0bad26a": {
+  "name": "Assurant Astra | List My Direct Reports",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "e_interface",
+    "assetId": "assurant-rbac-documents-no-code",
+    "assetName": "Assurant RBAC | Documents (No-code)",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d267020df4e2fabbd6e",
+    "assetName": "Assurant Astra | Get My Role",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_reporting_line",
+    "assetName": "Assurant Astra | Reporting Line",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0d7d5e7020df4e2fabc311": {
+  "name": "Assurant Astra | List PEC Cases",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d267020df4e2fabbd6e",
+    "assetName": "Assurant Astra | Get My Role",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0e6b16d635070c83a2c774",
+    "assetName": "Assurant Astra | Get My Case Teams",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case",
+    "assetName": "Assurant Astra | Case",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0d7d5e7020df4e2fabc316": {
+  "name": "Assurant Astra | Update Case",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d267020df4e2fabbd6e",
+    "assetName": "Assurant Astra | Get My Role",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0e6b16d635070c83a2c774",
+    "assetName": "Assurant Astra | Get My Case Teams",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case_team",
+    "assetName": "Assurant Astra | Case Team",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_intake_category",
+    "assetName": "Assurant RBAC | Intake Category",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case",
+    "assetName": "Assurant Astra | Case",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case_message",
+    "assetName": "Assurant Astra | Case Message",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0d7ec5a58a576b8dd9c167": {
+  "name": "Assurant RBAC | Knowledge Chunk Filter",
+  "triggers": [],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09eacd529db658ae9bbccb",
+    "assetName": "Assurant RBAC | Compute User Access",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "CALLABLE_INTERFACE",
+    "assetId": "69b010bfbfbae7087f011979",
+    "assetName": "Chunk Post Retrieval Filtering",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_document",
+    "assetName": "Assurant RBAC | Document",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_user_access",
+    "assetName": "Assurant RBAC | User Access",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0d7efa1df1be43d0e29484": {
+  "name": "Assurant RBAC | Sync Document Knowledge",
+  "triggers": [],
+  "executes": [],
+  "uses": [
+   {
+    "assetClass": "e_env_variables",
+    "assetId": "RBAC_RETRIEVER_AGENT_ID",
+    "assetName": "RBAC_RETRIEVER_AGENT_ID",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "e_env_variables",
+    "assetId": "RBAC_KNOWLEDGE_SET_ID",
+    "assetName": "RBAC_KNOWLEDGE_SET_ID",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_document",
+    "assetName": "Assurant RBAC | Document",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0d80377020df4e2fac03b9": {
+  "name": "Assurant RBAC | Knowledge Chunk Filter Test Copy",
+  "triggers": [],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09eacd529db658ae9bbccb",
+    "assetName": "Assurant RBAC | Compute User Access",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_document",
+    "assetName": "Assurant RBAC | Document",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_user_access",
+    "assetName": "Assurant RBAC | User Access",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0db66d4a6f1c3f7b3f1907": {
+  "name": "Assurant Astra | Post Case Message With Files",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "e_interface",
+    "assetId": "assurant-rbac-documents-no-code",
+    "assetName": "Assurant RBAC | Documents (No-code)",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d5d1df1be43d0e26a5a",
+    "assetName": "Assurant Astra | Post Case Message",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": []
+ },
+ "6b0e6b16d635070c83a2c774": {
+  "name": "Assurant Astra | Get My Case Teams",
+  "triggers": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d5c4a6f1c3f7b374fdc",
+    "assetName": "Assurant Astra | Get Case",
+    "versions": [
+     "LAST_SAVED",
+     "6",
+     "5",
+     "4"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d5d1df1be43d0e26a5a",
+    "assetName": "Assurant Astra | Post Case Message",
+    "versions": [
+     "5",
+     "6",
+     "4",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ffd7f2d96403e19db2be7",
+    "assetName": "ZZ_TEST Raise Knowledge Issue PEC role (delete me)",
+    "versions": [
+     "LAST_SAVED"
+    ],
+    "deployed": false
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d5e7020df4e2fabc311",
+    "assetName": "Assurant Astra | List PEC Cases",
+    "versions": [
+     "LAST_SAVED",
+     "4",
+     "3",
+     "6",
+     "5"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fd936acd2e9181dd30f50",
+    "assetName": "Assurant Astra | Suggest Case Answer",
+    "versions": [
+     "3",
+     "LAST_SAVED",
+     "1",
+     "2"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fef218aca6776f92dc1a4",
+    "assetName": "Assurant Astra | Raise Knowledge Issue",
+    "versions": [
+     "LAST_SAVED",
+     "2",
+     "3",
+     "1"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fe1628aca6776f929851d",
+    "assetName": "Assurant ERIN | Raise Knowledge Gap",
+    "versions": [
+     "1",
+     "2",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d5e7020df4e2fabc316",
+    "assetName": "Assurant Astra | Update Case",
+    "versions": [
+     "LAST_SAVED",
+     "6",
+     "3",
+     "5",
+     "4"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fd937d635070c8309329c",
+    "assetName": "Assurant Astra | Ask About Case",
+    "versions": [
+     "3",
+     "1",
+     "2",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fe1cdacd2e9181dd44d0d",
+    "assetName": "Assurant ERIN | TEST similar cases (delete me)",
+    "versions": [
+     "1",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fffe92d96403e19db8b9b",
+    "assetName": "ZZ_TEST Get Case dummy facts (delete me)",
+    "versions": [
+     "LAST_SAVED"
+    ],
+    "deployed": false
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fd8208aca6776f9280143",
+    "assetName": "Assurant Astra | List Employee Earlier Cases",
+    "versions": [
+     "LAST_SAVED",
+     "1",
+     "2"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ffb502e46ef202c08fa70",
+    "assetName": "ZZ_TEST List PEC Cases dates (delete me)",
+    "versions": [
+     "LAST_SAVED",
+     "1"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fe1c43e3f290caa3363a5",
+    "assetName": "Assurant ERIN | List Similar Resolved Cases",
+    "versions": [
+     "1",
+     "2",
+     "LAST_SAVED"
+    ],
+    "deployed": true
+   }
+  ],
+  "executes": [],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case_team",
+    "assetName": "Assurant Astra | Case Team",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0e6b198aca6776f9cf81b5": {
+  "name": "Assurant Astra | List Case Teams",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d267020df4e2fabbd6e",
+    "assetName": "Assurant Astra | Get My Role",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case_team",
+    "assetName": "Assurant Astra | Case Team",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_intake_category",
+    "assetName": "Assurant RBAC | Intake Category",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0e6b1c70af0021a7272147": {
+  "name": "Assurant Astra | Save Case Team",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d267020df4e2fabbd6e",
+    "assetName": "Assurant Astra | Get My Role",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case_team",
+    "assetName": "Assurant Astra | Case Team",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_intake_category",
+    "assetName": "Assurant RBAC | Intake Category",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0e75dd7e83be583bae682a": {
+  "name": "Assurant RBAC | Search Documents",
+  "triggers": [
+   {
+    "assetClass": "e_action_ai_agent",
+    "assetId": "e_6b0e8bff466277122d79d8f6",
+    "assetName": "Search_Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6784e8da2bf24b00b3975b17",
+    "assetName": "Fetch Relevant Knowledge Chunks",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09eacd529db658ae9bbccb",
+    "assetName": "Assurant RBAC | Compute User Access",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "e_env_variables",
+    "assetId": "RBAC_RETRIEVER_AGENT_ID",
+    "assetName": "RBAC_RETRIEVER_AGENT_ID",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_document",
+    "assetName": "Assurant RBAC | Document",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_user_access",
+    "assetName": "Assurant RBAC | User Access",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0e75de2d96403e199b7d51": {
+  "name": "Assurant RBAC | Search Documents Test Copy",
+  "triggers": [],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6784e8da2bf24b00b3975b17",
+    "assetName": "Fetch Relevant Knowledge Chunks",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09eacd529db658ae9bbccb",
+    "assetName": "Assurant RBAC | Compute User Access",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "e_env_variables",
+    "assetId": "RBAC_RETRIEVER_AGENT_ID",
+    "assetName": "RBAC_RETRIEVER_AGENT_ID",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_document",
+    "assetName": "Assurant RBAC | Document",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_user_access",
+    "assetName": "Assurant RBAC | User Access",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0e7722acd2e9181d70586b": {
+  "name": "Assurant Astra | Prefill Intake Answers",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d2c4ed50472960ee371",
+    "assetName": "Assurant Astra | Get Live Intake Questions",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": []
+ },
+ "6b0eaf45d635070c83b0d07c": {
+  "name": "Assurant RBAC | List Admin Documents",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_document",
+    "assetName": "Assurant RBAC | Document",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_user_group",
+    "assetName": "Assurant RBAC | User Group",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_intake_category",
+    "assetName": "Assurant RBAC | Intake Category",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0eaf468aca6776f9ddbc2a": {
+  "name": "Assurant RBAC | Set Document Category",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_document",
+    "assetName": "Assurant RBAC | Document",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_intake_category",
+    "assetName": "Assurant RBAC | Intake Category",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0fbd8f8aca6776f924a080": {
+  "name": "Assurant RBAC | Sharing Sync",
+  "triggers": [],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fdcf02d96403e19d61226",
+    "assetName": "Assurant RBAC | Retry Document Sync",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6946654b10550e38e7a808cd",
+    "assetName": "Populate sharings in knowledge sharing detail",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b10028cd405d842d976f5ce",
+    "assetName": "Assurant RBAC | List Users",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_document",
+    "assetName": "Assurant RBAC | Document",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_user_access",
+    "assetName": "Assurant RBAC | User Access",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "e_env_variables",
+    "assetId": "RBAC_KNOWLEDGE_OWNER_USER_ID",
+    "assetName": "RBAC_KNOWLEDGE_OWNER_USER_ID",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "e_env_variables",
+    "assetId": "RBAC_RETRIEVER_AGENT_ID",
+    "assetName": "RBAC_RETRIEVER_AGENT_ID",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0fd708d405d842d97113e3": {
+  "name": "Assurant RBAC | List Knowledge Issues",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "e_env_variables",
+    "assetId": "RBAC_ADMIN_EMAILS",
+    "assetName": "RBAC_ADMIN_EMAILS",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case_team",
+    "assetName": "Assurant Astra | Case Team",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_document",
+    "assetName": "Assurant RBAC | Document",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_knowledge_issue",
+    "assetName": "Assurant RBAC | Knowledge Issue",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_intake_category",
+    "assetName": "Assurant RBAC | Intake Category",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case",
+    "assetName": "Assurant Astra | Case",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0fd75fd635070c8308fd85": {
+  "name": "Assurant RBAC | Update Knowledge Issue",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0ab64de70017387a98830f",
+    "assetName": "Assurant RBAC | Assert Admin",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "e_env_variables",
+    "assetId": "RBAC_ADMIN_EMAILS",
+    "assetName": "RBAC_ADMIN_EMAILS",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case_team",
+    "assetName": "Assurant Astra | Case Team",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_knowledge_issue",
+    "assetName": "Assurant RBAC | Knowledge Issue",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0fd8208aca6776f9280143": {
+  "name": "Assurant Astra | List Employee Earlier Cases",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d267020df4e2fabbd6e",
+    "assetName": "Assurant Astra | Get My Role",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0e6b16d635070c83a2c774",
+    "assetName": "Assurant Astra | Get My Case Teams",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case",
+    "assetName": "Assurant Astra | Case",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0fd936acd2e9181dd30f50": {
+  "name": "Assurant Astra | Suggest Case Answer",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d267020df4e2fabbd6e",
+    "assetName": "Assurant Astra | Get My Role",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0e6b16d635070c83a2c774",
+    "assetName": "Assurant Astra | Get My Case Teams",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_document",
+    "assetName": "Assurant RBAC | Document",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_user_access",
+    "assetName": "Assurant RBAC | User Access",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_intake_category",
+    "assetName": "Assurant RBAC | Intake Category",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case",
+    "assetName": "Assurant Astra | Case",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case_message",
+    "assetName": "Assurant Astra | Case Message",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0fd937d635070c8309329c": {
+  "name": "Assurant Astra | Ask About Case",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d267020df4e2fabbd6e",
+    "assetName": "Assurant Astra | Get My Role",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0e6b16d635070c83a2c774",
+    "assetName": "Assurant Astra | Get My Case Teams",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_document",
+    "assetName": "Assurant RBAC | Document",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_user_access",
+    "assetName": "Assurant RBAC | User Access",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case",
+    "assetName": "Assurant Astra | Case",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case_message",
+    "assetName": "Assurant Astra | Case Message",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0fdcf02d96403e19d61226": {
+  "name": "Assurant RBAC | Retry Document Sync",
+  "triggers": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0fbd8f8aca6776f924a080",
+    "assetName": "Assurant RBAC | Sharing Sync",
+    "versions": [
+     "6",
+     "LAST_SAVED",
+     "5"
+    ],
+    "deployed": true
+   }
+  ],
+  "executes": [],
+  "uses": []
+ },
+ "6b0fe1628aca6776f929851d": {
+  "name": "Assurant Astra | Raise Knowledge Gap",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d267020df4e2fabbd6e",
+    "assetName": "Assurant Astra | Get My Role",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0e6b16d635070c83a2c774",
+    "assetName": "Assurant Astra | Get My Case Teams",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_document",
+    "assetName": "Assurant RBAC | Document",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_knowledge_issue",
+    "assetName": "Assurant RBAC | Knowledge Issue",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case",
+    "assetName": "Assurant Astra | Case",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0fe1c43e3f290caa3363a5": {
+  "name": "Assurant Astra | List Similar Resolved Cases",
+  "triggers": [
+   {
+    "assetClass": "e_interface",
+    "assetId": "app-c8c2b6752bc4",
+    "assetName": "Assurant RBAC | Documents",
+    "versions": [],
+    "deployed": false
+   }
+  ],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d267020df4e2fabbd6e",
+    "assetName": "Assurant Astra | Get My Role",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0e6b16d635070c83a2c774",
+    "assetName": "Assurant Astra | Get My Case Teams",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case",
+    "assetName": "Assurant Astra | Case",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case_message",
+    "assetName": "Assurant Astra | Case Message",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0fe1cdacd2e9181dd44d0d": {
+  "name": "Assurant ERIN | TEST similar cases (delete me)",
+  "triggers": [],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0d7d267020df4e2fabbd6e",
+    "assetName": "Assurant Astra | Get My Role",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   },
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b0e6b16d635070c83a2c774",
+    "assetName": "Assurant Astra | Get My Case Teams",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case",
+    "assetName": "Assurant Astra | Case",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_case_message",
+    "assetName": "Assurant Astra | Case Message",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ },
+ "6b0feb902d96403e19d8988c": {
+  "name": "Assurant ERIN | Get Live Intake Questions TEST COPY (delete me)",
+  "triggers": [],
+  "executes": [
+   {
+    "assetClass": "WORKFLOW_DEFINITION",
+    "assetId": "6b09e72a7eb7be14932f30ad",
+    "assetName": "Assurant RBAC | Get User Attributes",
+    "versions": [
+     "LAST_DEPLOYED"
+    ],
+    "deployed": true
+   }
+  ],
+  "uses": [
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_rbac_intake_question",
+    "assetName": "Assurant RBAC | Intake Question",
+    "versions": [],
+    "deployed": false
+   },
+   {
+    "assetClass": "ENTITY_TYPE",
+    "assetId": "OBJ_erin_reporting_line",
+    "assetName": "Assurant Astra | Reporting Line",
+    "versions": [],
+    "deployed": false
+   }
+  ]
+ }
+}

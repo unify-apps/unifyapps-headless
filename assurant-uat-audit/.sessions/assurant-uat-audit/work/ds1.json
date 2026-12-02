@@ -1,0 +1,2 @@
+MCP error -32602: Input validation error: Invalid arguments for tool get_data_sources: Invalid input: expected string, received undefined at host
+Too big: expected array to have <=10 items at dataSourceIds

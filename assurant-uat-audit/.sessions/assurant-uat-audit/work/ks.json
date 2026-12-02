@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "entityType": "knowledge_set",
+  "sets": [
+    {
+      "id": "e_6b0d7dfef778261c39ca2c79",
+      "name": "Assurant RBAC | Documents",
+      "description": "Documents managed in the Assurant RBAC app. Access is enforced by Assurant RBAC | Knowledge Chunk Filter; never share this set.",
+      "tags": [
+        "UnifyApps Headless"
+      ],
+      "agents": [],
+      "createdTime": 1796046334748,
+      "modifiedTime": 1796110036953
+    },
+    {
+      "id": "e_6b0accd1466277122da42427",
+      "name": "Preview test",
+      "agents": [],
+      "createdTime": 1795869905985,
+      "modifiedTime": 1795870587859
+    },
+    {
+      "id": "e_6ae82de85017c0de000000d0",
+      "name": "Solutions",
+      "description": "Search cards for the solutions and apps built on this tenant: found by Search solutions and apps, never by general retrieval",
+      "agents": [],
+      "createdTime": 1794928788050,
+      "modifiedTime": 1794928788556
+    }
+  ],
+  "total": 3,
+  "hasMore": false
+}

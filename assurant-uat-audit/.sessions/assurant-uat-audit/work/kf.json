@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "entityType": "knowledge",
+  "sources": [
+    {
+      "id": "e_6b0fd5bbdfeb7c2b38ebf951",
+      "version": 4,
+      "name": "ServiceNow doc",
+      "sourceType": "FILE",
+      "status": "SYNCING",
+      "enabled": false,
+      "finished": false,
+      "owner": {
+        "agentId": "e_6b0e752bf778261c39deef7c"
+      },
+      "file": {
+        "fileName": "ServiceNow doc.docx",
+        "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "size": 15052
+      },
+      "general": {
+        "scheduleEnabled": false,
+        "realtimeIndexing": false,
+        "retention": {
+          "enabled": false
+        }
+      },
+      "settings": {
+        "indexing": {
+          "deepIndexingSettings": {
+            "enableDeepIndexing": false
+          },
+          "graphRagSettings": {
+            "enable": false
+          }
+        },
+        "piiMasking": {
+          "enabled": false
+        }
+      },
+      "newIndexingFlowEnabled": false,
+      "indexingVersion": 1
+    }
+  ]
+}
