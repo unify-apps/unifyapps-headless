@@ -20,6 +20,7 @@ import { loopsHealthLine } from './folder/loops-health.mjs';
 import { approveDelete, dropDelete, pendingSummaryShown, recordFailedYes } from './folder/delete-yes.mjs';
 import { recordClaudeProcess } from './folder/claude-process.mjs';
 import { ledgerLine } from './lib/ledger.mjs';
+import { agentContext } from './lib/agent-context.mjs';
 import { startCaffeinate, stopCaffeinate } from './folder/caffeinate.mjs';
 import { effortFor, modelFitNotice } from './folder/model-fit.mjs';
 import { checkForUpdate, updateNotice } from './lib/update-check.mjs';
@@ -284,6 +285,13 @@ export async function main() {
       updateLine = updateNotice(update);
       updateRequired = update?.state === 'required';
       if (updateLine) lines.push(updateLine);
+    }
+    // GitHub Copilot runs this same hook, and sets COPILOT_CLI and
+    // COPILOT_PLUGIN_ROOT for it; its shell, unlike Claude Code's, has no
+    // CLAUDE_PLUGIN_ROOT, so the model is told the plugin's folder.
+    if (event.hook_event_name === 'SessionStart' && process.env.CLAUDECODE !== '1'
+      && (process.env.COPILOT_CLI === '1' || process.env.COPILOT_PLUGIN_ROOT)) {
+      lines.unshift(agentContext('copilot', path.resolve(fileURLToPath(new URL('..', import.meta.url)))));
     }
     if (event.hook_event_name === 'SessionStart') {
       // A folder with a MOBILE or WEB app gets the loops health line (the UnifyApps Headless loops). It

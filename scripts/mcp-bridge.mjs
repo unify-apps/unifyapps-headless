@@ -30,6 +30,7 @@
 // sign-in address such as /login (`handBuiltAuthPage`), and a call that changes
 // an existing item without the version it read (`missingVersionProblem`).
 import './lib/runtime-path.mjs'; // first: UnifyApps Headless's own runtimes on PATH, for the programs this starts
+import './lib/host-session.mjs'; // and Copilot's session id where the plugin reads Claude's
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

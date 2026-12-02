@@ -24,7 +24,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pluginId } from '../../release/plugin-id.mjs';
-import { home, run, versionOf } from '../util.mjs';
+import { executableNames, home, run, versionOf } from '../util.mjs';
 
 /** Only `GitHub Copilot CLI <version>` is the CLI. */
 const REAL = /^GitHub Copilot CLI\s+\d/u;
@@ -35,16 +35,41 @@ const REAL = /^GitHub Copilot CLI\s+\d/u;
  * preferred for that reason; the shim is used only when it is all there is. */
 const SHIM = /github\.copilot-chat|copilotCli/u;
 
+/**
+ * The CLI the GitHub Copilot app carries, newest version first: the app keeps it
+ * in its cache, off PATH, and it reads the same ~/.copilot as the CLI, so a
+ * person with only the app is installed for through it. Measured on macOS
+ * (Library/Caches); the Windows and Linux folders follow Copilot's own cache
+ * home (LOCALAPPDATA, XDG_CACHE_HOME).
+ */
+export function appCliDirs(platform = process.platform, env = process.env, homeDir = home()) {
+  const cache = platform === 'darwin' ? path.join(homeDir, 'Library', 'Caches')
+    : platform === 'win32' ? (env.LOCALAPPDATA || path.join(homeDir, 'AppData', 'Local'))
+      : (env.XDG_CACHE_HOME || path.join(homeDir, '.cache'));
+  const root = path.join(cache, 'copilot-sdk', 'cli');
+  let versions = [];
+  try { versions = fs.readdirSync(root, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name); } catch { /* no app */ }
+  const parts = (name) => name.split(/[.-]/u).map((part) => (/^\d+$/u.test(part) ? Number(part) : part));
+  versions.sort((a, b) => {
+    const x = parts(a), y = parts(b);
+    for (let i = 0; i < Math.max(x.length, y.length); i++) if (x[i] !== y[i]) return (y[i] ?? -1) > (x[i] ?? -1) ? 1 : -1;
+    return 0;
+  });
+  return versions.map((version) => path.join(root, version));
+}
+
 export function copilotBin() {
-  const dirs = [...String(process.env.PATH ?? '').split(path.delimiter), path.join(home(), '.local', 'bin')].filter(Boolean);
+  const dirs = [...String(process.env.PATH ?? '').split(path.delimiter), path.join(home(), '.local', 'bin'), ...appCliDirs()].filter(Boolean);
   const found = [];
   for (const dir of dirs) {
-    const file = path.join(dir, 'copilot');
-    try {
-      fs.accessSync(file, fs.constants.X_OK);
-      if (!fs.statSync(file).isFile()) continue;
-    } catch { continue; }
-    if (REAL.test(String(versionOf(file) ?? ''))) found.push(file);
+    for (const name of executableNames('copilot')) {
+      const file = path.join(dir, name);
+      try {
+        fs.accessSync(file, fs.constants.X_OK);
+        if (!fs.statSync(file).isFile()) continue;
+      } catch { continue; }
+      if (REAL.test(String(versionOf(file) ?? ''))) { found.push(file); break; }
+    }
   }
   return found.find((file) => !SHIM.test(file)) ?? found[0] ?? null;
 }
