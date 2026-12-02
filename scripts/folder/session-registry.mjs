@@ -1,4 +1,5 @@
 /** Locked index for per-Claude-session workspace caches. */
+import '../lib/host-session.mjs'; // Copilot's session id where the plugin reads Claude's
 import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';

@@ -188,6 +188,30 @@ try {
   record("Copilot's hooks find Node without PATH and never block a tool call by failing", false, error.message);
 }
 
+// 5d. GitHub Copilot names its session in COPILOT_AGENT_SESSION_ID, not
+// CLAUDE_CODE_SESSION_ID. A solution opened from one folder must reach the
+// bridge Copilot started in another, or the tenant tools list nothing and every
+// call answers "Run /ua:setup first".
+try {
+  const probe = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ua-copilot-session-')));
+  const [ua, folderA, folderB] = ['ua', 'a', 'b'].map((name) => { const dir = path.join(probe, name); fs.mkdirSync(dir); return dir; });
+  const sid = '5554f9c6-54da-48bc-8cff-ae4a41de979e';
+  const base = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(CLAUDE|CODEX_|COPILOT_)/u.test(key)));
+  const node = (cwd, env, code) => spawnSync(process.execPath, ['--input-type=module', '-e', code], { cwd, encoding: 'utf8', env: { ...base, UA_HOME: ua, UA_FAKE: '1', ...env } });
+  const registry = pathToFileURL(path.join(root, 'scripts', 'folder', 'session-registry.mjs')).href;
+  const bridge = pathToFileURL(path.join(root, 'scripts', 'mcp-bridge.mjs')).href;
+  const opened = node(folderA, { COPILOT_AGENT_SESSION_ID: sid }, `const r = await import(${JSON.stringify(registry)}); r.registerSession({ sessionId: process.env.CLAUDE_CODE_SESSION_ID, cwd: process.cwd(), tenant: 'smoke.invalid', solutionId: 'e_0123456789abcdef01234567', solutionName: 'smoke' }); console.log(Object.keys(r.readRegistry().sessions).join(','));`);
+  const context = (env) => node(folderB, env, `const { bridgeContext } = await import(${JSON.stringify(bridge)}); const c = bridgeContext(); console.log(c ? c.identity.solutionId : 'none');`).stdout.trim();
+  const problems = [];
+  if (opened.stdout.trim() !== sid) problems.push(`setup under Copilot opened the solution under "${opened.stdout.trim()}" ${opened.stderr.trim().split('\n')[0] ?? ''}`);
+  if (context({ COPILOT_AGENT_SESSION_ID: sid }) !== 'e_0123456789abcdef01234567') problems.push('the bridge in another folder did not find the solution by the Copilot session id');
+  if (context({ COPILOT_AGENT_SESSION_ID: sid, CLAUDE_CODE_SESSION_ID: 'claude-own-1' }) !== 'none') problems.push('a Claude session id did not win over the Copilot one');
+  fs.rmSync(probe, { recursive: true, force: true });
+  record('under Copilot, setup and the tenant tools share one session, whatever folder Copilot starts them in', problems.length === 0, problems.join('\n        '));
+} catch (error) {
+  record('under Copilot, setup and the tenant tools share one session, whatever folder Copilot starts them in', false, error.message);
+}
+
 // 6. Every skill folder the plugin manifest lists has a readable SKILL.md with
 // the two fields the Agent Skills format requires, and a name that matches its
 // folder. A skill short of either is skipped silently at load time.

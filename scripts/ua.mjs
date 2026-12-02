@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Single entry point for UnifyApps Headless's solution lifecycle. Only this module prints.
 import './lib/runtime-path.mjs'; // first: UnifyApps Headless's own runtimes on PATH, for the programs this starts
+import './lib/host-session.mjs'; // and Copilot's session id where the plugin reads Claude's
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
