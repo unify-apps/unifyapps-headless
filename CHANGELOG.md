@@ -2,6 +2,21 @@
 
 Notable changes to UnifyApps Headless.
 
+## Unreleased
+
+- GitHub Copilot: the tenant tools (objects, apps, automations, …) now appear
+  after setup. Copilot starts the plugin's MCP servers from its own plugin
+  folder and names its session only in `COPILOT_AGENT_SESSION_ID`, which the
+  plugin did not read, so the servers could not find the solution setup opened
+  and listed no tools, on macOS and Windows alike. The CLI, the MCP bridge and
+  the session registry now use Copilot's session id when no Claude or Codex id
+  is set. Tools that appear during setup show from the next message on.
+- GitHub Copilot: the session-start note tells the model the plugin's folder and
+  what the Claude tool names mean there, since Copilot's shell has no
+  `CLAUDE_PLUGIN_ROOT`.
+- The installer finds Copilot on Windows (`copilot.exe`) and a Copilot that is
+  only the app.
+
 ## 0.0.10
 
 - Bash is no longer needed to run the plugin, on macOS, Linux or Windows: every
