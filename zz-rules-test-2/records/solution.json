@@ -1,0 +1,23 @@
+{
+  "createdTime": 1796221070668,
+  "deleted": false,
+  "entityType": "e_solution",
+  "id": "e_6b10288e89670720811b32f4",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796221353082,
+  "modifiedTime": 1796221353082,
+  "ownerUserId": 509520,
+  "properties": {
+    "name": "zz-rules-test-2",
+    "description": "A new no-code app named \"zz-rules-test-2\" on the tenant\nai-factory.engineering.unifyapps.com. It holds one page named \"Hello\" with a\nheading that says \"Rules test\" and one short line of text under it.\nNo objects, no automations, nothing published, nothing deployed, nothing\ndeleted. The existing app zz-rules-test and its own session are left untouched.",
+    "planId": "e_6b1029a889670720811b3ed5",
+    "status": "planning"
+  },
+  "standard": false,
+  "tags": [
+    "Nebula",
+    "UnifyApps Headless"
+  ],
+  "version": 3
+}

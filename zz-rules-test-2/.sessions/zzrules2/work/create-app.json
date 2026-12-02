@@ -1,0 +1,438 @@
+{
+  "created": true,
+  "appId": "zz-rules-test-2",
+  "entity": {
+    "id": "zz-rules-test-2",
+    "entityType": "e_interface",
+    "tags": [
+      "UnifyApps Headless"
+    ],
+    "properties": {
+      "type": "application",
+      "name": "zz-rules-test-2",
+      "standard": false,
+      "metadata": {
+        "logo": {
+          "small": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg",
+          "large": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-lg-4.svg",
+          "favicon": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg"
+        },
+        "_counter": {
+          "_pageCount": 0,
+          "_moduleCount": 0,
+          "_mqttTopicCounter": 0,
+          "_templateComponentCount": 0
+        }
+      },
+      "deviceDetails": {
+        "base": "desktop"
+      },
+      "navigation": {
+        "primary": [],
+        "secondary": [],
+        "defaultPageId": "",
+        "appearance": {
+          "XL": {
+            "primary": [],
+            "navigationItem": {
+              "selectionVariant": "stroke",
+              "labelVariant": "expandable"
+            },
+            "navigationBar": {
+              "overflowDetails": {
+                "icon": "Menu01",
+                "label": "More"
+              },
+              "position": "start",
+              "type": "fixed",
+              "navigatorType": "Standard"
+            },
+            "styles": {
+              "width": {
+                "custom": "56px"
+              },
+              "height": "h-auto",
+              "borderWidth": {
+                "r": "border-e"
+              },
+              "borderColor": "border-secondary",
+              "borderRadius": {
+                "all": "rounded-none"
+              },
+              "gap": {
+                "y": "gap-y-3xl"
+              },
+              "padding": {
+                "t": "pt-lg"
+              },
+              "gapSecondary": {
+                "y": "gap-y-lg"
+              }
+            }
+          },
+          "LG": {
+            "primary": [],
+            "navigationItem": {
+              "selectionVariant": "stroke",
+              "labelVariant": "none"
+            },
+            "navigationBar": {
+              "overflowDetails": {
+                "icon": "Menu01",
+                "label": "More"
+              },
+              "position": "start",
+              "type": "fixed",
+              "navigatorType": "Standard"
+            },
+            "styles": {
+              "width": {
+                "custom": "56px"
+              },
+              "height": "h-auto",
+              "borderWidth": {
+                "r": "border-e"
+              },
+              "borderColor": "border-secondary",
+              "borderRadius": {
+                "all": "rounded-none"
+              },
+              "gap": {
+                "y": "gap-y-3xl"
+              },
+              "padding": {
+                "t": "pt-lg"
+              },
+              "gapSecondary": {
+                "y": "gap-y-lg"
+              }
+            }
+          },
+          "MD": {
+            "primary": [],
+            "navigationItem": {
+              "selectionVariant": "stroke",
+              "labelVariant": "none"
+            },
+            "navigationBar": {
+              "overflowDetails": {
+                "icon": "Menu01",
+                "label": "More"
+              },
+              "position": "start",
+              "type": "fixed",
+              "navigatorType": "Standard"
+            },
+            "styles": {
+              "width": {
+                "custom": "56px"
+              },
+              "height": "h-auto",
+              "borderWidth": {
+                "r": "border-e"
+              },
+              "borderColor": "border-secondary",
+              "borderRadius": {
+                "all": "rounded-none"
+              },
+              "gap": {
+                "y": "gap-y-3xl"
+              },
+              "padding": {
+                "t": "pt-lg"
+              },
+              "gapSecondary": {
+                "y": "gap-y-lg"
+              }
+            }
+          },
+          "SM": {
+            "primary": [],
+            "navigationItem": {
+              "selectionVariant": "stroke",
+              "labelVariant": "none"
+            },
+            "navigationBar": {
+              "overflowDetails": {
+                "icon": "Menu01",
+                "label": "More"
+              },
+              "position": "bottom",
+              "type": "fixed",
+              "navigatorType": "BottomTabsNavigator"
+            },
+            "styles": {
+              "width": "w-auto",
+              "height": {
+                "custom": "56px"
+              },
+              "borderWidth": {
+                "t": "border-t"
+              },
+              "borderColor": "border-secondary",
+              "borderRadius": {
+                "all": "rounded-none"
+              },
+              "padding": {
+                "all": "p-0"
+              }
+            }
+          }
+        }
+      },
+      "manifest": {
+        "type": "WEB"
+      },
+      "locale": {
+        "defaultLocale": "en-US"
+      },
+      "theme": {
+        "defaultThemeId": "UNIFYAPPS_DEFAULT_THEME"
+      },
+      "flags": {
+        "shouldReEvaluateUsingEntityIds": true,
+        "shouldSkipReEvaluationOnServer": true
+      }
+    }
+  },
+  "url": "https://zz-rules-test-2-engineering.matrix.engineering.unifyapps.com",
+  "written": {
+    "createdTime": 1796221425221,
+    "deleted": false,
+    "entityType": "e_interface",
+    "grants": {
+      "configs": [
+        {
+          "permissions": [
+            "A",
+            "C",
+            "S",
+            "VI",
+            "D",
+            "T",
+            "E",
+            "V",
+            "M_L"
+          ],
+          "principalIds": [
+            "509520"
+          ],
+          "principalType": "USER"
+        }
+      ]
+    },
+    "id": "zz-rules-test-2",
+    "lastModifiedBy": 509520,
+    "lastPlatformUpdateBy": 509520,
+    "lastPlatformUpdateOn": 1796221425427,
+    "modifiedTime": 1796221425427,
+    "ownerUserId": 509520,
+    "properties": {
+      "standard": false,
+      "deviceDetails": {
+        "base": "desktop"
+      },
+      "metadata": {
+        "logo": {
+          "small": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg",
+          "large": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-lg-4.svg",
+          "favicon": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg"
+        },
+        "_counter": {
+          "_mqttTopicCounter": 0,
+          "_pageCount": 0,
+          "_moduleCount": 0,
+          "_templateComponentCount": 0
+        }
+      },
+      "solutionApp": false,
+      "manifest": {
+        "type": "WEB"
+      },
+      "flags": {
+        "shouldReEvaluateUsingEntityIds": true,
+        "shouldSkipReEvaluationOnServer": true
+      },
+      "type": "application",
+      "locale": {
+        "defaultLocale": "en-US"
+      },
+      "navigation": {
+        "secondary": [],
+        "defaultPageId": "",
+        "appearance": {
+          "SM": {
+            "primary": [],
+            "navigationItem": {
+              "selectionVariant": "stroke",
+              "labelVariant": "none"
+            },
+            "navigationBar": {
+              "overflowDetails": {
+                "icon": "Menu01",
+                "label": "More"
+              },
+              "position": "bottom",
+              "type": "fixed",
+              "navigatorType": "BottomTabsNavigator"
+            },
+            "styles": {
+              "width": "w-auto",
+              "height": {
+                "custom": "56px"
+              },
+              "borderWidth": {
+                "t": "border-t"
+              },
+              "borderColor": "border-secondary",
+              "borderRadius": {
+                "all": "rounded-none"
+              },
+              "padding": {
+                "all": "p-0"
+              }
+            }
+          },
+          "LG": {
+            "primary": [],
+            "navigationItem": {
+              "selectionVariant": "stroke",
+              "labelVariant": "none"
+            },
+            "navigationBar": {
+              "overflowDetails": {
+                "icon": "Menu01",
+                "label": "More"
+              },
+              "position": "start",
+              "type": "fixed",
+              "navigatorType": "Standard"
+            },
+            "styles": {
+              "width": {
+                "custom": "56px"
+              },
+              "height": "h-auto",
+              "borderWidth": {
+                "r": "border-e"
+              },
+              "borderColor": "border-secondary",
+              "borderRadius": {
+                "all": "rounded-none"
+              },
+              "gap": {
+                "y": "gap-y-3xl"
+              },
+              "padding": {
+                "t": "pt-lg"
+              },
+              "gapSecondary": {
+                "y": "gap-y-lg"
+              }
+            }
+          },
+          "XL": {
+            "primary": [],
+            "navigationItem": {
+              "selectionVariant": "stroke",
+              "labelVariant": "expandable"
+            },
+            "navigationBar": {
+              "overflowDetails": {
+                "icon": "Menu01",
+                "label": "More"
+              },
+              "position": "start",
+              "type": "fixed",
+              "navigatorType": "Standard"
+            },
+            "styles": {
+              "width": {
+                "custom": "56px"
+              },
+              "height": "h-auto",
+              "borderWidth": {
+                "r": "border-e"
+              },
+              "borderColor": "border-secondary",
+              "borderRadius": {
+                "all": "rounded-none"
+              },
+              "gap": {
+                "y": "gap-y-3xl"
+              },
+              "padding": {
+                "t": "pt-lg"
+              },
+              "gapSecondary": {
+                "y": "gap-y-lg"
+              }
+            }
+          },
+          "MD": {
+            "primary": [],
+            "navigationItem": {
+              "selectionVariant": "stroke",
+              "labelVariant": "none"
+            },
+            "navigationBar": {
+              "overflowDetails": {
+                "icon": "Menu01",
+                "label": "More"
+              },
+              "position": "start",
+              "type": "fixed",
+              "navigatorType": "Standard"
+            },
+            "styles": {
+              "width": {
+                "custom": "56px"
+              },
+              "height": "h-auto",
+              "borderWidth": {
+                "r": "border-e"
+              },
+              "borderColor": "border-secondary",
+              "borderRadius": {
+                "all": "rounded-none"
+              },
+              "gap": {
+                "y": "gap-y-3xl"
+              },
+              "padding": {
+                "t": "pt-lg"
+              },
+              "gapSecondary": {
+                "y": "gap-y-lg"
+              }
+            }
+          }
+        },
+        "primary": []
+      },
+      "interfacePageIdVsSlugMap": {
+        "e_global_zz-rules-test-2": "global-page-of-zz-rules-test-2"
+      },
+      "name": "zz-rules-test-2",
+      "theme": {
+        "defaultThemeId": "UNIFYAPPS_DEFAULT_THEME"
+      },
+      "provisionApp": false,
+      "entityDetailsMap": {
+        "e_global_zz-rules-test-2": {
+          "slug": "global-page-of-zz-rules-test-2",
+          "isPublic": false,
+          "type": "PAGE"
+        }
+      }
+    },
+    "standard": false,
+    "tags": [
+      "UnifyApps Headless"
+    ],
+    "version": 1
+  },
+  "warnings": [
+    "the app has no pages yet — create its home page before publishing, or visitors get an empty app"
+  ]
+}

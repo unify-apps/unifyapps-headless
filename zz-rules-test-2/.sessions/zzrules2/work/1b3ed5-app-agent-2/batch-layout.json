@@ -1,0 +1,4 @@
+[
+  {"server":"application-builder","tool":"get_app_builder_knowledge","args":{"nodes":["blocks/typography","concepts/blocks"],"have":[],"agent":"1b3ed5-app-agent-2"}},
+  {"server":"application-builder","tool":"apply_page_edits","args":{"host":"ai-factory.engineering.unifyapps.com","interfaceId":"zz-rules-test-2","agent":"1b3ed5-app-agent-2","argsFile":"/sandbox/workspace/zz-rules-test-2/.sessions/zzrules2/work/1b3ed5-app-agent-2/layout-args.json"}}
+]

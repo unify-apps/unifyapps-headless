@@ -1,0 +1,20 @@
+{
+  "entities": [
+    {
+      "kind": "app",
+      "id": "zz-rules-test",
+      "name": null,
+      "version": null,
+      "stale": true
+    }
+  ],
+  "edges": [],
+  "unknown": [
+    {
+      "kind": "app",
+      "id": "zz-rules-test",
+      "name": null,
+      "reason": "interface-not-cached"
+    }
+  ]
+}

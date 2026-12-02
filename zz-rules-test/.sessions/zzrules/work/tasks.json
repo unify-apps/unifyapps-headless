@@ -1,0 +1,29 @@
+[
+  {
+    "id": "t1",
+    "kind": "page-layout",
+    "entity": { "kind": "page", "name": "Hello", "app": "zz-rules-test", "appId": "zz-rules-test" },
+    "title": "Add the page Hello with the heading Rules test and one line of text",
+    "body": "In the existing no-code app zz-rules-test (interfaceId zz-rules-test) on this solution, create exactly one page named Hello.\nPut a heading block on the page whose text is exactly: Rules test\nPut one short line of plain text directly under the heading, for example: This is a short test line.\nAdd nothing else to the page: no button, no image, no table, no form, no navigation item or menu, and no second page. The request asks for a heading and one line of text only.\nDo not create any object, data source, connector or automation, and do not attach one to the page.\nDo not publish the app or the page and do not deploy anything, and do not delete anything.\nReport the page id, the app id, and the exact heading text and text line you set.",
+    "proof": "A tool read-back of the page shows page name Hello holding exactly two content blocks — the heading Rules test and one text line — with the page unpublished and no data source attached.",
+    "dependsOn": []
+  },
+  {
+    "id": "t2",
+    "kind": "page-bind",
+    "entity": { "kind": "page", "name": "Hello", "app": "zz-rules-test", "appId": "zz-rules-test" },
+    "title": "Settle the Hello page bindings and leave it unpublished",
+    "body": "Using the app zz-rules-test and the page Hello from task t1, make that page the app's page and settle its bindings.\nThe app has no objects and no automations, so keep the page free of any data source, query, variable, function or event chain.\nRead the page back live and confirm the rendered heading is exactly 'Rules test' and the text line under it is the one that was written, with nothing else on the page.\nKeep the page unpublished: do not publish the app or the page, and do not deploy anything.\nReport the page id, the app id, the rendered heading text and the exact rendered text line.",
+    "proof": "A tool read-back shows the opened page with the heading 'Rules test' and one text line under it, no data sources attached, and no publish recorded.",
+    "dependsOn": ["t1"]
+  },
+  {
+    "id": "t3",
+    "kind": "page-review",
+    "entity": { "kind": "page", "name": "Hello", "app": "zz-rules-test", "appId": "zz-rules-test" },
+    "title": "Review the Hello page against the person's request",
+    "body": "Review the app zz-rules-test and its page Hello as task t2 left them, against the person's request: one page named Hello with the heading 'Rules test' and one short line of text under it.\nCheck the page name, the heading text and the text line, and check that nothing else was added to the page.\nCheck that no object, no automation, no connector and no data source was created for this app, that nothing was published or deployed, and that nothing was deleted.\nTake your own two pictures of the page on this machine with the ua-browser command, as your own instructions say, and look at them.\nReport one finding line per checked item: what you checked, what you saw, and whether it matches the request.",
+    "proof": "A review report with the two picture paths and one finding line per requested element, each saying match or no match.",
+    "dependsOn": ["t2"]
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "createdTime": 1796221352675,
+  "deleted": false,
+  "entityType": "solution_spec",
+  "id": "e_6b1029a889670720811b3ed0",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796221353011,
+  "modifiedTime": 1796221353011,
+  "ownerUserId": 509520,
+  "properties": {
+    "spec_md": "---\nnebula: 3\nmode: \"sonic\"\nformat: \"spec\"\ntitle: \"zz-rules-test-2 — a second rules-test app with one Hello page\"\ntouches: [{\"kind\":\"app\",\"name\":\"zz-rules-test-2\"},{\"kind\":\"page\",\"name\":\"Hello\"}]\naskBeforeDeploy: true\nreleaseYes: []\nacceptedAt: \"2026-12-02T14:22:32.625Z\"\nacceptedBy: {\"clientId\":\"40ec9d9b-1602-4675-9556-55186b0593c0\"}\nplanIds: [\"e_6b1029a889670720811b3ed5\"]\nlatestPlanId: \"e_6b1029a889670720811b3ed5\"\nplanId: \"e_6b1029a889670720811b3ed5\"\n---\n# zz-rules-test-2 — a second rules-test app with one Hello page\n\n## Requested outcome\n\nA new no-code app named \"zz-rules-test-2\" on the tenant\nai-factory.engineering.unifyapps.com. It holds one page named \"Hello\" with a\nheading that says \"Rules test\" and one short line of text under it.\nNo objects, no automations, nothing published, nothing deployed, nothing\ndeleted. The existing app zz-rules-test and its own session are left untouched.\n\n## Touches\n\n- app · zz-rules-test-2 · new\n- page · Hello · new\n\n## Contract\n\n- app look · zz-rules-test-2: none because the person asked only for a plain rules test page with a heading and one short text line, and named no design direction, brand or colours, so the tenant's default app look is kept.\n- job · Hello: for anyone checking the rules of this tenant, on this tenant, once · answers does the page show the heading Rules test and one short text line under it? · main action none · states one steady state · signals none\n- design · Hello:\n  - lead · Heading: the heading \"Rules test\" at the top of the page · serves answers 1\n  - support · Text line: one short line of plain text under the heading · serves answers 1\n\n## Ready when\n\nThe app zz-rules-test-2 exists on the tenant with one page Hello that shows the\nheading \"Rules test\" and one short line of text under it; the page is left\nunpublished; no objects, automations, deploys or deletes were made and the app\nzz-rules-test is unchanged.\n",
+    "solutionId": "e_6b10288e89670720811b32f4",
+    "spec_html": ""
+  },
+  "standard": false,
+  "version": 1
+}

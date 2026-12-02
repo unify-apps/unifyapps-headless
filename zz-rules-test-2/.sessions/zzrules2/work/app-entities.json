@@ -1,0 +1,633 @@
+{
+  "ok": true,
+  "result": "ok",
+  "appId": "zz-rules-test-2",
+  "tree": {
+    "dependentEntities": [
+      {
+        "dependentEntities": [],
+        "entityId": "e_global_zz-rules-test-2",
+        "entityType": "e_component"
+      },
+      {
+        "dependentEntities": [],
+        "entityId": "e_6b102a3b331ccc395aefe1dd",
+        "entityType": "e_component"
+      }
+    ],
+    "entityId": "zz-rules-test-2",
+    "entityType": "e_interface"
+  },
+  "entities": [
+    {
+      "createdTime": 1796221425221,
+      "deleted": false,
+      "entityType": "e_interface",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "A",
+              "C",
+              "S",
+              "VI",
+              "D",
+              "T",
+              "E",
+              "V",
+              "M_L"
+            ],
+            "principalIds": [
+              "509520"
+            ],
+            "principalType": "USER"
+          }
+        ]
+      },
+      "id": "zz-rules-test-2",
+      "lastModifiedBy": 509520,
+      "lastPlatformUpdateBy": 509520,
+      "lastPlatformUpdateOn": 1796221623473,
+      "modifiedTime": 1796221623473,
+      "ownerUserId": 509520,
+      "properties": {
+        "standard": false,
+        "deviceDetails": {
+          "base": "desktop"
+        },
+        "metadata": {
+          "logo": {
+            "small": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg",
+            "large": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-lg-4.svg",
+            "favicon": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg"
+          },
+          "_counter": {
+            "_mqttTopicCounter": 0,
+            "_pageCount": 1,
+            "_moduleCount": 0,
+            "_templateComponentCount": 0
+          }
+        },
+        "solutionApp": false,
+        "manifest": {
+          "type": "WEB"
+        },
+        "flags": {
+          "shouldReEvaluateUsingEntityIds": true,
+          "shouldSkipReEvaluationOnServer": true
+        },
+        "type": "application",
+        "locale": {
+          "defaultLocale": "en-US"
+        },
+        "navigation": {
+          "secondary": [],
+          "defaultPageId": "e_6b102a3b331ccc395aefe1dd",
+          "appearance": {
+            "SM": {
+              "primary": [],
+              "navigationItem": {
+                "selectionVariant": "stroke",
+                "labelVariant": "none"
+              },
+              "navigationBar": {
+                "overflowDetails": {
+                  "icon": "Menu01",
+                  "label": "More"
+                },
+                "position": "bottom",
+                "type": "fixed",
+                "navigatorType": "BottomTabsNavigator"
+              },
+              "styles": {
+                "width": "w-auto",
+                "height": {
+                  "custom": "56px"
+                },
+                "borderWidth": {
+                  "t": "border-t"
+                },
+                "borderColor": "border-secondary",
+                "borderRadius": {
+                  "all": "rounded-none"
+                },
+                "padding": {
+                  "all": "p-0"
+                }
+              },
+              "secondary": []
+            },
+            "LG": {
+              "primary": [],
+              "navigationItem": {
+                "selectionVariant": "stroke",
+                "labelVariant": "none"
+              },
+              "navigationBar": {
+                "overflowDetails": {
+                  "icon": "Menu01",
+                  "label": "More"
+                },
+                "position": "start",
+                "type": "fixed",
+                "navigatorType": "Standard"
+              },
+              "styles": {
+                "width": {
+                  "custom": "56px"
+                },
+                "height": "h-auto",
+                "borderWidth": {
+                  "r": "border-e"
+                },
+                "borderColor": "border-secondary",
+                "borderRadius": {
+                  "all": "rounded-none"
+                },
+                "gap": {
+                  "y": "gap-y-3xl"
+                },
+                "padding": {
+                  "t": "pt-lg"
+                },
+                "gapSecondary": {
+                  "y": "gap-y-lg"
+                }
+              },
+              "secondary": []
+            },
+            "XL": {
+              "primary": [],
+              "navigationItem": {
+                "selectionVariant": "stroke",
+                "labelVariant": "expandable"
+              },
+              "navigationBar": {
+                "overflowDetails": {
+                  "icon": "Menu01",
+                  "label": "More"
+                },
+                "position": "start",
+                "type": "fixed",
+                "navigatorType": "Standard"
+              },
+              "styles": {
+                "width": {
+                  "custom": "56px"
+                },
+                "height": "h-auto",
+                "borderWidth": {
+                  "r": "border-e"
+                },
+                "borderColor": "border-secondary",
+                "borderRadius": {
+                  "all": "rounded-none"
+                },
+                "gap": {
+                  "y": "gap-y-3xl"
+                },
+                "padding": {
+                  "t": "pt-lg"
+                },
+                "gapSecondary": {
+                  "y": "gap-y-lg"
+                }
+              },
+              "secondary": []
+            },
+            "MD": {
+              "primary": [],
+              "navigationItem": {
+                "selectionVariant": "stroke",
+                "labelVariant": "none"
+              },
+              "navigationBar": {
+                "overflowDetails": {
+                  "icon": "Menu01",
+                  "label": "More"
+                },
+                "position": "start",
+                "type": "fixed",
+                "navigatorType": "Standard"
+              },
+              "styles": {
+                "width": {
+                  "custom": "56px"
+                },
+                "height": "h-auto",
+                "borderWidth": {
+                  "r": "border-e"
+                },
+                "borderColor": "border-secondary",
+                "borderRadius": {
+                  "all": "rounded-none"
+                },
+                "gap": {
+                  "y": "gap-y-3xl"
+                },
+                "padding": {
+                  "t": "pt-lg"
+                },
+                "gapSecondary": {
+                  "y": "gap-y-lg"
+                }
+              },
+              "secondary": []
+            }
+          },
+          "primary": []
+        },
+        "interfacePageIdVsSlugMap": {
+          "e_global_zz-rules-test-2": "global-page-of-zz-rules-test-2",
+          "e_6b102a3b331ccc395aefe1dd": "hello"
+        },
+        "paths": {
+          "f_root": {
+            "id": "f_root",
+            "segment": "",
+            "children": [
+              "e_global_zz-rules-test-2",
+              "e_6b102a3b331ccc395aefe1dd"
+            ],
+            "path": "/"
+          }
+        },
+        "name": "zz-rules-test-2",
+        "theme": {
+          "defaultThemeId": "UNIFYAPPS_DEFAULT_THEME"
+        },
+        "provisionApp": false,
+        "entityDetailsMap": {
+          "e_global_zz-rules-test-2": {
+            "slug": "global-page-of-zz-rules-test-2",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6b102a3b331ccc395aefe1dd": {
+            "slug": "hello",
+            "isPublic": false,
+            "type": "PAGE"
+          }
+        }
+      },
+      "standard": false,
+      "tags": [
+        "UnifyApps Headless"
+      ],
+      "version": 4
+    },
+    {
+      "createdTime": 1796221425423,
+      "deleted": false,
+      "entityType": "e_component",
+      "id": "e_global_zz-rules-test-2",
+      "lastModifiedBy": 509520,
+      "lastPlatformUpdateBy": 509520,
+      "lastPlatformUpdateOn": 1796221425423,
+      "modifiedTime": 1796221425423,
+      "ownerUserId": 509520,
+      "properties": {
+        "layout": {
+          "body": "root_id",
+          "header": "header_id",
+          "footer": "footer_id"
+        },
+        "interfaceType": "application",
+        "componentType": "PAGE",
+        "metadata": {
+          "_version": 2
+        },
+        "blocks": {
+          "header_id": {
+            "additional": {
+              "isRootBlock": true
+            },
+            "id": "header_id",
+            "displayName": "header",
+            "dataSourceIds": [],
+            "dpOn": [],
+            "component": {
+              "appearance": {
+                "direction": "row",
+                "alignItems": "stretch",
+                "justifyContent": "flex-start",
+                "reverseOrder": false,
+                "styles": {
+                  "width": "w-full",
+                  "flexWrap": "flex-nowrap",
+                  "gap": {
+                    "all": "gap-xl"
+                  },
+                  "padding": {
+                    "all": "p-xl"
+                  }
+                },
+                "theme": "inherit"
+              },
+              "componentType": "Stack",
+              "content": {
+                "blockIds": [
+                  "__PLACEHOLDER__"
+                ]
+              }
+            },
+            "visibility": {
+              "value": false
+            }
+          },
+          "root_id": {
+            "dataSourceIds": [],
+            "dpOn": [],
+            "additional": {
+              "isRootBlock": true
+            },
+            "id": "root_id",
+            "displayName": "body",
+            "component": {
+              "appearance": {
+                "direction": "column",
+                "alignItems": "stretch",
+                "justifyContent": "flex-start",
+                "wrapContent": false,
+                "reverseOrder": false,
+                "styles": {
+                  "height": "h-full",
+                  "width": "w-full",
+                  "flexWrap": "flex-nowrap",
+                  "gap": {
+                    "all": "gap-md"
+                  },
+                  "backgroundColor": "bg-workspace",
+                  "padding": {
+                    "all": "p-xl"
+                  }
+                },
+                "theme": "inherit"
+              },
+              "componentType": "Stack",
+              "content": {
+                "blockIds": [
+                  "__PLACEHOLDER__"
+                ]
+              }
+            },
+            "visibility": {
+              "value": true
+            }
+          },
+          "footer_id": {
+            "dataSourceIds": [],
+            "dpOn": [],
+            "additional": {
+              "isRootBlock": true
+            },
+            "id": "footer_id",
+            "displayName": "footer",
+            "component": {
+              "appearance": {
+                "direction": "row",
+                "alignItems": "stretch",
+                "justifyContent": "flex-start",
+                "reverseOrder": false,
+                "styles": {
+                  "width": "w-full",
+                  "flexWrap": "flex-nowrap",
+                  "gap": {
+                    "all": "gap-md"
+                  },
+                  "padding": {
+                    "all": "p-xl"
+                  }
+                },
+                "theme": "inherit"
+              },
+              "componentType": "Stack",
+              "content": {
+                "blockIds": [
+                  "__PLACEHOLDER__"
+                ]
+              }
+            },
+            "visibility": {
+              "value": false
+            }
+          }
+        },
+        "flags": {
+          "shouldUseBuiltDependencies": true
+        },
+        "name": "global-page-of-zz-rules-test-2",
+        "interfaceId": "zz-rules-test-2",
+        "dataSources": {},
+        "slug": "global-page-of-zz-rules-test-2",
+        "pageVariables": {}
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796221499017,
+      "deleted": false,
+      "entityType": "e_component",
+      "id": "e_6b102a3b331ccc395aefe1dd",
+      "lastModifiedBy": 509520,
+      "lastPlatformUpdateBy": 509520,
+      "lastPlatformUpdateOn": 1796221560253,
+      "modifiedTime": 1796221560253,
+      "ownerUserId": 509520,
+      "properties": {
+        "layout": {
+          "body": "root_id",
+          "header": "header_id",
+          "footer": "footer_id"
+        },
+        "interfaceType": "application",
+        "componentType": "PAGE",
+        "metadata": {
+          "_version": 2,
+          "_blockCounter": {
+            "Typography": 2
+          }
+        },
+        "blocks": {
+          "b_EFSzi": {
+            "component": {
+              "componentType": "Typography",
+              "content": {
+                "type": "PLAIN_TEXT",
+                "value": "This page proves the rules for this app."
+              },
+              "appearance": {
+                "weight": "regular",
+                "variant": "text-md",
+                "color": "text-secondary",
+                "align": "left"
+              },
+              "slots": {}
+            },
+            "id": "b_EFSzi",
+            "v": 0,
+            "visibility": {
+              "value": true
+            },
+            "displayName": "helloTextLine",
+            "dpOn": [],
+            "dataSourceIds": [],
+            "parentId": "root_id"
+          },
+          "root_id": {
+            "dataSourceIds": [],
+            "dpOn": [],
+            "additional": {
+              "isRootBlock": true
+            },
+            "id": "root_id",
+            "displayName": "body",
+            "component": {
+              "appearance": {
+                "direction": "column",
+                "alignItems": "stretch",
+                "justifyContent": "flex-start",
+                "wrapContent": false,
+                "reverseOrder": false,
+                "styles": {
+                  "height": "h-full",
+                  "width": "w-full",
+                  "flexWrap": "flex-nowrap",
+                  "gap": {
+                    "all": "gap-md"
+                  },
+                  "backgroundColor": "bg-workspace",
+                  "padding": {
+                    "all": "p-xl"
+                  }
+                },
+                "theme": "inherit"
+              },
+              "componentType": "Stack",
+              "content": {
+                "blockIds": [
+                  "b_SWV6o",
+                  "b_EFSzi",
+                  "__PLACEHOLDER__"
+                ]
+              }
+            },
+            "visibility": {
+              "value": true
+            }
+          },
+          "header_id": {
+            "additional": {
+              "isRootBlock": true
+            },
+            "id": "header_id",
+            "displayName": "header",
+            "dataSourceIds": [],
+            "dpOn": [],
+            "component": {
+              "appearance": {
+                "direction": "row",
+                "alignItems": "stretch",
+                "justifyContent": "flex-start",
+                "reverseOrder": false,
+                "styles": {
+                  "width": "w-full",
+                  "flexWrap": "flex-nowrap",
+                  "gap": {
+                    "all": "gap-xl"
+                  },
+                  "padding": {
+                    "all": "p-xl"
+                  }
+                },
+                "theme": "inherit"
+              },
+              "componentType": "Stack",
+              "content": {
+                "blockIds": [
+                  "__PLACEHOLDER__"
+                ]
+              }
+            },
+            "visibility": {
+              "value": false
+            }
+          },
+          "footer_id": {
+            "dataSourceIds": [],
+            "dpOn": [],
+            "additional": {
+              "isRootBlock": true
+            },
+            "id": "footer_id",
+            "displayName": "footer",
+            "component": {
+              "appearance": {
+                "direction": "row",
+                "alignItems": "stretch",
+                "justifyContent": "flex-start",
+                "reverseOrder": false,
+                "styles": {
+                  "width": "w-full",
+                  "flexWrap": "flex-nowrap",
+                  "gap": {
+                    "all": "gap-md"
+                  },
+                  "padding": {
+                    "all": "p-xl"
+                  }
+                },
+                "theme": "inherit"
+              },
+              "componentType": "Stack",
+              "content": {
+                "blockIds": [
+                  "__PLACEHOLDER__"
+                ]
+              }
+            },
+            "visibility": {
+              "value": false
+            }
+          },
+          "b_SWV6o": {
+            "component": {
+              "componentType": "Typography",
+              "content": {
+                "type": "PLAIN_TEXT",
+                "value": "Rules test"
+              },
+              "appearance": {
+                "weight": "semi-bold",
+                "variant": "display-md",
+                "color": "text-primary",
+                "align": "left"
+              },
+              "slots": {}
+            },
+            "id": "b_SWV6o",
+            "v": 0,
+            "visibility": {
+              "value": true
+            },
+            "displayName": "helloHeading",
+            "dpOn": [],
+            "dataSourceIds": [],
+            "parentId": "root_id"
+          }
+        },
+        "flags": {
+          "shouldUseBuiltDependencies": true
+        },
+        "name": "Hello",
+        "interfaceId": "zz-rules-test-2",
+        "dataSources": {},
+        "slug": "hello",
+        "pageVariables": {}
+      },
+      "standard": false,
+      "version": 1
+    }
+  ]
+}

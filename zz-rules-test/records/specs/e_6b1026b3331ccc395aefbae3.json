@@ -1,0 +1,18 @@
+{
+  "createdTime": 1796220595819,
+  "deleted": false,
+  "entityType": "solution_spec",
+  "id": "e_6b1026b3331ccc395aefbae3",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796220596145,
+  "modifiedTime": 1796220596145,
+  "ownerUserId": 509520,
+  "properties": {
+    "spec_md": "---\nnebula: 3\nmode: \"sonic\"\nformat: \"spec\"\ntitle: \"zz-rules-test — small no-code test app on ai-factory.engineering.unifyapps.com\"\ntouches: [{\"kind\":\"app\",\"name\":\"zz-rules-test\"},{\"kind\":\"page\",\"name\":\"Hello\"}]\naskBeforeDeploy: true\nreleaseYes: []\nacceptedAt: \"2026-12-02T14:09:55.740Z\"\nacceptedBy: {\"clientId\":\"eb66f7dc-f844-4e37-bba6-d9c86be572ae\"}\nplanIds: [\"e_6b1026b46e722b213028a44d\"]\nlatestPlanId: \"e_6b1026b46e722b213028a44d\"\nplanId: \"e_6b1026b46e722b213028a44d\"\n---\n# zz-rules-test — small no-code test app on ai-factory.engineering.unifyapps.com\n\n## Requested outcome\nA new no-code app named \"zz-rules-test\" on the tenant ai-factory.engineering.unifyapps.com.\nIt holds one page named \"Hello\" with a heading that says \"Rules test\", one line of\ntext under the heading, and one button labelled \"Say hi\".\nNo objects, no automations, nothing published, nothing deleted.\n\n## Touches\n- app · zz-rules-test · new\n- page · Hello · new\n\n## Contract\n- app look · zz-rules-test: none because the person asked only for a plain rules test page with a heading, one text line and a button, and named no design direction, brand or colours, so the tenant's default app look is kept.\n- job · Hello: for anyone checking the rules test, on this tenant, once · answers does the page show the heading, the text line and the button?; is the button labelled Say hi? · main action press the Say hi button · states one steady state · signals none\n- design · Hello:\n  - lead · Heading: the heading \"Rules test\" at the top of the page · serves answers 1\n  - support · Text line: one line of plain text under the heading · serves answers 1\n  - support · Say hi button: one button labelled \"Say hi\" under the text line · serves main action\n\n## Ready when\nThe app zz-rules-test exists on the tenant with one page Hello that shows the heading\n\"Rules test\", one line of text under it and a button labelled \"Say hi\"; the page is\nleft unpublished; no objects, automations or deletes were made.\n",
+    "solutionId": "e_6b10267a331ccc395aefb72d",
+    "spec_html": ""
+  },
+  "standard": false,
+  "version": 1
+}

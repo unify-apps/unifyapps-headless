@@ -1,0 +1,407 @@
+{"ok":true,"tokens":["concepts/interface-record/identity-and-type@568983","concepts/interface-record/app-settings@780bcb"],"alreadyHeld":[],"docs":[{"id":"concepts/interface-record/identity-and-type","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":1},{"id":"concepts/interface-record/app-settings","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":2}],"omitted":{},"notFound":[]}=== concepts/interface-record/identity-and-type ===
+---
+title: "Interface record identity — four different fields called type, and the authoring-mode gate"
+type: reference
+surface: concept
+---
+
+# Interface record identity — four different fields called `type`
+
+Four fields on or around the interface record are called `type`, at three
+different scopes, with three unrelated sets of values. Nothing about the name
+tells you which one a sentence means. Any read, write or explanation that
+touches more than one of them has to name the field path in full.
+
+| Field path | Values | What it classifies |
+|---|---|---|
+| `properties.type` | `application` · `module` · `package` · `template-component` | the whole interface — is this a real app, a reusable module, a package, or a template component |
+| `properties.manifest.type` | `WEB` · `MOBILE` · `COPILOT` · `DISPLAY` | how the app renders and runs. Orthogonal to the row above |
+| `properties.entityDetailsMap[<entityId>].type` | `PAGE` · `MODULE` · `TEMPLATE_COMPONENT` · `WALKTHROUGH` · `FORM` · `FIELD` | one component INSIDE the interface |
+| `page.properties.componentType` | the same six values as the row above | the page's own kind, mirrored into the row above on every page-settings save |
+
+Note the casing difference, because it is easy to get backwards.
+`properties.type` values are lowercase and hyphenated. The other three are
+SCREAMING_SNAKE.
+
+The page half of the `componentType` mirror is covered in
+`concepts/pages/page-settings` — do not re-derive it here.
+
+## `manifest.type` — the choice everything else hangs off
+
+`manifest` itself is optional; when present its `type` is required.
+The rest of
+`manifest` is seeded per app type and only meaningful for that type:
+
+| `manifest` sub-key | Belongs to | Sheet |
+|---|---|---|
+| `launcher` | `COPILOT` | `concepts/interface-record/launcher-config` |
+| `displayDetails` | `DISPLAY` — aspect ratio, pixel dimensions, orientation, grid rows/columns | — |
+| `brandAssets`, `splashScreen` | `MOBILE` | — |
+| `mode` | authoring mode, see below | this sheet |
+
+Which settings panels an app type even shows is a UI-side gate with no schema
+or backend enforcement. The general rule and the warn-don't-refuse posture
+live in `concepts/interface-record/app-settings`.
+
+`manifest.type` is fixed once the app exists. Every tool write that saves the
+app record checks the live record first and refuses, writing nothing, when the
+type would change — WEB to MOBILE, MOBILE to WEB, or a record sent without its
+`manifest` over a non-WEB app (no type reads as WEB). A different type is a
+new app: create it with `create_app`. Restoring an older saved version whose
+type differs is refused too; that recovery goes through the builder.
+
+**A new app does not have to start empty.** `create_app` takes an optional
+`cloneFrom: { appId, version?, deployed? }`, which makes the new app a COPY of
+an existing one — the builder's app-list clone — or of one of its saved or
+published versions, the builder's "Create new app" on a saved version. The
+source is deep-cloned by the platform (whatever that carries — its pages, its
+theme, its navigation and its permissions — is the backend's deep clone) and
+the copy is given the `name` and `id` the call passes, its own domain mapping,
+and on a path-hosted tenant its own `basePath`. The source is not changed. So
+a risky redesign is `create_app` with `cloneFrom`, not rebuilding the app page
+by page with `copy_pages`.
+
+## `manifest.mode` — the record may belong to a different builder
+
+`manifest.mode` is `config` or `code`, and `config` is the default when the
+key is absent.
+It decides WHO authors the app:
+
+- `config` — the no-code/config builder. This is the world every other sheet
+  describes: blocks, actions, bindings, page JSON.
+- `code` — the platform's own AI code builder. The app's real source of truth
+  is an agent-platform chat session, tracked on the record as
+  `chatSessionId`, and the builder reopens straight into that session.
+Code mode is
+  only wired for `manifest.type === WEB` today.
+
+A record with `manifest.mode === 'code'` is a stop sign. Config-mode edits to
+its pages fight another authoring system for the same entity. Check `mode`
+before planning any write on an unfamiliar app, and if it is `code`, say
+plainly that this app is authored by the code builder rather than editing it.
+
+`chatSessionId` is written once when a code-mode app is created and has no
+edit path. Never set or change it.
+
+## Identity keys
+
+| Key | Shape | Notes |
+|---|---|---|
+| `name` | `string`, required | The app's display name. Also present at the entity wrapper level, which is what `get_app_overview` reports. |
+| `description` | `string?` | Free text. |
+| `standard` | `boolean`, required | Marks a platform-standard interface, created through the API rather than the builder. Not an agent choice. |
+| `isTemplate` | `boolean?` | Marks the interface as a template HOST. The interface is cosmetic — it exists so the builder has something real to edit; the queryable template data lives on its single child component. |
+| `parentInterfaceId` | `string?` | Set on packaged/child apps. Changes how privacy resolves — see `concepts/interface-record/security-and-privacy`. |
+| `package.security` | same shape as `security`, `type: PUBLIC \| PRIVATE` | Package-type interfaces only. |
+| `basePath` | `string?` | URL prefix in front of every page slug in the app. Seeded at creation; no settings-panel edit path. `navigation.basePath` is a second home for the same idea; never write it. |
+| `isOverridden` | `boolean?` | Backend-derived, true when a deployed override entity exists. Read-only; never write it. |
+
+## `metadata` — bookkeeping, never a place to write
+
+`metadata` is required on the record and holds the app's logo set plus the
+counters that back auto-generated names.
+
+```json
+"metadata": {
+  "logo": { "small": "...", "large": "...", "favicon": "..." },
+  "_counter": { "_pageCount": 2, "_moduleCount": 0,
+                "_templateComponentCount": 0, "_dataSourceCounter": 1,
+                "_mqttTopicCounter": 0 }
+}
+```
+
+The full counter set in the type is `_pageCount`, `_moduleCount`,
+`_templateComponentCount`, `_variableCounter`, `_dataSourceCounter`,
+`_functionCounter`, `_mqttTopicCounter`, `_customEventCounter`, all optional.
+A real record
+carries only the ones its app has actually used. An absent counter means "none created yet", not
+"corrupt".
+
+Every counter is tool-side. Creating a page, variable, function, data source,
+MQTT topic or custom event bumps its counter as part of the SAME operation.
+Hand-writing or "correcting" a counter is always wrong: it desynchronizes the
+next auto-generated name from what already exists.
+
+`metadata` also carries `icon`, `advanced.location` (a device-location
+opt-in), `splashScreen`, and the two dead locale lookalikes covered in
+`concepts/interface-record/app-settings`.
+
+## `deviceDetails.base` — lowercase, and tool-side
+
+```json
+"deviceDetails": { "base": "desktop" }
+```
+
+`DeviceVariantType` has three members and their STORED values are lowercase:
+`desktop`, `tablet`, `mobile`.
+Writing
+the uppercase member NAME produces a value nothing matches.
+
+This is the app's base design surface, seeded at creation. It is a different
+system from `appVariants`, which are named business variants and have nothing
+to do with screen size — see `concepts/interface-record/application-variants`.
+
+## `theme` — mostly a pointer to a different entity
+
+```json
+"theme": { "defaultThemeId": "e-69fb28ee285b7c092e7c3072_theme" }
+```
+
+`theme.defaultThemeId` points at a separate `e_theme` entity that holds the
+actual styling. It is either a plain theme id string, or a conditional
+selector `{conditionalValueFilters: [{propertyValue: <themeId>, conditions}],
+defaultValue: <themeId>}` when the app switches themes by condition.
+
+The rest of the `theme` block — `output`, `color`, `cssVars`, `fontConfig`,
+`defaultScheme`, `components`, `customColors` — is an INLINE fallback used only
+when the app has no linked theme entity. `defaultScheme` is
+`light`, `dark` or `system`.
+
+`statusBar` and `navigationBar` are the exception: on a MOBILE app the phone
+reads them from this block whether or not a theme entity is linked, as the
+default for every page that sets no bar of its own. Write them with
+`update_app_settings` (panel `theme`); see `concepts/pages/mobile-appearance`.
+
+A page edit never writes the theme. To change what a theme looks like, use
+the theme tools (`set_app_theme`, `set_theme_typography`,
+`set_theme_component_style`, `set_theme_custom_css`). They only ever write
+the app's OWN theme. A shared or standard theme is never changed: the first
+write copies the current theme into a new theme tagged for this app, and
+points `theme.defaultThemeId` at the copy. An app that picks its theme by
+condition resolves to the selector's `defaultValue` theme and the write puts
+the selector back with the new id, so the app's rules keep their own themes.
+Write the selector itself with `update_app_settings` (panel `theme`, key
+`defaultThemeId`). See `concepts/theming.md`.
+
+## Common mistakes
+
+- **Saying "set the type" without a field path.** Four fields, three enums.
+- **Casing.** `application` is lowercase; `WEB` and `PAGE` are uppercase.
+- **Editing a `code`-mode app as if it were a config app.** Check
+  `manifest.mode` first.
+- **Changing `manifest.type` on an existing app, or dropping `manifest`.**
+  Refused before anything is written; keep the live type.
+- **Writing `chatSessionId`, `standard`, `isOverridden` or `basePath`.** None
+  of them has an edit surface.
+- **Writing `deviceDetails.base` as `DESKTOP`.** The stored value is
+  `desktop`.
+- **Touching a counter.** Always a side effect of creating the thing it
+  counts, never a direct write.
+- **Editing `theme.cssVars` on an app that has a `defaultThemeId`.** The
+  inline block is dormant there; the styling lives on the theme entity.
+
+## See also
+
+- `concepts/interface-record/app-settings` — the record overview and the
+  ownership split across every key.
+- `concepts/interface-record/app-navigation` — `entityDetailsMap` and the rest of
+  the routing maps.
+- `concepts/pages/page-settings` — the page-side half of the `componentType` mirror.
+- `concepts/data-binding/theme` — the SAME NAME, a different thing. The `theme`
+  block above is what the record stores; that one is what a `{{ }}` expression
+  reads to find out which scheme is rendering right now.
+=== concepts/interface-record/app-settings ===
+---
+title: 'App settings on the interface record — what lives there and who writes it'
+type: reference
+surface: concept
+---
+
+# App settings on the interface record — what lives there and who writes it
+
+Every page in an app belongs to ONE app-level entity: the interface record.
+It is a separate entity with `entityType: "e_interface"` and a flat
+properties bag at `properties.*`.
+
+Page tools never show these fields, and nothing on a page mirrors them. If a
+request is about the whole app — its languages, its menu, its theme, its
+privacy, a third-party integration, code injected on every page — the answer
+is on this record, not on any page.
+
+A real record is SMALL. The one read for this sheet carried 14 property keys
+in total: `standard, deviceDetails, metadata, publicPageIds, manifest,
+pagePermissions, type, locale, navigation, interfacePageIdVsSlugMap, paths,
+name, theme, entityDetailsMap`. Everything else in the
+type is optional and simply absent until someone configures it. An absent key
+is normal, not a broken record.
+
+Live read path: `get_app_overview` returns the record id, the app name,
+`manifest.type`, the locale block with its computed enabled set, and a
+component census. It is the cheapest orienting read on an app.
+`get_app_settings` reads the settings panels (name, description, logos,
+favicon, custom code, theme pointers, locale, security, impersonation, CSP,
+flags and the rest) key for key as `update_app_settings` writes them, so read
+a panel there before you change it and after.
+
+## Who writes each key — the split that matters
+
+Some keys on this record are BOOKKEEPING the builder maintains for you.
+Others are genuine product choices. Writing a bookkeeping key by hand
+produces a record that looks right and is quietly inconsistent with the
+pages it indexes.
+
+| Key | Written by | What that means in practice |
+|---|---|---|
+| `metadata._counter.*` | the tool | Counters back the auto-generated names of pages, variables, functions, data sources, MQTT topics and custom events. Never hand-write, never "fix", never copy a counter from another record. Creating one of those things bumps its counter as part of the same operation. Other `metadata.*` keys are written elsewhere on this table — the counter block is the tool's alone. |
+| `metadata.logo.small`, `metadata.logo.large`, `metadata.logo.favicon` | the agent | `update_app_settings`, panel `general` — the only `metadata.logo.*` keys that panel writes. The runtime reads `metadata.logo.small` on every visit with no guard past `metadata`, so an app whose logo object is missing serves 500s; these three are how one is put back. |
+| `metadata.advanced.fileManagement.defaultFileVisibility` | the agent | `update_app_settings`, panel `fileManagement`. The app-wide fallback scope for uploads; a block that sets its own visibility always wins. |
+| `metadata.advanced.location.*` (`enable`, `liveTracking`, `liveTrackingMode`, `liveTrackingIntervalMs`, `liveTrackingNotificationMessage`) | the agent | `update_app_settings`, panel `locationTracking`. Capture is off unless `enable` is true; `liveTracking` is only read then, and the last three are MOBILE only. |
+| `deviceDetails.base` | the tool | Seeded at creation. Its stored values are LOWERCASE (`desktop`/`tablet`/`mobile`), not the uppercase enum member names. |
+| `entityDetailsMap`, `interfacePageIdVsSlugMap`, `publicPageIds`, `paths` | the tool | Derived from the live page list at save time. See `concepts/interface-record/app-navigation`. |
+| `pagePermissions` | the tool | Written by `apply_permission_edits` and `update_page_settings`, one page at a time, from the requirements you pass. Never hand-write it. |
+| `pageTransitionBehavior` | the tool | A MOBILE page's own default transition, keyed by page id (`{ "<pageId>": "adaptive_sheet" }`). Written by `update_page_settings` (`pageTransitionBehavior`), one page at a time; never hand-write it. A navigation's own transition wins over it. See `concepts/pages/mobile-navigation-patterns`. |
+| nav item `.slug` / `.path`, `navigation.appearance`, new nav item ids | the tool | Derived from the linked page and from the canonical item lists. See `concepts/interface-record/app-navigation`. |
+| `standard`, `isOverridden`, `chatSessionId`, `basePath`, `parentInterfaceId` | neither | Set once at creation or derived by the backend. There is no edit surface for them in the settings panels. |
+| `locale.supportedLocales`, `locale.userDefaultLocale` | the agent | A product choice. Legal values below. |
+| `locale.defaultLocale` | the agent, on an app that has none | The build language. An app already holding one keeps it: `update_app_settings` refuses a change or a clear, because the app's source strings are stored under that locale. Below. |
+| `locale.ignoreBrowserLocale` | the agent | `update_app_settings`, panel `locale`, WEB only — a write on a MOBILE app is refused. Open in `defaultLocale` instead of the visitor's browser language, for a signed-in-free visitor on every public page. No effect once `userDefaultLocale` is set. |
+| `theme.defaultThemeId` | the agent | The agent picks WHICH theme; the theme's own contents live on a different entity. |
+| `theme.defaultScheme`, `theme.output` | the agent | `update_app_settings`, panel `theme`. `defaultScheme` is `light`, `dark` or `system`; `output` is the stringified theme output the panel stores beside it. |
+| `theme.statusBar`, `theme.navigationBar` | the agent | `update_app_settings`, panel `theme`, MOBILE only. The phone's status bar and Android navigation bar defaults for every page that sets none of its own, each `{ style: "light" \| "dark" \| "auto" }` and nothing else — an unknown style silently becomes the phone's own default. The builder has no form for these two yet; the phone reads them straight off the app record. |
+| `manifest.type` | the agent, at creation | The single most consequential choice on the record — it gates almost every other setting. |
+| `customCode.*` (`header`, `footer`, and WEB-only `htmlAttributes`) | the agent | `update_app_settings`, panel `customCode`. A settings-panel choice, one sheet below. |
+| `flags.*` | the agent | `update_app_settings`, panel `flags`. Developer options; one sheet below. `flags.switchDeviceOnResize` swaps a RUNNING app's page to its desktop, tablet or mobile blocks in place when the window crosses a layout width (743px or less shows the mobile blocks). It works on any browser, touch or not — without a touch screen, tablet widths count as desktop. Only the blocks that differ change, so the rest of the page keeps its state and nothing reloads. The other flags change how expressions are evaluated: leave them alone unless the request names one. |
+| `security.type` | the agent | `update_app_settings`, panel `security`. `PUBLIC` or `PRIVATE` — the ONLY key that panel writes. |
+| `security.impersonation.enabled` (with `delegationEnabled`, written as a pair) | the agent | `update_app_settings`, panel `impersonation`. The runtime gate reads both keys together; the platform flag `enable_interface_impersonation` is needed too and is not on this record. |
+| `security.cspDetails.enforceCSP`, `security.cspData.resourceControl`, `security.cspData.frameAncestors` | the agent | `update_app_settings`, panel `csp` — those three keys are all it writes. One sheet below. |
+| `security.passwordRestrictions.*` | the agent | `update_app_settings`, panel `passwordPolicy`. One sheet below. |
+| `security.native.screenProtection.*` | the agent | `update_app_settings`, panel `secureView`, MOBILE only. One sheet below. |
+| `notifications.pushNotifications.connection.projectNumber`, `.connection.firebaseProjectId`, `.connection.firebaseServiceFile`, `.enabled` | the agent | `update_app_settings`, panel `pushNotifications`, MOBILE only. The same panel refuses `connection.connectionId`, which the build reads from `update_app_build_info` instead. One sheet below. |
+| `integrations.appAnalytics.enabled` and `customEvents` | the agent | Both are `update_app_settings`, panel `analytics`; the event list is stored only while the toggle is true. One sheet below. |
+| `integrations.<key>` (Razorpay, UAE Pass, Yellow.ai) | the agent | `update_app_settings`, panel `integrations`, MOBILE only, written one key at a time; `concepts/interface-record/integrations` has the keys and their shapes. |
+| `appVariants.*` (`enabled`, `variants`) | the agent | `update_app_settings`, panel `appVariants`. A saved row keeps the `__id` it is stored with (none stays none); only a new row gets one. |
+| `manifest.brandAssets.*` and `manifest.splashScreen.*` | the agent | `update_app_settings`, panels `brandAssets` and `splashScreen`, MOBILE only. `brandAssets` refuses `androidBackgroundType` and `androidBackgroundImage` — the native build reads only the colour. |
+| `manifest.launcher`, `mqttTopics`, `realtimeEvents`, the other `integrations.*` keys, the other `security.*` keys | a person, in the builder today | No tool writes or changes any of these; the one exception is `create_app`, which seeds the default launcher on a `COPILOT` app at creation and never touches it again. `update_app_settings` refuses them — `'launcher'`, `'integrations'`, `'mqtt'`, `'appVariants'` and `'realtimeEvents'` all answer `is not a settings panel`, and `security` takes only `type`. The sheets below describe the shapes; a request that needs one is not writable yet. |
+| `navigation.primary` / `.secondary` item CONTENT, `navigation.defaultPageId` | the agent | What the menu says and where the app opens. The derived halves above still belong to the tool. |
+| `name`, `description`, `type` (`InterfaceType`) | the agent | See `concepts/interface-record/identity-and-type`. |
+| `tags`, `projectId` | the agent | `update_app_settings`, panel `general` — both are written on the ENTITY, not under `properties`: `tags` as a list of strings, `projectId` as a number. The same panel refuses `id` and `baseDeviceVariant`, which the edit form disables. |
+
+## Languages / locales
+
+- Stored at `properties.locale`, like this.
+
+```json
+"locale": { "defaultLocale": "en-US",
+            "supportedLocales": ["fr-FR", "de-DE", "es-ES", "ar-AE"] }
+```
+
+- `defaultLocale` is required inside the block; `supportedLocales` is
+  OPTIONAL and often absent — many real apps ship only `defaultLocale`.
+  An absent or empty list means the app can only ever
+  display its default locale; a language switcher built anyway would silently
+  do nothing.
+
+- The ENABLED set — the only locales the app can display or switch to — is
+  the union of `defaultLocale` and `supportedLocales`.
+  `supportedLocales` alone may omit the default — never
+  treat it as the full set.
+
+- `defaultLocale` is the BUILD language: block text is typed in it, and the
+  builder writes its namespace on every save. Once set it can never change,
+  and `update_app_settings` refuses a change or a clear. Moving it would
+  write the block text into another language's namespace and lose those
+  translations.
+
+- `userDefaultLocale` is the language end users see first. Set it to show
+  Arabic first in an app built in English. It must be an ENABLED locale; add
+  it to `supportedLocales` in the same write if it is not. Writing it never
+  touches a namespace. Once set, it beats the visitor's browser language;
+  only the visitor's own choice wins over it: `?locale=`, the language they
+  set, or their saved user language. `null` clears it, and then the browser
+  language decides, then `defaultLocale`. With it set, `ignoreBrowserLocale`
+  has no effect. It is app level only; there is no page-level default.
+
+```json
+"locale": { "defaultLocale": "en-US",
+            "supportedLocales": ["ar-AE"],
+            "userDefaultLocale": "ar-AE" }
+```
+
+- A mobile app ships the user default as its first language only in a NEW
+  store build, and only when its client config was never saved. A saved
+  client config keeps its own `defaultLocale`; change it there.
+
+- `get_app_overview` returns `locale.defaultLocale`, `locale.supportedLocales`, `locale.userDefaultLocale`
+  and the computed `locale.enabledLocales`. Never invent locale codes from
+  world knowledge; the app-wide list of codes the platform recognizes at all
+  is `LocaleEnum`.
+
+- Switching language at runtime is a `controlUser` action with
+  `userControlAction: "setLanguage"` — sheet: `actions/control-user`.
+
+- **Dead lookalikes:** `metadata.locale` and `metadata.supportedLocales`
+  exist on the type but nothing reads them.
+  The live block is
+  `properties.locale`.
+
+## `manifest.type` gates almost everything else
+
+`manifest.type` is `WEB | MOBILE | COPILOT | DISPLAY`.
+Most settings on
+this record only make sense for one of them, and the gating is enforced by
+the settings UI ALONE — the stored type has no per-app-type validation and
+neither does the backend.
+
+The practical rule: an off-type setting is a combination no human could ever
+have produced through the builder, and often nothing reads it at runtime. A
+write of one is REFUSED, not warned about: `update_app_settings` answers
+`<key>: is only stored for <TYPE> apps; this app is <type>`, writes nothing,
+and no `warnings` entry is added. Each sheet below names its own gate.
+
+## Two names one letter apart
+
+`appVariables` and `appVariants` are different systems and the difference is
+one character. Always spell either one out in full.
+
+- `appVariants` is a live feature: named business variants of the app
+  (see `concepts/interface-record/application-variants`).
+- `appVariables` and `appFunctions` are declared on the record type
+  and **nothing
+  writes or reads them there**. App-level variables and functions actually
+  live on the app's GLOBAL PAGE, as `properties.pageVariables` and
+  `properties.pageFunctions` on the page entity whose id is
+  `e_global_<appId>`.
+  `get_app_overview`
+  reports them from the global page for exactly this reason. This is the
+  sharpest trap on the whole entity: the type signature points at the wrong
+  home.
+
+## Keys with no live surface
+
+`embeds`, `disableMqtt` and `offlineMode` are declared on the type with no
+settings panel that writes them
+(unconfirmed — the platform may not support this).
+Treat a request that would need one of them as unsupported and say so, rather
+than inventing a shape.
+
+## Common mistakes
+
+- **Looking for app-level settings on a page.** Menus, locales, theme,
+  privacy, integrations and app-wide custom code are all on this record.
+- **Hand-writing a counter or a routing map.** Those are derived. A
+  hand-written `metadata._counter` or `entityDetailsMap` disagrees with the
+  pages it is supposed to index.
+- **Writing `DESKTOP` into `deviceDetails.base`.** The stored value is
+  lowercase `desktop`.
+- **Creating app variables on this record.** They belong on the global page.
+- **Forcing an off-type setting through.** The panel refuses it and writes
+  nothing. Send the app type the key is stored for, or tell the person the
+  setting needs that kind of app.
+- **Treating an absent key as damage.** Most of this record is optional.
+
+## See also
+
+- `concepts/interface-record/identity-and-type` — the four different `type`
+  fields and the authoring-mode gate.
+- `concepts/interface-record/app-navigation` — the menu, the home page, and the
+  routing maps.
+- `concepts/interface-record/security-and-privacy` — who can open the app, and mobile Secure View.
+- `concepts/interface-record/custom-code` — app-wide header/footer injection.
+- `concepts/interface-record/integrations` — third-party app integrations.
+- `concepts/interface-record/launcher-config` — the CoPilot chat bubble.
+- `concepts/interface-record/application-variants` — named app variants.
+- `concepts/data-binding/interface-record` — the runtime view of this record:
+  which of these keys a `{{ }}` expression can actually read, and under what
+  paths.
+- `ai-editing/page-settings` — the page half of the shared page/record save.
+

@@ -1,0 +1,34 @@
+{
+  "pageId": "e_6b102a3b331ccc395aefe1dd",
+  "steps": [
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Typography",
+        "tempId": "t_heading",
+        "placement": { "parentBlockId": "root_id" },
+        "props": [
+          { "path": "content.value", "value": "Rules test" },
+          { "path": "content.type", "value": "PLAIN_TEXT" },
+          { "path": "appearance.variant", "value": "display-md" },
+          { "path": "appearance.weight", "value": "semi-bold" },
+          { "path": "appearance.color", "value": "text-primary" }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Typography",
+        "tempId": "t_line",
+        "placement": { "parentBlockId": "root_id", "insertPos": "1" },
+        "props": [
+          { "path": "content.value", "value": "This page proves the rules for this app." },
+          { "path": "content.type", "value": "PLAIN_TEXT" },
+          { "path": "appearance.variant", "value": "text-md" },
+          { "path": "appearance.color", "value": "text-secondary" }
+        ]
+      }
+    }
+  ]
+}

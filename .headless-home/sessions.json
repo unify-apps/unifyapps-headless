@@ -1,0 +1,36 @@
+{
+  "version": 5,
+  "lastTenant": "ai-factory.engineering.unifyapps.com",
+  "tenantMcpUrls": {},
+  "tenantStorage": {
+    "ai-factory.engineering.unifyapps.com": {
+      "storage": "platform",
+      "missing": [],
+      "checkedAt": "2026-12-02T14:17:02.924Z"
+    }
+  },
+  "tenantBindings": {},
+  "sessions": {
+    "zzrules": {
+      "path": "/sandbox/workspace/zz-rules-test",
+      "cwd": "/sandbox/workspace/zz-rules-test",
+      "tenant": "ai-factory.engineering.unifyapps.com",
+      "solutionId": "e_6b10267a331ccc395aefb72d",
+      "solutionName": "zz-rules-test",
+      "lastUsedAt": "2026-12-02T14:12:09.078Z",
+      "storage": "platform",
+      "key": "zz-rules-test--ai-factory.engineering.unifyapps.com--e_6b10267a331ccc395aefb72d"
+    },
+    "zzrules2": {
+      "path": "/sandbox/workspace/zz-rules-test-2",
+      "cwd": "/sandbox/workspace/zz-rules-test-2",
+      "tenant": "ai-factory.engineering.unifyapps.com",
+      "solutionId": "e_6b10288e89670720811b32f4",
+      "solutionName": "zz-rules-test-2",
+      "lastUsedAt": "2026-12-02T14:17:53.142Z",
+      "storage": "platform"
+    }
+  },
+  "signIns": {},
+  "workspaces": {}
+}
