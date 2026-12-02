@@ -1,0 +1,22 @@
+{
+  "createdTime": 1796225318561,
+  "deleted": false,
+  "entityType": "e_solution",
+  "id": "e_6b103926331ccc395af0905b",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796225321320,
+  "modifiedTime": 1796225321320,
+  "ownerUserId": 509520,
+  "properties": {
+    "name": "bakery-shop",
+    "description": "",
+    "status": "planning"
+  },
+  "standard": false,
+  "tags": [
+    "Nebula",
+    "UnifyApps Headless"
+  ],
+  "version": 1
+}

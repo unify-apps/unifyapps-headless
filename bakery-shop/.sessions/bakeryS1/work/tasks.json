@@ -1,0 +1,47 @@
+[
+  {
+    "id": "t1",
+    "title": "Create the Product object",
+    "kind": "object",
+    "entity": { "kind": "object", "name": "Product" },
+    "dependsOn": [],
+    "body": "Read the live object list for Product first with get_objects.\nCreate object Product in one apply_object_batch create_object step.\nAdd field name as a required string.\nAdd field description as an optional string.\nAdd field price as a required number.\nAdd field category as an optional string.\nAdd field imageUrl as an optional string.\nAdd field available as an optional boolean, default true.",
+    "proof": "get_objects shows Product with every field the body lists, each with the type the body gives."
+  },
+  {
+    "id": "t2",
+    "title": "Create the Order object",
+    "kind": "object",
+    "entity": { "kind": "object", "name": "Order" },
+    "dependsOn": [],
+    "body": "Read the live object list for Order first with get_objects.\nCreate object Order in one apply_object_batch create_object step.\nAdd field customerName as a required string.\nAdd field phone as a required string.\nAdd field address as a required string.\nAdd field city as an optional string.\nAdd field items as a required string holding the cart lines as JSON text.\nAdd field subtotal and field deliveryFee and field total as required numbers.\nAdd field status as an optional string, default pending.\nAdd field deliveryDate as an optional string and field deliverySlot as an optional string.\nAdd field placedAt as an optional datetime.",
+    "proof": "get_objects shows Order with every field the body lists, each with the type the body gives."
+  },
+  {
+    "id": "t3",
+    "title": "Seed the Product catalog",
+    "kind": "record",
+    "entity": { "kind": "object", "name": "Product" },
+    "dependsOn": ["t1"],
+    "body": "Read the Product object id for Product with get_objects.\nCreate three Product rows with create_record on the Product object t1 made.\nRow one is a Sourdough Loaf, category bread, price 24, available true.\nRow two is a Chocolate Croissant, category pastry, price 12, available true.\nRow three is a Red Velvet Cupcake, category cake, price 18, available true.\nName the object by the obj_ id t1 produced, never by its name.",
+    "proof": "get_records on the Product object shows the three rows the body names, each with its price and category."
+  },
+  {
+    "id": "t4",
+    "title": "Build the BakeryShop code app",
+    "kind": "code-app",
+    "entity": { "kind": "code-app", "name": "BakeryShop" },
+    "dependsOn": ["t1", "t2", "t3"],
+    "body": "Create the code app BakeryShop with create_code_app, then read it back with get_code_app.\nDownload its branch with get_branch_codebase and work in the localPath it answers.\nBuild a storefront page that lists every available Product row in a card grid with name, description, price and an Add to cart button.\nBuild a cart view that holds the chosen lines, shows the subtotal, a flat 10 delivery fee and the total, and lets a line be changed or removed.\nBuild a checkout page with a form for customerName, phone, address, city, deliveryDate and deliverySlot, validated before it submits.\nOn submit write one Order row through the app's data source for the Order object, with items as JSON text, subtotal, deliveryFee, total, status pending and placedAt.\nShow a confirmation page with the order id, the total and the chosen delivery date and slot.\nWire the app's data sources to the Product object t1 made and the Order object t2 made, using their obj_ ids.\nHold the branch, pull, then push the whole change so the engine builds it, and read the build result.",
+    "proof": "get_code_app shows BakeryShop with manifest.mode code and the pushed commit head; the engine build for that commit succeeded."
+  },
+  {
+    "id": "t5",
+    "title": "Publish the BakeryShop code app",
+    "kind": "code-publish",
+    "entity": { "kind": "code-app", "name": "BakeryShop" },
+    "dependsOn": ["t4"],
+    "body": "Read BakeryShop with get_code_app and confirm manifest.mode is code and the head is the commit t4 pushed.\nConfirm the storefront, cart, checkout and confirmation pages are in that head.\nPublish BakeryShop with publish_code_app and a version note naming the online bakery shop with delivery.\nRead the published version back with list_code_app_versions.\nReport the published version id and the preview url the platform answers.",
+    "proof": "list_code_app_versions shows the published version of BakeryShop that publish_code_app just made."
+  }
+]

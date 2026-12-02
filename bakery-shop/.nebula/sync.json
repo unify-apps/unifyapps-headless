@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "startedAt": "2026-12-02T15:28:41.712Z",
+  "pid": 791,
+  "solutionId": "e_6b103926331ccc395af0905b",
+  "tenant": "ai-factory.engineering.unifyapps.com",
+  "solutionName": "bakery-shop",
+  "endedAt": "2026-12-02T15:28:41.728Z",
+  "changed": 0,
+  "failed": 0,
+  "error": null,
+  "reason": null
+}
