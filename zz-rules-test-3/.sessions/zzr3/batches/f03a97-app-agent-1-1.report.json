@@ -1,0 +1,24 @@
+{
+  "tasks": [
+    {
+      "id": "t1",
+      "status": "ok",
+      "change": "created",
+      "ids": { "entity": "zz-rules-test-3" },
+      "readBack": [
+        "zz-rules-test-3: create_app returned {\"created\": true, \"appId\": \"zz-rules-test-3\", \"entity\": {\"id\": \"zz-rules-test-3\", \"entityType\": \"e_interface\", \"properties\": {\"type\": \"application\", \"name\": \"zz-rules-test-3\", \"standard\": false}}",
+        "zz-rules-test-3: get_app_overview returned {\"ok\": true, \"interfaceId\": \"zz-rules-test-3\", \"name\": \"zz-rules-test-3\", \"appType\": \"WEB\", \"mode\": \"config\", \"access\": \"PRIVATE\", \"baseDeviceVariant\": \"desktop\", \"dataSourceCount\": 0}",
+        "zz-rules-test-3: get_page_paths returned {\"ok\": true, \"version\": 1, \"legacyFlatMode\": true, \"pages\": [{\"pageId\": \"e_global_zz-rules-test-3\", \"slug\": \"global-page-of-zz-rules-test-3\"}]} — only the platform's own global page, no page created by this task",
+        "zz-rules-test-3: list_interface_versions {\"kind\": \"published\"} returned {\"interfaceId\": \"zz-rules-test-3\", \"kind\": \"published\", \"versions\": []} — the app is not published"
+      ],
+      "unverified": [],
+      "notes": [
+        "handover: app zz-rules-test-3 is WEB, manifest.mode config, access PRIVATE, id/interfaceId zz-rules-test-3; its only component is the platform global page e_global_zz-rules-test-3",
+        "builder URL: https://ai-factory.engineering.unifyapps.com/p/0/interfaces/zz-rules-test-3/overview",
+        "speed: 41s, 6 tenant calls (1 get_app_overview miss-read, 1 create_app, 1 get_app_overview, 1 get_page_paths, 1 list_interface_versions, 1 get_app_settings)",
+        "no objects, automations, connections, data sources or pages were created; nothing published, deployed, deleted or renamed"
+      ],
+      "error": ""
+    }
+  ]
+}

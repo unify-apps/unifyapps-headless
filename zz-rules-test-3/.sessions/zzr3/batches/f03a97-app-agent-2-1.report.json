@@ -1,0 +1,58 @@
+{
+  "tasks": [
+    {
+      "id": "t2",
+      "status": "ok",
+      "change": "created",
+      "ids": {
+        "entity": "Hello",
+        "page": "e_6b10333589670720811bc46f",
+        "app": "zz-rules-test-3",
+        "block.content": "b_lma0O",
+        "block.heading": "b_ss2YF",
+        "block.text": "b_TGVFF"
+      },
+      "readBack": [
+        "Hello (e_6b10333589670720811bc46f): get_page_outlines {view: \"tree\"} returned pageName \"Hello\", kind \"PAGE\", version 1, blockCount 6, tree root_id -> b_lma0O (helloContent, Stack) -> [b_ss2YF (pageHeading, Typography, text \"Rules test\"), b_TGVFF (pageText, Typography, text \"This is a simple test page, built to check that the rules ar…\")]; header_id and footer_id still visibility false with no children",
+        "Hello (e_6b10333589670720811bc46f): get_blocks on b_ss2YF returned component.content.value \"Rules test\", component.content.type \"PLAIN_TEXT\", component.appearance.variant \"display-md\", component.appearance.weight \"bold\", component.appearance.color \"text-primary\", visibility {value: true}",
+        "Hello (e_6b10333589670720811bc46f): get_blocks on b_TGVFF returned component.content.value \"This is a simple test page, built to check that the rules are honoured.\", component.content.type \"PLAIN_TEXT\", component.appearance.variant \"para-md\", component.appearance.color \"text-secondary\", visibility {value: true}",
+        "Hello (e_6b10333589670720811bc46f): get_blocks on b_lma0O returned component.content.blockIds [b_ss2YF, b_TGVFF, __PLACEHOLDER__] and component.appearance.styles {width: w-full, maxWidth: max-w-[640px], padding: p-3xl, gap: gap-lg}",
+        "zz-rules-test-3: get_page_paths returned pages [{pageId e_global_zz-rules-test-3, slug global-page-of-zz-rules-test-3, address /global-page-of-zz-rules-test-3}, {pageId e_6b10333589670720811bc46f, slug hello, address /hello}] — exactly one new page, no second page",
+        "zz-rules-test-3: list_interface_versions {kind: \"published\"} returned {\"versions\": []} — the app is still unpublished"
+      ],
+      "unverified": [],
+      "notes": [
+        "handover: page Hello id e_6b10333589670720811bc46f, slug /hello; block.content b_lma0O (Stack helloContent), block.heading b_ss2YF (Typography pageHeading, \"Rules test\"), block.text b_TGVFF (Typography pageText); the page has no page variables, no functions, no data sources and no events, so a bind has nothing to bind",
+        "handover: app zz-rules-test-3 is WEB, mode config, access PRIVATE; its pages are the platform global page e_global_zz-rules-test-3 and Hello e_6b10333589670720811bc46f; it is still unpublished (list_interface_versions published = [])",
+        "speed: 640s and 14 tenant calls (cache read 1, knowledge reads 4, create_pages 1, apply_page_edits 2 refused + 1 stored, read-backs 4, shots 2, publish check 1)",
+        "Change check: zz-rules-test-3 · app record (entityDetailsMap/interfacePageIdVsSlugMap gained the Hello page) · read by get_page_paths and get_app_overview · kept the app id, WEB type, config mode and PRIVATE access",
+        "Ripple: only this — no other page, object, automation or data source reads page Hello; the app record only gained the new page's address",
+        "no data source, no object, no automation, no connector and no publish were made or touched",
+        "the page writes went through one process that read the sheets and wrote in the same call: two separate $TC apply_page_edits calls were refused for 'you have not been sent this page' even after the sheets were read in earlier $TC calls, because each $TC call is a fresh bridge process and a builder's token list lives only for the life of that process; the single-process read+write script stored the batch unchanged",
+        "best practice score for Hello: 98/100 (156 of 157 checks passed); the one failing check is CHECK_88 'All pages should have a document title set' — a page-settings key, not part of this task's ask",
+        "feedback:\\nBug: A builder that reads its knowledge sheets with the $TC CLI and then calls apply_page_edits with $TC is refused forever with 'you have not been sent this page', because each $TC invocation is a fresh bridge process and the bridge's per-builder knowledge-token list lives only for the life of that process.\\nContext: Tenant ai-factory.engineering.unifyapps.com, app zz-rules-test-3, page Hello; four $TC knowledge reads returned the sheets with tokens, then two $TC apply_page_edits calls with the same agent were refused with sheetsToRead naming sheets just read.\\nWhere: UnifyApps Headless (scripts/tool-calls.mjs + scripts/mcp-bridge.mjs token list)\\nEvidence: node scripts/tool-calls.mjs application-builder get_app_builder_knowledge '{...,\"agent\":\"f03a97-app-agent-2\"}' then, in a separate process, node scripts/tool-calls.mjs application-builder apply_page_edits '{...,\"agent\":\"f03a97-app-agent-2\",\"argsFile\":...}' → {\"ok\":false,\"error\":\"2 of 2 step(s) failed … this write needs pages you have not proved a read of\"}; the same read and write inside one openTools() process returned {\"ok\":true,\"created\":[b_lma0O, b_ss2YF, b_TGVFF]}.\\nCause: Confirmed: the bridge keeps knowledge tokens in memory per process, and a CLI call starts and ends its own bridge.\\nRegression: Two separate node scripts/tool-calls.mjs calls refuse the write; both inside one openTools() process succeed."
+      ],
+      "error": "",
+      "design": {
+        "regions": [
+          {
+            "region": "heading band",
+            "seen": "The words 'Rules test' in heavy black type sit at the top of the content area, well below the app's dark top bar, and are the first and largest thing on the page — nothing competes with them; they read as the single lead element."
+          },
+          {
+            "region": "text line",
+            "seen": "One short sentence, 'This is a simple test page, built to check that the rules are honoured.', in smaller grey type sits directly under the heading, left-aligned with it, with no image, button, form or list anywhere on the page."
+          }
+        ],
+        "shots": [
+          { "width": 1680, "file": "/sandbox/workspace/zz-rules-test-3/.sessions/zzr3/work/f03a97-app-agent-2/shots-t2/page-1680.png" },
+          { "width": 1440, "file": "/sandbox/workspace/zz-rules-test-3/.sessions/zzr3/work/f03a97-app-agent-2/shots-t2/page-1440.png" }
+        ],
+        "firstSeen": "The heading 'Rules test' — the eye lands on it first, and it serves the job's only question (does this page show the heading and the line) by making the heading unmistakable.",
+        "signals": "The job names no signals, so none are shown; the page has no state-carrying values and no data-bound block.",
+        "dataOrder": "No rows and no numbers: the page holds exactly the heading and the one line under it, in that order, top to bottom, with nothing else rendered in the content area.",
+        "notes": ""
+      }
+    }
+  ]
+}

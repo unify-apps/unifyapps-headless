@@ -1,0 +1,18 @@
+{
+  "createdTime": 1796223619099,
+  "deleted": false,
+  "entityType": "solution_spec",
+  "id": "e_6b103283331ccc395af03a92",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796223619409,
+  "modifiedTime": 1796223619409,
+  "ownerUserId": 509520,
+  "properties": {
+    "spec_html": "",
+    "spec_md": "---\nnebula: 3\nmode: \"sonic\"\nformat: \"spec\"\ntitle: \"zz-rules-test-3 — one small no-code test app\"\ntouches: [{\"kind\":\"app\",\"name\":\"zz-rules-test-3\"},{\"kind\":\"page\",\"name\":\"Hello\"}]\naskBeforeDeploy: true\nreleaseYes: []\nacceptedAt: \"2026-12-02T15:00:19.036Z\"\nacceptedBy: {\"clientId\":\"86051235-d2f9-422f-a353-d4c467f490e7\"}\nplanIds: [\"e_6b103283331ccc395af03a97\"]\nlatestPlanId: \"e_6b103283331ccc395af03a97\"\nplanId: \"e_6b103283331ccc395af03a97\"\n---\n# zz-rules-test-3 — one small no-code test app\n\n## Requested outcome\nA no-code app named zz-rules-test-3 on ai-factory.engineering.unifyapps.com, built in the page builder (config only, no git), holding one page named Hello with a heading reading \"Rules test\" and one short line of text under it. Nothing published, nothing deployed, nothing deleted.\n\n## Touches\n- app · zz-rules-test-3 · new\n- page · Hello · new\n\n## Contract\n- app look · zz-rules-test-3: none because the request names no design direction and asks only for a heading and one line of plain text\n- job · Hello: for the person checking that rules are honoured, on a desktop browser, once · answers does this page show the heading and the line · main action none · states default · signals none\n\n- design · Hello:\n  - lead · heading band: the heading \"Rules test\" as the only thing the eye lands on · serves the job\n  - quiet · text line: one short sentence of plain text directly under the heading · serves the job\n\n## Ready when\nThe app zz-rules-test-3 exists on the tenant with exactly one page, named Hello, which shows the heading \"Rules test\" with one short line of text beneath it — read back from the tenant — and the app is left unpublished.",
+    "solutionId": "e_6b103175331ccc395af03143"
+  },
+  "standard": false,
+  "version": 1
+}

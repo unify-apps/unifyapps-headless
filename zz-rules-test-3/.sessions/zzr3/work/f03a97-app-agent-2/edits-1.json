@@ -1,0 +1,61 @@
+{
+  "pageId": "e_6b10333589670720811bc46f",
+  "steps": [
+    {
+      "tool": "update_blocks",
+      "args": {
+        "edits": [
+          {
+            "blockId": "root_id",
+            "ops": [
+              { "op": "set", "path": "appearance.alignItems", "value": "center" },
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-2xl" } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Stack",
+        "name": "helloContent",
+        "tempId": "t_content",
+        "placement": { "parentBlockId": "root_id" },
+        "props": [
+          { "path": "appearance.direction", "value": "column" },
+          { "path": "appearance.alignItems", "value": "flex-start" },
+          { "path": "appearance.styles.gap", "value": { "all": "gap-lg" } },
+          { "path": "appearance.styles.width", "value": "w-full" },
+          { "path": "appearance.styles.maxWidth", "value": "max-w-[640px]" },
+          { "path": "appearance.styles.padding", "value": { "all": "p-3xl" } }
+        ],
+        "children": [
+          {
+            "componentType": "Typography",
+            "name": "pageHeading",
+            "tempId": "t_heading",
+            "props": [
+              { "path": "content.type", "value": "PLAIN_TEXT" },
+              { "path": "content.value", "value": "Rules test" },
+              { "path": "appearance.variant", "value": "display-md" },
+              { "path": "appearance.weight", "value": "bold" },
+              { "path": "appearance.color", "value": "text-primary" }
+            ]
+          },
+          {
+            "componentType": "Typography",
+            "name": "pageText",
+            "tempId": "t_text",
+            "props": [
+              { "path": "content.type", "value": "PLAIN_TEXT" },
+              { "path": "content.value", "value": "This is a simple test page, built to check that the rules are honoured." },
+              { "path": "appearance.variant", "value": "para-md" },
+              { "path": "appearance.color", "value": "text-secondary" }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

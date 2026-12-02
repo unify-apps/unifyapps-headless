@@ -1,0 +1,29 @@
+[
+  {
+    "id": "t1",
+    "kind": "app",
+    "entity": { "kind": "app", "name": "zz-rules-test-3", "id": "zz-rules-test-3" },
+    "title": "Create the no-code app zz-rules-test-3",
+    "body": "Create one no-code app on ai-factory.engineering.unifyapps.com named exactly zz-rules-test-3.\nIt is a config-only page-builder app, not a code app and not a mobile app.\nCreate only the app itself: this task makes no page, no object, no automation and no connection.\nNo objects are allowed on this solution, so the app must not get any data source or storage object.\nDo not publish, do not deploy, and do not delete or rename anything that already exists.\nRead back the app you created and report its id and its exact name.",
+    "proof": "The app zz-rules-test-3 exists on the tenant with that exact name, read back by id, and is not published.",
+    "dependsOn": []
+  },
+  {
+    "id": "t2",
+    "kind": "page-layout",
+    "entity": { "kind": "page", "name": "Hello", "id": "Hello" },
+    "title": "Add the one page Hello with heading and one line of text",
+    "body": "In the app zz-rules-test-3, create exactly one page named Hello.\nThe page holds a heading whose text is exactly: Rules test\nUnder the heading put one short line of plain text, one sentence, no images, no buttons, no forms and no data-bound components.\nKeep it simple and readable at desktop widths; it is a rules test page, not a showcase.\nDo not add a second page, do not add an object-backed list or any data source, and do not publish the app.\nRead the page back afterwards and report the page id, its name, the heading text and the text line.",
+    "proof": "Page Hello exists in app zz-rules-test-3, read back, showing the heading \"Rules test\" and one short line of text under it; app left unpublished.",
+    "dependsOn": ["t1"]
+  },
+  {
+    "id": "t3",
+    "kind": "page-review",
+    "entity": { "kind": "page", "name": "Hello", "id": "Hello" },
+    "title": "Review the page Hello from its pictures",
+    "body": "Review the page Hello of the app zz-rules-test-3 without changing anything.\nIt must show the heading \"Rules test\" and exactly one short line of plain text beneath it, and nothing else of substance.\nIt must have no data-bound component, no object-backed list, no form and no image.\nTake your two pictures of the page preview the way your own instructions say and judge what the shots show.\nReport ok or the findings, and never publish the app or change the page.",
+    "proof": "A review report on Hello naming what the two shots show: the heading text, the one text line, and that the page is left unpublished.",
+    "dependsOn": ["t2"]
+  }
+]

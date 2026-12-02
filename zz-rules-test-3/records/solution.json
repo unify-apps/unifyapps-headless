@@ -1,0 +1,23 @@
+{
+  "createdTime": 1796223349416,
+  "deleted": false,
+  "entityType": "e_solution",
+  "id": "e_6b103175331ccc395af03143",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796223619480,
+  "modifiedTime": 1796223619480,
+  "ownerUserId": 509520,
+  "properties": {
+    "name": "zz-rules-test-3",
+    "description": "A no-code app named zz-rules-test-3 on ai-factory.engineering.unifyapps.com, built in the page builder (config only, no git), holding one page named Hello with a heading reading \"Rules test\" and one short line of text under it. Nothing published, nothing deployed, nothing deleted.",
+    "planId": "e_6b103283331ccc395af03a97",
+    "status": "planning"
+  },
+  "standard": false,
+  "tags": [
+    "Nebula",
+    "UnifyApps Headless"
+  ],
+  "version": 3
+}
