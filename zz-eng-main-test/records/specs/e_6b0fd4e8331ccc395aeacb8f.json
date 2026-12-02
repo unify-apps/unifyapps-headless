@@ -1,0 +1,18 @@
+{
+  "createdTime": 1796199656862,
+  "deleted": false,
+  "entityType": "solution_spec",
+  "id": "e_6b0fd4e8331ccc395aeacb8f",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796199657198,
+  "modifiedTime": 1796199657198,
+  "ownerUserId": 509520,
+  "properties": {
+    "spec_html": "",
+    "spec_md": "---\nnebula: 3\nmode: \"sonic\"\nformat: \"spec\"\ntitle: \"zz-eng-main-test object on ai-factory.engineering.unifyapps.com\"\ntouches: [{\"kind\":\"object\",\"name\":\"zz-eng-main-test\"}]\naskBeforeDeploy: true\nreleaseYes: []\nacceptedAt: \"2026-12-02T08:20:56.795Z\"\nacceptedBy: {\"clientId\":\"784debb3-82f3-49bb-82e3-1111cb57d059\"}\nplanIds: [\"e_6b0fd4e9331ccc395aeacb92\"]\nlatestPlanId: \"e_6b0fd4e9331ccc395aeacb92\"\nplanId: \"e_6b0fd4e9331ccc395aeacb92\"\n---\n# zz-eng-main-test object on ai-factory.engineering.unifyapps.com\n\n## Requested outcome\n\nA new object named zz-eng-main-test exists on the tenant, holding exactly one field, a text field called note. Nothing else on the tenant is changed.\n\n## Touches\n\n- object · zz-eng-main-test · new\n\n## Ready when\n\n- object zz-eng-main-test exists on the tenant with one field named note of type text\n- the object is readable back by its obj_ id and shows field note with its text type\n",
+    "solutionId": "e_6b0fd4e1896707208115a29d"
+  },
+  "standard": false,
+  "version": 1
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "t1",
+    "kind": "object",
+    "entity": { "kind": "object", "name": "zz-eng-main-test" },
+    "title": "Create object zz-eng-main-test with a text field note",
+    "body": "Create one new object on the tenant named exactly zz-eng-main-test.\nThe object holds exactly one field: a text field named exactly note.\nGive the field a sensible label and leave it not required unless the tenant default says otherwise; add no other field, no picklist, no relation, no unique constraint.\nDo not change, rename or delete any existing object or field anywhere on the tenant.\nWhen it is created, read the object back by its obj_ id and confirm the object name and that field note exists with type text.\nReport the obj_ id of the new object and the field's id or name exactly as the tool answered them.",
+    "proof": "Read the object back by its obj_ id and show its name and the field note with type text.",
+    "dependsOn": []
+  }
+]

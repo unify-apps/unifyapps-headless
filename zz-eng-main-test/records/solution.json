@@ -1,0 +1,23 @@
+{
+  "createdTime": 1796199649490,
+  "deleted": false,
+  "entityType": "e_solution",
+  "id": "e_6b0fd4e1896707208115a29d",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796199657264,
+  "modifiedTime": 1796199657264,
+  "ownerUserId": 509520,
+  "properties": {
+    "name": "zz-eng-main-test",
+    "description": "A new object named zz-eng-main-test exists on the tenant, holding exactly one field, a text field called note. Nothing else on the tenant is changed.",
+    "planId": "e_6b0fd4e9331ccc395aeacb92",
+    "status": "planning"
+  },
+  "standard": false,
+  "tags": [
+    "Nebula",
+    "UnifyApps Headless"
+  ],
+  "version": 3
+}

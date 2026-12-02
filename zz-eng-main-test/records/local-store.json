@@ -1,0 +1,84 @@
+{
+  "records": {
+    "e_6b0fd4e1896707208115a29d": {
+      "createdTime": 1796199649490,
+      "deleted": false,
+      "entityType": "e_solution",
+      "id": "e_6b0fd4e1896707208115a29d",
+      "lastModifiedBy": 509520,
+      "lastPlatformUpdateBy": 509520,
+      "lastPlatformUpdateOn": 1796199657264,
+      "modifiedTime": 1796199657264,
+      "ownerUserId": 509520,
+      "properties": {
+        "name": "zz-eng-main-test",
+        "description": "A new object named zz-eng-main-test exists on the tenant, holding exactly one field, a text field called note. Nothing else on the tenant is changed.",
+        "planId": "e_6b0fd4e9331ccc395aeacb92",
+        "status": "planning"
+      },
+      "standard": false,
+      "tags": [
+        "Nebula",
+        "UnifyApps Headless"
+      ],
+      "version": 3
+    },
+    "e_6b0fd4e8331ccc395aeacb8f": {
+      "createdTime": 1796199656862,
+      "deleted": false,
+      "entityType": "solution_spec",
+      "id": "e_6b0fd4e8331ccc395aeacb8f",
+      "lastModifiedBy": 509520,
+      "lastPlatformUpdateBy": 509520,
+      "lastPlatformUpdateOn": 1796199657198,
+      "modifiedTime": 1796199657198,
+      "ownerUserId": 509520,
+      "properties": {
+        "spec_html": "",
+        "spec_md": "---\nnebula: 3\nmode: \"sonic\"\nformat: \"spec\"\ntitle: \"zz-eng-main-test object on ai-factory.engineering.unifyapps.com\"\ntouches: [{\"kind\":\"object\",\"name\":\"zz-eng-main-test\"}]\naskBeforeDeploy: true\nreleaseYes: []\nacceptedAt: \"2026-12-02T08:20:56.795Z\"\nacceptedBy: {\"clientId\":\"784debb3-82f3-49bb-82e3-1111cb57d059\"}\nplanIds: [\"e_6b0fd4e9331ccc395aeacb92\"]\nlatestPlanId: \"e_6b0fd4e9331ccc395aeacb92\"\nplanId: \"e_6b0fd4e9331ccc395aeacb92\"\n---\n# zz-eng-main-test object on ai-factory.engineering.unifyapps.com\n\n## Requested outcome\n\nA new object named zz-eng-main-test exists on the tenant, holding exactly one field, a text field called note. Nothing else on the tenant is changed.\n\n## Touches\n\n- object · zz-eng-main-test · new\n\n## Ready when\n\n- object zz-eng-main-test exists on the tenant with one field named note of type text\n- the object is readable back by its obj_ id and shows field note with its text type\n",
+        "solutionId": "e_6b0fd4e1896707208115a29d"
+      },
+      "standard": false,
+      "version": 1
+    },
+    "e_6b0fd4e9331ccc395aeacb92": {
+      "createdTime": 1796199657070,
+      "deleted": false,
+      "entityType": "solution_builder_plan",
+      "id": "e_6b0fd4e9331ccc395aeacb92",
+      "lastModifiedBy": 509520,
+      "lastPlatformUpdateBy": 509520,
+      "lastPlatformUpdateOn": 1796199713372,
+      "modifiedTime": 1796199713372,
+      "ownerUserId": 509520,
+      "properties": {
+        "specId": "e_6b0fd4e8331ccc395aeacb8f",
+        "solutionId": "e_6b0fd4e1896707208115a29d",
+        "plan": "---\nnebula: 3\nspecId: \"e_6b0fd4e8331ccc395aeacb8f\"\nmode: \"sonic\"\ntitle: \"zz-eng-main-test object on ai-factory.engineering.unifyapps.com\"\nowner: {\"clientId\":\"784debb3-82f3-49bb-82e3-1111cb57d059\",\"email\":\"shailendra.singh@unifyapps.com\",\"userId\":509520}\naskBeforeDeploy: true\nreleaseYes: []\ntouches: [{\"kind\":\"object\",\"name\":\"zz-eng-main-test\"}]\nreviewEvidence: []\nrevision: 1\nrevisionHistory: []\ncreationId: \"c1392f58-a01a-4b0f-aea4-01402aa81316\"\npageDesign: 2\ncreatedAt: \"2026-12-02T08:20:57.050Z\"\nrunningAt: \"2026-12-02T08:20:57.344Z\"\nrunner: {\"clientId\":\"784debb3-82f3-49bb-82e3-1111cb57d059\",\"email\":\"shailendra.singh@unifyapps.com\",\"claudeSessionId\":\"zz-eng-main-test\"}\n---\n<!-- nebula:status -->\n## Status\nFinished. All tasks completed.\n<!-- /nebula:status -->\n\n## Plan\n\nGoal: zz-eng-main-test object on ai-factory.engineering.unifyapps.com\n\n| id | kind | entity | dependsOn | status | attempts |\n|---|---|---|---|---|---:|\n| t1 | object | zz-eng-main-test |  | done | 1 |\n\n### t1 · Create object zz-eng-main-test with a text field note\n\nBody:\nCreate one new object on the tenant named exactly zz-eng-main-test.\nThe object holds exactly one field: a text field named exactly note.\nGive the field a sensible label and leave it not required unless the tenant default says otherwise; add no other field, no picklist, no relation, no unique constraint.\nDo not change, rename or delete any existing object or field anywhere on the tenant.\nWhen it is created, read the object back by its obj_ id and confirm the object name and that field note exists with type text.\nReport the obj_ id of the new object and the field's id or name exactly as the tool answered them.\n\nProof: Read the object back by its obj_ id and show its name and the field note with type text.\nResult IDs: {\"entity\":\"obj_l7szm\"}\nRead back: zz-eng-main-test obj_l7szm: get_objects with parts [fields, fieldDefinitions, settings, indexes] returned name \"zz-eng-main-test\", version 0, fields [\"note\"], required []\nRead back: zz-eng-main-test obj_l7szm: fieldDefinitions.note = {\"input\":{\"type\":\"string\",\"title\":\"Note\"},\"schema\":{\"type\":\"string\",\"title\":\"Note\"}} — field note exists with type text (JSON Schema string), title \"Note\"\nRead back: zz-eng-main-test obj_l7szm: unmirroredFields [] — the field survived in both schema halves; settings.data.store MONGO\nRead back: zz-eng-main-test obj_l7szm: security — settings.access {\"external\":false,\"skipPermissionsFilter\":false}, platform permission filter kept (ua-secure-by-default rule 1)\nNote: speed: zz-eng-main-test · 0 records, new object · reads: none yet (no list, lookup or automation reads named by the task or spec) → none · indexes: none (custom index limit 5, 0 used) · left without an index: none\nNote: Create: apply_object_batch wrote:true, step create_object status ok, objectId obj_l7szm; search for \"zz-eng-main-test\" before create returned total 0, so no name collision.\nNote: handover: object zz-eng-main-test has id obj_l7szm; its one field is note (type string / text, title \"Note\", not required); a later task that writes rows or builds automations must use obj_l7szm as object_type.\n\n```json nebula-tasks\n[\n  {\n    \"id\": \"t1\",\n    \"kind\": \"object\",\n    \"entity\": {\n      \"kind\": \"object\",\n      \"name\": \"zz-eng-main-test\",\n      \"id\": \"obj_l7szm\"\n    },\n    \"title\": \"Create object zz-eng-main-test with a text field note\",\n    \"body\": \"Create one new object on the tenant named exactly zz-eng-main-test.\\nThe object holds exactly one field: a text field named exactly note.\\nGive the field a sensible label and leave it not required unless the tenant default says otherwise; add no other field, no picklist, no relation, no unique constraint.\\nDo not change, rename or delete any existing object or field anywhere on the tenant.\\nWhen it is created, read the object back by its obj_ id and confirm the object name and that field note exists with type text.\\nReport the obj_ id of the new object and the field's id or name exactly as the tool answered them.\",\n    \"proof\": \"Read the object back by its obj_ id and show its name and the field note with type text.\",\n    \"dependsOn\": [],\n    \"agent\": \"fde-agent\",\n    \"status\": \"done\",\n    \"attempts\": 1,\n    \"visual\": false,\n    \"result\": {\n      \"ids\": {\n        \"entity\": \"obj_l7szm\"\n      },\n      \"readBack\": [\n        \"zz-eng-main-test obj_l7szm: get_objects with parts [fields, fieldDefinitions, settings, indexes] returned name \\\"zz-eng-main-test\\\", version 0, fields [\\\"note\\\"], required []\",\n        \"zz-eng-main-test obj_l7szm: fieldDefinitions.note = {\\\"input\\\":{\\\"type\\\":\\\"string\\\",\\\"title\\\":\\\"Note\\\"},\\\"schema\\\":{\\\"type\\\":\\\"string\\\",\\\"title\\\":\\\"Note\\\"}} — field note exists with type text (JSON Schema string), title \\\"Note\\\"\",\n        \"zz-eng-main-test obj_l7szm: unmirroredFields [] — the field survived in both schema halves; settings.data.store MONGO\",\n        \"zz-eng-main-test obj_l7szm: security — settings.access {\\\"external\\\":false,\\\"skipPermissionsFilter\\\":false}, platform permission filter kept (ua-secure-by-default rule 1)\"\n      ],\n      \"unverified\": [],\n      \"notes\": [\n        \"speed: zz-eng-main-test · 0 records, new object · reads: none yet (no list, lookup or automation reads named by the task or spec) → none · indexes: none (custom index limit 5, 0 used) · left without an index: none\",\n        \"Create: apply_object_batch wrote:true, step create_object status ok, objectId obj_l7szm; search for \\\"zz-eng-main-test\\\" before create returned total 0, so no name collision.\",\n        \"handover: object zz-eng-main-test has id obj_l7szm; its one field is note (type string / text, title \\\"Note\\\", not required); a later task that writes rows or builds automations must use obj_l7szm as object_type.\"\n      ],\n      \"change\": \"created\"\n    },\n    \"agentName\": \"eacb92-fde-agent-1\",\n    \"startedAt\": \"2026-12-02T08:20:59.966Z\",\n    \"moves\": [\n      \"2026-12-02T08:20:59Z running by a mark for eacb92-fde-agent-1\",\n      \"2026-12-02T08:21:42Z done by eacb92-fde-agent-1's own report\"\n    ],\n    \"endedAt\": \"2026-12-02T08:21:42.798Z\"\n  }\n]\n```\n",
+        "status": "implemented"
+      },
+      "standard": false,
+      "version": 5
+    },
+    "e_6b0fd50b6169ec11746343f3": {
+      "createdTime": 1796199691484,
+      "deleted": false,
+      "entityType": "solution_linked_assets",
+      "id": "e_6b0fd50b6169ec11746343f3",
+      "lastModifiedBy": 509520,
+      "lastPlatformUpdateBy": 509520,
+      "lastPlatformUpdateOn": 1796199691484,
+      "modifiedTime": 1796199691484,
+      "ownerUserId": 509520,
+      "properties": {
+        "asset_id": "obj_l7szm",
+        "state": "COMPLETED",
+        "solution_id": "e_6b0fd4e1896707208115a29d",
+        "asset_class": "ENTITY_TYPE"
+      },
+      "standard": false,
+      "version": 0
+    }
+  },
+  "counters": {}
+}
