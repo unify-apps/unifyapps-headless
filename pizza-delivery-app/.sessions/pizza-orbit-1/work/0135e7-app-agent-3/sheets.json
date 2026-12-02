@@ -1,0 +1,6 @@
+[
+  ["blocks/card", "blocks/form", "blocks/form/fields/common", "blocks/form/fields/string"],
+  ["blocks/form/fields/phone-number", "blocks/form/fields/textarea", "blocks/form/fields/single-select-dropdown", "blocks/form/fields/integer"],
+  ["blocks/stack", "blocks/typography", "blocks/button", "blocks/link"],
+  ["concepts/blocks", "concepts/icon-names", "concepts/appearance-styles", "ai-editing/condition-objects"]
+]

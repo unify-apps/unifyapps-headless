@@ -1,0 +1,13 @@
+[
+ { "tool": "apply_page_edits", "args": {
+   "host": "https://orbit.uat.unifyapps.com",
+   "interfaceId": "orbit-pizza-delivery",
+   "agent": "96ce21-app-agent-2",
+   "pageId": "e_6b0fdb04dfeb7c2b38ec3af1",
+   "expectedVersions": { "e_6b0fdb04dfeb7c2b38ec3af1": 4 },
+   "steps": [
+     { "tool": "create_page_functions", "args": { "functions": [
+       { "name": "cartAdd", "runBehaviour": "manual", "functionBody": "const cart = ({{ localStorage['cart'] }} || []);\nconst picked = ({{ var_tYTI4['value'] }} || {});\nconst itemId = picked['id'];\nconst row = (picked['properties'] || {});\nconst kept = cart.filter(function (line) {\n  return line['itemId'] !== itemId;\n});\nconst existing = cart.filter(function (line) {\n  return line['itemId'] === itemId;\n})[0];\nconst quantity = (existing ? Number(existing['quantity']) : 0) + 1;\n\nkept.push({\n  itemId: itemId,\n  name: row['name'],\n  price: row['price'],\n  quantity: quantity,\n});\n\nreturn kept;" },
+       { "name": "cartCountText", "runBehaviour": "manual", "functionBody": "const cart = ({{ localStorage['cart'] }} || []);\nconst count = cart.reduce(function (sum, line) {\n  return sum + Number(line['quantity'] || 0);\n}, 0);\n\nreturn String(count) + (count === 1 ? ' pizza in your cart' : ' pizzas in your cart');" },
+       { "name": "cartAmount", "runBehaviour": "manual", "functionBody": "const cart = ({{ localStorage['cart'] }} || []);\n\nreturn cart.reduce(function (sum, line) {\n  return sum + Number(line['price'] || 0) * Number(line['quantity'] || 0);\n}, 0);" } ] } } ] } }
+]

@@ -1,0 +1,81 @@
+{
+  "pageId": "e_6b0fdb04dfeb7c2b38ec3af8",
+  "knowledgeTokens": [
+    "ai-editing/batch-edits@c9442b",
+    "ai-editing/creating-blocks@6b14eb",
+    "concepts/blocks@b85fa5",
+    "ai-editing/condition-objects@642bcb",
+    "blocks/stack@af6398",
+    "blocks/typography@8ff481",
+    "concepts/appearance-styles@ce7640",
+    "concepts/data-sources@ff1c91"
+  ],
+  "steps": [
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Stack",
+        "name": "errorState",
+        "tempId": "t_err",
+        "placement": { "parentBlockId": "root_id" },
+        "props": [
+          { "path": "appearance.direction", "value": "column" },
+          { "path": "appearance.alignItems", "value": "center" },
+          { "path": "appearance.justifyContent", "value": "center" },
+          { "path": "appearance.styles.gap.all", "value": "gap-md" },
+          { "path": "appearance.styles.padding.all", "value": "p-4xl" },
+          { "path": "appearance.styles.width", "value": "w-full" },
+          { "path": "appearance.styles.borderRadius.all", "value": "rounded-5xl" },
+          { "path": "appearance.styles.borderColor", "value": "border-tertiary" },
+          { "path": "appearance.styles.borderWidth.all", "value": "border" },
+          { "path": "appearance.styles.backgroundColor", "value": "bg-primary" },
+          { "path": "appearance.styles.layout", "value": "flex-shrink-0" },
+          { "path": "visibility", "value": { "value": false } }
+        ],
+        "children": [
+          {
+            "tempId": "t_errText",
+            "componentType": "Typography",
+            "name": "errorStateText",
+            "props": [
+              { "path": "content.type", "value": "PLAIN_TEXT" },
+              { "path": "content.value", "value": "We could not load your orders. Use Refresh to try again." },
+              { "path": "appearance.variant", "value": "text-sm" },
+              { "path": "appearance.weight", "value": "regular" },
+              { "path": "appearance.color", "value": "text-error-primary" },
+              { "path": "appearance.align", "value": "center" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tool": "update_blocks",
+      "args": {
+        "edits": [
+          {
+            "blockId": "t_err",
+            "ops": [
+              {
+                "op": "set",
+                "path": "visibility",
+                "value": {
+                  "value": "conditions",
+                  "conditions": {
+                    "type": "filter",
+                    "payload": {
+                      "operator": "AND",
+                      "filters": [
+                        { "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['error'] }}", "filter": { "operator": "EXISTS" } }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

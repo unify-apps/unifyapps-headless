@@ -1,0 +1,228 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_pizza_menu_item",
+      "name": "Pizza Menu Item",
+      "version": 2,
+      "fields": [
+        "name",
+        "description",
+        "price",
+        "category",
+        "available",
+        "imageUrl",
+        "prepMinutes"
+      ],
+      "required": [
+        "name",
+        "price"
+      ],
+      "unmirroredFields": [],
+      "fieldDefinitions": {
+        "name": {
+          "input": {
+            "type": "string",
+            "title": "Name",
+            "nameField": true,
+            "searchable": true,
+            "sortable": true
+          },
+          "schema": {
+            "type": "string",
+            "title": "Name",
+            "nameField": true,
+            "searchable": true,
+            "sortable": true
+          }
+        },
+        "description": {
+          "input": {
+            "type": "string",
+            "title": "Description",
+            "format": "textarea"
+          },
+          "schema": {
+            "type": "string",
+            "title": "Description",
+            "format": "textarea"
+          }
+        },
+        "price": {
+          "input": {
+            "type": "number",
+            "title": "Price",
+            "help": "Price in the tenant's currency, shown with two decimals",
+            "sortable": true
+          },
+          "schema": {
+            "type": "number",
+            "title": "Price",
+            "help": "Price in the tenant's currency, shown with two decimals",
+            "sortable": true
+          }
+        },
+        "category": {
+          "input": {
+            "type": "string",
+            "title": "Category",
+            "format": "single-select",
+            "oneOf": [
+              {
+                "const": "classic",
+                "title": "Classic"
+              },
+              {
+                "const": "veggie",
+                "title": "Veggie"
+              },
+              {
+                "const": "meat",
+                "title": "Meat"
+              },
+              {
+                "const": "specialty",
+                "title": "Specialty"
+              }
+            ]
+          },
+          "schema": {
+            "type": "string",
+            "title": "Category",
+            "format": "single-select",
+            "oneOf": [
+              {
+                "const": "classic",
+                "title": "Classic"
+              },
+              {
+                "const": "veggie",
+                "title": "Veggie"
+              },
+              {
+                "const": "meat",
+                "title": "Meat"
+              },
+              {
+                "const": "specialty",
+                "title": "Specialty"
+              }
+            ]
+          }
+        },
+        "available": {
+          "input": {
+            "type": "boolean",
+            "title": "Available",
+            "default": true
+          },
+          "schema": {
+            "type": "boolean",
+            "title": "Available",
+            "default": true
+          }
+        },
+        "imageUrl": {
+          "input": {
+            "type": "string",
+            "title": "Image URL"
+          },
+          "schema": {
+            "type": "string",
+            "title": "Image URL"
+          }
+        },
+        "prepMinutes": {
+          "input": {
+            "type": "integer",
+            "title": "Prep Minutes"
+          },
+          "schema": {
+            "type": "integer",
+            "title": "Prep Minutes"
+          }
+        }
+      },
+      "picklists": {
+        "category": [
+          "classic",
+          "veggie",
+          "meat",
+          "specialty"
+        ]
+      },
+      "settings": {
+        "details": {
+          "name": "Pizza Menu Item",
+          "pluralName": "Pizza Menu Items",
+          "description": "One pizza on the Orbit Pizza Delivery menu",
+          "tags": [
+            "UnifyApps Headless"
+          ]
+        },
+        "data": {
+          "store": "MONGO"
+        },
+        "logging": {
+          "auditable": false,
+          "captureActivity": false,
+          "captureReporting": false,
+          "supportsWebhook": false,
+          "supportsDistinctValues": false
+        },
+        "access": {
+          "external": false,
+          "skipPermissionsFilter": false
+        },
+        "versioning": {
+          "versioningEnabled": false,
+          "deployable": false
+        }
+      },
+      "indexes": [
+        {
+          "name": "idx_menu_name",
+          "fields": [
+            {
+              "field": "name",
+              "direction": "asc"
+            }
+          ],
+          "status": "SUCCESS"
+        },
+        {
+          "name": "idx_menu_available_category_name",
+          "fields": [
+            {
+              "field": "available",
+              "direction": "asc"
+            },
+            {
+              "field": "category",
+              "direction": "asc"
+            },
+            {
+              "field": "name",
+              "direction": "asc"
+            }
+          ],
+          "status": "SUCCESS"
+        },
+        {
+          "name": "idx_menu_available_name",
+          "fields": [
+            {
+              "field": "available",
+              "direction": "asc"
+            },
+            {
+              "field": "name",
+              "direction": "asc"
+            }
+          ],
+          "status": "SUCCESS"
+        }
+      ]
+    }
+  ],
+  "missing": []
+}

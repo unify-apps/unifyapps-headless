@@ -1,0 +1,4 @@
+A light room
+B dark room
+C light mode
+D dark mode

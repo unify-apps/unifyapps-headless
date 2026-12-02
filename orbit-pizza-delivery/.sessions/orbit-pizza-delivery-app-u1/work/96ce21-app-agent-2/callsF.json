@@ -1,0 +1,40 @@
+[
+ { "tool": "get_app_builder_knowledge", "args": {
+   "nodes": ["blocks/typography","blocks/stat-card","blocks/button","concepts/blocks","actions/set-page-variable","actions/trigger-function","actions/set-local-storage","actions/show-notification","actions/control-data-source","actions/navigate-to-page","ai-editing/action-nodes"],
+   "agent": "96ce21-app-agent-2", "have": [] } },
+ { "tool": "apply_page_edits", "args": {
+   "host": "https://orbit.uat.unifyapps.com",
+   "interfaceId": "orbit-pizza-delivery",
+   "agent": "96ce21-app-agent-2",
+   "pageId": "e_6b0fdb04dfeb7c2b38ec3af1",
+   "expectedVersions": { "e_6b0fdb04dfeb7c2b38ec3af1": 5 },
+   "steps": [
+     { "tool": "update_blocks", "args": { "edits": [
+       { "blockId": "b_awkQJ", "ops": [
+         { "op": "set", "path": "content.value", "value": "{{ func_eQZmh['value'] }}" } ] },
+       { "blockId": "b_VwnOo", "ops": [
+         { "op": "set", "path": "content.value", "value": "{{ func_nStVQ['value'] }}" } ] } ] } },
+     { "tool": "update_event_actions", "args": { "edits": [
+       { "target": { "kind": "block", "id": "b_d47UC", "pageId": "e_6b0fdb04dfeb7c2b38ec3af1" },
+         "event": "onClick", "mode": "replace_all",
+         "actions": [
+           { "actionType": "setPageVariable", "payload": { "variableId": "var_tYTI4", "operationDetails": { "operation": "SET", "value": "{{ b_kfgH9['context']['item'] }}" } } },
+           { "actionType": "triggerFunction", "payload": { "functionId": "func_lTYgK" } },
+           { "actionType": "setLocalStorage", "payload": { "operation": "SET", "key": "cart", "value": "{{ func_lTYgK['value'] }}" } },
+           { "actionType": "triggerFunction", "payload": { "functionId": "func_eQZmh" } },
+           { "actionType": "triggerFunction", "payload": { "functionId": "func_nStVQ" } },
+           { "actionType": "showNotification", "payload": { "type": "success", "title": "Added to your cart" } } ] },
+       { "target": { "kind": "block", "id": "b_uhbsA", "pageId": "e_6b0fdb04dfeb7c2b38ec3af1" },
+         "event": "onClick", "mode": "replace_all",
+         "actions": [
+           { "actionType": "controlDataSource", "payload": { "dataSourceId": "e_6b0fe114dfeb7c2b38ecb3ca", "method": "trigger" } } ] },
+       { "target": { "kind": "block", "id": "b_w5b5Z", "pageId": "e_6b0fdb04dfeb7c2b38ec3af1" },
+         "event": "onClick", "mode": "replace_all",
+         "actions": [
+           { "actionType": "navigateToPage", "payload": { "pageId": "e_6b0fdb04f778261c3901377d" } } ] },
+       { "target": { "kind": "page", "id": "e_6b0fdb04dfeb7c2b38ec3af1" },
+         "event": "onPageLoad", "mode": "replace_all",
+         "actions": [
+           { "actionType": "triggerFunction", "payload": { "functionId": "func_eQZmh" } },
+           { "actionType": "triggerFunction", "payload": { "functionId": "func_nStVQ" } } ] } ] } } ] } }
+]

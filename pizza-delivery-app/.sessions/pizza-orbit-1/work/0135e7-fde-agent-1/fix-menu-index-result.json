@@ -1,0 +1,91 @@
+{
+  "wrote": true,
+  "steps": [
+    {
+      "index": 0,
+      "tool": "apply_object_edits",
+      "status": "ok",
+      "objectId": "OBJ_pizza_menu_item",
+      "applied": [
+        "remove_index",
+        "add_index"
+      ],
+      "indexes": {
+        "total": 2,
+        "added": 1,
+        "removed": 1,
+        "message": "custom indexes now: 2 (added 1, removed 1). Index builds run async - re-read details and report each status."
+      }
+    }
+  ],
+  "objects": [
+    {
+      "id": "OBJ_pizza_menu_item",
+      "write": "update",
+      "changes": {
+        "indexes": {
+          "from": [
+            {
+              "name": "idx_menu_available_category",
+              "fields": [
+                {
+                  "field": "available",
+                  "direction": "asc"
+                },
+                {
+                  "field": "category",
+                  "direction": "asc"
+                }
+              ],
+              "status": "SUCCESS"
+            },
+            {
+              "name": "idx_menu_name",
+              "fields": [
+                {
+                  "field": "name",
+                  "direction": "asc"
+                }
+              ],
+              "status": "SUCCESS"
+            }
+          ],
+          "to": [
+            {
+              "name": "idx_menu_name",
+              "fields": [
+                {
+                  "field": "name",
+                  "direction": "asc"
+                }
+              ],
+              "status": "SUCCESS"
+            },
+            {
+              "name": "idx_menu_available_category_name",
+              "fields": [
+                {
+                  "field": "available",
+                  "direction": "asc"
+                },
+                {
+                  "field": "category",
+                  "direction": "asc"
+                },
+                {
+                  "field": "name",
+                  "direction": "asc"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "unmirroredFields": [],
+      "version": 1
+    }
+  ],
+  "written": [
+    "OBJ_pizza_menu_item"
+  ]
+}

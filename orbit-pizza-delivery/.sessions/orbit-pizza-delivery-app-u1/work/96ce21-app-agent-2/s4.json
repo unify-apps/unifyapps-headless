@@ -1,0 +1,246 @@
+[
+ {
+  "tool": "prepare_data_source",
+  "ok": true,
+  "value": {
+   "ok": true,
+   "status": "ready_to_create",
+   "preview": {
+    "type": "APPLICATION",
+    "name": "menuItems",
+    "properties": {
+     "context": {
+      "appName": "storage_by_unifyapps",
+      "resourceName": "storage_by_unifyapps_fetch_records",
+      "resourceVersion": 16567
+     },
+     "inputs": {
+      "object_type": "OBJ_pizza_menu_item",
+      "numberOfRecordsToFetch": "MULTIPLE",
+      "page": {
+       "limit": 50
+      },
+      "triggerInputCondition": {
+       "operator": "AND",
+       "filters": [
+        {
+         "property": "properties_available",
+         "filter": {
+          "operator": "EQUAL",
+          "value": true
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   "outputSchema": {
+    "hasTransformer": false,
+    "topLevelType": "object",
+    "arrayPaths": [
+     "['data']['objects']",
+     "['data']['innerHits']"
+    ],
+    "shapeNote": "the result is an OBJECT, not an array — a list consumer must bind an array that actually holds what it should repeat over (found: ['data']['objects'], ['data']['innerHits']), never ['data'] itself.",
+    "bindingHint": "result paths are read as {{ e_<dataSourceId>['data']…path… }}",
+    "outputSchema": {
+     "$schema": "http://json-schema.org/draft-07/schema#",
+     "type": "object",
+     "properties": {
+      "objects": {
+       "type": "array",
+       "items": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string",
+          "title": "Id"
+         },
+         "entityType": {
+          "type": "string",
+          "title": "Entity Type"
+         },
+         "properties": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string",
+            "title": "Name",
+            "nameField": true,
+            "searchable": true,
+            "sortable": true
+           },
+           "description": {
+            "type": "string",
+            "title": "Description",
+            "format": "textarea"
+           },
+           "price": {
+            "type": "number",
+            "title": "Price",
+            "help": "Price in the tenant's currency, shown with two decimals",
+            "sortable": true
+           },
+           "category": {
+            "type": "string",
+            "title": "Category",
+            "format": "single-select",
+            "oneOf": [
+             {
+              "const": "classic",
+              "title": "Classic"
+             },
+             {
+              "const": "veggie",
+              "title": "Veggie"
+             },
+             {
+              "const": "meat",
+              "title": "Meat"
+             },
+             {
+              "const": "specialty",
+              "title": "Specialty"
+             }
+            ]
+           },
+           "available": {
+            "type": "boolean",
+            "title": "Available",
+            "default": true
+           },
+           "imageUrl": {
+            "type": "string",
+            "title": "Image URL"
+           },
+           "prepMinutes": {
+            "type": "integer",
+            "title": "Prep Minutes"
+           }
+          },
+          "required": [
+           "name",
+           "price"
+          ]
+         },
+         "version": {
+          "type": "integer",
+          "title": "Version"
+         },
+         "createdTime": {
+          "type": "integer",
+          "title": "Created Time (Epoch)"
+         },
+         "modifiedTime": {
+          "type": "integer",
+          "title": "Modified Time (Epoch)"
+         },
+         "ownerUserId": {
+          "type": "integer",
+          "title": "Owner User Id",
+          "foreignKey": {
+           "reference": "USER"
+          }
+         },
+         "lastModifiedBy": {
+          "type": "integer",
+          "title": "Last Modified By User Id",
+          "foreignKey": {
+           "reference": "USER"
+          }
+         },
+         "projectId": {
+          "type": "integer",
+          "title": "Workspace"
+         },
+         "tags": {
+          "type": "array",
+          "title": "Tags",
+          "items": {
+           "type": "string"
+          }
+         },
+         "standard": {
+          "type": "boolean",
+          "title": "Standard"
+         },
+         "deleted": {
+          "type": "boolean",
+          "title": "Deleted"
+         }
+        }
+       }
+      },
+      "hasMore": {
+       "type": "boolean"
+      },
+      "cursor": {
+       "type": "object",
+       "properties": {
+        "next": {
+         "type": "string"
+        },
+        "previous": {
+         "type": "string"
+        }
+       }
+      },
+      "innerHits": {
+       "type": "array",
+       "description": "Per-hit inner_hits grouped documents, index-aligned with objects. Populated only when collapse.innerHits is configured.",
+       "items": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        }
+       }
+      }
+     }
+    },
+    "pills": {
+     "data": "this schema",
+     "rawData": "the same shape — with no transformer the two pills are identical"
+    },
+    "schemaSource": "derived-from-config",
+    "derivedIsDynamic": true
+   },
+   "violations": [],
+   "normalizedInputs": {
+    "object_type": "OBJ_pizza_menu_item",
+    "numberOfRecordsToFetch": "MULTIPLE",
+    "shouldSearchInAnalyticsStore": false,
+    "includeCurrentUserPermissions": false,
+    "includeRoleMappings": false,
+    "readThroughSessionVariables": false,
+    "translationsOption": "DEFAULT",
+    "page": {
+     "paginateBy": "OFFSET",
+     "limit": 50
+    },
+    "includeTotalCount": false,
+    "triggerInputCondition": {
+     "operator": "AND",
+     "filters": [
+      {
+       "property": "properties_available",
+       "filter": {
+        "operator": "EQUAL",
+        "value": true
+       }
+      }
+     ]
+    }
+   },
+   "notes": [
+    "page were normalized to the grammar this resource stores. This is the node's contract, not a platform error. Nothing normalizes a data source on save — `properties.inputs` is stored exactly as sent — so put these corrected values in your own `inputs` before you write.",
+    "Filled the resource's own defaults for includeCurrentUserPermissions, includeRoleMappings, includeTotalCount, readThroughSessionVariables, shouldSearchInAnalyticsStore, translationsOption."
+   ],
+   "note": "nothing was written. Show the user this payload and get a yes, then send it as one entry of create_data_sources' sources, adding the choices that have no default: scope ('page' or 'app'), pageId, and properties.advancedOptions.runBehaviour ('manual' or 'automatic'). `outputSchema` is the answer get_data_source_output_schemas would give for this source once written, so bind pages from it without that read; when it holds `unavailable` instead, that says why. `violations` is what the platform found wrong in the values sent — an input key the resource does not declare is named there together with the key it meant, and it is NOT refused, so a key left unfixed is stored as sent; `normalizedInputs` is the same values as the node would really hold them, with the resource's own defaults filled in; `notes` says in plain sentences what the read changed and what it could not settle, and a field it names as showing a PLACEHOLDER schema must not be filled from guesswork — take its shape from whatever really defines it and add no field neither source declares"
+  }
+ }
+]

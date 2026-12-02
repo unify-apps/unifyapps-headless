@@ -1,0 +1,10 @@
+- app look · Orbit Pizza: San Marzano tomato crates, mozzarella, basil and a wood-fired oven · light because hungry customers browse it in daylight and staff read it in a lit shop ·
+  use daily because the shop and its customers open it every day · primary #B3371F / #8F2B17 / #6E2111 · page #FBF7F2 · surface #FFFFFF / #F3ECE3 ·
+  text #241C16 / #6B5D52 · borders #E3D8CB / #EFE7DC · status #2F6B3A / #9A6A00 / #A32B22 ·
+  font Figtree (warm, plain, exact) · type 12 / 14 / 18 / 24 / 36 · weights 400 / 600 ·
+  radius 4px / 8px / 16px · comfortable · gaps 12 inside / 32 between ·
+  groups cards around each pizza, the cart and each order, open sections on the page colour for headings · depth shadows, three steps falling the same way ·
+  icons one line set, 1.5px stroke, 16 and 20px · bold the pizza cards with a big photo and its price, leading the menu ·
+  motion the cart bar total and count ticking up as a pizza is added · brand none named ·
+  not white cards with an orange button on each because that fits any food-delivery clone ·
+  leads the menu with its photos and prices, and each order's status; steps back delivery areas and settings

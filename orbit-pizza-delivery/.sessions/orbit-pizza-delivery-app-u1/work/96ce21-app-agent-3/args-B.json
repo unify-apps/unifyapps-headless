@@ -1,0 +1,327 @@
+{
+  "pageId": "e_6b0fdb04f778261c3901377d",
+  "expectedVersions": { "e_6b0fdb04f778261c3901377d": 1 },
+  "steps": [
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Card",
+        "name": "deliveryCard",
+        "tempId": "t_del",
+        "placement": { "parentBlockId": "b_4ND7W", "insertPos": "1" },
+        "props": [
+          { "path": "appearance.styles.borderRadius", "value": { "all": "rounded-7xl" } }
+        ]
+      }
+    },
+    {
+      "tool": "update_blocks",
+      "args": {
+        "edits": [
+          {
+            "blockId": "t_del.cardHeaderText",
+            "ops": [
+              { "op": "set", "path": "content.value", "value": "Delivery details" },
+              { "op": "set", "path": "appearance.variant", "value": "display-xs" },
+              { "op": "set", "path": "appearance.weight", "value": "semi-bold" }
+            ]
+          },
+          {
+            "blockId": "t_del.cardBody",
+            "ops": [
+              { "op": "set", "path": "appearance.styles.padding", "value": { "all": "p-xl" } },
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-lg" } },
+              { "op": "unset", "path": "appearance.styles.minHeight" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Form",
+        "name": "deliveryForm",
+        "tempId": "t_form",
+        "placement": { "parentBlockId": "t_del.cardBody" },
+        "props": [
+          { "path": "content.source", "value": "custom" },
+          { "path": "content.fieldsType", "value": "manual" },
+          { "path": "appearance.layout", "value": "column" },
+          { "path": "appearance.styles.width", "value": "w-full" },
+          { "path": "appearance.styles.gap", "value": { "all": "gap-lg" } }
+        ],
+        "fields": [
+          { "type": "STRING", "key": "customerName", "label": "Name", "required": true, "placeholder": "Your name", "width": "100%" },
+          { "type": "PHONE_NUMBER", "key": "phone", "label": "Phone", "required": true, "width": "100%" },
+          { "type": "TEXTAREA", "key": "address", "label": "Address", "required": true, "placeholder": "Street, number, floor", "minRows": 2, "maxRows": 4, "width": "100%" },
+          { "type": "TEXTAREA", "key": "notes", "label": "Delivery note", "placeholder": "Anything the driver should know", "minRows": 2, "maxRows": 4, "width": "100%" }
+        ]
+      }
+    },
+    {
+      "tool": "delete_blocks",
+      "args": { "blockIds": ["t_form.headerSlot", "t_form.resetFormButton"] }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Stack",
+        "name": "totalRow",
+        "tempId": "t_total",
+        "placement": { "parentBlockId": "t_form.footerSlot", "insertPos": "0" },
+        "props": [
+          { "path": "appearance.direction", "value": "row" },
+          { "path": "appearance.alignItems", "value": "center" },
+          { "path": "appearance.justifyContent", "value": "space-between" },
+          { "path": "appearance.styles.gap", "value": { "all": "gap-lg" } },
+          { "path": "appearance.styles.width", "value": "w-full" },
+          { "path": "appearance.styles.borderWidth", "value": { "t": "border-t" } },
+          { "path": "appearance.styles.borderColor", "value": "border-secondary" },
+          { "path": "appearance.styles.padding", "value": { "t": "pt-lg" } }
+        ],
+        "children": [
+          {
+            "componentType": "Typography",
+            "name": "totalLabel",
+            "tempId": "t_totalLabel",
+            "props": [
+              { "path": "content.type", "value": "PLAIN_TEXT" },
+              { "path": "content.value", "value": "Order total" },
+              { "path": "appearance.variant", "value": "text-md" },
+              { "path": "appearance.weight", "value": "regular" },
+              { "path": "appearance.color", "value": "text-secondary" }
+            ]
+          },
+          {
+            "componentType": "Typography",
+            "name": "totalValue",
+            "tempId": "t_totalValue",
+            "props": [
+              { "path": "content.type", "value": "PLAIN_TEXT" },
+              { "path": "content.value", "value": "62.00" },
+              { "path": "appearance.variant", "value": "display-xs" },
+              { "path": "appearance.weight", "value": "semi-bold" },
+              { "path": "appearance.color", "value": "text-primary" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Stack",
+        "name": "failureBox",
+        "tempId": "t_fail",
+        "placement": { "parentBlockId": "t_form.footerSlot", "insertPos": "1" },
+        "props": [
+          { "path": "visibility", "value": { "value": false } },
+          { "path": "appearance.direction", "value": "row" },
+          { "path": "appearance.alignItems", "value": "center" },
+          { "path": "appearance.styles.gap", "value": { "all": "gap-lg" } },
+          { "path": "appearance.styles.width", "value": "w-full" }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Alert",
+        "name": "failureAlert",
+        "tempId": "t_failAlert",
+        "placement": { "parentBlockId": "t_fail" },
+        "props": [
+          { "path": "content.title", "value": "Order not placed" },
+          { "path": "content.description", "value": "The order could not be placed. Please try again." },
+          { "path": "appearance.variant", "value": "error" },
+          { "path": "appearance.startDecorator", "value": "AlertTriangle" },
+          { "path": "appearance.styles.layout", "value": "flex-grow" }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Button",
+        "name": "failureRetry",
+        "tempId": "t_retry",
+        "placement": { "parentBlockId": "t_fail" },
+        "props": [
+          { "path": "content.value", "value": "Retry" },
+          { "path": "content.type", "value": "default" },
+          { "path": "appearance.variant", "value": "outline" },
+          { "path": "appearance.color", "value": "neutral" },
+          { "path": "appearance.size", "value": "md" },
+          { "path": "appearance.startDecorator", "value": "RefreshCw01" }
+        ]
+      }
+    },
+    {
+      "tool": "update_blocks",
+      "args": {
+        "edits": [
+          {
+            "blockId": "t_form.submitButton",
+            "ops": [
+              { "op": "set", "path": "content.value", "value": "Place order" },
+              { "op": "set", "path": "appearance.size", "value": "lg" },
+              { "op": "set", "path": "appearance.color", "value": "brand" },
+              { "op": "set", "path": "appearance.variant", "value": "solid" },
+              { "op": "set", "path": "appearance.styles.width", "value": "w-full" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tool": "move_blocks",
+      "args": {
+        "moves": [
+          { "blockId": "b_0pD68", "placement": { "parentBlockId": "b_4ND7W", "insertPos": "2" } }
+        ]
+      }
+    },
+    {
+      "tool": "update_blocks",
+      "args": {
+        "edits": [
+          {
+            "blockId": "b_0pD68",
+            "ops": [
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-lg" } },
+              { "op": "set", "path": "appearance.styles.borderRadius", "value": { "all": "rounded-7xl" } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Card",
+        "name": "placedCard",
+        "tempId": "t_placed",
+        "placement": { "parentBlockId": "b_4ND7W" }
+      }
+    },
+    {
+      "tool": "update_blocks",
+      "args": {
+        "edits": [
+          {
+            "blockId": "t_placed.cardHeaderText",
+            "ops": [
+              { "op": "set", "path": "content.value", "value": "Order placed" },
+              { "op": "set", "path": "appearance.variant", "value": "display-xs" },
+              { "op": "set", "path": "appearance.weight", "value": "semi-bold" }
+            ]
+          },
+          {
+            "blockId": "t_placed.cardBody",
+            "ops": [
+              { "op": "set", "path": "appearance.styles.padding", "value": { "all": "p-xl" } },
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-lg" } },
+              { "op": "unset", "path": "appearance.styles.minHeight" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Stack",
+        "name": "placedCodeRow",
+        "tempId": "t_placedCode",
+        "placement": { "parentBlockId": "t_placed.cardBody" },
+        "props": [
+          { "path": "appearance.direction", "value": "row" },
+          { "path": "appearance.alignItems", "value": "center" },
+          { "path": "appearance.styles.gap", "value": { "all": "gap-lg" } }
+        ],
+        "children": [
+          {
+            "componentType": "Typography",
+            "name": "placedCodeLabel",
+            "tempId": "t_placedCodeLabel",
+            "props": [
+              { "path": "content.type", "value": "PLAIN_TEXT" },
+              { "path": "content.value", "value": "Order code" },
+              { "path": "appearance.variant", "value": "text-sm" },
+              { "path": "appearance.color", "value": "text-secondary" }
+            ]
+          },
+          {
+            "componentType": "Typography",
+            "name": "placedCode",
+            "tempId": "t_placedCodeValue",
+            "props": [
+              { "path": "content.type", "value": "PLAIN_TEXT" },
+              { "path": "content.value", "value": "ORD-1001" },
+              { "path": "appearance.variant", "value": "text-lg" },
+              { "path": "appearance.weight", "value": "semi-bold" },
+              { "path": "appearance.color", "value": "text-primary" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Stack",
+        "name": "placedStatusRow",
+        "tempId": "t_placedStatus",
+        "placement": { "parentBlockId": "t_placed.cardBody" },
+        "props": [
+          { "path": "appearance.direction", "value": "row" },
+          { "path": "appearance.alignItems", "value": "center" },
+          { "path": "appearance.styles.gap", "value": { "all": "gap-lg" } }
+        ],
+        "children": [
+          {
+            "componentType": "Typography",
+            "name": "placedStatusLabel",
+            "tempId": "t_placedStatusLabel",
+            "props": [
+              { "path": "content.type", "value": "PLAIN_TEXT" },
+              { "path": "content.value", "value": "Status" },
+              { "path": "appearance.variant", "value": "text-sm" },
+              { "path": "appearance.color", "value": "text-secondary" }
+            ]
+          },
+          {
+            "componentType": "Tag",
+            "name": "placedStatus",
+            "tempId": "t_placedStatusTag",
+            "props": [
+              { "path": "content.label", "value": "Placed" },
+              { "path": "appearance.color", "value": "success" },
+              { "path": "appearance.variant", "value": "soft" },
+              { "path": "appearance.size", "value": "md" },
+              { "path": "appearance.decorators.statusDot", "value": true }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Link",
+        "name": "placedLink",
+        "tempId": "t_placedLink",
+        "placement": { "parentBlockId": "t_placed.cardBody" },
+        "props": [
+          { "path": "content.type", "value": "inline" },
+          { "path": "content.label", "value": "View my orders" },
+          { "path": "content.url", "value": "/orders" },
+          { "path": "content.openInNewTab", "value": { "value": false } },
+          { "path": "appearance.variant", "value": "text-md" },
+          { "path": "appearance.weight", "value": "semi-bold" }
+        ]
+      }
+    }
+  ]
+}

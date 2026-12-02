@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "startedAt": "2026-12-02T08:52:38.402Z",
+  "pid": 6212,
+  "solutionId": "e_6b0fd9a1f778261c39012d66",
+  "tenant": "orbit.uat.unifyapps.com",
+  "solutionName": "Orbit Pizza Delivery",
+  "endedAt": "2026-12-02T08:52:39.150Z",
+  "changed": 5,
+  "failed": 0,
+  "error": null,
+  "reason": null
+}

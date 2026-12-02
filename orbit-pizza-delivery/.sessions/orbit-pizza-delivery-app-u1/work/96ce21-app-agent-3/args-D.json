@@ -1,0 +1,31 @@
+{
+  "pageId": "e_6b0fdb04f778261c3901377d",
+  "expectedVersions": { "e_6b0fdb04f778261c3901377d": 3 },
+  "steps": [
+    {
+      "tool": "update_blocks",
+      "args": {
+        "edits": [
+          {
+            "blockId": "b_l9jyY",
+            "ops": [
+              { "op": "set", "path": "visibility", "value": { "value": false } }
+            ]
+          },
+          {
+            "blockId": "b_0pD68",
+            "ops": [
+              { "op": "set", "path": "visibility", "value": { "value": false } }
+            ]
+          },
+          {
+            "blockId": "b_bhiAk",
+            "ops": [
+              { "op": "set", "path": "visibility", "value": { "value": false } }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "tasks": [
+    {
+      "id": "t6",
+      "status": "needs_confirmation",
+      "change": "updated",
+      "ids": {
+        "entity": "e_6b0fdb04dfeb7c2b38ec3af1",
+        "app": "orbit-pizza-delivery"
+      },
+      "readBack": [
+        "Menu e_6b0fdb04dfeb7c2b38ec3af1: get_page_outlines view tree read back version 6 then 8, blockCount 27, with root_id children menuSection (Stack, dataSourceIds e_6b0fe114dfeb7c2b38ecb3ca) holding menuHeading \"Tonight's menu\" and menuGrid (Repeatable, dataSourceIds e_6b0fe114dfeb7c2b38ecb3ca) whose card template holds text2, menuCardDescription, menuCardFooter (menuCardPrice StatCard, menuCardAdd Button \"Add\"), plus cartBar, emptyState, loadingState and errorState; header_id and footer_id still hold no blocks.",
+        "Menu e_6b0fdb04dfeb7c2b38ec3af1: get_page_outlines view tree first read in this run returned version 6 and 27 blocks, so the three-empty-block page my batch describes was already gone before my first write.",
+        "Menu e_6b0fdb04dfeb7c2b38ec3af1: apply_page_edits with expectedVersions {e_6b0fdb04dfeb7c2b38ec3af1: 0} was refused: {\"ok\":false,\"code\":\"VERSION_CHANGED\",\"error\":\"Version changed: expected 0, found 5. Nothing was written. Read the page 'e_6b0fdb04dfeb7c2b38ec3af1' again, then redo only your change.\"}",
+        "Menu e_6b0fdb04dfeb7c2b38ec3af1: get_data_sources read back one page source, id e_6b0fe114dfeb7c2b38ecb3ca name menuItems, runBehaviour automatic, scope page, version 0 - a source the page-bind task t8 of this plan was to create, made by another plan's builder.",
+        "Orbit Pizza Delivery orbit-pizza-delivery: the sibling plan e_6b0fdc57466277122d96ce21 (session orbit-pizza-delivery-app-u1) holds the same pages by id - its t9 is \"Lay out the Menu page\" on page e_6b0fdb04dfeb7c2b38ec3af1 - and its 96ce21-app-agent-2 was running ua-browser shots of that page at 09:18 UTC while my write was refused.",
+        "Orbit Pizza Delivery orbit-pizza-delivery: the tenant solution record now names the sibling plan - /sandbox/workspace/orbit-pizza-delivery/records/solution.json read back planId e_6b0fdc57466277122d96ce21 at version 4, while this folder's copy still names planId e_6b0fda8bf778261c390135e7 at version 3."
+      ],
+      "unverified": [
+        "design: no shots taken - the Menu page belongs to the sibling plan's builder at the moment of my write, and page-shot of it would show that plan's layout, not this task's Design."
+      ],
+      "notes": [
+        "speed: 1700s and about 40 tool calls for one page-layout task, all of it reads; no tenant write landed (the one apply_page_edits was refused with VERSION_CHANGED and the app-variable step after it never ran).",
+        "plan_change: major - this plan's t6/t7/t11 and the tasks after them are superseded on the Menu page: the tenant solution record now points at plan e_6b0fdc57466277122d96ce21, and that plan's builders are laying out and binding the same three page ids this plan's t6/t7/t11 name.",
+        "handover: the Menu page e_6b0fdb04dfeb7c2b38ec3af1 is NOT the three-empty-block page this batch's Built so far describes; it already holds another plan's layout (menuSection/menuGrid cards with an Add button, cartBar, emptyState, loadingState, errorState) and the page data source menuItems e_6b0fe114dfeb7c2b38ecb3ca, so any builder of t8 must read the page live before binding it.",
+        "handover: the app theme is still e_6b0fdaeff778261c39013719 on the app; the sibling plan re-wrote it (get_app_theme read back version 3, primary #B3371F, workspace #FBF7F2), so --ds-* names and tokens, never a hex, remain the rule.",
+        "No write of this task landed: nothing was created, changed or deleted on the tenant by 0135e7-app-agent-2.",
+        "feedback:\nBug: A page-layout task of one plan was dispatched onto a page a sibling plan of the same solution had already rebuilt, so its only write was refused and its whole batch was stale.\nContext: page-layout task t6 of plan e_6b0fda8bf778261c390135e7 (session pizza-orbit-1), laying out the Menu page e_6b0fdb04dfeb7c2b38ec3af1 of app orbit-pizza-delivery, whose batch file states the page holds three empty blocks.\nWhere: UnifyApps Headless\nEvidence: the batch file was written 08:56Z; the sibling plan e_6b0fdc57466277122d96ce21 (session orbit-pizza-delivery-app-u1, created 08:52:39Z) ran its own \"Lay out the Menu page\" t9 on the same page id, and a live get_page_outlines at 09:16Z read back version 8 with 27 blocks and a page data source menuItems. apply_page_edits with expectedVersions {page: 0} answered VERSION_CHANGED expected 0, found 5, nothing written.\nCause: Suspected: a successor plan forked under the same spec and solution does not interrupt or hold the predecessor's ready tasks, and plan ready dispatches both plans' builders onto the same page ids. Next check: compare the tenant solution record's planId against the planId of every in-progress plan of that solution before grouping its ready work.\nRegression: run plan ready for both plans of one solution and read the tenant solution record; the predecessor still groups a page-layout for a page id the successor is already building."
+      ],
+      "error": "Another plan already owns this page. Plan e_6b0fdc57466277122d96ce21 (session orbit-pizza-delivery-app-u1, created 08:52:39Z; the tenant solution record now names it as the solution's plan) is laying out the same Menu page e_6b0fdb04dfeb7c2b38ec3af1: that page is already at version 8 with its menuGrid cards, cartBar, empty/loading/error states and its own page data source menuItems, and its builder 96ce21-app-agent-2 was shooting that page at 09:18Z. My layout write was refused VERSION_CHANGED (expected 0, found 5) and nothing was written. Should t6 of this plan still build the Menu page, which would delete the other plan's regions and its data source, or is this plan superseded and t6 dropped?"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_pizza_order",
+      "name": "Pizza Order",
+      "version": 1,
+      "fields": [
+        "customerName",
+        "phone",
+        "address",
+        "pizzaName",
+        "quantity",
+        "unitPrice",
+        "totalPrice",
+        "status",
+        "placedAt",
+        "orderCode",
+        "total",
+        "itemCount",
+        "notes"
+      ],
+      "required": [
+        "orderCode",
+        "customerName",
+        "phone",
+        "address"
+      ],
+      "unmirroredFields": [],
+      "settings": {
+        "details": {
+          "name": "Pizza Order",
+          "pluralName": "Pizza Orders",
+          "description": "One placed order of the Orbit Pizza Delivery shop",
+          "tags": [
+            "UnifyApps Headless"
+          ]
+        },
+        "data": {
+          "store": "MONGO"
+        },
+        "logging": {
+          "auditable": false,
+          "captureActivity": false,
+          "captureReporting": false,
+          "supportsWebhook": false,
+          "supportsDistinctValues": false
+        },
+        "access": {
+          "external": false,
+          "skipPermissionsFilter": false
+        },
+        "versioning": {
+          "versioningEnabled": false,
+          "deployable": false
+        }
+      },
+      "indexes": [
+        {
+          "name": "idx_order_placed_at",
+          "fields": [
+            {
+              "field": "placedAt",
+              "direction": "asc"
+            }
+          ],
+          "status": "SUCCESS"
+        }
+      ]
+    }
+  ],
+  "missing": []
+}

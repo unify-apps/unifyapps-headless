@@ -1,0 +1,152 @@
+{
+  "ok": true,
+  "compiledWorkflow": {
+    "name": "Place Pizza Order",
+    "nodes": [
+      {
+        "context": {
+          "appName": "callables",
+          "resourceName": "callables_from_automation"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "gqs6b-1",
+        "id": "n_g5ldo",
+        "index": 1,
+        "inputs": {
+          "setup": {
+            "type": "object",
+            "properties": {
+              "customerName": {
+                "type": "string",
+                "title": "Customer Name"
+              },
+              "phone": {
+                "type": "string",
+                "title": "Phone"
+              },
+              "address": {
+                "type": "string",
+                "title": "Address"
+              },
+              "notes": {
+                "type": "string",
+                "title": "Notes"
+              },
+              "items": {
+                "type": "array",
+                "title": "Items",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "itemId": {
+                      "type": "string",
+                      "title": "Item Id"
+                    },
+                    "quantity": {
+                      "type": "integer",
+                      "title": "Quantity"
+                    }
+                  },
+                  "required": [
+                    "itemId",
+                    "quantity"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "customerName",
+              "phone",
+              "address",
+              "items"
+            ]
+          },
+          "result": {
+            "type": "object",
+            "properties": {
+              "orderCode": {
+                "type": "string",
+                "title": "Order Code"
+              },
+              "status": {
+                "type": "string",
+                "title": "Status"
+              },
+              "total": {
+                "type": "number",
+                "title": "Total"
+              },
+              "itemCount": {
+                "type": "integer",
+                "title": "Item Count"
+              }
+            },
+            "required": [
+              "orderCode",
+              "status",
+              "total",
+              "itemCount"
+            ]
+          }
+        },
+        "skip": false,
+        "subTitle": "Callable",
+        "title": "Trigger from automation",
+        "type": "START",
+        "trigger": {
+          "type": "CALLABLE"
+        },
+        "options": {
+          "stepError": "STOP"
+        }
+      },
+      {
+        "context": {
+          "appName": "callables",
+          "resourceName": "callables_return_to_automation",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "gqs6b-1",
+        "id": "n_pt7w8",
+        "index": 2,
+        "inputs": {
+          "result": {
+            "orderCode": "=\"\"",
+            "status": "placed",
+            "total": 0,
+            "itemCount": 0
+          }
+        },
+        "skip": false,
+        "subTitle": "`status` is the order status code the Pizza Order object stores.",
+        "title": "Respond to automation",
+        "type": "STOP",
+        "options": {
+          "stepError": "STOP"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "fromNodeId": "n_g5ldo",
+        "toNodeId": "n_pt7w8",
+        "priority": 0,
+        "skip": false,
+        "type": "next"
+      }
+    ],
+    "description": "Places a pizza order: prices each cart line from the menu, writes the order and its order items and returns the order code, status, total and item count."
+  },
+  "message": "Workflow saved successfully at version 0.",
+  "workflowId": "6b0fdd348aca6776f928c10b",
+  "created": true,
+  "url": "https://orbit.uat.unifyapps.com/p/0/automations/6b0fdd348aca6776f928c10b/builder",
+  "version": 0,
+  "summary": "name        Place Pizza Order\ntrigger     CALLABLE  callables/callables_from_automation\nsize        2 nodes, 1 edges, nesting depth 0\nshape       STOP×1\nconnectors  (platform only)\nterminals   return\noperations",
+  "warnings": []
+}

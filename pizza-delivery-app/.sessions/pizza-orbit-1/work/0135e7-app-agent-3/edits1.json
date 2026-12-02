@@ -1,0 +1,425 @@
+{
+  "pageId": "e_6b0fdb04f778261c3901377d",
+  "steps": [
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Card",
+        "name": "orderCard",
+        "tempId": "t_card",
+        "placement": { "parentBlockId": "root_id" }
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Form",
+        "name": "orderForm",
+        "tempId": "t_orderForm",
+        "placement": { "parentBlockId": "t_card.cardBody" }
+      }
+    },
+    {
+      "tool": "delete_blocks",
+      "args": { "blockIds": ["t_orderForm.headerSlot", "t_orderForm.footerSlot"] }
+    },
+    {
+      "tool": "set_form_fields",
+      "args": {
+        "blockId": "t_orderForm",
+        "mode": "replace",
+        "fields": [
+          {
+            "type": "STRING",
+            "key": "customerName",
+            "label": "Customer name",
+            "placeholder": "Alex Rossi",
+            "required": true,
+            "width": "50%"
+          },
+          {
+            "type": "PHONE_NUMBER",
+            "key": "phone",
+            "label": "Phone",
+            "placeholder": "9822419876",
+            "required": true,
+            "width": "50%",
+            "countryCode": {
+              "showCountryCode": true,
+              "showCountryFlag": true,
+              "flagStyle": "emoji",
+              "isConfigurable": true
+            }
+          },
+          {
+            "type": "TEXTAREA",
+            "key": "address",
+            "label": "Delivery address",
+            "placeholder": "Street, city, postcode",
+            "required": true,
+            "width": "100%"
+          },
+          {
+            "type": "SINGLE_SELECT_DROPDOWN",
+            "key": "pizzaName",
+            "label": "Pizza",
+            "placeholder": "Pick a pizza",
+            "required": true,
+            "width": "50%",
+            "options": [
+              { "value": "Margherita", "label": "Margherita" },
+              { "value": "Diavola", "label": "Diavola" },
+              { "value": "Prosciutto e Funghi", "label": "Prosciutto e Funghi" },
+              { "value": "Quattro Formaggi", "label": "Quattro Formaggi" },
+              { "value": "Tonno e Cipolla", "label": "Tonno e Cipolla" },
+              { "value": "Ortolana", "label": "Ortolana" }
+            ]
+          },
+          {
+            "type": "INTEGER",
+            "key": "quantity",
+            "label": "Quantity",
+            "placeholder": "1",
+            "required": true,
+            "width": "50%",
+            "default": 1,
+            "minimum": 1,
+            "maximum": 99
+          }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Stack",
+        "name": "priceSummary",
+        "tempId": "t_priceSummary",
+        "placement": { "parentBlockId": "t_card.cardBody" }
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Stack",
+        "name": "unitPriceRow",
+        "tempId": "t_unitRow",
+        "placement": { "parentBlockId": "t_priceSummary" }
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Typography",
+        "name": "unitPriceLabel",
+        "tempId": "t_unitLabel",
+        "placement": { "parentBlockId": "t_unitRow" }
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Typography",
+        "name": "unitPriceValue",
+        "tempId": "t_unitValue",
+        "placement": { "parentBlockId": "t_unitRow" }
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Stack",
+        "name": "totalRow",
+        "tempId": "t_totalRow",
+        "placement": { "parentBlockId": "t_priceSummary" }
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Typography",
+        "name": "totalLabel",
+        "tempId": "t_totalLabel",
+        "placement": { "parentBlockId": "t_totalRow" }
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Typography",
+        "name": "totalValue",
+        "tempId": "t_totalValue",
+        "placement": { "parentBlockId": "t_totalRow" }
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Typography",
+        "name": "choosePizzaHint",
+        "tempId": "t_chooseHint",
+        "placement": { "parentBlockId": "t_card.cardBody" }
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Button",
+        "name": "placeOrderButton",
+        "tempId": "t_placeButton",
+        "placement": { "parentBlockId": "t_card.cardBody" }
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Stack",
+        "name": "confirmationArea",
+        "tempId": "t_confirmation",
+        "placement": { "parentBlockId": "root_id" }
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Typography",
+        "name": "confirmationLine",
+        "tempId": "t_confirmedLine",
+        "placement": { "parentBlockId": "t_confirmation" }
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Link",
+        "name": "myOrdersLink",
+        "tempId": "t_ordersLink",
+        "placement": { "parentBlockId": "t_confirmation" }
+      }
+    },
+    {
+      "tool": "update_blocks",
+      "args": {
+        "edits": [
+          {
+            "blockId": "root_id",
+            "ops": [
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-3xl" } },
+              { "op": "set", "path": "appearance.alignItems", "value": "center" }
+            ]
+          },
+          {
+            "blockId": "t_card",
+            "ops": [
+              { "op": "set", "path": "appearance.styles.width", "value": "w-full" },
+              { "op": "set", "path": "appearance.styles.maxWidth", "value": "max-w-[640px]" },
+              { "op": "set", "path": "appearance.styles.backgroundColor", "value": "bg-primary" },
+              { "op": "set", "path": "appearance.styles.borderColor", "value": { "all": "border-tertiary" } },
+              { "op": "set", "path": "appearance.styles.borderWidth", "value": { "all": "border" } },
+              { "op": "set", "path": "appearance.styles.borderRadius", "value": { "all": "rounded-7xl" } },
+              { "op": "set", "path": "appearance.styles.boxShadow", "value": "shadow-sm" },
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-3xl" } },
+              { "op": "set", "path": "appearance.styles.padding", "value": { "all": "p-2xl" } },
+              { "op": "set", "path": "appearance.showDivider", "value": true }
+            ]
+          },
+          {
+            "blockId": "t_card.cardHeaderText",
+            "ops": [
+              { "op": "set", "path": "content.value", "value": "Your order" },
+              { "op": "set", "path": "appearance.variant", "value": "display-xs" },
+              { "op": "set", "path": "appearance.weight", "value": "semi-bold" },
+              { "op": "set", "path": "appearance.color", "value": "text-primary" }
+            ]
+          },
+          {
+            "blockId": "t_card.cardHeaderContainer",
+            "ops": [
+              { "op": "set", "path": "appearance.styles.padding", "value": { "all": "p-0" } }
+            ]
+          },
+          {
+            "blockId": "t_orderForm",
+            "ops": [
+              { "op": "set", "path": "content.source", "value": "custom" },
+              { "op": "set", "path": "content.fieldsType", "value": "manual" },
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-lg" } },
+              { "op": "set", "path": "appearance.styles.width", "value": "w-full" },
+              { "op": "set", "path": "appearance.styles.padding", "value": { "all": "p-0" } }
+            ]
+          },
+          {
+            "blockId": "t_priceSummary",
+            "ops": [
+              { "op": "set", "path": "appearance.direction", "value": "column" },
+              { "op": "set", "path": "appearance.alignItems", "value": "stretch" },
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-md" } },
+              { "op": "set", "path": "appearance.styles.backgroundColor", "value": "bg-secondary" },
+              { "op": "set", "path": "appearance.styles.padding", "value": { "all": "p-xl" } },
+              { "op": "set", "path": "appearance.styles.borderRadius", "value": { "all": "rounded-3xl" } },
+              { "op": "set", "path": "appearance.styles.width", "value": "w-full" }
+            ]
+          },
+          {
+            "blockId": "t_unitRow",
+            "ops": [
+              { "op": "set", "path": "appearance.direction", "value": "row" },
+              { "op": "set", "path": "appearance.alignItems", "value": "center" },
+              { "op": "set", "path": "appearance.justifyContent", "value": "justify-between" },
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-md" } },
+              { "op": "set", "path": "appearance.styles.width", "value": "w-full" }
+            ]
+          },
+          {
+            "blockId": "t_unitLabel",
+            "ops": [
+              { "op": "set", "path": "content.value", "value": "Unit price" },
+              { "op": "set", "path": "appearance.variant", "value": "text-sm" },
+              { "op": "set", "path": "appearance.weight", "value": "regular" },
+              { "op": "set", "path": "appearance.color", "value": "text-secondary" }
+            ]
+          },
+          {
+            "blockId": "t_unitValue",
+            "ops": [
+              { "op": "set", "path": "content.value", "value": "—" },
+              { "op": "set", "path": "appearance.variant", "value": "text-md" },
+              { "op": "set", "path": "appearance.weight", "value": "semi-bold" },
+              { "op": "set", "path": "appearance.color", "value": "text-primary" }
+            ]
+          },
+          {
+            "blockId": "t_totalRow",
+            "ops": [
+              { "op": "set", "path": "appearance.direction", "value": "row" },
+              { "op": "set", "path": "appearance.alignItems", "value": "center" },
+              { "op": "set", "path": "appearance.justifyContent", "value": "justify-between" },
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-md" } },
+              { "op": "set", "path": "appearance.styles.width", "value": "w-full" },
+              { "op": "set", "path": "appearance.styles.borderColor", "value": { "all": "border-tertiary" } },
+              { "op": "set", "path": "appearance.styles.borderWidth", "value": { "all": "border-t" } },
+              { "op": "set", "path": "appearance.styles.padding", "value": { "all": "p-0" } }
+            ]
+          },
+          {
+            "blockId": "t_totalLabel",
+            "ops": [
+              { "op": "set", "path": "content.value", "value": "Total" },
+              { "op": "set", "path": "appearance.variant", "value": "text-sm" },
+              { "op": "set", "path": "appearance.weight", "value": "regular" },
+              { "op": "set", "path": "appearance.color", "value": "text-secondary" }
+            ]
+          },
+          {
+            "blockId": "t_totalValue",
+            "ops": [
+              { "op": "set", "path": "content.value", "value": "—" },
+              { "op": "set", "path": "appearance.variant", "value": "display-xs" },
+              { "op": "set", "path": "appearance.weight", "value": "semi-bold" },
+              { "op": "set", "path": "appearance.color", "value": "text-brand-primary" }
+            ]
+          },
+          {
+            "blockId": "t_chooseHint",
+            "ops": [
+              { "op": "set", "path": "content.value", "value": "Choose a pizza and a quantity to see what your order costs." },
+              { "op": "set", "path": "appearance.variant", "value": "text-sm" },
+              { "op": "set", "path": "appearance.weight", "value": "regular" },
+              { "op": "set", "path": "appearance.color", "value": "text-secondary" }
+            ]
+          },
+          {
+            "blockId": "t_placeButton",
+            "ops": [
+              { "op": "set", "path": "content.value", "value": "Place order" },
+              { "op": "set", "path": "content.type", "value": "default" },
+              { "op": "set", "path": "appearance.variant", "value": "solid" },
+              { "op": "set", "path": "appearance.color", "value": "brand" },
+              { "op": "set", "path": "appearance.size", "value": "lg" },
+              { "op": "set", "path": "appearance.styles.width", "value": "w-full" }
+            ]
+          },
+          {
+            "blockId": "t_confirmation",
+            "ops": [
+              { "op": "set", "path": "appearance.direction", "value": "column" },
+              { "op": "set", "path": "appearance.alignItems", "value": "flex-start" },
+              { "op": "set", "path": "appearance.justifyContent", "value": "flex-start" },
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-md" } },
+              { "op": "set", "path": "appearance.styles.backgroundColor", "value": "bg-secondary" },
+              { "op": "set", "path": "appearance.styles.padding", "value": { "all": "p-xl" } },
+              { "op": "set", "path": "appearance.styles.borderRadius", "value": { "all": "rounded-3xl" } },
+              { "op": "set", "path": "appearance.styles.width", "value": "w-full" },
+              { "op": "set", "path": "appearance.styles.maxWidth", "value": "max-w-[640px]" },
+              { "op": "set", "path": "visibility", "value": { "value": false } }
+            ]
+          },
+          {
+            "blockId": "t_confirmedLine",
+            "ops": [
+              { "op": "set", "path": "content.value", "value": "Your order is placed. We are warming the oven." },
+              { "op": "set", "path": "appearance.variant", "value": "text-lg" },
+              { "op": "set", "path": "appearance.weight", "value": "semi-bold" },
+              { "op": "set", "path": "appearance.color", "value": "text-primary" }
+            ]
+          },
+          {
+            "blockId": "t_ordersLink",
+            "ops": [
+              { "op": "set", "path": "content.type", "value": "inline" },
+              { "op": "set", "path": "content.label", "value": "View my orders" },
+              { "op": "set", "path": "content.url", "value": "/orders" },
+              { "op": "set", "path": "appearance.underline", "value": "hover" },
+              { "op": "set", "path": "appearance.endDecorator", "value": "ArrowRight01" }
+            ]
+          },
+          {
+            "blockId": "t_chooseHint",
+            "ops": [
+              {
+                "op": "set",
+                "path": "visibility",
+                "value": {
+                  "value": "conditions",
+                  "conditions": {
+                    "type": "filter",
+                    "payload": {
+                      "operator": "AND",
+                      "filters": [
+                        {
+                          "property": "{{ t_orderForm['data']['pizzaName'] }}",
+                          "filter": { "operator": "MISSING" }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "blockId": "t_placeButton",
+            "ops": [
+              {
+                "op": "set",
+                "path": "appearance.disabled",
+                "value": {
+                  "type": "filter",
+                  "payload": {
+                    "operator": "AND",
+                    "filters": [
+                      {
+                        "property": "{{ t_orderForm['data']['pizzaName'] }}",
+                        "filter": { "operator": "MISSING" }
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

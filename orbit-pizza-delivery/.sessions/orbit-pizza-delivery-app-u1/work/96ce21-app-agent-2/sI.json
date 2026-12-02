@@ -1,0 +1,24 @@
+[
+ {
+  "tool": "apply_page_edits",
+  "ok": true,
+  "value": {
+   "ok": true,
+   "created": [],
+   "updated": [
+    {
+     "id": "e_6b0fdb04dfeb7c2b38ec3af1",
+     "name": "Menu",
+     "changed": [
+      "documentTitle"
+     ]
+    }
+   ],
+   "deleted": [],
+   "versions": {
+    "e_6b0fdb04dfeb7c2b38ec3af1": 8,
+    "orbit-pizza-delivery": 22
+   }
+  }
+ }
+]

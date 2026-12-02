@@ -1,0 +1,17 @@
+{
+  "host": "https://orbit.uat.unifyapps.com",
+  "expectedVersions": { "OBJ_pizza_menu_item": 1 },
+  "steps": [
+    {
+      "tool": "apply_object_edits",
+      "args": {
+        "objectId": "OBJ_pizza_menu_item",
+        "edits": [
+          { "op": "remove_index", "name": "idx_menu_name" },
+          { "op": "remove_index", "name": "idx_menu_available_category_name" },
+          { "op": "add_index", "name": "idx_menu_available_category", "fields": [{ "field": "available", "direction": 1 }, { "field": "category", "direction": 1 }] }
+        ]
+      }
+    }
+  ]
+}

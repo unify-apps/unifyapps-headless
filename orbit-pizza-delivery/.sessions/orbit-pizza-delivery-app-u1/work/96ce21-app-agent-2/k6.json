@@ -1,0 +1,764 @@
+{"ok":true,"tokens":["concepts/data-binding/theme@b7e21d","concepts/data-binding/user-context@672354","concepts/data-binding/binding-context@dbec10","concepts/data-binding@62485f"],"alreadyHeld":[],"docs":[{"id":"concepts/data-binding/theme","surface":"context","reason":"requested","requiredBy":[],"bodyBlock":1},{"id":"concepts/data-binding/user-context","surface":"context","reason":"requested","requiredBy":[],"bodyBlock":2},{"id":"concepts/data-binding/binding-context","surface":"concept","reason":"requires","requiredBy":["concepts/data-binding/theme","concepts/data-binding/user-context"],"bodyBlock":3},{"id":"concepts/data-binding","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":4}],"omitted":{},"notFound":[]}=== concepts/data-binding/theme ===
+---
+title: 'theme — the active appearance, as three members and nothing else'
+type: reference
+surface: context
+partOf: binding-context
+generatedFrom: packages/carbon/src/no-code/hooks/computeContext/entities/theme/ai/validate.ts
+instead: appearance, customStyles
+---
+
+# theme — the active appearance, as three members and nothing else
+
+## Identity
+
+<!-- gen:identity source=sheet input -->
+- **Name:** `theme` — a bare name, reached without an id.
+- **Holds:** the active appearance, as three members and nothing else.
+- **Read as:** `{{ theme['colorScheme'] }}`
+- **Not to be confused with:** `appearance`, `customStyles`.
+<!-- /gen -->
+
+## Reading it
+
+<!-- gen:authored-reading-it source=knowledge.ts -->
+Assembled fresh from three store slices each time a context is built, so it is never
+half-stale. Exactly three members, and a read of any fourth name gives back nothing.
+
+The three do not arrive together. `colorScheme` is there from the first render. `activeTheme`
+and `availableThemes` wait on the app fetching its themes, which happens after the page is
+already on screen — so for the first stretch of every visit those two read as nothing.
+
+The one that matters is `colorScheme`, and two things about it are easy to get wrong. It is
+already RESOLVED — a visitor whose preference is "system" reads `light` or `dark`, never
+`system`. And the values are LOWERCASE.
+<!-- /gen -->
+
+## Members
+
+<!-- gen:members source=validate.ts -->
+A `{{ }}` binding is read at every key except where `Binding` says `no`, and it SATISFIES that key's grammar. A binding at a `boolean` key is legal: what is stored is an expression, and the grammar describes what it resolves to.
+
+| Path | Grammar | Binding | Required | Notes |
+|---|---|---|---|---|
+| `activeTheme` | object |  |  | The theme the app is currently rendering, as the flattened token object rather than an id. It arrives LATE: the app fetches its themes after the page is already on screen, so this is empty for the first stretch of every visit and only then fills. An app that declares no theme never fills it at all. |
+| `availableThemes` | list |  |  | Every theme the app declares, including the active one. It arrives on the same fetch `activeTheme` waits for, and settles to an EMPTY LIST rather than to nothing for an app that declares no theme — so a length check on it separates "no themes" from "not loaded yet", which no read of `activeTheme` can do. |
+| `colorScheme` | enum-closed: light, dark |  |  | The EFFECTIVE scheme, already resolved. A visitor whose preference is "system" reads `light` or `dark` here, never `system`, so a comparison against `system` never matches. |
+<!-- /gen -->
+
+## Availability
+
+<!-- gen:availability source=validate.ts -->
+Unless a row below says otherwise, every member is present in page and app contexts, on web and mobile, when reading or acting, filled asynchronously, so an early read can see nothing.
+
+| Member | In which context | Platform | Mode | Filled |
+|---|---|---|---|---|
+| `colorScheme` | page, app, and the server-built context | web and mobile | reading or acting | by the time any binding runs |
+
+- `colorScheme` — never absent once the page is running in the browser. On the server-built first paint it is the one member of this entity that exists at all, and nothing supplies a default — so with no scheme from the URL, a cookie, the settings of an anonymous visitor or, in a private app, the saved preference of the signed-in user, it is `null` there, and only becomes `light` or `dark` when the browser takes over.
+- `activeTheme` — undefined until the app has fetched its themes, which is a real stretch of every visit and not just the first frame; undefined for the whole visit on an app that declares no theme, or whose chosen theme id matches none it holds; and undefined on a server-rendered page, where only colorScheme is built.
+- `availableThemes` — undefined until the theme fetch resolves, then an empty list when the app declares none; undefined on a server-rendered page, same as activeTheme.
+<!-- /gen -->
+
+## Calling it
+
+<!-- gen:callable source=validate.ts -->
+— none
+<!-- /gen -->
+
+## Where the keys come from
+
+<!-- gen:key-source source=knowledge.ts -->
+The Members table above is the complete set. There are no other keys here, so a name absent from it resolves to nothing.
+<!-- /gen -->
+
+## Examples
+
+<!-- gen:examples source=knowledge.ts -->
+**swap an asset for the dark scheme**
+
+```
+{{ theme['colorScheme'] === 'dark' ? logoDark : logoLight }}
+```
+
+**name the theme the visitor is on — guarded, because it arrives late**
+
+```
+{{ theme['activeTheme'] ? theme['activeTheme']['name'] : '' }}
+```
+
+**has the app finished loading its themes**
+
+```
+{{ theme['availableThemes'] !== undefined }}
+```
+<!-- /gen -->
+
+## Writing it
+
+<!-- gen:writing-it source=knowledge.ts -->
+- `actions/control-user.md`
+<!-- /gen -->
+
+## Notes
+
+<!-- gen:authored-notes source=knowledge.ts -->
+**Compare against lowercase.** `theme['colorScheme'] === 'DARK'` is false on a
+dark-mode page, and nothing anywhere reports the mismatch — the branch simply never runs. This is
+the single most likely mistake on this entity.
+
+**`activeTheme` is empty for the first moment of every visit.** The themes are fetched, not
+baked in, so a binding that reaches into `activeTheme` runs before the answer exists. Reaching
+into nothing raises an error the binding engine swallows, so the block just renders blank and then
+fills in a moment later, with nothing logged. Guard the read —
+`{{ theme['activeTheme'] ? theme['activeTheme']['name'] : '' }}` — or bind to `colorScheme`,
+which is never late.
+
+**Telling "no themes" from "not loaded yet".** `activeTheme` reads as nothing in both cases and
+cannot separate them. `availableThemes` can: nothing at all means the fetch has not landed, and
+an empty list means it has and this app declares no themes.
+
+**On a server-rendered page only `colorScheme` exists**, and even that can be empty. The server
+takes it from the URL, a cookie or a signed-in user's saved choice, with no default of its own, so
+a visit with none gets nothing there and a real value the moment the browser takes over. Write the
+condition so the empty case lands where light does — test for `dark` and let everything else fall
+through — and the flip stops being visible. The other two members the server does not build at
+all. None of this shows in the builder, where everything is client-side.
+
+**This is not how a block is styled.** `theme` reports what the app is currently rendering, for a
+binding that needs to branch on it. Changing how something looks is `appearance` on the block.
+<!-- /gen -->
+
+## Common mistakes
+
+<!-- gen:mistakes source=validate.ts -->
+- `activeTheme` — Treating a read of it as settled. `{{ theme['activeTheme']['name'] }}` runs before the themes have arrived, and reaching into nothing raises an error the binding engine swallows — so the block renders blank, nothing is logged, and it fills in a moment later on its own. That makes "the app has no theme" and "the themes have not arrived yet" look identical. `availableThemes` tells them apart: an empty list means no themes, nothing at all means not loaded.
+- `colorScheme` — The values are lowercase. `theme['colorScheme'] === 'DARK'` is false on a dark-mode page and nothing reports it.
+- `colorScheme` — Treating it as always readable. On the server-built first paint it is set only from the URL, a cookie, an anonymous visitor's settings or, in a private app, the signed-in user's saved preference, and with none of those it reads nothing here — so `theme['colorScheme'] === 'light'` is false for that paint and true a moment later, and the block flips. Compare against `dark` and let light be the fall-through, so the empty first paint lands on the same branch as light.
+<!-- /gen -->
+
+## Beyond the keys
+
+<!-- gen:authored-beyond source=knowledge.ts -->
+**Branching a whole page on the scheme.** Bind a visibility condition to
+`theme['colorScheme']` rather than duplicating blocks per scheme. The value changes live when the
+visitor switches, and every binding that reads it recomputes.
+
+**Offering a theme switcher.** The set to offer is `availableThemes`, and the one to mark selected
+is `activeTheme`. The selected one is always one of the offered ones, so matching them by id is
+safe. Writing the change is an action, not a binding. Hide the switcher until
+`availableThemes` has arrived, or it renders empty for the first moment and then pops.
+<!-- /gen -->
+
+## See also
+
+<!-- gen:see-also source=sheet input + aliases -->
+- `actions/control-user.md`
+- `concepts/appearance-styles.md`
+- `concepts/data-binding/binding-context.md`
+<!-- /gen -->
+=== concepts/data-binding/user-context ===
+---
+title: 'userContext — the signed-in user’s record'
+type: reference
+surface: context
+partOf: binding-context
+generatedFrom: packages/carbon/src/no-code/hooks/computeContext/entities/userContext/ai/validate.ts
+instead: deviceContext, queryMeta
+---
+
+# userContext — the signed-in user’s record
+
+## Identity
+
+<!-- gen:identity source=sheet input -->
+- **Name:** `userContext` — a bare name, reached without an id.
+- **Holds:** the signed-in user’s record.
+- **Read as:** `{{ userContext['email'] }}`
+- **Not to be confused with:** `deviceContext`, `queryMeta`.
+<!-- /gen -->
+
+## Reading it
+
+<!-- gen:authored-reading-it source=knowledge.ts -->
+Spread at the root of the context under its own name, so every member is one hop
+from the entity: `userContext['email']`, never `userContext['user']['email']`.
+
+**The page keeps ten fields of the user record, and the Members table below is those ten plus
+`context`, the device state grafted on beside them, and two impersonation members that
+describe the session rather than the record.** The
+stored record has forty. The other thirty are real on the platform, and the builder's data explorer
+offers many of them, but the page never receives them — so a binding on one reads undefined and
+nobody is told. Treat any name not in the table as a name that does not resolve.
+
+Every member is optional. The record arrives from a fetch, so before sign-in or for an external
+visitor most of them are missing — though the entity itself is never empty, because `locale` is
+seeded with a fallback before any user arrives.
+
+Two members are not what their names suggest, and both cost a reader real time. `customProperties`
+is where a tenant's own attributes live, not the root. `context` is device and network state, not
+organisation data.
+<!-- /gen -->
+
+## Members
+
+<!-- gen:members source=validate.ts -->
+A `{{ }}` binding is read at every key except where `Binding` says `no`, and it SATISFIES that key's grammar. A binding at a `boolean` key is legal: what is stored is an expression, and the grammar describes what it resolves to.
+
+| Path | Grammar | Binding | Required | Notes |
+|---|---|---|---|---|
+| `contactDetails` | object |  |  | Exactly two members, `email` and `phoneNumber`, both optional strings. `contactDetails.email` duplicates the top-level `email`, but `contactDetails.phoneNumber` has no top-level twin that resolves, so this is the ONLY way to reach the phone number. |
+| `context` | object |  |  | Not part of the user record: the `deviceContext` object grafted on, kept so older bindings still resolve. Two keys are renamed here — `deviceContext`'s `deviceInfo` is `device` and its `location` is `geography` — and every other key keeps its name. So the screen width is `{{ userContext['context']['device']['dimensions']['width'] }}`, the same value as `{{ deviceContext['deviceInfo']['dimensions']['width'] }}`, and a path through `deviceInfo` here reads nothing. Write new bindings against `deviceContext`, which is the object this copies. |
+| `customProperties` | object |  |  | Where every tenant-defined user attribute lives. An open string-keyed map, so the key names are per organisation and this sheet cannot list them; fetch them with `get_context_keys`. Values arrive as whatever the tenant stored, not coerced to string. The stored user record has forty fields and the page keeps ten of them. The members listed on this sheet, apart from `context` and the two impersonation members, ARE those ten; the other thirty never reach a binding and read as undefined with nobody told. Fifteen are platform bookkeeping and mean nothing at app level: `lcName`, `version`, `lastPlatformUpdateOn`, `lastPlatformUpdateBy`, `ownerUserId`, `lastModifiedBy`, `deleted`, `grants`, `flattenedGrants`, `projectId`, `spaceId`, `standard`, `initialCustomerId`, `applicationId`, `userId`. The other fifteen look useful and are the ones that actually cost time: `phoneNumber`, `roleIds`, `teams`, `userGroups`, `staticUserGroups`, `dynamicUserGroups`, `idp`, `loginDetails`, `lastLoginAt`, `state`, `testUser`, `tags`, `createdTime`, `modifiedTime`, `password`. Where one of them is genuinely needed, it has to come from a data source that reads the user record, not from this entity. |
+| `email` | text |  |  | The primary email. The same value is also at `contactDetails.email`, and the two are populated from one source. |
+| `firstLogin` | boolean |  |  | True while this is the user’s first sign-in, which is what an onboarding walkthrough gates on. |
+| `id` | text |  |  | The signed-in user’s id. This is the value to send when a data source needs "the current user"; a name or an email is not stable enough to key on. |
+| `impersonator` | object |  |  | The operator's own account during an impersonated session, with the same ten fields as this entity's own members: `{{ userContext['impersonator']['name'] }}` names who is really at the keyboard. Unlike this entity's own `locale`, `impersonator.locale` is absent when the operator's record carries none — nothing fills in a default — so a binding that needs one supplies its own fallback. |
+| `isImpersonating` | boolean |  |  | True while the signed-in person is acting as someone else. During that session the user-record members (`id`, `name`, `email`, `roles` and the rest of the ten) describe the person being impersonated, not the operator — the operator is `impersonator`. The property a visibility condition tests to show a stop-impersonating control only during a session. |
+| `locale` | text |  |  | The user’s language tag. Always present — the store seeds it with the fallback (`en-US`) before any user arrives — so it is the one member that resolves even for a visitor nobody has signed in. Set by the Set language operation of `controlUser`, which resolves BEFORE the new locale is applied, so a step reading this immediately after that action reads the old value. |
+| `name` | text |  |  | The display name. Free text a person typed, so never parse or key on it. |
+| `roles` | list |  |  | The role definitions themselves rather than their ids, so a check reads `id` or `name` off each entry. It is the ONLY membership member that reaches a binding, so any "what does this person belong to" test has to be written against it. |
+| `ssoLogin` | boolean |  |  | Whether the current sign-in came through SSO. `idp`, which would say WHICH provider, is not kept by the page. |
+| `username` | text |  |  | The login handle, which is often but not always the email address. |
+<!-- /gen -->
+
+## Availability
+
+<!-- gen:availability source=validate.ts -->
+Unless a row below says otherwise, every member is present in page, app, and the server-built context, on web and mobile, when reading or acting, filled by the time any binding runs.
+
+| Member | In which context | Platform | Mode | Filled |
+|---|---|---|---|---|
+| `isImpersonating` | page and app contexts | web and mobile | reading or acting | asynchronously, so an early read can see nothing |
+| `impersonator` | page and app contexts | web only; absent on a mobile app | reading or acting | asynchronously, so an early read can see nothing |
+| `context` | page and app contexts | web and mobile | reading or acting | asynchronously, so an early read can see nothing |
+
+- `id` — undefined on a page nobody has signed in to, which is the normal state of a public interface rather than an error. It is also the closest thing to a signed-in test this entity offers, because every other member can be missing for its own reasons.
+- `name` — undefined, and a greeting bound straight to it renders empty.
+- `isImpersonating` — false outside a session, signed in or not, from the moment the page has mounted, and always on a mobile app; undefined only before that first write and on the server-built context.
+- `impersonator` — undefined whenever no session is running, with nobody told.
+- `context` — undefined until the device state holds anything, and always on the server-built context, which leaves the device state out.
+<!-- /gen -->
+
+## Calling it
+
+<!-- gen:callable source=validate.ts -->
+— none
+<!-- /gen -->
+
+## Where the keys come from
+
+<!-- gen:key-source source=knowledge.ts -->
+The members above are fixed and complete. Beyond them this entity carries per-app keys that nothing in code declares, so they cannot be listed here — fetch them with `get_context_keys`.
+<!-- /gen -->
+
+## Examples
+
+<!-- gen:examples source=knowledge.ts -->
+**greet the signed-in user**
+
+```
+{{ userContext['name'] }}
+```
+
+**send the current user’s id to a data source**
+
+```
+{{ userContext['id'] }}
+```
+
+**read a tenant-defined attribute, which is never at the root**
+
+```
+{{ userContext['customProperties']['employeeId'] }}
+```
+
+**reach the phone number, which has no working top-level name**
+
+```
+{{ userContext['contactDetails']['phoneNumber'] }}
+```
+
+**the property of a visibility condition, with filter `EQUAL` `"true"`, that shows a stop-impersonating control only during a session — never a raw expression in `visibility`**
+
+```
+{{ userContext['isImpersonating'] }}
+```
+<!-- /gen -->
+
+## Writing it
+
+<!-- gen:writing-it source=knowledge.ts -->
+- `actions/control-user.md`
+<!-- /gen -->
+
+## Notes
+
+<!-- gen:authored-notes source=knowledge.ts -->
+**The one thing to get right: tenant attributes are under `customProperties`.** Not at
+the root. `userContext['employeeId']` resolves to nothing no matter how real that attribute is,
+and an empty read looks exactly like the attribute not being configured, so this is a mistake that
+gets diagnosed as a data problem rather than a binding problem. The read is
+`userContext['customProperties']['employeeId']`, and `get_context_keys` returns the key names
+this app's tenant actually defines.
+
+**Thirty of the forty fields on the user record do not reach the page.** What a binding sees is a
+ten-key copy the app keeps, plus the session members in the table, not the record itself. Fifteen of the missing thirty are platform
+bookkeeping and were never worth reading: `lcName`, `version`, `lastPlatformUpdateOn`,
+`lastPlatformUpdateBy`, `ownerUserId`, `lastModifiedBy`, `deleted`, `grants`,
+`flattenedGrants`, `projectId`, `spaceId`, `standard`, `initialCustomerId`,
+`applicationId`, `userId`. The other fifteen are the ones that cost time, because they look
+exactly like something a page would use: `phoneNumber`, `roleIds`, `teams`, `userGroups`,
+`staticUserGroups`, `dynamicUserGroups`, `idp`, `loginDetails`, `lastLoginAt`, `state`,
+`testUser`, `tags`, `createdTime`, `modifiedTime`, `password`. Two of them have a working
+route by another name — the phone number is at `contactDetails.phoneNumber`, and role membership
+is on `roles` as records. The rest need a data source that reads the user record.
+
+**This gap is invisible in the builder.** The data explorer draws its User node from the tenant's
+own user schema rather than from what the page keeps, so it lists fields that read nothing —
+`password` and `roleIds` are struck out of that panel by hand, which is the tell that everything
+else in the schema is still on offer. Picking one of those names produces a binding that renders
+empty at runtime with no warning anywhere. The Members table on this sheet is the shorter, true
+list.
+
+**Nothing here is a permission check.** Reading `roles` in a binding decides what RENDERS, and a
+block that does not render is a control the person cannot see rather than one they cannot use — the
+API still answers. Where the question is what someone is allowed to do, interface permissions are
+the mechanism that refuses. Use these members for tailoring, never for guarding.
+
+**On a server-rendered page the device half is missing.** The server builds `userContext` from
+the user record alone and deliberately leaves the runtime environment out, so `userContext.context`
+and `deviceContext` both evaluate to nothing there and resolve normally once the page is running in
+the browser. A device-conditioned rule therefore flips value between the first paint and the second.
+This is invisible in the builder, where everything is client-side.
+<!-- /gen -->
+
+## Common mistakes
+
+<!-- gen:mistakes source=validate.ts -->
+- `contactDetails` — `userContext['phoneNumber']` reads nothing. The field is real on the user record, but it is not one of the ten keys the page keeps, so the read is silently empty. Use `userContext['contactDetails']['phoneNumber']`.
+- `customProperties` — Tenant attributes are NOT at the root. `userContext['employeeId']` resolves to nothing however real the attribute is; the read is `userContext['customProperties']['employeeId']`. Reading the root and finding undefined looks exactly like the attribute not being configured.
+- `roles` — Do not gate what a user can SEE on this. Reading a role in a binding controls what renders, not what the API returns, so a hidden block is a hidden control and not a protected one. Interface permissions are the mechanism that actually refuses.
+- `roles` — The four sibling names beside it read nothing: `roleIds`, `teams`, `userGroups`, `staticUserGroups` and `dynamicUserGroups` are all on the user record and none is kept by the page. A group check written against any of them is always false and nothing says so.
+<!-- /gen -->
+
+## Beyond the keys
+
+<!-- gen:authored-beyond source=knowledge.ts -->
+**Getting the tenant's own attribute names.** `get_context_keys` with
+`entities: ["userContext"]` returns the `customProperties` names and types this app's tenant
+actually defines — read from the user entity's own schema, the same one the platform's User editor
+draws its form from. Without it the only route to a legal name is guessing one, and a guessed name
+resolves to nothing in exactly the way a real name does when the attribute is unset, so the two are
+indistinguishable from the page.
+
+**Names and types only, never a value.** A value here is one real person's employee number or cost
+centre, and a binding needs the name. Against a local app directory the call refuses outright rather
+than answering empty: the tenant defines these, and nothing in an app folder knows them.
+
+**Filtering a data source to the current user.** Send `userContext['id']`, never the email or the
+name. A display name is free text a person typed and changes; an email can be reassigned. The id is
+the only member stable enough to key on.
+
+**Asking whether anyone is signed in.** `userContext['id']` is the answer — it is filled for a
+signed-in person and undefined otherwise. Nothing else here works as that test: `locale` is seeded
+with a fallback before any user arrives, so it resolves for an anonymous visitor too, and
+`queryMeta` does NOT answer it either — the entity a binding sees carries only the app's domain
+and base path, not the session flags the name suggests.
+
+**What `userContext['id']` cannot tell you is "not loaded yet".** A signed-out visitor and a user
+whose record has not arrived both read undefined, and no member separates them. So a page that must
+not flash its signed-out state should gate on something it controls, such as a data source having
+returned, rather than on the absence of a user.
+
+**One member mirrors another, and one only looks like it does.** `email` and
+`contactDetails.email` are one value — pick one and use it throughout. `phoneNumber` reads as
+its twin but is not: the top-level name is not kept by the page, so
+`contactDetails.phoneNumber` is the only read that works.
+<!-- /gen -->
+
+## See also
+
+<!-- gen:see-also source=sheet input + aliases -->
+- `actions/control-user.md`
+- `ai-editing/condition-objects.md`
+- `concepts/data-binding/binding-context.md`
+- `concepts/permissions.md`
+<!-- /gen -->
+=== concepts/data-binding/binding-context ===
+---
+title: 'What a binding can reach — the index of every bare name in scope'
+type: reference
+surface: concept
+---
+
+# Context entities — the index of every bare name a binding reaches
+
+Outside an event's actions, everything a `{{ … }}` can see is one of two kinds. An **entity** is reached by
+its id (`var_…`, `func_…`, `b_…`, `e_…`). A **context entity** is reached by a
+bare name, and the set of those names is fixed by the platform.
+
+This sheet is the index of the second kind. It lists every bare name and points
+at that name's own sheet. The sheet is where the name's contents live: which
+members it has, when each one is filled, and what a read gives back when it is
+not. None of that is repeated here. Find the name in the table, then read its
+sheet.
+
+The grammar itself lives in `concepts/data-binding.md`. That sheet covers how
+the braces evaluate, why an entity is reached by id, and what happens to a
+value's type. Read that one for the syntax and this one to find the name you
+want.
+
+## The list is fixed, and the platform owns it
+
+The names come from one fixed list the platform owns, and they are assembled
+into the single object a `{{ … }}` is evaluated against. A name outside this
+list and outside the entity ids is not in scope, and reading it gives back
+nothing, silently.
+
+Being on the list means the name is known and reserved. It does not promise
+that the context you are binding in carries a value for it. Which contexts fill
+a name, and what a read gives back before it is filled, are on that name's own
+sheet.
+
+| Name                  | What it holds                                                                                        | Its sheet                                    |
+| --------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `pageInputs`          | The values a page was opened with, under the names that page itself declares                           | `concepts/data-binding/page-inputs.md`       |
+| `pageParams`          | The named segments of the page's own address, as text                                                  | `concepts/data-binding/page-params.md`       |
+| `userContext`         | The signed-in user's record, plus a second view of the device state                                    | `concepts/data-binding/user-context.md`      |
+| `deviceContext`       | The machine the page is running on, with a different member set on a mobile app than on the web        | `concepts/data-binding/device-context.md`    |
+| `interfaceRecord`     | The app the page belongs to, as a small fixed projection of its record                                 | `concepts/data-binding/interface-record.md`  |
+| `location`            | The URL of the page being viewed, split into its parts                                                 | `concepts/data-binding/location.md`          |
+| `localStorage`        | Values that survive a reload, scoped to this app and shared by every tab of it                         | `concepts/data-binding/local-storage.md`     |
+| `sessionStorage`      | Values that last the session and no longer, scoped to this app and private to one tab of it            | `concepts/data-binding/session-storage.md`   |
+| `envVariables`        | The environment's own configuration, as text, under names the environment declares                     | `concepts/data-binding/env-variables.md`     |
+| `utils`               | The helper functions a binding can call, and nothing else                                              | `concepts/data-binding/utils.md`             |
+| `mediaUploads`        | The files taken on this page, filed under the block that took them                                     | `concepts/data-binding/media-uploads.md`     |
+| `dataSourcesMeta`     | What the platform learned about a data source, keyed by that source's id, never its result             | `concepts/data-binding/data-sources-meta.md` |
+| `runtimeBlocks`       | The state of the per-row block copies a repeated list has generated, keyed by row instance id          | `concepts/data-binding/runtime-blocks.md`    |
+| `theme`               | The active appearance, as three members and nothing else                                               | `concepts/data-binding/theme.md`             |
+| `walkthrough`         | Where a running product tour has got to, and nothing at all when no tour is running                    | `concepts/data-binding/walkthrough.md`       |
+| `queryMeta`           | The backend origin this app calls and the URL prefix it is served under                                | `concepts/data-binding/query-meta.md`        |
+| `appsAndIntegrations` | What the two integration flows handed back, and nothing else                                           | `concepts/data-binding/apps-and-integrations.md` |
+| `actions`             | Five platform actions an expression can fire as it runs, present only where the binding may act        | `concepts/data-binding/actions.md`           |
+| `serverUtils`         | A reserved name no context carries. The helpers it hints at are served under `utils`                   | `concepts/data-binding/server-utils.md`      |
+
+Three more names sit on the same list and are wrapper aliases. They have no
+sheet of their own, and they are below.
+
+## The three wrapper aliases
+
+Three names are namespace wrappers around entities that are also reachable at the
+root. `__PAGE_VARS__` wraps the page-variable map,
+`__PAGE_FUNCTIONS__` wraps the page-function map, and `__SESSION_STORAGE__`
+wraps session storage. All three are still assembled into the context, so a page
+that carries one keeps working.
+
+They are the three names the expression editor hides from autocomplete, and each
+has a root form that reads the same value, which is the one to write.
+
+| Alias                                            | The current form                |
+| ------------------------------------------------ | ------------------------------- |
+| `{{ __PAGE_VARS__['var_<id>']['value'] }}`       | `{{ var_<id>['value'] }}`       |
+| `{{ __PAGE_FUNCTIONS__['func_<id>']['value'] }}` | `{{ func_<id>['value'] }}`      |
+| `{{ __SESSION_STORAGE__['data']['<key>'] }}`     | `{{ sessionStorage['<key>'] }}` |
+
+The current forms work because every page variable, page function and data
+source is spread at the root of the context under its own id. New work is
+written in the id form. The aliases are read only when an existing page already
+carries one.
+
+## Every one of these names is reserved for entity naming
+
+The platform refuses an entity name that collides with a context entity, matched
+case-insensitively. So no variable, function or block can be named
+`userContext`, `location`, `theme`, `actions` or any other name in the set, and
+the same list also reserves the per-entity state members `value`, `instances`,
+`context` and `item`. A read of a bare name is therefore never ambiguous. It is
+always the context entity, except inside an event's actions: there the values
+the event sent, such as `value` or `formData`, are bare names too (see
+`concepts/data-binding.md`).
+
+## See also
+
+- `concepts/data-binding.md` carries the `{{ … }}` grammar, and why every other
+  entity is reached by its id.
+- `concepts/pages/page-variables.md` and `concepts/functions.md` carry the two
+  entities the map aliases wrap.
+</content>
+=== concepts/data-binding ===
+---
+title: "Bindings — the `{{ … }}` expression grammar (entity by id, never by name)"
+type: reference
+surface: concept
+---
+
+# Bindings — the `{{ … }}` expression grammar (entity by id, never by name)
+
+A **binding** is a live value pulled into config with double curly braces:
+`{{ … }}`. It is the single most-used piece of syntax on the platform —
+block props, page-function bodies, variable initialValues, action payloads,
+and condition trees all read live values through it. Get this grammar wrong
+and the config renders **empty with no error** (platform physics: things
+fail silently). This sheet is the one authoritative home for the grammar;
+per-entity sheets link here.
+
+## The one fact everything follows from: the braces hold real JavaScript
+
+The text inside `{{ … }}` is **evaluated as real JavaScript**, against a
+context object where **every entity is already in scope as a variable named
+by its id** — `var_<id>`, `func_<id>`, `e_<id>` (data sources), `b_<id>`
+(blocks) — plus a few context globals (e.g. `userContext`).
+In a page-function
+body the braces are stripped and the referenced values injected before the
+script runs.
+
+Because it is real JavaScript over id-named objects, three things are true at
+once and none of them are guesses:
+
+- `{{ var_PQPB0['value'] }}` works — `var_PQPB0` is a real in-scope object.
+- `{{ variables.selectedPlan }}` **fails silently** — there is no object
+  named `variables` in scope, so it evaluates to `undefined` → empty.
+- `{{ b_form1.submitForm() }}` works — `b_form1` is in scope and the call is
+  a real method call.
+
+So the grammar is not "our convention"; it is what JavaScript does with the
+objects the platform puts in scope. Learn the scope, and every read form
+below is obvious.
+
+## The one rule: reference an entity by its ID, then its keys
+
+```
+{{ <entityId>['<key>']['<subkey>'] … }}
+```
+
+- The handle is always the **id**, and each id is one complete token with
+  its type prefix baked in — `e_…` (data sources), `var_…`, `func_…`,
+  `b_…`. Use the id exactly as a tool returned it; the prefix is part of the
+  id, never something you prepend or strip. Never the display name: there is
+  **no name-based read form** and **no `variables.` / `functions.` /
+  `blocks.` namespace** — those do not exist in the scope.
+- Get the id from a read tool (`get_page_outlines`) or from the create-tool
+  envelope. Never invent, guess, or abbreviate one.
+- **Bracket `['key']` and dot `.key` are equivalent** — both are ordinary
+  JavaScript property access. Real configs use both:
+  `{{ b_FzudK['data']['F_xx3Lo']['F_rc7RW'] }}` and
+  `{{ b_FzudK.data.F_xx3Lo.F_z905e }}` both appear.
+  Prefer
+  **bracket** — it survives keys that aren't valid identifiers (ids with
+  dashes, field keys, spaces). The builder writes the bracket form.
+
+## Why a name-based binding is the silent-failure trap
+
+This is the exact class of bug that motivated this sheet. An agent that
+writes `{{ variables.selectedPlan }}`, `{{ functions.planSummary() }}`, or
+`{{ selectedPlan.value }}` (by name) is reaching for a namespace that other
+low-code tools have but this platform does not. Each one evaluates against a
+scope with no such object → `undefined` → the block renders blank, the
+function returns nothing, the action becomes a no-op. **No error is thrown.**
+The fix is always the same: swap the name for the entity's id.
+
+| The generic-habit form (WRONG, renders empty) | The real form |
+|---|---|
+| `{{ variables.selectedPlan }}` | `{{ var_PQPB0['value'] }}` |
+| `{{ functions.planSummary() }}` | `{{ func_FnVNT['value'] }}` |
+| `{{ selectedPlan.value }}` (by name) | `{{ var_PQPB0['value'] }}` |
+| `{{ self['value'] }}` / `{{ actionContext.value }}` (a block's value in a handler) | `{{ b_<id>['value'] }}` — the block, by its id, or bare `{{ value }}` inside the actions of an event that sends it (§ Reading state inside an event handler) |
+| bare `{{ formData['field'] }}` outside a Form event's actions | `{{ b_<formId>['data']['field'] }}` — the form, by its id (§ Reading state inside an event handler) |
+
+**A read through a missing key voids the whole binding, fallback too.**
+`{{ e_<ds>['data']['properties']['stage'] || '—' }}` shows nothing, not `—`,
+while `['data']` or `['properties']` is absent (a source still loading, a
+record without that object): reading a key of `undefined` throws, and the
+platform catches the throw and gives the WHOLE expression `undefined`, so the
+`||` never runs. Guard each level that can be missing:
+`{{ (e_<ds>['data']?.['properties'] || {})['stage'] || '—' }}`.
+
+## Read forms per entity
+
+Each entity puts a small object in scope under its id. The common keys
+[all VERIFIED 2026-07-20 across real app exports unless noted]:
+
+| Entity | Read form | Notes |
+|---|---|---|
+| Page/app variable | `{{ var_<id>['value'] }}` | `['value']` is the current value. Name-based reads do not exist.|
+| Page function | `{{ func_<id>['value'] }}` | The computed result. If the body returned an object, add the key: `{{ func_<id>['value']['maskDob'] }}`. `['error']` holds a thrown failure. **Read, never called** — see next section. |
+| Data source | `{{ e_<dsId>['data']…path… }}` | The result. Also `['rawData']`, `['isLoading']`, and `['error']` / `['error']['message']` for state. A callable-automation source adds `['executionInstanceId']`, the run behind the result (the builder's "Run Id"). Bind the INNER array for lists (`['data']['objects']` or `['data']['content']`), never the wrapper.|
+| Block value | `{{ b_<id>['value'] }}` | Input-like blocks (SingleSelect, Checkbox…) expose the selected/entered value at `['value']`.|
+| Form data | `{{ b_<formId>['data']['<fieldKey>'] }}` | Field keys are opaque (`F_…` / `field1`); read them from `list_form_fields`.|
+| Repeatable item | `{{ b_<id>['context']['item']['<col>'] }}` | Inside a Repeatable's template: `['context']['item']`, `['context']['index']`, `['context']['primaryKey']`.|
+| Module I/O | `{{ b_<id>['output']['<key>'] }}`, `{{ b_<id>['state']['<key>'] }}` | For embedded module blocks.|
+| Global context keys | `{{ userContext.name }}`, `{{ localStorage… }}`, … | A FIXED, small set in scope directly by bare name (not id-keyed) — the only bare names outside an event's actions. Full list + the id-only rule → § Reading state inside an event handler.|
+
+## Reading state inside an event handler — and the handful of global keys
+
+Outside an event's actions, everything a `{{ }}` can see is one of two kinds:
+
+1. **A fixed, small set of GLOBAL keys**, always available by their bare
+   name: `localStorage`, `sessionStorage`, `location`,
+   `utils`, `pageInputs`, `pageParams`, `userContext`, `deviceContext`,
+   `interfaceRecord`, `runtimeBlocks`, `dataSourcesMeta`, `walkthrough`,
+   `envVariables`, `queryMeta`, `mediaUploads`, `theme`, `actions`,
+   `appsAndIntegrations`, `serverUtils`. That handful is the ENTIRE
+   bare-name vocabulary, apart from the values an event sends (below). (The aliases `__PAGE_VARS__` /
+   `__PAGE_FUNCTIONS__` / `__SESSION_STORAGE__` also exist but are
+   never the ones to author.)
+2. **Every entity's state — reached BY ITS ID.** Page variables
+   (`var_<id>`), functions (`func_<id>`), blocks (`b_<id>`), and data
+   sources (`e_<id>`) are spread at the root under their id. There is NO bare name for a block's value or a
+   form's data — the state store has ONE door: the id.
+
+**Inside an event's actions there is one more kind: the values the event
+sent.** A block sends values with most events, and the runtime spreads them
+onto the TOP level of the context for that event's actions
+(`getActionContext`). So they are read by their bare name, and only there:
+
+| Event | Sends | Read inside its actions as |
+|---|---|---|
+| an input's change event (Toggle `onChange`, Checkbox `onCheckChange`, Slider, PinInput, Password, …) | `{ value }` | `{{ value }}` |
+| a Form's `onChange` / `onFocus` / `onBlur` | `{ formData, fieldId }` | `{{ formData['<fieldKey>'] }}`, `{{ fieldId }}` |
+| a Form's `onSubmit` | `{ formData }` | `{{ formData['<fieldKey>'] }}` |
+
+Each block's sheet lists what its events send. The block's id still works
+too, once the block has stored the value: `{{ b_<id>['value'] }}`,
+`{{ b_<formId>['data']['<fieldKey>'] }}`.
+
+There is NO `actionContext` key: `{{ actionContext.value }}` reads nothing.
+`self` / `this` / `event` are not keys either. Outside the actions of the
+event that sent it, a bare `value` or `formData` is not a key. Each of these
+resolves to `undefined` with no error, and a `setPageVariable` SET fed that
+`undefined` silently CLEARS the variable. When in doubt about a state read,
+find the entity's id and go through it.
+
+**A `{{ }}` binding runs READ-ONLY.** `fetch`, `XMLHttpRequest`, the timers,
+`history`, `document` and the other browser hosts are replaced by quiet
+stand-ins, so a call there gives nothing and the block renders empty or wrong.
+The page's `localStorage` / `sessionStorage` / `location` values READ, but
+their write methods do not exist. The set, the silent failure shapes and where
+the work belongs instead are in § A `{{ }}` binding runs READ-ONLY in
+concepts/bindings.md.
+
+## Functions vs block methods vs actions — where `()` is legal
+
+The `()` in the incident (`{{ functions.planSummary() }}`) came from blurring
+three different things. Keep them apart:
+
+- **A page function is READ, not called.** It runs on its own (automatic) or
+  via the `triggerFunction` action (manual), and its result sits at
+  `func_<id>['value']`. You never write `func_<id>()` — there is no callable
+  there, only a value object.
+- **A block METHOD is called with `()`** — but through the block id, and
+  almost always inside an action/method context, not a display prop:
+  `{{ b_form1.submitForm() }}`. The
+  block object really does carry callable methods.
+- **An action DOES a thing** and is configured as an action node, not a
+  binding at all (see action-nodes.md). Never try to "call" an action from
+  inside `{{ }}`.
+
+Rule of thumb: inside `{{ }}` you READ values (`['value']`, `['data']`) and
+may call a block's own METHOD `(…)`; you never "call" a function or an
+action.
+
+## Where bindings are legal
+
+Anywhere the platform evaluates config against the page context: block prop
+values, page-function bodies (inline, braces stripped before the script
+runs — concepts/functions.md), variable `initialValue` strings
+(concepts/pages/page-variables.md), action payload fields, and the `property` leaves of a
+condition/`runCondition` tree (condition-objects.md). The reachability fence
+(which variables a given context can see) is a scope question, covered in
+concepts/pages/page-variables.md.
+
+**In a block's `content` and `appearance`, evaluation reaches EVERY
+position.** It is a single walk over the whole config that evaluates every
+string it meets; no schema is consulted and no key opts in or out. So nothing in a block's schema
+tells you whether a key "accepts" a binding — the schema is not what decides.
+
+**What decides is the key's editor in the property panel.** A key edited
+through a text input takes a binding in place of its declared type, string or
+not: `content.data` on Repeatable is an array key bound to
+`{{ e_<dsId>['data'] }}`, and a single option's `value` is bound the same way.
+A key edited through a STRUCTURED editor — a list builder, a lookup picker, a
+colour swatch — stores only the shape that editor writes, and that shape is
+the whole contract. `content.options` on the select blocks is the standing
+example: its editor adds, edits, reorders and deletes entries and writes back
+an array every time, so the option list is an array,
+and options that come from somewhere else have their own key —
+`optionsType: "LOOKUP"` with a `foreignKeyReference`. Blocks enforce this:
+`validateConfig` refuses a bound option list and points at the lookup source.
+
+The question to ask before binding an array or object key is therefore "what
+does the panel put here?" — a typed value, or a builder's output. The answer
+per key is carried as a Grammar label in every action and block sheet's key
+table; `config-key-grammar.md` is what those labels mean.
+
+**The exception is an action payload key its reader consumes RAW.** Action
+payloads do not all go through that walk, so here the per-key answer is real
+and has to be checked per action. `setPageVariable`'s `variableId` is matched
+as a literal string, so a bound id can never name a variable and the action
+dies silently — use the static `var_` id. Its
+sibling `controlBlockMethod.blockId` does tolerate one. `controlUser`'s
+`setLanguage` operation computes only the condition objects inside its
+payload, so its `language` key resolves a conditional-value object and passes
+a plain string through untouched.
+
+**Two questions hide behind the word "bindable", and their answers differ.**
+Whether a binding placed here is EVALUATED: everywhere in block config, and
+per-action inside a payload. Whether the key ACCEPTS one: decided by the key's
+editor in block config, and by the reader in an action payload. A key whose
+editor writes a structure takes that structure and nothing else, however
+reliably a binding put there would have been evaluated. So neither answer is
+automatic anywhere, and both are carried per key as the Grammar label in the
+block's or action's own key table.
+
+## Type preservation and coercion
+
+- A value that is **exactly one binding** keeps the referenced value's type
+  — an array stays an array, an object stays an object. This is what lets
+  Repeatable bind `content.data` to `{{ e_<dsId>['data'] }}` and get a real
+  array.
+- **The braces hold an expression, not only a read.** A literal is a legal
+  expression, so `{{ ['png','jpg','pdf'] }}` is a real array and `{{ 42 }}` a
+  real number. With type preservation above, that is how a non-string value
+  is written at a key whose grammar is `text` — the key stores a string, the
+  platform sees the array. See `concepts/config-key-grammar.md`.
+- **Mixing** literal text with a binding (`"Hi {{ b_x['value'] }}"`) makes
+  the whole value a **string** — the binding is stringified into the text.
+- Where a prop expects a string but the binding yields something else, the
+  renderer coerces it rather than erroring: Typography prints a non-string
+  as pretty JSON, Tag calls
+  `toString()`. No error is thrown, so a type mismatch shows
+  up as odd-looking output, never a crash.
+
+## Traps
+
+- **Never reference by name or a `variables.`/`functions.` namespace.** Use
+  the id. Name-based bindings resolve to `undefined` and render empty, with
+  no error — the most common silent break on the platform.
+- **A page function is read (`func_<id>['value']`), never called (`()`).**
+  Calling it is a generic-platform habit that resolves to nothing.
+- **Get the id from a tool, never guess it.** Ids are minted by tools; the
+  create envelope and `get_page_outlines` are the only sources.
+- **Bind the inner array of a data source, not the envelope.** A wrapper
+  object bound where an array is expected renders nothing (repeatable.md).
+- **An array key edited by a structured builder is not bindable.** A select
+  block's `content.options` is the list itself; dynamic options are
+  `optionsType: "LOOKUP"` plus a `foreignKeyReference`.
+- **A single binding preserves type; text + binding becomes a string.** If
+  you need the real array/object, the value must be the binding alone.
+
+## See also
+
+- `concepts/data-binding/binding-context.md` — the fixed set of bare names a binding can reach,
+  and what each one holds. This sheet is the grammar; that one is the contents.
+
+- `concepts/pages/page-variables.md` — declaring/reading variables, the
+  reachability fence (which context sees which variables).
+- `concepts/functions.md` — the `functionBody` contract; `{{ … }}`
+  inline inside a function body.
+- `concepts/data-sources.md` + `concepts/data-source-output-schema.md` —
+  the `e_<dsId>['data']…` shape and how to find the path.
+- `ai-editing/condition-objects.md` — bindings as the `property` leaves of a
+  condition tree (and the CODE proof that binding text is real JavaScript).
+- `actions/control-block-method.md` — calling a block's methods with `()`.
+

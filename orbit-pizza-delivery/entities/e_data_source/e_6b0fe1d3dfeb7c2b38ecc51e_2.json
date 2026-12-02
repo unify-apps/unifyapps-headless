@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "key": "e_data_source:e_6b0fe1d3dfeb7c2b38ecc51e",
+  "entityType": "e_data_source",
+  "id": "e_6b0fe1d3dfeb7c2b38ecc51e",
+  "version": 2,
+  "cachedAt": "2026-12-02T09:22:46.539Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796202963362,
+    "deleted": false,
+    "entityType": "e_data_source",
+    "id": "e_6b0fe1d3dfeb7c2b38ecc51e",
+    "lastModifiedBy": 40561,
+    "lastPlatformUpdateBy": 40561,
+    "lastPlatformUpdateOn": 1796203108113,
+    "modifiedTime": 1796203108113,
+    "ownerUserId": 40561,
+    "properties": {
+      "metadata": {
+        "isManuallyRenamed": true
+      },
+      "dpOn": [],
+      "advancedOptions": {
+        "refetchOnWindowFocus": false,
+        "timing": {
+          "runQueryOnPageLoad": true,
+          "runQueryPeriodically": false
+        },
+        "runBehaviour": "manual"
+      },
+      "inputs": {
+        "sortBy": [
+          {
+            "field": "properties_placedAt",
+            "order": "DESC"
+          }
+        ],
+        "page": {
+          "paginateBy": "OFFSET",
+          "limit": 50,
+          "offset": 0
+        },
+        "numberOfRecordsToFetch": "MULTIPLE",
+        "includeTotalCount": true,
+        "object_type": "OBJ_pizza_order"
+      },
+      "name": "ordersFetch",
+      "context": {
+        "appName": "storage_by_unifyapps",
+        "resourceName": "storage_by_unifyapps_fetch_records",
+        "resourceVersion": 16567
+      },
+      "interfaceId": "orbit-pizza-delivery",
+      "type": "APPLICATION",
+      "interfacePageId": "e_6b0fdb04dfeb7c2b38ec3af8"
+    },
+    "standard": false,
+    "version": 2
+  }
+}

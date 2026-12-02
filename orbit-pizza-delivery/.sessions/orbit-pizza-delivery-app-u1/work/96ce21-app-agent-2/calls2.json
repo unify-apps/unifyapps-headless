@@ -1,0 +1,10 @@
+[
+ { "tool": "get_app_builder_knowledge", "args": {
+   "nodes": ["blocks/repeatable","blocks/card","blocks/typography","blocks/stack","blocks/button","blocks/loader","blocks/stat-card","concepts/blocks","concepts/appearance-styles","concepts/icon-names","ai-editing/batch-edits","ai-editing/value-formatting"],
+   "agent": "96ce21-app-agent-2", "have": [] } },
+ { "tool": "apply_page_edits", "args": {
+   "host": "https://orbit.uat.unifyapps.com",
+   "interfaceId": "orbit-pizza-delivery",
+   "agent": "96ce21-app-agent-2",
+   "argsFile": "/sandbox/workspace/orbit-pizza-delivery/.sessions/orbit-pizza-delivery-app-u1/work/96ce21-app-agent-2/layout2.json" } }
+]

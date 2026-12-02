@@ -1,0 +1,20 @@
+{
+ "pageId": "e_6b0fdb04dfeb7c2b38ec3af8",
+ "knowledgeTokens": [
+  "ai-editing/batch-edits@c9442b",
+  "ai-editing/creating-blocks@6b14eb",
+  "concepts/blocks@b85fa5",
+  "concepts/data-sources@ff1c91",
+  "concepts/pages/page-settings@8c307b",
+  "concepts/data-sources/run-behavior-and-triggering@61f470"
+ ],
+ "steps": [
+  {
+   "tool": "update_page_settings",
+   "args": {
+    "pageId": "e_6b0fdb04dfeb7c2b38ec3af8",
+    "documentTitle": "My Orders — Orbit Pizza Delivery"
+   }
+  }
+ ]
+}

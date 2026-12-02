@@ -1,0 +1,36 @@
+{
+  "version": 5,
+  "lastTenant": "orbit.uat.unifyapps.com",
+  "tenantMcpUrls": {},
+  "tenantStorage": {
+    "orbit.uat.unifyapps.com": {
+      "storage": "platform",
+      "missing": [],
+      "checkedAt": "2026-12-02T08:42:18.197Z"
+    }
+  },
+  "tenantBindings": {},
+  "sessions": {
+    "pizza-orbit-1": {
+      "path": "/sandbox/workspace/pizza-delivery-app",
+      "cwd": "/sandbox/workspace/pizza-delivery-app",
+      "tenant": "orbit.uat.unifyapps.com",
+      "solutionId": "e_6b0fd9a1f778261c39012d66",
+      "solutionName": "Orbit Pizza Delivery",
+      "lastUsedAt": "2026-12-02T08:41:11.799Z",
+      "storage": "platform",
+      "key": "orbit-pizza-delivery--orbit.uat.unifyapps.com--e_6b0fd9a1f778261c39012d66"
+    },
+    "orbit-pizza-delivery-app-u1": {
+      "path": "/sandbox/workspace/orbit-pizza-delivery",
+      "cwd": "/sandbox/workspace/orbit-pizza-delivery",
+      "tenant": "orbit.uat.unifyapps.com",
+      "solutionId": "e_6b0fd9a1f778261c39012d66",
+      "solutionName": "Orbit Pizza Delivery",
+      "lastUsedAt": "2026-12-02T08:42:29.511Z",
+      "storage": "platform"
+    }
+  },
+  "signIns": {},
+  "workspaces": {}
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "interfaceId": "orbit-pizza-delivery",
+  "validatedAt": "2026-12-02T09:22:49.003Z",
+  "retiredKeys": [],
+  "members": [
+    {
+      "key": "e_interface:orbit-pizza-delivery",
+      "entityType": "e_interface",
+      "id": "orbit-pizza-delivery",
+      "parentKey": null
+    },
+    {
+      "key": "e_component:e_global_orbit-pizza-delivery",
+      "entityType": "e_component",
+      "id": "e_global_orbit-pizza-delivery",
+      "parentKey": "e_interface:orbit-pizza-delivery"
+    },
+    {
+      "key": "e_component:e_6b0fdb04f778261c3901377d",
+      "entityType": "e_component",
+      "id": "e_6b0fdb04f778261c3901377d",
+      "parentKey": "e_interface:orbit-pizza-delivery"
+    },
+    {
+      "key": "e_component:e_6b0fdb04dfeb7c2b38ec3af8",
+      "entityType": "e_component",
+      "id": "e_6b0fdb04dfeb7c2b38ec3af8",
+      "parentKey": "e_interface:orbit-pizza-delivery"
+    },
+    {
+      "key": "e_data_source:e_6b0fe1d3dfeb7c2b38ecc51e",
+      "entityType": "e_data_source",
+      "id": "e_6b0fe1d3dfeb7c2b38ecc51e",
+      "parentKey": "e_component:e_6b0fdb04dfeb7c2b38ec3af8"
+    },
+    {
+      "key": "e_component:e_6b0fdb04dfeb7c2b38ec3af1",
+      "entityType": "e_component",
+      "id": "e_6b0fdb04dfeb7c2b38ec3af1",
+      "parentKey": "e_interface:orbit-pizza-delivery"
+    },
+    {
+      "key": "e_data_source:e_6b0fe114dfeb7c2b38ecb3ca",
+      "entityType": "e_data_source",
+      "id": "e_6b0fe114dfeb7c2b38ecb3ca",
+      "parentKey": "e_component:e_6b0fdb04dfeb7c2b38ec3af1"
+    }
+  ]
+}

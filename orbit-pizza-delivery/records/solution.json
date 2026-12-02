@@ -1,0 +1,23 @@
+{
+  "createdTime": 1796200865410,
+  "deleted": false,
+  "entityType": "e_solution",
+  "id": "e_6b0fd9a1f778261c39012d66",
+  "lastModifiedBy": 40561,
+  "lastPlatformUpdateBy": 40561,
+  "lastPlatformUpdateOn": 1796201560029,
+  "modifiedTime": 1796201560029,
+  "ownerUserId": 40561,
+  "properties": {
+    "name": "Orbit Pizza Delivery",
+    "description": "The person asked: \"create a pizza deliver app on Orbit\". They named the tenant\norbit.uat.unifyapps.com, granted full scope authority (\"do whatever you want, I\nneed a finished product\"), approved this minimal set and allowed the publish at\nthe end.",
+    "planId": "e_6b0fdc57466277122d96ce21",
+    "status": "planning"
+  },
+  "standard": false,
+  "tags": [
+    "Nebula",
+    "UnifyApps Headless"
+  ],
+  "version": 4
+}

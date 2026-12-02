@@ -1,0 +1,28 @@
+{
+  "tasks": [
+    {
+      "id": "t8",
+      "status": "ok",
+      "change": "updated",
+      "ids": {
+        "entity": "orbit-pizza-delivery",
+        "theme": "e_6b0fdaeff778261c39013719"
+      },
+      "readBack": [
+        "Orbit Pizza Delivery (orbit-pizza-delivery): get_app_theme returned themeId e_6b0fdaeff778261c39013719, ownedByApp true, version 3, defaultScheme light, radius Rounded; page background --ds-page-bg = var(--bg-workspace) = #FBF7F2; surface --ds-surface = var(--bg-primary) = #FFFFFF; primary colors.primary #B3371F and --ds-primary = var(--palette-brand-600) = #B3371F; text --text-primary #241C16 and --text-secondary #6B5D52; font typography.textFont var(--font-figtree) (Figtree); radius --ds-radius-small var(--radius-sm), --ds-radius-medium var(--radius-md), --ds-radius-large var(--radius-xl) for the look's 4/8/16px.",
+        "Orbit Pizza Delivery (orbit-pizza-delivery): get_app_settings returned appId orbit-pizza-delivery, version 6, panels.general.values.name \"Orbit Pizza Delivery\", security.values.type PUBLIC; panels.customCode.values {} with unset header, footer, htmlAttributes, so the header holds no look block."
+      ],
+      "unverified": [],
+      "notes": [
+        "handover: app orbit-pizza-delivery now carries its look as the app-owned theme e_6b0fdaeff778261c39013719 (radius preset Rounded = 4/8/16px, base font 14px); page builders read colours from theme tokens (brand, primary, text-secondary), never hex.",
+        "App look stored on the theme path (ToolSearch found set_app_theme); no header-args.json was written, so no header write was needed and the app header holds no look block.",
+        "App look line (verbatim): - app look · Orbit Pizza Delivery: San Marzano tomato crates, mozzarella, basil and a wood-fired oven · light because hungry customers browse it in daylight and staff read it in a lit shop · use daily because the shop and its customers open it every day · primary #B3371F / #8F2B17 / #6E2111 · page #FBF7F2 · surface #FFFFFF / #F3ECE3 · text #241C16 / #6B5D52 · borders #E3D8CB / #EFE7DC · status #2F6B3A / #9A6A00 / #A32B22 · font Figtree (warm, plain, exact) · type 12 / 14 / 18 / 24 / 36 · weights 400 / 600 · radius 4px / 8px / 16px · comfortable · gaps 12 inside / 32 between · groups cards around each pizza, the cart and each order, open sections on the page colour for headings · depth shadows, three steps falling the same way · icons one line set, 1.5px stroke, 16 and 20px · bold the menu grid with each pizza's price and its Add button, leading the menu · motion the cart bar total and count ticking up as a pizza is added · brand none named · not white cards with an orange button on each because that fits any food-delivery clone · leads the menu with its prices, and each order's status; steps back delivery areas and settings",
+        "Change check: Orbit Pizza Delivery (orbit-pizza-delivery) · theme e_6b0fdaeff778261c39013719 · read by every block of every page through --ds-*/theme tokens · kept the app id, name, PUBLIC security, navigation and pages unchanged (get_app_settings version 6, get_app_theme ownedByApp true).",
+        "Ripple: only this",
+        "Friction: get_app_settings needs fullValues as an array, not a boolean; the first read failed with a validation error and was retried with the panel name alone (feedback recorded in feedbacks/records.md).",
+        "App builder URL: https://orbit.uat.unifyapps.com/p/0/interfaces/orbit-pizza-delivery/overview"
+      ],
+      "error": ""
+    }
+  ]
+}

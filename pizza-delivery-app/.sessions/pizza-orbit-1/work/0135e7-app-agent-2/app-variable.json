@@ -1,0 +1,10 @@
+{
+  "pageId": "e_global_orbit-pizza-delivery",
+  "expectedVersions": { "e_global_orbit-pizza-delivery": 0 },
+  "steps": [
+    {
+      "tool": "create_page_variables",
+      "args": { "variables": [ { "name": "chosenPizzaName", "type": "string" } ] }
+    }
+  ]
+}

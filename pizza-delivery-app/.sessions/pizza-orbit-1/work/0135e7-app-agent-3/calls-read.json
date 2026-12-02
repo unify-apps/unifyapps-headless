@@ -1,0 +1,45 @@
+[
+  {
+    "tool": "get_app_builder_knowledge",
+    "args": {
+      "agent": "0135e7-app-agent-3",
+      "have": [],
+      "nodes": [
+        "blocks/card",
+        "blocks/form",
+        "blocks/form/fields/string",
+        "blocks/form/fields/phone-number",
+        "blocks/form/fields/textarea",
+        "blocks/form/fields/single-select-dropdown"
+      ]
+    }
+  },
+  {
+    "tool": "get_app_builder_knowledge",
+    "args": {
+      "agent": "0135e7-app-agent-3",
+      "nodes": [
+        "blocks/form/fields/integer",
+        "blocks/form/fields/common",
+        "blocks/stack",
+        "blocks/typography",
+        "blocks/button",
+        "blocks/link"
+      ]
+    }
+  },
+  {
+    "tool": "get_app_builder_knowledge",
+    "args": {
+      "agent": "0135e7-app-agent-3",
+      "nodes": [
+        "concepts/blocks",
+        "concepts/icon-names",
+        "concepts/appearance-styles",
+        "ai-editing/condition-objects",
+        "ai-editing/creating-blocks",
+        "ai-editing/batch-edits"
+      ]
+    }
+  }
+]

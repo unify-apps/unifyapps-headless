@@ -1,0 +1,626 @@
+[
+ {
+  "tool": "get_app_builder_knowledge",
+  "args": {
+   "nodes": [
+    "blocks/stack",
+    "blocks/card",
+    "blocks/repeatable",
+    "blocks/typography",
+    "blocks/icon-button",
+    "blocks/link",
+    "concepts/blocks",
+    "concepts/appearance-styles",
+    "concepts/icon-names",
+    "ai-editing/batch-edits",
+    "ai-editing/creating-blocks",
+    "ai-editing/condition-objects",
+    "concepts/add-on-slots",
+    "concepts/dropdown-options",
+    "ai-editing/value-formatting"
+   ],
+   "agent": "96ce21-app-agent-3",
+   "have": []
+  }
+ },
+ {
+  "tool": "apply_page_edits",
+  "args": {
+   "pageId": "e_6b0fdb04f778261c3901377d",
+   "expectedVersions": {
+    "e_6b0fdb04f778261c3901377d": 0
+   },
+   "steps": [
+    {
+     "tool": "create_block",
+     "args": {
+      "componentType": "Stack",
+      "name": "orderContent",
+      "tempId": "t_wrap",
+      "placement": {
+       "parentBlockId": "root_id"
+      },
+      "props": [
+       {
+        "path": "appearance.direction",
+        "value": "column"
+       },
+       {
+        "path": "appearance.alignItems",
+        "value": "stretch"
+       },
+       {
+        "path": "appearance.styles.gap",
+        "value": {
+         "all": "gap-4xl"
+        }
+       },
+       {
+        "path": "appearance.styles.width",
+        "value": "w-full"
+       },
+       {
+        "path": "appearance.styles.maxWidth",
+        "value": {
+         "custom": "880px"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "tool": "update_blocks",
+     "args": {
+      "edits": [
+       {
+        "blockId": "root_id",
+        "ops": [
+         {
+          "op": "set",
+          "path": "appearance.alignItems",
+          "value": "center"
+         },
+         {
+          "op": "set",
+          "path": "appearance.styles.gap",
+          "value": {
+           "all": "gap-4xl"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "tool": "create_block",
+     "args": {
+      "componentType": "Card",
+      "name": "cartCard",
+      "tempId": "t_cart",
+      "placement": {
+       "parentBlockId": "t_wrap"
+      },
+      "props": [
+       {
+        "path": "appearance.styles.borderRadius",
+        "value": {
+         "all": "rounded-7xl"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "tool": "create_block",
+     "args": {
+      "componentType": "Repeatable",
+      "name": "cartList",
+      "tempId": "t_list",
+      "placement": {
+       "parentBlockId": "t_cart.cardBody"
+      },
+      "props": [
+       {
+        "path": "content.data",
+        "value": "{{ [{\"itemId\":\"p1\",\"itemName\":\"Margherita\",\"unitPrice\":12,\"quantity\":1,\"lineTotal\":12},{\"itemId\":\"p2\",\"itemName\":\"Diavola\",\"unitPrice\":14,\"quantity\":2,\"lineTotal\":28},{\"itemId\":\"p3\",\"itemName\":\"Ortolana\",\"unitPrice\":14,\"quantity\":1,\"lineTotal\":14}] }}"
+       },
+       {
+        "path": "content.primaryKey",
+        "value": {
+         "key": "itemId",
+         "path": "itemId"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "tool": "delete_blocks",
+     "args": {
+      "blockIds": [
+       "t_list.card"
+      ]
+     }
+    },
+    {
+     "tool": "create_block",
+     "args": {
+      "componentType": "Stack",
+      "name": "cartRow",
+      "tempId": "t_row",
+      "placement": {
+       "parentBlockId": "t_list"
+      },
+      "props": [
+       {
+        "path": "appearance.direction",
+        "value": "row"
+       },
+       {
+        "path": "appearance.alignItems",
+        "value": "center"
+       },
+       {
+        "path": "appearance.styles.gap",
+        "value": {
+         "all": "gap-lg"
+        }
+       },
+       {
+        "path": "appearance.styles.width",
+        "value": "w-full"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "create_block",
+     "args": {
+      "componentType": "Typography",
+      "name": "lineName",
+      "tempId": "t_name",
+      "placement": {
+       "parentBlockId": "t_row"
+      },
+      "props": [
+       {
+        "path": "content.type",
+        "value": "PLAIN_TEXT"
+       },
+       {
+        "path": "content.value",
+        "value": "Margherita"
+       },
+       {
+        "path": "appearance.variant",
+        "value": "text-md"
+       },
+       {
+        "path": "appearance.weight",
+        "value": "semi-bold"
+       },
+       {
+        "path": "appearance.color",
+        "value": "text-primary"
+       },
+       {
+        "path": "appearance.styles.layout",
+        "value": "flex-grow"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "create_block",
+     "args": {
+      "componentType": "Stack",
+      "name": "qtyStepper",
+      "tempId": "t_qty",
+      "placement": {
+       "parentBlockId": "t_row"
+      },
+      "props": [
+       {
+        "path": "appearance.direction",
+        "value": "row"
+       },
+       {
+        "path": "appearance.alignItems",
+        "value": "center"
+       },
+       {
+        "path": "appearance.styles.gap",
+        "value": {
+         "all": "gap-xs"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "tool": "create_block",
+     "args": {
+      "componentType": "IconButton",
+      "name": "qtyMinus",
+      "tempId": "t_minus",
+      "placement": {
+       "parentBlockId": "t_qty"
+      },
+      "props": [
+       {
+        "path": "content.icon",
+        "value": "Minus"
+       },
+       {
+        "path": "content.addOns.tooltip.content",
+        "value": "One fewer"
+       },
+       {
+        "path": "appearance.variant",
+        "value": "ghost"
+       },
+       {
+        "path": "appearance.color",
+        "value": "neutral"
+       },
+       {
+        "path": "appearance.size",
+        "value": "sm"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "create_block",
+     "args": {
+      "componentType": "Typography",
+      "name": "lineQty",
+      "tempId": "t_qtynum",
+      "placement": {
+       "parentBlockId": "t_qty"
+      },
+      "props": [
+       {
+        "path": "content.type",
+        "value": "PLAIN_TEXT"
+       },
+       {
+        "path": "content.value",
+        "value": "1"
+       },
+       {
+        "path": "appearance.variant",
+        "value": "text-md"
+       },
+       {
+        "path": "appearance.weight",
+        "value": "semi-bold"
+       },
+       {
+        "path": "appearance.align",
+        "value": "center"
+       },
+       {
+        "path": "appearance.styles.minWidth",
+        "value": {
+         "custom": "24px"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "tool": "create_block",
+     "args": {
+      "componentType": "IconButton",
+      "name": "qtyPlus",
+      "tempId": "t_plus",
+      "placement": {
+       "parentBlockId": "t_qty"
+      },
+      "props": [
+       {
+        "path": "content.icon",
+        "value": "Plus"
+       },
+       {
+        "path": "content.addOns.tooltip.content",
+        "value": "One more"
+       },
+       {
+        "path": "appearance.variant",
+        "value": "ghost"
+       },
+       {
+        "path": "appearance.color",
+        "value": "neutral"
+       },
+       {
+        "path": "appearance.size",
+        "value": "sm"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "create_block",
+     "args": {
+      "componentType": "Typography",
+      "name": "lineTotal",
+      "tempId": "t_linetotal",
+      "placement": {
+       "parentBlockId": "t_row"
+      },
+      "props": [
+       {
+        "path": "content.type",
+        "value": "PLAIN_TEXT"
+       },
+       {
+        "path": "content.value",
+        "value": "12.00"
+       },
+       {
+        "path": "appearance.variant",
+        "value": "text-md"
+       },
+       {
+        "path": "appearance.weight",
+        "value": "semi-bold"
+       },
+       {
+        "path": "appearance.align",
+        "value": "right"
+       },
+       {
+        "path": "appearance.styles.minWidth",
+        "value": {
+         "custom": "72px"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "tool": "create_block",
+     "args": {
+      "componentType": "IconButton",
+      "name": "lineRemove",
+      "tempId": "t_remove",
+      "placement": {
+       "parentBlockId": "t_row"
+      },
+      "props": [
+       {
+        "path": "content.icon",
+        "value": "Trash01"
+       },
+       {
+        "path": "content.addOns.tooltip.content",
+        "value": "Remove this pizza"
+       },
+       {
+        "path": "appearance.variant",
+        "value": "ghost"
+       },
+       {
+        "path": "appearance.color",
+        "value": "danger"
+       },
+       {
+        "path": "appearance.size",
+        "value": "sm"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "update_blocks",
+     "args": {
+      "edits": [
+       {
+        "blockId": "t_cart.cardHeaderText",
+        "ops": [
+         {
+          "op": "set",
+          "path": "content.value",
+          "value": "Your cart"
+         },
+         {
+          "op": "set",
+          "path": "appearance.variant",
+          "value": "display-xs"
+         },
+         {
+          "op": "set",
+          "path": "appearance.weight",
+          "value": "semi-bold"
+         }
+        ]
+       },
+       {
+        "blockId": "t_cart.cardBody",
+        "ops": [
+         {
+          "op": "set",
+          "path": "appearance.styles.padding",
+          "value": {
+           "all": "p-xl"
+          }
+         },
+         {
+          "op": "set",
+          "path": "appearance.styles.gap",
+          "value": {
+           "all": "gap-lg"
+          }
+         },
+         {
+          "op": "unset",
+          "path": "appearance.styles.minHeight"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "tool": "create_block",
+     "args": {
+      "componentType": "Stack",
+      "name": "cartEmpty",
+      "tempId": "t_empty",
+      "placement": {
+       "parentBlockId": "t_cart.cardBody"
+      },
+      "props": [
+       {
+        "path": "visibility",
+        "value": {
+         "value": false
+        }
+       },
+       {
+        "path": "appearance.direction",
+        "value": "column"
+       },
+       {
+        "path": "appearance.alignItems",
+        "value": "center"
+       },
+       {
+        "path": "appearance.styles.gap",
+        "value": {
+         "all": "gap-lg"
+        }
+       },
+       {
+        "path": "appearance.styles.padding",
+        "value": {
+         "all": "p-4xl"
+        }
+       },
+       {
+        "path": "appearance.styles.width",
+        "value": "w-full"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "create_block",
+     "args": {
+      "componentType": "Typography",
+      "name": "emptyText",
+      "tempId": "t_emptytxt",
+      "placement": {
+       "parentBlockId": "t_empty"
+      },
+      "props": [
+       {
+        "path": "content.type",
+        "value": "PLAIN_TEXT"
+       },
+       {
+        "path": "content.value",
+        "value": "No pizzas in the cart yet."
+       },
+       {
+        "path": "appearance.variant",
+        "value": "text-lg"
+       },
+       {
+        "path": "appearance.color",
+        "value": "text-secondary"
+       },
+       {
+        "path": "appearance.align",
+        "value": "center"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "create_block",
+     "args": {
+      "componentType": "Link",
+      "name": "emptyLink",
+      "tempId": "t_emptylink",
+      "placement": {
+       "parentBlockId": "t_empty"
+      },
+      "props": [
+       {
+        "path": "content.type",
+        "value": "inline"
+       },
+       {
+        "path": "content.label",
+        "value": "Browse the menu"
+       },
+       {
+        "path": "content.url",
+        "value": "/menu"
+       },
+       {
+        "path": "content.openInNewTab",
+        "value": {
+         "value": false
+        }
+       },
+       {
+        "path": "appearance.variant",
+        "value": "text-md"
+       },
+       {
+        "path": "appearance.weight",
+        "value": "semi-bold"
+       }
+      ]
+     }
+    },
+    {
+     "tool": "update_blocks",
+     "args": {
+      "edits": [
+       {
+        "blockId": "t_name",
+        "ops": [
+         {
+          "op": "set",
+          "path": "content.value",
+          "value": "{{ t_list['context']['item']['itemName'] }}"
+         }
+        ]
+       },
+       {
+        "blockId": "t_qtynum",
+        "ops": [
+         {
+          "op": "set",
+          "path": "content.value",
+          "value": "{{ t_list['context']['item']['quantity'] }}"
+         }
+        ]
+       },
+       {
+        "blockId": "t_linetotal",
+        "ops": [
+         {
+          "op": "set",
+          "path": "content.value",
+          "value": "{{ t_list['context']['item']['lineTotal'] }}"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "host": "orbit.uat.unifyapps.com",
+   "interfaceId": "orbit-pizza-delivery",
+   "agent": "96ce21-app-agent-3"
+  }
+ }
+]

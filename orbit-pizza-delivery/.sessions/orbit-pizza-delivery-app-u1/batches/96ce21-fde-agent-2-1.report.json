@@ -1,0 +1,41 @@
+{
+  "tasks": [
+    {
+      "id": "t4",
+      "status": "ok",
+      "change": "created",
+      "ids": {
+        "entity": "OBJ_pizza_menu_item",
+        "records": [
+          "e_6b0fdd2bf778261c39014947",
+          "e_6b0fdd2bf778261c39014948",
+          "e_6b0fdd2bf778261c39014949",
+          "e_6b0fdd2bf778261c3901494a",
+          "e_6b0fdd2bf778261c3901494b",
+          "e_6b0fdd2bf778261c3901494c",
+          "e_6b0fdd2bf778261c3901494d",
+          "e_6b0fdd2bf778261c3901494e"
+        ]
+      },
+      "readBack": [
+        "Pizza Menu Item OBJ_pizza_menu_item: Margherita · price 12 · category veggie · available true (id e_6b0fdd2bf778261c39014947)",
+        "Pizza Menu Item OBJ_pizza_menu_item: Diavola · price 14 · category meat · available true (id e_6b0fdd2bf778261c39014948)",
+        "Pizza Menu Item OBJ_pizza_menu_item: Quattro Formaggi · price 14 · category veggie · available true (id e_6b0fdd2bf778261c39014949)",
+        "Pizza Menu Item OBJ_pizza_menu_item: Prosciutto e Funghi · price 15 · category meat · available true (id e_6b0fdd2bf778261c3901494a)",
+        "Pizza Menu Item OBJ_pizza_menu_item: Ortolana · price 14 · category veggie · available true (id e_6b0fdd2bf778261c3901494b)",
+        "Pizza Menu Item OBJ_pizza_menu_item: Tonno e Cipolla · price 14 · category meat · available true (id e_6b0fdd2bf778261c3901494c)",
+        "Pizza Menu Item OBJ_pizza_menu_item: Calzone Ripieno · price 18 · category specialty · available true (id e_6b0fdd2bf778261c3901494d)",
+        "Pizza Menu Item OBJ_pizza_menu_item: Nutella Dolce · price 10 · category specialty · available true (id e_6b0fdd2bf778261c3901494e)"
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: 110s and 6 tool calls (loadSkill, get_records pre-read, --list record, apply_record_edits, get_records read-back, plan report)",
+        "Pre-read get_records on OBJ_pizza_menu_item returned total 0, so the menu was unseeded before the write; no duplicates existed.",
+        "One write: all eight rows applied in a single apply_record_edits call, every op ok true; read-back total 8 with no repeated name.",
+        "Prices stored as numbers, category stored as its code (veggie/meat/specialty), available true, imageUrl empty, prepMinutes 14 except Calzone Ripieno 18 and Nutella Dolce 10.",
+        "First plan report run was refused (INVALID_PLAN) because the read-back lines did not name the object; re-run with the 'Pizza Menu Item OBJ_pizza_menu_item: ' prefix recorded cleanly."
+      ],
+      "error": ""
+    }
+  ]
+}

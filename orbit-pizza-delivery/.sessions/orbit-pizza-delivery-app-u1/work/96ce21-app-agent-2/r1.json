@@ -1,0 +1,583 @@
+{"ok":false,"error":"7 of 7 step(s) failed — nothing was written; fix them and retry. This batch needs pages it has not read, for every step at once. Those pages come with this reply: `sheets.tokens` holds their tokens and each page follows as its own block after this one, so read them there. A page listed under `sheets.omitted` did not fit; read it with get_app_builder_knowledge before you retry. Then send the same call again, unchanged: the bridge has put those tokens on your list and adds them to the write. Do not add knowledgeTokens yourself.","errors":[{"step":0,"tool":"update_blocks","error":"you are editing a Stack → blocks/stack (you have not been sent this page); this write sets a block style → concepts/appearance-styles (you have not been sent this page) — this write needs pages you have not proved a read of. Each one carries the keys its subject reads, the shapes they are stored in, and what it silently ignores. Those pages come with this reply: `sheets.tokens` holds their tokens and each page follows as its own block after this one, so read them there. A page listed under `sheets.omitted` did not fit; read it with get_app_builder_knowledge before you retry. Then send the same call again, unchanged: the bridge has put those tokens on your list and adds them to the write. Do not add knowledgeTokens yourself.","sheetsToRead":["blocks/stack","concepts/appearance-styles","concepts/blocks"]},{"step":1,"tool":"create_block","error":"depends on step 0, which failed and also names block 'root_id' — this step is checked once that step passes","sheetsToRead":["blocks/stack","blocks/typography","concepts/blocks"]},{"step":2,"tool":"create_block","error":"depends on step 1, which failed — fix that step and this one runs as written","sheetsToRead":["blocks/repeatable","concepts/blocks"]},{"step":3,"tool":"create_block","error":"depends on step 0, which failed and also names block 'root_id' — this step is checked once that step passes","sheetsToRead":["blocks/stack","blocks/typography","blocks/button","concepts/blocks","concepts/icon-names"]},{"step":4,"tool":"create_block","error":"depends on step 0, which failed and also names block 'root_id' — this step is checked once that step passes","sheetsToRead":["blocks/stack","blocks/typography","concepts/blocks"]},{"step":5,"tool":"create_block","error":"depends on step 0, which failed and also names block 'root_id' — this step is checked once that step passes","sheetsToRead":["blocks/stack","blocks/loader","concepts/blocks"]},{"step":6,"tool":"create_block","error":"depends on step 0, which failed and also names block 'root_id' — this step is checked once that step passes","sheetsToRead":["blocks/stack","blocks/typography","blocks/button","concepts/blocks","concepts/icon-names"]}],"sheetsToRead":["blocks/stack","concepts/appearance-styles","concepts/blocks","blocks/typography","blocks/repeatable","blocks/button","concepts/icon-names","blocks/loader"],"sheets":{"tokens":["blocks/stack@af6398","concepts/blocks@b85fa5","concepts/icon-names@f0f9a7"],"alreadyHeld":[],"docs":[{"id":"blocks/stack","surface":"block","reason":"requested","requiredBy":[],"bodyBlock":1},{"id":"concepts/blocks","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":2},{"id":"concepts/icon-names","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":3}],"omitted":{"budget":{"hint":"Left out to keep this response inside its size budget — nothing else is wrong with them. Ask for them by key in a follow-up get_app_builder_knowledge call, in smaller batches.","nodes":[{"id":"concepts/appearance-styles","surface":"concept","summary":"the style-key universe and how it stores"},{"id":"blocks/typography","surface":"block","summary":"render text in one of four modes"},{"id":"blocks/repeatable","surface":"block","summary":"repeat one template block once per row of a bound array"},{"id":"blocks/button","surface":"block","summary":"trigger an action when clicked"},{"id":"blocks/loader","surface":"block","summary":"show that something is loading"}]}},"notFound":[]}}=== blocks/stack ===
+---
+title: 'Stack — lay children out in a row or a column'
+type: reference
+surface: block
+generatedFrom: packages/blocks/src/Stack/ai/validate.ts
+verified: 2026-08-09
+defines: concepts/appearance-styles.md
+instead: Container, Card, Repeatable
+---
+
+# Stack — lay children out in a row or a column
+
+## Identity
+
+<!-- gen:identity source=BlockEditorDefinition -->
+- **componentType:** `Stack` — builder label "Stack", category Layout.
+- **Kind:** parent.
+- **Not to be confused with:**
+  - `Container` — the page-level layout box with its own responsive grid. Stack is the everyday flexbox; reach for Container when you need the grid.
+  - `Card` — a Stack with framing — border, background, shadow, and an optional header/footer. If you are adding a border and a background to a Stack, you probably want a Card.
+  - `Repeatable` — renders one template block once per row of data. A Stack holds a fixed, hand-placed list of children; a Repeatable generates them.
+<!-- /gen -->
+
+## Building this
+
+<!-- gen:authored-building-this source=knowledge.prose.ts -->
+**Container, and the most-used block on the platform.** `create_block` with
+`componentType: "Stack"` gives you a column with `gap-md` between children and
+no framing of its own — no border, no background, no shadow. Reach for Card
+instead when you want the framing.
+
+A Stack-like container takes MANY children in one `create_block` call through
+`children[]`, each child node carrying its own `tempId`. That is the cheap way
+to build a layout; creating the parent and then adding children one call at a time
+costs a round trip each.
+
+To put a block into a Stack that already exists, pass
+`placement.insertPos` as an index string — `"0"` for first, `"2"` for third,
+omitted to append. Reordering later is the same gesture: move the block to a new
+index rather than rewriting `content.blockIds`, which is refused.
+
+No slots, no methods of its own, and every event is wired by hand — nothing is
+pre-attached.
+<!-- /gen -->
+
+## Config rules
+
+<!-- gen:contract source=packages/blocks/src/Stack/ai/validate.ts -->
+Every option this block supports under `content` and `appearance`. Generated
+from the validator, so a create or update that breaks any rule below is
+**refused whole** — nothing lands, and the fix is one corrected write of the
+same payload rather than a patch.
+
+A key this block stores but nothing reads is left out: writing one is accepted
+and changes nothing. Grammar labels → `concepts/config-key-grammar.md`.
+
+**Identifiers to fetch before you write.**
+
+- `permissions` → permission-group ids, each mapped to a list of permission names drawn from that same group — both sides are exact platform identifiers and neither is guessable. Fetch with `get_permission_group_options`. Wrong value: the block disappears for everyone in the deployed app. `hasAccess` looks each group up in the signed-in user's own permission map and fails the whole check when it is missing, so an id or a permission name that does not exist is not ignored — it is a requirement nobody can meet. Nothing is reported, and the builder and the preview always show the block, so it only shows up in the running app.
+
+A `{{ }}` binding is read at every key except where `Binding` says `no`, and it SATISFIES that key's grammar. A binding at a `boolean` key is legal: what is stored is an expression, and the grammar describes what it resolves to.
+
+**What the block holds.**
+
+| Path | Grammar | Binding | Required | Notes |
+|---|---|---|---|---|
+| `content.blockIds` | list |  |  | The ordered children, and the one key here. It is parent-child WIRING rather than a value: `create_block` and `update_blocks` refuse a write to it, so children are added, moved and removed through placement instead. The list always ends with the sentinel `"__PLACEHOLDER__"`, which is the builder's trailing drop target and not a child — a Stack holding nothing stores exactly `["__PLACEHOLDER__"]`, and an appended child lands just before it. Order in this array IS render order. |
+
+**How it looks.**
+
+| Path | Grammar | Binding | Required | Notes |
+|---|---|---|---|---|
+| `appearance.alignItems` | enum-closed: flex-start, flex-end, center, baseline, stretch |  |  | Alignment across the axis children are NOT laid along: on a `column` Stack it positions them horizontally, on a `row` Stack vertically. Flipping `direction` therefore swaps what this controls without changing the stored word. Seeded `stretch` on web, so children fill the cross axis unless you say otherwise, and `flex-start` on mobile. The panel offers flex-start, center, flex-end and stretch; `baseline` is stored-legal and passes through to CSS. |
+| `appearance.customStyles` | any |  |  | A flat object of camelCase style properties, merged over the styles from `appearance.styles` — a property set here wins over the same one set there — and under `appearance.effects`, which wins over both. On a WEB app, WRITE IT HERE: nothing else fills this key in and nothing clears it, so a hand-written value is the only value it will ever have, and `additional.customCSS` will not reach it because on web that string is served as a real stylesheet instead. On a MOBILE app do NOT write it: the key is a mirror of `additional.customCSS`, whoever put that string there — the next builder save regenerates it from that string and deletes it when the string is gone. So a Stack that arrives with this key already filled got it from its own `additional.customCSS`, and the way to change it is to edit that string at the block root, not this key. `linearGradient` and `blurConfig` in here are not style properties: they paint a gradient layer and a blur layer. `keyboardConfig` and `backgroundImagePosition` do something on mobile only — on a web app they are not stripped out, so they ride into the inline style as unknown CSS properties: no effect, but a stray property a reader may find there and not recognise. |
+| `appearance.direction` | enum-closed: row, row-reverse, column, column-reverse |  |  | The main axis. `row` lays children left-to-right, `column` top-to-bottom; absent behaves as `column` at the CSS level, and every new Stack is seeded `column`. The two `-reverse` values are stored-legal and render on their own, but they are NOT how the builder expresses reversal — it stores a plain axis and flips `reverseOrder`. Prefer that, because the two settings do not compose: see the note on `reverseOrder`. |
+| `appearance.effects` | list |  |  | Layered shadows and blurs, applied in array order. Each entry is `{ id, type, visible?, … }` where `type` is exactly one of `drop-shadow`, `inner-shadow`, `layer-blur`, `background-blur`. The two shadows carry `x`, `y`, `blur`, `spread` and `color`; the two blurs carry `blur` alone. A stored drop shadow looks like `{ "id": "e1", "type": "drop-shadow", "x": 0, "y": 4, "blur": 4, "spread": 0, "color": { "custom": "#00000040" } }` — that object form is what the picker writes, and a bare hex string works too. `visible: false` keeps the row and stops it painting. A `layer-blur` or `background-blur` radius is HALVED before it reaches CSS, so write double what you want; a shadow's `blur` is used as written. A colour outside hex and the background palette silently becomes opaque black, and a number that does not resolve silently becomes 0. An empty array is the same as no key: the block renders down a separate effect-free path until at least one entry exists. The builder only shows this control on MOBILE app types, but nothing gates it at runtime — effects written into the JSON of a web page DO render. |
+| `appearance.justifyContent` | enum-closed: flex-start, flex-end, center, space-between, space-around, space-evenly |  |  | Distribution along the axis children ARE laid along, so it too swaps meaning with `direction`. Seeded `flex-start`. The panel offers flex-start, center, flex-end and space-between; space-around and space-evenly are stored-legal and reach CSS unchanged. Spacing children evenly needs real free space on the main axis — inside a Stack sized to its content every value here looks identical. |
+| `appearance.reverseOrder` | boolean |  |  | Reverses the child order along the current axis. Only a `direction` of exactly `row` stays horizontal when this is on — with `row-reverse`, or with no `direction` at all, you get a COLUMN in reverse. So pair it with a plain `row` or `column` and never with a `-reverse` value. Absent behaves as false. |
+| `appearance.styles` | any |  |  | Shape defined in `concepts/appearance-styles.md` — the shared style object; Stack's own style panel offers padding, margin, gap, width, minWidth, maxWidth, height, minHeight, maxHeight, position, overflow, layout, borderRadius, borderColor, borderWidth, borderStyle, borderStroke, backgroundColor, backgroundImage, backgroundSize, backgroundRepeat, boxShadow, flexWrap and breakAfter. Read a key's legal values with `get_style_options` — each key decides its own shape, and a wrong token renders nothing without reporting anything. The keys named here describe this block; the full set of style keys, each key’s legal values and its stored shape come from `get_style_options`. |
+| `appearance.theme` | enum-closed: light, dark, inherit | no |  | A binding here is dead config — only the stored text is read, so a binding pins nothing. `light` or `dark` pins the palette of this block and everything inside it, whatever the page uses; `inherit` or no value follows the palette around it. |
+| `appearance.wrapContent` | boolean |  |  | True lets children flow onto another line when they overrun the main axis; false or absent keeps them on one line, where they shrink or overflow instead. It is applied as a class rather than through `styles`, so it wins over a `flexWrap` written into `appearance.styles`. |
+
+**Stored at the block root, outside `component`.**
+
+| Path | Grammar | Binding | Required | Notes |
+|---|---|---|---|---|
+| `block.permissions` | any |  |  | Not free text — fetch a legal value with `get_permission_group_options`. Who may see this block in the RUNNING app: a map of permission-group id to the permission names required from that group. The shape, and the rule that adding a group NARROWS access rather than widening it, are in `concepts/permissions.md` — read it before writing one. Leave the key out, or write `{}`, and everyone sees the block; that is the default and the way back from a restriction. A group with an EMPTY name list requires nothing from that group. Get an id or a name wrong and the block disappears for everyone in the deployed app. `hasAccess` looks each group up in the signed-in user's own permission map and fails the whole check when it is missing, so an id or a permission name that does not exist is not ignored — it is a requirement nobody can meet. Nothing is reported, and the builder and the preview always show the block, so it only shows up in the running app. Hiding the block does not stop its data source loading, so gate the data source too when it is the DATA that is sensitive. |
+
+**Also enforced, and not visible in the table above.**
+
+- Visibility lives at the BLOCK root as `block.visibility` — see `concepts/blocks.md`. A raw `{{ }}` boolean string is not a condition object and does nothing there.
+- Events are stored at the block root as `block.events`, never under appearance. The builder renders its event editor inside the appearance panel and strips the `interactions` key back out on save, so an `appearance.interactions` written by hand is dropped. Wire events with `update_event_actions` and read the legal set with `get_interaction_options`.
+<!-- /gen -->
+
+## Children
+
+<!-- gen:children source=BlockEditorDefinition + sheet input -->
+- **Mechanism:** an ordered list. Children live at `content.blockIds`.
+- **Addressing:** `placement.insertPos` is an index STRING — `"0"` puts the block first, `"2"` third, and omitting it appends. It is an index into the child list, not a slot name.
+- **Accepts:** any block, at any depth.
+- **How many:** unlimited.
+- **Notes:** The list always carries a trailing `"__PLACEHOLDER__"` sentinel, which is the builder's drop target rather than a child, so an empty Stack still stores one entry. Appended children land just before it. Move a block to reorder; `content.blockIds` itself is refused.
+<!-- /gen -->
+
+## Events
+
+<!-- gen:events source=BlockEditorDefinition -->
+| Event | Label | Fires when |
+|---|---|---|
+| `onClick` | On Click | the user clicks anywhere in the Stack, except on a Button, IconButton, Link, Checkbox, RadioButton or Toggle inside it: those mark their own click as handled and this event skips it, so a control inside a clickable Stack never also fires it. A nested Stack with its own `onClick` does not mark the click, so a click on it fires BOTH Stacks' `onClick`. |
+| `onMouseEnter` | On Mouse Enter | the pointer enters the Stack. Web desktop only — a mobile app type or a mobile/tablet layout offers onLongPress instead. |
+<!-- /gen -->
+
+## Methods
+
+<!-- gen:methods source=defs methodSchema -->
+This block declares no methods of its own.
+
+Every block also answers `exportBlock`, `scrollIntoView`, `copyBlock` — appended by the platform, so ANY block can be the target of a `controlBlockMethod`. A MOBILE app offers none of the three. See `actions/control-block-method.md`.
+<!-- /gen -->
+
+## Exposed state
+
+<!-- gen:state source=defs stateSchema -->
+— none declared; runtime state mirrors stored config, see below
+<!-- /gen -->
+
+> This is the DECLARED state surface, from the block's state schema. A block
+> writes more into its runtime state than it declares, so a key's absence here
+> is not proof the block does not hold it.
+
+<!-- gen:state-note source=knowledge.prose.ts -->
+Stack writes nothing into its own state, ever, so every path on it is a CONFIG
+path and they all behave the same way.
+
+A config path — anything under `content` or `appearance` — hands back what is
+STORED, as written rather than as rendered. `{{ <id>.appearance.direction }}` reads
+back the word you set; a key holding a `{{ }}` expression hands back that
+expression's TEXT rather than its value, and to get the value you read the thing the
+expression itself reads.
+
+There is no user data in a Stack, so this is worth knowing mainly to avoid hunting
+for a value it never holds — a Stack is a box, and what you want to read is almost
+always on the block inside it.
+<!-- /gen -->
+
+## Defaults for a new block
+
+<!-- gen:defaults source=getInitialFormData -->
+```json
+{
+  "componentType": "Stack",
+  "content": {
+    "blockIds": [
+      "__PLACEHOLDER__"
+    ]
+  },
+  "appearance": {
+    "direction": "column",
+    "alignItems": "stretch",
+    "justifyContent": "flex-start",
+    "reverseOrder": false,
+    "styles": {
+      "gap": {
+        "all": "gap-md"
+      },
+      "backgroundColor": "bg-transparent",
+      "padding": {
+        "all": "p-0"
+      }
+    },
+    "wrapContent": false,
+    "theme": "inherit"
+  }
+}
+```
+<!-- /gen -->
+
+## Notes
+
+<!-- gen:authored-notes source=knowledge.prose.ts -->
+**Which axis a setting acts on is decided by `direction`, and the stored word does
+not change.** On a `column` Stack, `alignItems` is horizontal and
+`justifyContent` is vertical. On a `row` Stack it is the other way round. So
+flipping `direction` silently re-points both of them, and a layout that was
+centred horizontally is now centred vertically. Re-read both whenever you change
+the axis.
+
+**Reversal is a flag, not a direction.** Store `direction: "row"` with
+`reverseOrder: true`. Storing `direction: "row-reverse"` AND
+`reverseOrder: true` gives you a COLUMN, because the reader only treats the exact
+string `row` as horizontal and sends everything else down the column branch.
+
+**`justifyContent` needs free space to do anything.** A Stack sized to its
+content has none, so `space-between` looks identical to `flex-start`. Give the
+Stack a width or height through `appearance.styles` first — that is usually the
+real fix when a distribution setting appears to be ignored.
+<!-- /gen -->
+
+## Common mistakes
+
+<!-- gen:mistakes source=contract traps -->
+- `content.blockIds` — Writing or reordering `content.blockIds` directly. It is refused — reorder by moving a block with `placement.insertPos`, which takes an index string like `"0"`.
+- `content.blockIds` — Counting `"__PLACEHOLDER__"` as a child, or binding to it. An empty Stack has one entry and no children.
+- `block.permissions` — Writing it under `component`, beside `content` and `appearance`. It is a block-ROOT key, a sibling of `component`. One written in the wrong place gates nothing, and nothing refuses it.
+<!-- /gen -->
+
+## Beyond the keys
+
+<!-- gen:facts source=knowledge.prose.ts -->
+**Spacing children.** Gap between children is `appearance.styles.gap`, not a margin on each child. A new
+Stack is seeded `{ "gap": { "all": "gap-md" } }`.
+
+`gap` is a DIRECTIONAL style, so its value sits under a direction key rather than
+at the key itself — `{ "all": "gap-md" }` applies to both axes. Call
+`get_style_options(["gap"])` for the token list and a copy-ready example; the
+same call answers `padding` and `margin`, which are directional too.
+
+**Making a Stack scroll.** It needs `appearance.styles.overflow` set to scroll or auto AND a height it
+cannot grow past. That height comes from the Stack's own `appearance.styles.height`
+or `maxHeight`, or from its parent: inside a `column` Stack whose own height is
+fixed, a scrolling child with no height of its own shrinks to the room its siblings
+leave and scrolls the rest. A Stack with `overflow` whose parent grows with its
+content has nothing to overflow and never scrolls, which is the usual reason a
+scroll setting looks ignored.
+
+**A full-height root that clips scrolls nothing.** A page root set to `height:
+h-full` with `overflow` clip or hidden is exactly one screen tall and cuts off
+whatever is below it. Content past the fold is then reachable only when a column
+inside it scrolls: give that column `overflow: { "y": "overflow-y-auto" }`. Nothing
+reports the clipped content, so check this on any long page built on such a root.
+
+**Effects render on web, whatever the panel shows.** The builder only exposes the effects control on MOBILE app types, so a web Stack has
+no UI for it. The runtime has no such gate — it routes any Stack with at least one
+entry in `appearance.effects` down the effects render path regardless of app
+type. Effects written into the JSON of a web page DO render.
+
+An EMPTY array is not the same as a configured one: with no entries the block
+takes a separate effect-free path, so `effects: []` costs nothing and shows
+nothing.
+
+**Events are all yours.** Nothing is pre-wired on a Stack, so every event on one is an event you added.
+
+Making a whole section clickable is a normal use of `onClick` here, and the block
+picks up a pointer cursor and a hover treatment once an `onClick` exists.
+<!-- /gen -->
+
+## See also
+
+<!-- gen:see-also source=definedIn rules + sheet input + cited paths -->
+- `actions/control-block-method.md`
+- `ai-editing/condition-objects.md`
+- `ai-editing/creating-blocks.md`
+- `concepts/appearance-styles.md`
+- `concepts/blocks.md`
+- `concepts/config-key-grammar.md`
+- `concepts/permissions.md`
+<!-- /gen -->
+=== concepts/blocks ===
+---
+title: 'Blocks — the shape every block shares'
+type: reference
+surface: concept
+---
+
+# Blocks — the shape every block shares
+
+Read this before configuring any block. A per-block sheet documents what is
+special about that block. This documents what is true of all of them, so the
+per-block sheets do not repeat it and cannot disagree about it.
+
+## Where config lives
+
+```
+block
+├── component
+│   ├── componentType     the exact id, PascalCase, e.g. "SingleSelect"
+│   ├── content           what the block holds or shows
+│   ├── appearance        how it looks
+│   └── slots             named positions holding other blocks
+├── visibility            whether it renders at all
+├── permissions           who can see it in the running app
+├── additional            customCSS, htmlAttributes
+├── events                what it does when something happens
+└── computed bookkeeping  written for you, never by you
+```
+
+A per-block sheet writes paths from `content` and `appearance` down, because that
+is where nearly every setting lives. **Those paths sit under `component`.**
+`content.label` in a table is `component.content.label` in the block JSON that
+`get_blocks` reads back.
+
+**A write path never starts with `component.`** An `update_blocks` op path and a
+`create_block` prop path begin inside `component`, so they take the sheet's path
+as it is: `content.label`, never `component.content.label`, which is refused. The
+only block-root keys a write names are `visibility` and `permissions`, each
+written whole by `update_blocks`, and `additional.customCSS` and
+`additional.htmlAttributes`.
+
+Anything at the block root is written as `block.x` or named as a root key, so the
+two levels stay distinguishable.
+
+**`content` versus `appearance` is not a judgement call.** A block's sheet lists
+every key it accepts in one half or the other. If a key is not where you expect,
+read the sheet rather than guessing, because a key written into the wrong half is
+stored and ignored, silently.
+
+## Whether a block renders
+
+`visibility` is at the **block root**, a sibling of `component`.
+
+```json
+{ "visibility": { "value": true } }
+```
+
+Absent means visible. `{"value": false}` hides it. `{"value": "conditions"}`
+defers to a `conditions` object beside it, whose shape is in
+`ai-editing/condition-objects.md`. The direction is that a condition evaluating
+TRUE **shows** the block.
+
+**The trap.** The runtime reads exactly one path. A condition written at
+`component.visibility`, `component.appearance.visibility` or
+`component.appearance.styles.visibility` is **silently ignored**, and the block
+renders unconditionally. There is no error. The page simply shows something that
+was supposed to be hidden.
+
+**Hidden means not mounted.** A block whose visibility is false is not rendered
+at all: it and everything under it leave the page, so page or app custom code
+that queries the DOM (a `[data-block-id]` selector, a `data-*` attribute, a
+click relayed to it) finds nothing, and a Repeatable that is hidden renders no
+rows.
+
+## Who can see it
+
+`permissions` is at the **block root** too, a sibling of `component` and
+`visibility`. It is a permission-group map, not a role name and not a condition.
+
+It only HIDES the block in the running app — it does not stop the block's data
+source from loading, and it does nothing in the builder preview, so a maker
+always sees the block while editing.
+
+**No `permissions` key means everyone sees the block.** That is the default, and
+writing `{}` is the way back to it. A group listed with an EMPTY name list
+requires nothing from that group.
+
+**A wrong id does the opposite of nothing.** A map naming a group id or a
+permission name that does not exist is accepted with nothing reported, and it
+hides the block from EVERYONE. The check asks whether the signed-in user holds
+that group and every name listed under it, and nobody holds one that is not
+real. The builder and the preview always show the block, so this only appears in
+the running app. Resolve real ids and names first.
+
+The map shape, the AND rule that makes every listed group required, and the tool
+that returns the real ids are all in `concepts/permissions.md`. Read it before
+writing one.
+
+## Bindings
+
+A `{{ }}` expression is read at nearly every key. Where it is not, that key's row
+says so.
+
+**A binding satisfies the grammar of the key it sits on.** A `{{ }}` string at a
+key whose grammar says `boolean` is legal: what is stored is an expression, and
+the grammar describes what it resolves to. So "disable this until a region is
+picked" is a binding at a boolean key, not a shape you have to invent.
+
+Grammar for the expressions themselves is in `concepts/data-binding.md`.
+
+## Reading a block's own value
+
+Inside an event handler on the block, read its value by the block's **id**:
+
+```
+{{ b_<id>['value'] }}
+```
+
+Inside the actions of an event that sends the value (most input blocks send
+`{ value }` with their change event), bare `{{ value }}` reads it too. The
+block's sheet lists what each event sends.
+
+Not `{{ self['value'] }}`. Not `{{ this.value }}`. Not
+`{{ actionContext.value }}`.
+
+None of those is in scope. Each resolves to `undefined`, and each
+**silently clears** whatever you were writing. There is no error to tell you.
+
+**A control's click does not reach its parent's `onClick`.** A Button,
+IconButton, Link, Checkbox, RadioButton or Toggle marks its own click as
+handled, and a parent Stack's or Card header's `onClick` skips a marked click.
+A nested Stack with its own `onClick` does not mark it, so both fire. A
+Repeatable row's `onSelectItem` ignores the mark: when a row holds controls,
+put the row's click on its template block's `onClick`.
+
+## Two kinds of state, and the difference matters
+
+**Declared state** is what a block's sheet lists under Exposed state. It comes
+from the block's own state schema and is the surface its author committed to.
+
+**Runtime state** mirrors the block's resolved config, with bindings already
+evaluated. It exists whether or not anything was declared, which is why a block
+whose Exposed state reads `— none` can still be read from elsewhere.
+
+So `— none` under Exposed state means "its author declared nothing", not "nothing
+here is readable". When a per-block sheet knows what its runtime state holds, it
+says so beneath that table.
+
+## `appearance.theme`: the palette a block pins
+
+`appearance.theme` sets which palette a block and everything inside it resolve
+their colour tokens against. `light` or `dark` pins that palette whatever the page
+uses, so a dark panel keeps its own colours on a light page. `inherit` (what a new
+Stack, Card or Container is seeded with) or no value takes the palette around the
+block. Blocks inside follow it unless they pin their own.
+
+The shared block renderer reads it, not the block. But it only paints where the
+block draws itself inside the element the renderer marks, and a few blocks — the
+dialogs that build their own frame — do not. So on a WEB app the block's own sheet
+decides:
+
+- **Its Appearance table lists `appearance.theme`:** the key works on that block.
+  Where it covers only part of the block, that row says which part.
+- **Its sheet does not list it:** the key does nothing on that block, and the write
+  is refused. Leave it out.
+
+It is read from the block's RAW stored `appearance`, not from evaluated state, so a
+`{{ }}` expression written there pins nothing — write a literal `light`, `dark` or
+`inherit`. Dropdown lists, menus and pop-overs a block opens are drawn in a
+floating layer outside the block, so they do not take its palette.
+
+On a MOBILE app nothing reads it: every block is drawn in the app's current light
+or dark palette. Where a phone sheet lists `appearance.theme`, it is only accepted
+and stored.
+
+## Keys you never write
+
+Some keys on a block are computed. Writing them by hand produces config that is
+either overwritten or wrong.
+
+- `dP`, `cP`, `dpOn` and `dataSourceIds` are dependency bookkeeping. The tools
+  maintain them. See `concepts/dependency-bookkeeping.md`, which is the one place
+  their shapes are described.
+- A key a block's sheet leaves out entirely is a key that block stores and reads
+  with nothing. Writing one is accepted and changes nothing.
+
+## The escape hatches
+
+`additional.customCSS` takes a raw CSS string on a WEB app; on a MOBILE app it
+takes strict JSON of phone style keys instead, parsed into
+`appearance.customStyles` (see `ai-editing/native-custom-styles.md`).
+`additional.htmlAttributes` takes
+an ARRAY of `{ key, value }` pairs, not an object — each pair is emitted onto the
+rendered element as an attribute, and the `value` may be a `{{ }}` binding.
+
+```json
+{ "additional": { "htmlAttributes": [{ "key": "data-role", "value": "primary" }] } }
+```
+
+Both live at the **block root**, not under `appearance`, and both are rarely the
+right answer. Reach for a block's own appearance keys first. Carry them forward
+where a block already has them; do not invent them.
+
+## See also
+
+- `concepts/data-binding.md`
+- `ai-editing/condition-objects.md`
+- `concepts/permissions.md`
+- `concepts/dependency-bookkeeping.md`
+- `concepts/slots.md`
+- `concepts/config-key-grammar.md`
+=== concepts/icon-names ===
+---
+title: "Icon names — how to get a name that renders, for any key that takes one"
+type: reference
+surface: concept
+---
+
+# Icon names — how to get a name that renders, for any key that takes one
+
+Many keys across many blocks hold an ICON NAME: an Icon block's
+`content.icon`, a Button's `startDecorator`, a Tag's decorators, a
+navigation item's `startDecorator`, a text field's `prefixIcon.name`, a
+Rating's `ratingIcon`. They all draw from ONE generated registry, and they
+all fail the same way. This sheet is the rule for every one of them; the
+block and field sheets name their own key and point here.
+
+## The value space
+
+The registry holds roughly a thousand entries, each with an id, a human
+label and one of 21 categories. Ids are PascalCase and
+often `Svg`-prefixed — `SvgCheck`, `Trash01`, `Mail01`, `LinkExternal01`,
+`AlertCircle`. The prefix is not predictable from the concept: `Home01` and
+`SvgFileCheck02` are both real, and neither pattern generalises.
+
+That is a SEARCH, not an enum. No sheet can list it, and it is not
+something to recall from memory.
+
+## Getting a name
+
+`get_icon_options` serves it. Give it the terms for every icon you are
+about to set, in one call; it returns matching ids with their labels and
+categories, best first.
+
+**Search the OBJECT the glyph depicts, not the action you want it to
+perform.** Matching is a substring test over each icon's id and its label,
+so a word that never appears in either finds nothing however well it
+describes the intent. The bin is `trash`; `delete` matches nothing at all.
+The exit door is `logout`. The pencil is `edit` or `pen`.
+
+A term that matches nothing comes back in `notFound` naming NO icon,
+because a word absent from every id and label does not indicate which icon
+was meant. Recover by searching another word for the same object, or by
+passing `category` alone to browse a category and choose from its labels.
+
+## Confirming a name you already have
+
+Pass the full name as the query. It comes back as `exactMatch` if it is
+real, or lands in `notFound` if it is not. Do this for any name that came
+from somewhere other than this tool — copied from another block, supplied
+by the user, or carried in from an older config.
+
+## Why it matters more than it looks
+
+An unresolved icon name renders NOTHING — no placeholder, no error, no
+console message the agent can see. The block still exists, still occupies layout,
+still reports as created. That is why a name is resolved before it is written
+rather than corrected afterwards.
+
+Where a name genuinely cannot be confirmed, say so and ask. A plausible
+name is a guess, and this is the failure mode that guessing produces.
+
+## A write checks the name
+
+A key whose Grammar cell reads `icon name`, and a nav item's `icon` and
+`activeIcon` in `apply_navigation_edits`, refuse text the block cannot
+draw. What it can draw is:
+
+- an id the registry holds, exactly as `get_icon_options` returns it;
+- a picture address — `/…`, `https://…` or `data:…`. An icon uploaded to
+  the app or its theme is stored this way, as its file address, so it is
+  accepted with no lookup. `http://…` is not a picture address;
+- raw `<svg …>` markup, on the few keys whose note says so.
+
+The refusal names the registry ids that contain the text you sent, so
+`File03` comes back with nothing and `PLACEHOLDER` with `Placeholder`.
+
+Two things are still not checked. A `{{ }}` binding is accepted as written,
+because its value is known only when the page runs, so a binding that
+resolves to an unknown name still draws nothing. And a key whose cell does
+not read `icon name` stores any text; its own note says what an unknown
+name does there.
+
+## Some icons keep their own colours
+
+A hit that `get_icon_options` marks `colored: true` is a multi-colour glyph.
+It draws with its own fills and ignores the colour a block gives its icon,
+so beside line icons that take the tint it comes out as a solid coloured
+shape. When the icon should follow the block's colour, pick a hit without
+the flag — the same object usually has a line version (`SvgFolder02`
+rather than the colored `SvgFolder`).
+
+## A conditional icon resolves per branch
+
+Where a key accepts a conditional value, EVERY branch resolves
+independently — each `propertyValue` and the `defaultValue` are separate
+lookups, and one bad branch renders nothing only when its condition is the
+one that fires. Confirm each name, not just the default.
+`concepts/config-key-grammar.md` has the stored shape.
+
+## Not every icon key is a bare name
+
+Some keys wrap the name in an object or accept a URL instead. The wrapper
+belongs to the key, so its own sheet states it — `blocks/text-input.md`'s
+`{ name, visibility }`, `blocks/menu.md`'s `{ type, icon, imageUrl }`,
+`blocks/icon.md`'s URL forms. The NAME inside any of them is resolved the
+same way.
+
+## See also
+
+- `blocks/icon.md` — the Icon block, whose whole payload is one of these.
+- `concepts/config-key-grammar.md` — what a key may hold, including the
+  conditional form.
+

@@ -1,0 +1,1096 @@
+{
+  "schemaVersion": 1,
+  "key": "e_component:e_6b0fdb04dfeb7c2b38ec3af8",
+  "entityType": "e_component",
+  "id": "e_6b0fdb04dfeb7c2b38ec3af8",
+  "version": 7,
+  "cachedAt": "2026-12-02T09:22:46.534Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796201220705,
+    "deleted": false,
+    "entityType": "e_component",
+    "id": "e_6b0fdb04dfeb7c2b38ec3af8",
+    "lastModifiedBy": 40561,
+    "lastPlatformUpdateBy": 40561,
+    "lastPlatformUpdateOn": 1796203108158,
+    "modifiedTime": 1796203108158,
+    "ownerUserId": 40561,
+    "properties": {
+      "componentType": "PAGE",
+      "metadata": {
+        "_version": 2,
+        "_blockCounter": {
+          "Repeatable": 1,
+          "Button": 1,
+          "Loader": 1,
+          "StatCard": 1,
+          "Tag": 1,
+          "Card": 1,
+          "Stack": 4,
+          "Typography": 6
+        }
+      },
+      "blocks": {
+        "b_SqAtr": {
+          "component": {
+            "componentType": "Loader",
+            "content": {},
+            "appearance": {
+              "type": "CONTENT",
+              "size": "md",
+              "styles": {
+                "width": "w-full",
+                "height": {
+                  "custom": "120px"
+                },
+                "backgroundColor": "bg-quaternary",
+                "borderRadius": {
+                  "all": "rounded-5xl"
+                },
+                "layout": "flex-shrink-0"
+              },
+              "contentStyle": "dashed"
+            }
+          },
+          "id": "b_SqAtr",
+          "v": 0,
+          "visibility": {
+            "value": "conditions",
+            "conditions": {
+              "type": "filter",
+              "payload": {
+                "operator": "AND",
+                "filters": [
+                  {
+                    "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['error'] }}",
+                    "filter": {
+                      "operator": "MISSING"
+                    }
+                  },
+                  {
+                    "operator": "OR",
+                    "filters": [
+                      {
+                        "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['isLoading'] }}",
+                        "filter": {
+                          "operator": "EQUAL",
+                          "value": "true"
+                        }
+                      },
+                      {
+                        "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['data'] }}",
+                        "filter": {
+                          "operator": "MISSING"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "displayName": "ordersLoader",
+          "dpOn": [
+            {
+              "id": "e_6b0fe1d3dfeb7c2b38ecc51e",
+              "p": [
+                "e_6b0fe1d3dfeb7c2b38ecc51e['error']",
+                "e_6b0fe1d3dfeb7c2b38ecc51e['isLoading']",
+                "e_6b0fe1d3dfeb7c2b38ecc51e['data']"
+              ]
+            }
+          ],
+          "dataSourceIds": [
+            "e_6b0fe1d3dfeb7c2b38ecc51e"
+          ],
+          "parentId": "root_id",
+          "cP": [
+            {
+              "p": "visibility.conditions"
+            }
+          ],
+          "dP": [
+            {
+              "p": "visibility.conditions.payload.filters[0].property"
+            },
+            {
+              "p": "visibility.conditions.payload.filters[1].filters[0].property"
+            },
+            {
+              "p": "visibility.conditions.payload.filters[1].filters[1].property"
+            }
+          ]
+        },
+        "header_id": {
+          "additional": {
+            "isRootBlock": true
+          },
+          "id": "header_id",
+          "displayName": "header",
+          "dataSourceIds": [],
+          "dpOn": [],
+          "component": {
+            "appearance": {
+              "direction": "row",
+              "alignItems": "center",
+              "justifyContent": "space-between",
+              "reverseOrder": false,
+              "styles": {
+                "width": "w-full",
+                "flexWrap": "flex-nowrap",
+                "gap": {
+                  "all": "gap-lg"
+                },
+                "padding": {
+                  "all": "p-xl"
+                }
+              },
+              "theme": "inherit"
+            },
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "b_L75Wa",
+                "b_NKUdF",
+                "__PLACEHOLDER__"
+              ]
+            }
+          },
+          "visibility": {
+            "value": true
+          }
+        },
+        "b_nu1kB": {
+          "component": {
+            "componentType": "Repeatable",
+            "content": {
+              "data": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['data']['objects'] }}",
+              "blockId": "b_g8uLW",
+              "autoSelect": "none",
+              "scrollable": false,
+              "primaryKey": {
+                "key": "id",
+                "path": "id"
+              }
+            },
+            "appearance": {
+              "layout": "list",
+              "direction": "vertical",
+              "separator": {
+                "enabled": false,
+                "appearance": {
+                  "styles": {
+                    "backgroundColor": "bg-quaternary",
+                    "width": {
+                      "custom": "1px"
+                    }
+                  }
+                }
+              },
+              "styles": {
+                "gap": {
+                  "all": "gap-md"
+                },
+                "layout": "flex-shrink-0",
+                "width": "w-full"
+              }
+            }
+          },
+          "id": "b_nu1kB",
+          "v": 0,
+          "displayName": "orderList",
+          "dpOn": [
+            {
+              "id": "e_6b0fe1d3dfeb7c2b38ecc51e",
+              "p": [
+                "e_6b0fe1d3dfeb7c2b38ecc51e['data']['objects']",
+                "e_6b0fe1d3dfeb7c2b38ecc51e['error']",
+                "e_6b0fe1d3dfeb7c2b38ecc51e['isLoading']",
+                "e_6b0fe1d3dfeb7c2b38ecc51e['data']"
+              ]
+            }
+          ],
+          "dP": [
+            {
+              "p": "content.data"
+            },
+            {
+              "p": "visibility.conditions.payload.filters[0].property"
+            },
+            {
+              "p": "visibility.conditions.payload.filters[1].property"
+            },
+            {
+              "p": "visibility.conditions.payload.filters[2].property"
+            }
+          ],
+          "dataSourceIds": [
+            "e_6b0fe1d3dfeb7c2b38ecc51e"
+          ],
+          "parentId": "root_id",
+          "visibility": {
+            "value": "conditions",
+            "conditions": {
+              "type": "filter",
+              "payload": {
+                "operator": "AND",
+                "filters": [
+                  {
+                    "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['error'] }}",
+                    "filter": {
+                      "operator": "MISSING"
+                    }
+                  },
+                  {
+                    "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['isLoading'] }}",
+                    "filter": {
+                      "operator": "NOT_EQUAL",
+                      "value": "true"
+                    }
+                  },
+                  {
+                    "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['data'] }}",
+                    "filter": {
+                      "operator": "EXISTS"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "cP": [
+            {
+              "p": "visibility.conditions"
+            }
+          ]
+        },
+        "b_eTivx": {
+          "component": {
+            "componentType": "Typography",
+            "content": {
+              "type": "PLAIN_TEXT",
+              "value": "No order has been placed yet."
+            },
+            "appearance": {
+              "weight": "regular",
+              "variant": "text-sm",
+              "color": "text-secondary",
+              "align": "center"
+            },
+            "slots": {}
+          },
+          "id": "b_eTivx",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "parentId": "b_6N8Ou",
+          "displayName": "emptyStateText",
+          "dpOn": [],
+          "dataSourceIds": []
+        },
+        "footer_id": {
+          "dataSourceIds": [],
+          "dpOn": [],
+          "additional": {
+            "isRootBlock": true
+          },
+          "id": "footer_id",
+          "displayName": "footer",
+          "component": {
+            "appearance": {
+              "direction": "row",
+              "alignItems": "stretch",
+              "justifyContent": "flex-start",
+              "reverseOrder": false,
+              "styles": {
+                "width": "w-full",
+                "flexWrap": "flex-nowrap",
+                "gap": {
+                  "all": "gap-md"
+                },
+                "padding": {
+                  "all": "p-xl"
+                }
+              },
+              "theme": "inherit"
+            },
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "__PLACEHOLDER__"
+              ]
+            }
+          },
+          "visibility": {
+            "value": false
+          }
+        },
+        "b_elyle": {
+          "component": {
+            "componentType": "Typography",
+            "content": {
+              "type": "PLAIN_TEXT",
+              "value": "x{{ b_nu1kB['context']['item']['properties']['quantity'] }}"
+            },
+            "appearance": {
+              "weight": "regular",
+              "variant": "text-sm",
+              "color": "text-secondary",
+              "align": "left"
+            },
+            "slots": {}
+          },
+          "id": "b_elyle",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "displayName": "orderQuantity",
+          "dpOn": [
+            {
+              "id": "b_nu1kB",
+              "p": [
+                "b_nu1kB['context']['item']['properties']['quantity']"
+              ]
+            }
+          ],
+          "dP": [
+            {
+              "p": "content.value"
+            }
+          ],
+          "dataSourceIds": [],
+          "parentId": "b_kwpLG"
+        },
+        "b_L75Wa": {
+          "component": {
+            "componentType": "Typography",
+            "content": {
+              "type": "PLAIN_TEXT",
+              "value": "My Orders"
+            },
+            "appearance": {
+              "weight": "semi-bold",
+              "variant": "display-sm",
+              "color": "text-primary",
+              "align": "left"
+            },
+            "slots": {}
+          },
+          "id": "b_L75Wa",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "displayName": "ordersHeaderTitle",
+          "dpOn": [],
+          "dataSourceIds": [],
+          "parentId": "header_id"
+        },
+        "b_NKUdF": {
+          "component": {
+            "componentType": "Button",
+            "content": {
+              "value": "Refresh",
+              "type": "default"
+            },
+            "appearance": {
+              "color": "brand",
+              "size": "md",
+              "variant": "outline",
+              "styles": {
+                "width": "w-fit",
+                "layout": "flex-shrink-0"
+              },
+              "startDecorator": "RefreshCw01",
+              "loading": {
+                "type": "filter",
+                "payload": {
+                  "operator": "AND",
+                  "filters": [
+                    {
+                      "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['isLoading'] }}",
+                      "filter": {
+                        "operator": "EQUAL",
+                        "value": "true"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "slots": {}
+          },
+          "id": "b_NKUdF",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "displayName": "refreshButton",
+          "dpOn": [
+            {
+              "id": "e_6b0fe1d3dfeb7c2b38ecc51e",
+              "p": [
+                "e_6b0fe1d3dfeb7c2b38ecc51e['isLoading']"
+              ]
+            }
+          ],
+          "dataSourceIds": [
+            "e_6b0fe1d3dfeb7c2b38ecc51e"
+          ],
+          "parentId": "header_id",
+          "cP": [
+            {
+              "p": "appearance.loading"
+            }
+          ],
+          "dP": [
+            {
+              "p": "appearance.loading.payload.filters[0].property"
+            }
+          ],
+          "events": [
+            {
+              "eventType": "onClick",
+              "id": "evt_5GTPn",
+              "action": {
+                "actionType": "controlDataSource",
+                "payload": {
+                  "dataSourceId": "e_6b0fe1d3dfeb7c2b38ecc51e",
+                  "method": "trigger"
+                },
+                "id": "act_Y37Nv"
+              }
+            }
+          ]
+        },
+        "b_gwX0U": {
+          "component": {
+            "componentType": "Typography",
+            "content": {
+              "type": "PLAIN_TEXT",
+              "value": "{{ utils['formatDateByFormatType'](b_nu1kB['context']['item']['properties']['placedAt'], 'ddMMyyyyhma') }}"
+            },
+            "appearance": {
+              "weight": "regular",
+              "variant": "text-xs",
+              "color": "text-tertiary",
+              "align": "left",
+              "styles": {
+                "layout": "flex-shrink-0"
+              }
+            },
+            "slots": {}
+          },
+          "id": "b_gwX0U",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "displayName": "orderPlacedAt",
+          "dpOn": [
+            {
+              "id": "b_nu1kB",
+              "p": [
+                "b_nu1kB['context']['item']['properties']['placedAt']"
+              ]
+            }
+          ],
+          "dP": [
+            {
+              "p": "content.value"
+            }
+          ],
+          "dataSourceIds": [],
+          "parentId": "b_kwpLG"
+        },
+        "b_3DkVs": {
+          "component": {
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "b_mBw3q",
+                "b_BtoNW",
+                "__PLACEHOLDER__"
+              ]
+            },
+            "appearance": {
+              "direction": "row",
+              "alignItems": "center",
+              "justifyContent": "space-between",
+              "reverseOrder": false,
+              "styles": {
+                "gap": {
+                  "all": "gap-md"
+                },
+                "backgroundColor": "bg-transparent",
+                "padding": {
+                  "all": "p-0"
+                },
+                "width": "w-full"
+              },
+              "wrapContent": false,
+              "theme": "inherit"
+            }
+          },
+          "id": "b_3DkVs",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "displayName": "orderNameRow",
+          "dpOn": [],
+          "dataSourceIds": [],
+          "parentId": "b_CxLLj"
+        },
+        "b_6N8Ou": {
+          "component": {
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "b_eTivx",
+                "__PLACEHOLDER__"
+              ]
+            },
+            "appearance": {
+              "direction": "column",
+              "alignItems": "center",
+              "justifyContent": "center",
+              "reverseOrder": false,
+              "styles": {
+                "gap": {
+                  "all": "gap-md"
+                },
+                "backgroundColor": "bg-primary",
+                "padding": {
+                  "all": "p-4xl"
+                },
+                "width": "w-full",
+                "borderRadius": {
+                  "all": "rounded-5xl"
+                },
+                "borderColor": "border-tertiary",
+                "borderWidth": {
+                  "all": "border"
+                },
+                "layout": "flex-shrink-0"
+              },
+              "wrapContent": false,
+              "theme": "inherit"
+            }
+          },
+          "id": "b_6N8Ou",
+          "v": 0,
+          "visibility": {
+            "value": "conditions",
+            "conditions": {
+              "type": "filter",
+              "payload": {
+                "operator": "AND",
+                "filters": [
+                  {
+                    "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['isLoading'] }}",
+                    "filter": {
+                      "operator": "EQUAL",
+                      "value": "false"
+                    }
+                  },
+                  {
+                    "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['error'] }}",
+                    "filter": {
+                      "operator": "MISSING"
+                    }
+                  },
+                  {
+                    "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['data'] }}",
+                    "filter": {
+                      "operator": "EXISTS"
+                    }
+                  },
+                  {
+                    "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['data']['objects']['length'] }}",
+                    "filter": {
+                      "operator": "EQUAL",
+                      "value": "0"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "displayName": "emptyState",
+          "dpOn": [
+            {
+              "id": "e_6b0fe1d3dfeb7c2b38ecc51e",
+              "p": [
+                "e_6b0fe1d3dfeb7c2b38ecc51e['isLoading']",
+                "e_6b0fe1d3dfeb7c2b38ecc51e['error']",
+                "e_6b0fe1d3dfeb7c2b38ecc51e['data']",
+                "e_6b0fe1d3dfeb7c2b38ecc51e['data']['objects']['length']"
+              ]
+            }
+          ],
+          "dataSourceIds": [
+            "e_6b0fe1d3dfeb7c2b38ecc51e"
+          ],
+          "parentId": "root_id",
+          "cP": [
+            {
+              "p": "visibility.conditions"
+            }
+          ],
+          "dP": [
+            {
+              "p": "visibility.conditions.payload.filters[0].property"
+            },
+            {
+              "p": "visibility.conditions.payload.filters[1].property"
+            },
+            {
+              "p": "visibility.conditions.payload.filters[2].property"
+            },
+            {
+              "p": "visibility.conditions.payload.filters[3].property"
+            }
+          ]
+        },
+        "b_g8uLW": {
+          "component": {
+            "componentType": "Card",
+            "slots": {
+              "body": {
+                "blockId": "b_CxLLj",
+                "wrappedInLayout": true
+              }
+            },
+            "appearance": {
+              "showDivider": true,
+              "styles": {
+                "boxShadow": "shadow-sm",
+                "backgroundColor": "bg-primary",
+                "borderColor": "border-tertiary",
+                "borderRadius": {
+                  "all": "rounded-5xl"
+                },
+                "borderWidth": {
+                  "all": "border"
+                },
+                "width": "w-full",
+                "padding": {
+                  "all": "p-lg"
+                }
+              }
+            },
+            "content": {
+              "collapsible": {
+                "isInitiallyExpanded": true,
+                "enabled": false
+              }
+            }
+          },
+          "id": "b_g8uLW",
+          "v": 0,
+          "parentId": "b_nu1kB",
+          "displayName": "orderCard",
+          "dpOn": [],
+          "dataSourceIds": []
+        },
+        "b_kwpLG": {
+          "component": {
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "b_elyle",
+                "b_gwX0U",
+                "b_s8JeR",
+                "__PLACEHOLDER__"
+              ]
+            },
+            "appearance": {
+              "direction": "row",
+              "alignItems": "center",
+              "justifyContent": "space-between",
+              "reverseOrder": false,
+              "styles": {
+                "gap": {
+                  "all": "gap-md"
+                },
+                "backgroundColor": "bg-transparent",
+                "padding": {
+                  "all": "p-0"
+                },
+                "width": "w-full"
+              },
+              "wrapContent": false,
+              "theme": "inherit"
+            }
+          },
+          "id": "b_kwpLG",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "displayName": "orderMetaRow",
+          "dpOn": [],
+          "dataSourceIds": [],
+          "parentId": "b_CxLLj"
+        },
+        "root_id": {
+          "dataSourceIds": [],
+          "dpOn": [],
+          "additional": {
+            "isRootBlock": true
+          },
+          "id": "root_id",
+          "displayName": "body",
+          "component": {
+            "appearance": {
+              "direction": "column",
+              "alignItems": "stretch",
+              "justifyContent": "flex-start",
+              "wrapContent": false,
+              "reverseOrder": false,
+              "styles": {
+                "height": "h-full",
+                "width": "w-full",
+                "flexWrap": "flex-nowrap",
+                "gap": {
+                  "all": "gap-3xl"
+                },
+                "backgroundColor": "bg-workspace",
+                "padding": {
+                  "all": "p-xl"
+                }
+              },
+              "theme": "inherit"
+            },
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "b_nu1kB",
+                "b_SqAtr",
+                "b_6N8Ou",
+                "__PLACEHOLDER__"
+              ]
+            }
+          },
+          "visibility": {
+            "value": true
+          }
+        },
+        "b_s8JeR": {
+          "component": {
+            "componentType": "StatCard",
+            "content": {
+              "type": "CURRENCY",
+              "notation": "standard",
+              "style": "decimal",
+              "decimalPlaces": 2,
+              "value": "{{ b_nu1kB['context']['item']['properties']['totalPrice'] }}",
+              "label": "",
+              "enableTrendColor": false,
+              "thresholdValue": 0,
+              "invertTrend": false,
+              "currencyCode": "INR"
+            },
+            "appearance": {
+              "label": {
+                "truncate": true,
+                "variant": "text-sm",
+                "weight": "medium",
+                "color": "text-tertiary"
+              },
+              "value": {
+                "variant": "text-lg",
+                "weight": "semi-bold",
+                "color": "text-primary"
+              },
+              "description": {
+                "variant": "text-sm",
+                "weight": "regular",
+                "color": "text-quaternary"
+              },
+              "styles": {
+                "padding": {
+                  "all": "p-0"
+                },
+                "borderRadius": {
+                  "all": "rounded-md"
+                },
+                "borderWidth": {
+                  "all": "border-0"
+                },
+                "borderColor": "border-tertiary",
+                "gap": {
+                  "all": "gap-sm"
+                },
+                "overflow": {
+                  "all": "overflow-hidden"
+                },
+                "width": "w-fit",
+                "backgroundColor": "bg-transparent",
+                "layout": "flex-shrink-0"
+              }
+            }
+          },
+          "id": "b_s8JeR",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "displayName": "orderTotalPrice",
+          "dpOn": [
+            {
+              "id": "b_nu1kB",
+              "p": [
+                "b_nu1kB['context']['item']['properties']['totalPrice']"
+              ]
+            }
+          ],
+          "dP": [
+            {
+              "p": "content.value"
+            }
+          ],
+          "dataSourceIds": [],
+          "parentId": "b_kwpLG"
+        },
+        "b_mBw3q": {
+          "component": {
+            "componentType": "Typography",
+            "slots": {},
+            "appearance": {
+              "color": "text-primary",
+              "variant": "text-lg",
+              "weight": "semi-bold",
+              "align": "left"
+            },
+            "content": {
+              "type": "PLAIN_TEXT",
+              "value": "{{ b_nu1kB['context']['item']['properties']['pizzaName'] }}"
+            }
+          },
+          "id": "b_mBw3q",
+          "v": 0,
+          "parentId": "b_3DkVs",
+          "displayName": "orderTitle",
+          "dpOn": [
+            {
+              "id": "b_nu1kB",
+              "p": [
+                "b_nu1kB['context']['item']['properties']['pizzaName']"
+              ]
+            }
+          ],
+          "dP": [
+            {
+              "p": "content.value"
+            }
+          ],
+          "dataSourceIds": []
+        },
+        "b_CxLLj": {
+          "component": {
+            "componentType": "Stack",
+            "appearance": {
+              "alignItems": "center",
+              "reverseOrder": false,
+              "styles": {
+                "padding": {
+                  "all": "p-lg"
+                },
+                "borderColor": "border-transparent",
+                "flexWrap": "flex-nowrap",
+                "gap": {
+                  "all": "gap-md"
+                },
+                "width": "w-full"
+              },
+              "wrapContent": false,
+              "justifyContent": "flex-start",
+              "direction": "row"
+            },
+            "content": {
+              "blockIds": [
+                "b_3DkVs",
+                "b_kwpLG",
+                "__PLACEHOLDER__"
+              ]
+            }
+          },
+          "id": "b_CxLLj",
+          "v": 0,
+          "parentId": "b_g8uLW",
+          "displayName": "orderCardBody",
+          "dpOn": [],
+          "dataSourceIds": []
+        },
+        "b_BtoNW": {
+          "component": {
+            "componentType": "Tag",
+            "content": {
+              "label": "{{ b_nu1kB['context']['item']['properties']['status'] }}",
+              "tooltip": "Order status"
+            },
+            "appearance": {
+              "color": {
+                "conditionalValueFilters": [
+                  {
+                    "propertyValue": "success",
+                    "conditions": {
+                      "type": "filter",
+                      "payload": {
+                        "operator": "AND",
+                        "filters": [
+                          {
+                            "property": "{{ b_nu1kB['context']['item']['properties']['status'] }}",
+                            "filter": {
+                              "operator": "IREGEX",
+                              "value": "^(delivered|Delivered)$"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "propertyValue": "blue",
+                    "conditions": {
+                      "type": "filter",
+                      "payload": {
+                        "operator": "AND",
+                        "filters": [
+                          {
+                            "property": "{{ b_nu1kB['context']['item']['properties']['status'] }}",
+                            "filter": {
+                              "operator": "IREGEX",
+                              "value": "^(out for delivery|out_for_delivery|Out for delivery)$"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "propertyValue": "warning",
+                    "conditions": {
+                      "type": "filter",
+                      "payload": {
+                        "operator": "AND",
+                        "filters": [
+                          {
+                            "property": "{{ b_nu1kB['context']['item']['properties']['status'] }}",
+                            "filter": {
+                              "operator": "IREGEX",
+                              "value": "^(preparing|Preparing)$"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "propertyValue": "gray",
+                    "conditions": {
+                      "type": "filter",
+                      "payload": {
+                        "operator": "AND",
+                        "filters": [
+                          {
+                            "property": "{{ b_nu1kB['context']['item']['properties']['status'] }}",
+                            "filter": {
+                              "operator": "IREGEX",
+                              "value": "^(new|New|placed|Placed)$"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "defaultValue": "gray"
+              },
+              "size": "md",
+              "variant": "soft",
+              "shape": "rounded",
+              "decorators": {
+                "statusDot": true
+              }
+            }
+          },
+          "id": "b_BtoNW",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "displayName": "orderStatus",
+          "dpOn": [
+            {
+              "id": "b_nu1kB",
+              "p": [
+                "b_nu1kB['context']['item']['properties']['status']"
+              ]
+            }
+          ],
+          "dP": [
+            {
+              "p": "content.label"
+            },
+            {
+              "p": "appearance.color.conditionalValueFilters[0].conditions.payload.filters[0].property"
+            },
+            {
+              "p": "appearance.color.conditionalValueFilters[1].conditions.payload.filters[0].property"
+            },
+            {
+              "p": "appearance.color.conditionalValueFilters[2].conditions.payload.filters[0].property"
+            },
+            {
+              "p": "appearance.color.conditionalValueFilters[3].conditions.payload.filters[0].property"
+            }
+          ],
+          "dataSourceIds": [],
+          "parentId": "b_3DkVs",
+          "cP": [
+            {
+              "p": "appearance.color.conditionalValueFilters[0].conditions"
+            },
+            {
+              "p": "appearance.color.conditionalValueFilters[1].conditions"
+            },
+            {
+              "p": "appearance.color.conditionalValueFilters[2].conditions"
+            },
+            {
+              "p": "appearance.color.conditionalValueFilters[3].conditions"
+            }
+          ]
+        }
+      },
+      "flags": {
+        "shouldUseBuiltDependencies": true
+      },
+      "pageVariables": {},
+      "dependencies": {
+        "documentTitle": {
+          "dpOn": []
+        }
+      },
+      "layout": {
+        "body": "root_id",
+        "header": "header_id",
+        "footer": "footer_id"
+      },
+      "interfaceType": "application",
+      "name": "My Orders",
+      "interfaceId": "orbit-pizza-delivery",
+      "documentTitle": "My Orders — Orbit Pizza Delivery",
+      "dataSources": {},
+      "slug": "orders"
+    },
+    "standard": false,
+    "version": 7
+  }
+}

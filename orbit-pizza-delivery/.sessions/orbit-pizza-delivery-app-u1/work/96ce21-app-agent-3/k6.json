@@ -1,0 +1,846 @@
+{"ok":true,"tokens":["concepts/data-binding@62485f","concepts/pages/loading-states@45e719","concepts/pages/page-layout@860ce5"],"alreadyHeld":[],"docs":[{"id":"concepts/data-binding","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":1},{"id":"concepts/pages/loading-states","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":2},{"id":"concepts/pages/page-layout","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":3}],"omitted":{},"notFound":[]}=== concepts/data-binding ===
+---
+title: "Bindings — the `{{ … }}` expression grammar (entity by id, never by name)"
+type: reference
+surface: concept
+---
+
+# Bindings — the `{{ … }}` expression grammar (entity by id, never by name)
+
+A **binding** is a live value pulled into config with double curly braces:
+`{{ … }}`. It is the single most-used piece of syntax on the platform —
+block props, page-function bodies, variable initialValues, action payloads,
+and condition trees all read live values through it. Get this grammar wrong
+and the config renders **empty with no error** (platform physics: things
+fail silently). This sheet is the one authoritative home for the grammar;
+per-entity sheets link here.
+
+## The one fact everything follows from: the braces hold real JavaScript
+
+The text inside `{{ … }}` is **evaluated as real JavaScript**, against a
+context object where **every entity is already in scope as a variable named
+by its id** — `var_<id>`, `func_<id>`, `e_<id>` (data sources), `b_<id>`
+(blocks) — plus a few context globals (e.g. `userContext`).
+In a page-function
+body the braces are stripped and the referenced values injected before the
+script runs.
+
+Because it is real JavaScript over id-named objects, three things are true at
+once and none of them are guesses:
+
+- `{{ var_PQPB0['value'] }}` works — `var_PQPB0` is a real in-scope object.
+- `{{ variables.selectedPlan }}` **fails silently** — there is no object
+  named `variables` in scope, so it evaluates to `undefined` → empty.
+- `{{ b_form1.submitForm() }}` works — `b_form1` is in scope and the call is
+  a real method call.
+
+So the grammar is not "our convention"; it is what JavaScript does with the
+objects the platform puts in scope. Learn the scope, and every read form
+below is obvious.
+
+## The one rule: reference an entity by its ID, then its keys
+
+```
+{{ <entityId>['<key>']['<subkey>'] … }}
+```
+
+- The handle is always the **id**, and each id is one complete token with
+  its type prefix baked in — `e_…` (data sources), `var_…`, `func_…`,
+  `b_…`. Use the id exactly as a tool returned it; the prefix is part of the
+  id, never something you prepend or strip. Never the display name: there is
+  **no name-based read form** and **no `variables.` / `functions.` /
+  `blocks.` namespace** — those do not exist in the scope.
+- Get the id from a read tool (`get_page_outlines`) or from the create-tool
+  envelope. Never invent, guess, or abbreviate one.
+- **Bracket `['key']` and dot `.key` are equivalent** — both are ordinary
+  JavaScript property access. Real configs use both:
+  `{{ b_FzudK['data']['F_xx3Lo']['F_rc7RW'] }}` and
+  `{{ b_FzudK.data.F_xx3Lo.F_z905e }}` both appear.
+  Prefer
+  **bracket** — it survives keys that aren't valid identifiers (ids with
+  dashes, field keys, spaces). The builder writes the bracket form.
+
+## Why a name-based binding is the silent-failure trap
+
+This is the exact class of bug that motivated this sheet. An agent that
+writes `{{ variables.selectedPlan }}`, `{{ functions.planSummary() }}`, or
+`{{ selectedPlan.value }}` (by name) is reaching for a namespace that other
+low-code tools have but this platform does not. Each one evaluates against a
+scope with no such object → `undefined` → the block renders blank, the
+function returns nothing, the action becomes a no-op. **No error is thrown.**
+The fix is always the same: swap the name for the entity's id.
+
+| The generic-habit form (WRONG, renders empty) | The real form |
+|---|---|
+| `{{ variables.selectedPlan }}` | `{{ var_PQPB0['value'] }}` |
+| `{{ functions.planSummary() }}` | `{{ func_FnVNT['value'] }}` |
+| `{{ selectedPlan.value }}` (by name) | `{{ var_PQPB0['value'] }}` |
+| `{{ self['value'] }}` / `{{ actionContext.value }}` (a block's value in a handler) | `{{ b_<id>['value'] }}` — the block, by its id, or bare `{{ value }}` inside the actions of an event that sends it (§ Reading state inside an event handler) |
+| bare `{{ formData['field'] }}` outside a Form event's actions | `{{ b_<formId>['data']['field'] }}` — the form, by its id (§ Reading state inside an event handler) |
+
+**A read through a missing key voids the whole binding, fallback too.**
+`{{ e_<ds>['data']['properties']['stage'] || '—' }}` shows nothing, not `—`,
+while `['data']` or `['properties']` is absent (a source still loading, a
+record without that object): reading a key of `undefined` throws, and the
+platform catches the throw and gives the WHOLE expression `undefined`, so the
+`||` never runs. Guard each level that can be missing:
+`{{ (e_<ds>['data']?.['properties'] || {})['stage'] || '—' }}`.
+
+## Read forms per entity
+
+Each entity puts a small object in scope under its id. The common keys
+[all VERIFIED 2026-07-20 across real app exports unless noted]:
+
+| Entity | Read form | Notes |
+|---|---|---|
+| Page/app variable | `{{ var_<id>['value'] }}` | `['value']` is the current value. Name-based reads do not exist.|
+| Page function | `{{ func_<id>['value'] }}` | The computed result. If the body returned an object, add the key: `{{ func_<id>['value']['maskDob'] }}`. `['error']` holds a thrown failure. **Read, never called** — see next section. |
+| Data source | `{{ e_<dsId>['data']…path… }}` | The result. Also `['rawData']`, `['isLoading']`, and `['error']` / `['error']['message']` for state. A callable-automation source adds `['executionInstanceId']`, the run behind the result (the builder's "Run Id"). Bind the INNER array for lists (`['data']['objects']` or `['data']['content']`), never the wrapper.|
+| Block value | `{{ b_<id>['value'] }}` | Input-like blocks (SingleSelect, Checkbox…) expose the selected/entered value at `['value']`.|
+| Form data | `{{ b_<formId>['data']['<fieldKey>'] }}` | Field keys are opaque (`F_…` / `field1`); read them from `list_form_fields`.|
+| Repeatable item | `{{ b_<id>['context']['item']['<col>'] }}` | Inside a Repeatable's template: `['context']['item']`, `['context']['index']`, `['context']['primaryKey']`.|
+| Module I/O | `{{ b_<id>['output']['<key>'] }}`, `{{ b_<id>['state']['<key>'] }}` | For embedded module blocks.|
+| Global context keys | `{{ userContext.name }}`, `{{ localStorage… }}`, … | A FIXED, small set in scope directly by bare name (not id-keyed) — the only bare names outside an event's actions. Full list + the id-only rule → § Reading state inside an event handler.|
+
+## Reading state inside an event handler — and the handful of global keys
+
+Outside an event's actions, everything a `{{ }}` can see is one of two kinds:
+
+1. **A fixed, small set of GLOBAL keys**, always available by their bare
+   name: `localStorage`, `sessionStorage`, `location`,
+   `utils`, `pageInputs`, `pageParams`, `userContext`, `deviceContext`,
+   `interfaceRecord`, `runtimeBlocks`, `dataSourcesMeta`, `walkthrough`,
+   `envVariables`, `queryMeta`, `mediaUploads`, `theme`, `actions`,
+   `appsAndIntegrations`, `serverUtils`. That handful is the ENTIRE
+   bare-name vocabulary, apart from the values an event sends (below). (The aliases `__PAGE_VARS__` /
+   `__PAGE_FUNCTIONS__` / `__SESSION_STORAGE__` also exist but are
+   never the ones to author.)
+2. **Every entity's state — reached BY ITS ID.** Page variables
+   (`var_<id>`), functions (`func_<id>`), blocks (`b_<id>`), and data
+   sources (`e_<id>`) are spread at the root under their id. There is NO bare name for a block's value or a
+   form's data — the state store has ONE door: the id.
+
+**Inside an event's actions there is one more kind: the values the event
+sent.** A block sends values with most events, and the runtime spreads them
+onto the TOP level of the context for that event's actions
+(`getActionContext`). So they are read by their bare name, and only there:
+
+| Event | Sends | Read inside its actions as |
+|---|---|---|
+| an input's change event (Toggle `onChange`, Checkbox `onCheckChange`, Slider, PinInput, Password, …) | `{ value }` | `{{ value }}` |
+| a Form's `onChange` / `onFocus` / `onBlur` | `{ formData, fieldId }` | `{{ formData['<fieldKey>'] }}`, `{{ fieldId }}` |
+| a Form's `onSubmit` | `{ formData }` | `{{ formData['<fieldKey>'] }}` |
+
+Each block's sheet lists what its events send. The block's id still works
+too, once the block has stored the value: `{{ b_<id>['value'] }}`,
+`{{ b_<formId>['data']['<fieldKey>'] }}`.
+
+There is NO `actionContext` key: `{{ actionContext.value }}` reads nothing.
+`self` / `this` / `event` are not keys either. Outside the actions of the
+event that sent it, a bare `value` or `formData` is not a key. Each of these
+resolves to `undefined` with no error, and a `setPageVariable` SET fed that
+`undefined` silently CLEARS the variable. When in doubt about a state read,
+find the entity's id and go through it.
+
+**A `{{ }}` binding runs READ-ONLY.** `fetch`, `XMLHttpRequest`, the timers,
+`history`, `document` and the other browser hosts are replaced by quiet
+stand-ins, so a call there gives nothing and the block renders empty or wrong.
+The page's `localStorage` / `sessionStorage` / `location` values READ, but
+their write methods do not exist. The set, the silent failure shapes and where
+the work belongs instead are in § A `{{ }}` binding runs READ-ONLY in
+concepts/bindings.md.
+
+## Functions vs block methods vs actions — where `()` is legal
+
+The `()` in the incident (`{{ functions.planSummary() }}`) came from blurring
+three different things. Keep them apart:
+
+- **A page function is READ, not called.** It runs on its own (automatic) or
+  via the `triggerFunction` action (manual), and its result sits at
+  `func_<id>['value']`. You never write `func_<id>()` — there is no callable
+  there, only a value object.
+- **A block METHOD is called with `()`** — but through the block id, and
+  almost always inside an action/method context, not a display prop:
+  `{{ b_form1.submitForm() }}`. The
+  block object really does carry callable methods.
+- **An action DOES a thing** and is configured as an action node, not a
+  binding at all (see action-nodes.md). Never try to "call" an action from
+  inside `{{ }}`.
+
+Rule of thumb: inside `{{ }}` you READ values (`['value']`, `['data']`) and
+may call a block's own METHOD `(…)`; you never "call" a function or an
+action.
+
+## Where bindings are legal
+
+Anywhere the platform evaluates config against the page context: block prop
+values, page-function bodies (inline, braces stripped before the script
+runs — concepts/functions.md), variable `initialValue` strings
+(concepts/pages/page-variables.md), action payload fields, and the `property` leaves of a
+condition/`runCondition` tree (condition-objects.md). The reachability fence
+(which variables a given context can see) is a scope question, covered in
+concepts/pages/page-variables.md.
+
+**In a block's `content` and `appearance`, evaluation reaches EVERY
+position.** It is a single walk over the whole config that evaluates every
+string it meets; no schema is consulted and no key opts in or out. So nothing in a block's schema
+tells you whether a key "accepts" a binding — the schema is not what decides.
+
+**What decides is the key's editor in the property panel.** A key edited
+through a text input takes a binding in place of its declared type, string or
+not: `content.data` on Repeatable is an array key bound to
+`{{ e_<dsId>['data'] }}`, and a single option's `value` is bound the same way.
+A key edited through a STRUCTURED editor — a list builder, a lookup picker, a
+colour swatch — stores only the shape that editor writes, and that shape is
+the whole contract. `content.options` on the select blocks is the standing
+example: its editor adds, edits, reorders and deletes entries and writes back
+an array every time, so the option list is an array,
+and options that come from somewhere else have their own key —
+`optionsType: "LOOKUP"` with a `foreignKeyReference`. Blocks enforce this:
+`validateConfig` refuses a bound option list and points at the lookup source.
+
+The question to ask before binding an array or object key is therefore "what
+does the panel put here?" — a typed value, or a builder's output. The answer
+per key is carried as a Grammar label in every action and block sheet's key
+table; `config-key-grammar.md` is what those labels mean.
+
+**The exception is an action payload key its reader consumes RAW.** Action
+payloads do not all go through that walk, so here the per-key answer is real
+and has to be checked per action. `setPageVariable`'s `variableId` is matched
+as a literal string, so a bound id can never name a variable and the action
+dies silently — use the static `var_` id. Its
+sibling `controlBlockMethod.blockId` does tolerate one. `controlUser`'s
+`setLanguage` operation computes only the condition objects inside its
+payload, so its `language` key resolves a conditional-value object and passes
+a plain string through untouched.
+
+**Two questions hide behind the word "bindable", and their answers differ.**
+Whether a binding placed here is EVALUATED: everywhere in block config, and
+per-action inside a payload. Whether the key ACCEPTS one: decided by the key's
+editor in block config, and by the reader in an action payload. A key whose
+editor writes a structure takes that structure and nothing else, however
+reliably a binding put there would have been evaluated. So neither answer is
+automatic anywhere, and both are carried per key as the Grammar label in the
+block's or action's own key table.
+
+## Type preservation and coercion
+
+- A value that is **exactly one binding** keeps the referenced value's type
+  — an array stays an array, an object stays an object. This is what lets
+  Repeatable bind `content.data` to `{{ e_<dsId>['data'] }}` and get a real
+  array.
+- **The braces hold an expression, not only a read.** A literal is a legal
+  expression, so `{{ ['png','jpg','pdf'] }}` is a real array and `{{ 42 }}` a
+  real number. With type preservation above, that is how a non-string value
+  is written at a key whose grammar is `text` — the key stores a string, the
+  platform sees the array. See `concepts/config-key-grammar.md`.
+- **Mixing** literal text with a binding (`"Hi {{ b_x['value'] }}"`) makes
+  the whole value a **string** — the binding is stringified into the text.
+- Where a prop expects a string but the binding yields something else, the
+  renderer coerces it rather than erroring: Typography prints a non-string
+  as pretty JSON, Tag calls
+  `toString()`. No error is thrown, so a type mismatch shows
+  up as odd-looking output, never a crash.
+
+## Traps
+
+- **Never reference by name or a `variables.`/`functions.` namespace.** Use
+  the id. Name-based bindings resolve to `undefined` and render empty, with
+  no error — the most common silent break on the platform.
+- **A page function is read (`func_<id>['value']`), never called (`()`).**
+  Calling it is a generic-platform habit that resolves to nothing.
+- **Get the id from a tool, never guess it.** Ids are minted by tools; the
+  create envelope and `get_page_outlines` are the only sources.
+- **Bind the inner array of a data source, not the envelope.** A wrapper
+  object bound where an array is expected renders nothing (repeatable.md).
+- **An array key edited by a structured builder is not bindable.** A select
+  block's `content.options` is the list itself; dynamic options are
+  `optionsType: "LOOKUP"` plus a `foreignKeyReference`.
+- **A single binding preserves type; text + binding becomes a string.** If
+  you need the real array/object, the value must be the binding alone.
+
+## See also
+
+- `concepts/data-binding/binding-context.md` — the fixed set of bare names a binding can reach,
+  and what each one holds. This sheet is the grammar; that one is the contents.
+
+- `concepts/pages/page-variables.md` — declaring/reading variables, the
+  reachability fence (which context sees which variables).
+- `concepts/functions.md` — the `functionBody` contract; `{{ … }}`
+  inline inside a function body.
+- `concepts/data-sources.md` + `concepts/data-source-output-schema.md` —
+  the `e_<dsId>['data']…` shape and how to find the path.
+- `ai-editing/condition-objects.md` — bindings as the `property` leaves of a
+  condition tree (and the CODE proof that binding text is real JavaScript).
+- `actions/control-block-method.md` — calling a block's methods with `()`.
+=== concepts/pages/loading-states ===
+---
+title: 'Loading states — the skeleton a page shows in place of its body while a placement of that page is loading'
+type: reference
+surface: concept
+generatedFrom: packages/carbon/src/no-code/concepts/pageLoadingStates/ai/validate.ts
+instead: blocks/loader.md, blocks/template-component.md, concepts/data-binding.md
+---
+
+# Loading states — the skeleton a page shows in place of its body while a placement of that page is loading
+
+## Identity
+
+<!-- gen:identity source=sheet input -->
+- **Feature:** Loading states.
+- **What it is:** the skeleton a page shows in place of its body while a placement of that page is loading.
+- **Shape:** Configured by writing the keys below.
+- **Not to be confused with:** `blocks/loader.md`, `blocks/template-component.md`, `concepts/data-binding.md`.
+<!-- /gen -->
+
+## How it is stored
+
+<!-- gen:authored-storage source=knowledge.ts -->
+One key, `properties.loader`, holding a single block id. Not a collection, not a
+list — a page has at most one.
+
+```
+properties.loader = "loader_root_id"
+```
+
+`loader_root_id` is a fixed name rather than a minted id: every skeleton generated today pins the
+root to that exact string, which is how you recognise this feature in an outline. A page built
+before that was pinned can still carry some other id here, so read the value rather than assuming
+it.
+
+**The blocks it names live in the ordinary `properties.blocks` map**, alongside the page's real
+blocks. What separates them is that the root is stored with no parent and marked as a root block,
+so nothing under `layout` reaches it — which is why the subtree never appears in the page's own
+view, and why `get_page_outlines`'s tree view returns it under `unreferenced` rather than in the
+tree. A block belongs to the skeleton only by sitting inside that subtree; there is no per-block
+flag saying so.
+
+**In a flat page export the key sits at the ROOT**, as `loader`, with no `properties` in front
+of it. Comparing a live page against an export means looking at two addresses for one thing.
+<!-- /gen -->
+
+## Working with it
+
+<!-- gen:authored-working source=knowledge.ts -->
+**There is no call here that creates one, and this is a real gap rather than a
+verb nobody has got to yet.** The skeleton is built by copying the page's body and replacing each
+piece of real content with a placeholder sized to match — measured against the page as it is
+actually drawn on a screen. Nothing reachable from here has a drawn page to measure, so no call
+can produce the subtree, and the pointer is worthless without it.
+
+What you CAN do:
+
+- **Read it.** `get_page_outlines` with `view: "settings"` returns `loader` verbatim. With
+  `view: "tree"` the subtree comes back under `unreferenced`, which is where you see how big it
+  is and what is in it.
+- **Edit the skeleton once it exists.** Its blocks are ordinary blocks in the page's block map, so
+  `apply_page_edits` reaches them by id like any other — `update_blocks` to restyle a
+  placeholder, `create_block` into the subtree to add one.
+- **Leave the pointer alone.** Do not write it, do not clear it, do not repoint it.
+
+If a page needs a skeleton it does not have, that is a request for a person in the builder, not a
+call. Say so rather than writing the key.
+<!-- /gen -->
+
+## Config rules
+
+<!-- gen:contract source=packages/carbon/src/no-code/concepts/pageLoadingStates/ai/validate.ts -->
+A `{{ }}` binding is read at every key except where `Binding` says `no`, and it SATISFIES that key's grammar. A binding at a `boolean` key is legal: what is stored is an expression, and the grammar describes what it resolves to.
+
+| Path | Grammar | Binding | Required | Notes |
+|---|---|---|---|---|
+| `loader` | text | no |  | A binding here is dead config — page properties are read exactly as stored — no expression pass runs over them, so a `{{ }}` written here is kept as that text and matched against block ids, where it names nothing. Not free text — fetch a legal value with `get_page_outlines`. Points at the root of a skeleton subtree that lives on this same page, beside the body rather than inside it. It does something in exactly ONE situation: this page is embedded elsewhere as a template component, and that placement's `content.loading` condition is true — then the placement draws this subtree instead of the page body. Nothing on this page can switch it on, and on a page nobody embeds, nothing reads the key at all. Leave it out (or store an empty string, or `null` — all three behave the same) and a loading placement simply keeps showing the real body, which is a legitimate choice and looks like nothing happened. Never write it by hand: the id and the blocks it names are produced together from the page as it is actually drawn on screen, so no call available here can make one. |
+<!-- /gen -->
+
+## What the values become
+
+<!-- gen:authored-conversion source=knowledge.ts -->
+The id itself is read exactly as stored. It is not computed, not resolved
+through anything, and not converted — which is also why a `{{ … }}` expression written here is
+kept as that literal text and matches no block.
+
+**One conversion does happen during the loading window, and it decides what the skeleton reads.**
+While a placement is loading, the values it passes into this page are substituted, so nothing in
+the skeleton breaks on data that has not arrived:
+
+| the input | what the page reads while loading |
+|---|---|
+| one the placement mapped, currently holding a real value | that value, unchanged |
+| one the placement mapped, currently empty (nothing, or an empty string) | the input's declared `default` |
+| the same, with no declared `default` | a stand-in for its declared type: `"Loading..."` for a string, `0` for a number or integer, `false` for a boolean, `[]` for an array, `{}` for an object |
+| the same, with no declared type at all | `null` |
+| one the placement never mapped | left alone entirely — the page's own default still applies |
+
+So a `{{ pageInputs.customerName }}` inside the skeleton shows the words `Loading...` rather
+than nothing, and a count shows `0` rather than blank. Those are stand-ins, not real data.
+<!-- /gen -->
+
+## What it changes
+
+<!-- gen:authored-changes source=knowledge.ts -->
+Setting it changes nothing about this page. It changes what a PLACEMENT of this
+page draws while it is loading — the skeleton instead of the body — and only that.
+
+**Two things have to line up before anything shows.** This page must be embedded elsewhere as a
+template component, and the placement's own loading condition must be true. Miss either and the
+placement keeps rendering the real body, silently. Meet both while this key names a block that is
+not on the page and the placement renders nothing at all instead — the body is not a fallback once
+the key is set.
+
+**The placement's own skeleton wins.** A placement can carry a skeleton of its own, generated from
+what that particular placement renders. When it has one, this key is never consulted. The order is:
+the placement's own skeleton, then this one, then the real body.
+
+**This skeleton does not cover the first part of the wait.** It only becomes reachable after the
+component's definition has arrived, so during the earlier stretch — while the placement is still
+fetching what it is supposed to draw — the placement shows nothing at all. Only a placement's own
+skeleton covers that window.
+
+**Clearing the pointer destroys the subtree.** Those blocks are reachable only through this key, so
+the moment it stops naming them they count as orphaned and the next save deletes every one of them.
+Nothing warns and nothing is recoverable from here.
+<!-- /gen -->
+
+## Tools that serve it
+
+<!-- gen:tools source=entityRef rules -->
+| Key | Points at | Fetch it with | When it is wrong |
+|---|---|---|---|
+| `loader` | the root block of a skeleton subtree stored on THIS page, outside the page body — the shimmer shown in place of the body | `get_page_outlines` | nothing refuses it and nothing reports it. A placement of this page renders NOTHING at all for as long as it is loading — a non-empty id wins the loading branch whether or not it resolves, so there is no fall back to the body |
+<!-- /gen -->
+
+## Examples
+
+<!-- gen:examples source=knowledge.ts -->
+**How it sits on the page — a pointer, and the subtree it keeps alive**
+
+```
+"properties": {
+  "loader": "loader_root_id",
+  "layout": { "body": "b_body_1" },
+  "blocks": {
+    "b_body_1": { "id": "b_body_1", "component": { "componentType": "Stack" } },
+    "loader_root_id": {
+      "id": "loader_root_id",
+      "component": { "componentType": "Stack" },
+      "additional": { "isRootBlock": true }
+    }
+  }
+}
+```
+
+**Reading it back — the pointer, and the subtree it names**
+
+```
+get_page_outlines { pageIds: ["<this page>"], view: "settings" }
+  -> settings.loader === "loader_root_id"
+
+get_page_outlines { pageIds: ["<this page>"], view: "tree" }
+  -> the subtree comes back under `unreferenced`, not under `tree`,
+     because no block on the page points at it
+```
+
+**What a NORMAL page wants instead — a Loader block on the data source it waits for**
+
+```
+apply_page_edits {
+  steps: [
+    { tool: "create_block", args: {
+        componentType: "Loader",
+        placement: { parentBlockId: "b_body_1" },
+        props: [
+          { path: "appearance.type", value: "CONTENT" },
+          { path: "appearance.styles.height", value: "120px" }
+        ]
+    } }
+  ]
+}
+
+then give the two siblings opposite conditions over the same source:
+  the Loader's visibility  -> true while {{ e_<dataSourceId>['data'] }} is MISSING
+                              AND {{ e_<dataSourceId>['error'] }} is MISSING
+  the real content's       -> true once the data says it succeeded,
+                              e.g. {{ e_<dataSourceId>['data']['result'] }} EQUAL found
+```
+<!-- /gen -->
+
+## Notes
+
+<!-- gen:authored-notes source=knowledge.ts -->
+**Three different things are called "loading", and only one of them is this.** A reader
+sent here by the word alone almost always wants one of the other two.
+
+| what you want | what to write |
+|---|---|
+| a skeleton of this whole page, shown while something EMBEDS it and waits | this key — and it is generated, not written |
+| something to show while a DATA SOURCE is still fetching | a `Loader` block that is visible while the source has neither `data` nor `error`, beside the real content that shows once the data arrives — see *Beyond the keys* |
+| a spinner inside one control while its own action runs | that control's own `appearance.loading` — but ONLY these carry it: Button, IconButton, TextInput, TemplateComponent, each option of a ButtonGroup and each save/toolbar action of a Table. On any other block the key is stored and silently ignored |
+| a dropdown or picker whose options have not arrived | nothing — there is no loading key for an option panel on any field type. Gate the field's own `disabled` on the source and say so in its `placeholder`. A list that is merely slow looks identical to one with no records and one that errored: the control opens empty for all three |
+
+They are not layers of one feature. A page-level skeleton says nothing about any data source, a
+data source's loading state never reaches this key, and `appearance.loading` is one control's
+busy state and nothing wider.
+
+**Nobody is ever told anything.** A key naming a missing block, a page that is not embedded
+anywhere, a loading condition with no skeleton to show — all three are silent. There is no warning,
+no message and no refusal, so the only evidence is what renders.
+
+**The skeleton is a snapshot, not a mirror.** It is copied from the body as it stood when it was
+generated, with the values the page held at that moment baked in rather than left live. Change the
+body afterwards and the skeleton keeps showing the old shape until someone regenerates it in the
+builder — which is not something a call here can do.
+
+**Pop-up content is deliberately left out.** Modals, dialogs, drawers and bottom sheets are not part
+of what a visitor sees on arrival, so they are skipped when the skeleton is built. A skeleton that
+seems to be missing a region is usually one of these.
+<!-- /gen -->
+
+## Common mistakes
+
+<!-- gen:mistakes source=validate.ts -->
+- `loader` — Setting `loader` to make a normal page show a spinner while its own data loads. Nothing outside a template-component placement ever reads this key, so on an ordinary page it is inert config. For a page's own slow data, add a `Loader` block that is visible while the data source has neither `data` nor `error`, beside the real content that shows once the data arrives.
+- `loader` — Writing an id here that no block on the page carries. It is not ignored and it is not refused: it beats the fall back to the body and blanks the placement for the whole loading window, which reads as a broken component rather than a broken pointer. Read the value that is already there with `get_page_outlines` and leave it as it is.
+- `loader` — Clearing the key to "turn the skeleton off" and leaving the blocks behind. The pointer is the only thing keeping that subtree reachable, so the next save deletes every block in it, permanently and without a warning.
+- `loader` — Confusing this with the `content.loader` on a TemplateComponent block. That one is a per-placement skeleton whose blocks live on the CONSUMER page, and it wins over this one whenever both exist. Same word, different entity, different owner.
+- `Loading states` — Reaching for this because a page feels slow. Nothing outside a template-component placement reads it, so on an ordinary page it is inert config no matter how it is set — the page still shows whatever it would have shown.
+- `Loading states` — Treating a loading condition as enough. A placement whose loading condition is true and which has no skeleton anywhere simply keeps rendering its body, so the condition looks broken when what is missing is the skeleton.
+<!-- /gen -->
+
+## Beyond the keys
+
+<!-- gen:authored-beyond source=knowledge.ts -->
+**For a normal page's own slow data, the recipe is two siblings and one
+rule.** Put a `Loader` block and the real content in the same Stack. The Loader is visible while
+the source has neither `data` nor `error`; the content is visible once the data says it
+succeeded. A `CONTENT` Loader needs a real `appearance.styles.height` or it draws nothing. There
+is no page-level key for this: `loader` is the only loading-state key a page stores, and it is not
+this one.
+
+**What a re-run does to the source depends on how it runs.** A source with `runBehaviour:
+"manual"` starts every run empty — the page-load run, a `controlDataSource` trigger, a Retry
+button: `data` is gone and `isLoading` is true until the new answer arrives, so everything bound
+to it goes back to its loading state. A source that runs automatically keeps its last `data` while
+it refetches; only `isFetching` goes true. So a first-load skeleton on a manual source also shows
+on every re-run, and a "refreshing" spinner belongs on an automatic source's `isFetching`.
+
+**Decide loading from `data` and `error`, never from `isLoading` alone.** The flag only exists
+once the source has been queued, so before that it is MISSING — a Loader whose visibility tests it
+for `true` is dark in exactly the stretch it exists for, and the real content beside it shows with
+nothing in it. How long that stretch lasts is the source's own run settings: one render for a source
+with `runQueryOnPageLoad` on, a render plus its block's mount for one with the flag off, and
+open-ended for a manual source nobody has triggered or one shut by its own `disabled` condition.
+"No data and no error yet" covers that stretch and every re-run with one rule; the condition shapes
+are written out in `ai-editing/condition-objects.md`. Give EVERY block bound to the same source the
+same rule, so they all swap in the same render instead of one at a time.
+
+**On the phone: load without flicker.** A mobile page is drawn in stages, and each stage is a
+chance for the screen to jump. Build for the stages:
+
+- **The header block appears first, the body a moment later.** Until the body arrives the screen
+  shows the app theme's workspace colour, so a page whose body is dark flashes light for an instant.
+  No page setting changes that colour.
+- **Split what is static from what comes from data.** Anything not read from a data source — page
+  chrome, fixed buttons, quick-action tiles, static text — renders at once; keep it out of every
+  loading condition. On a private page `userContext` is always present, because the app signs the
+  person out without it, so a greeting reads `{{ userContext['name'] }}` and never waits. A data
+  source needs no parameter carrying who the user is: the automation behind it receives the
+  signed-in user itself, and a user value sent from the page could be swapped for someone else's.
+  Only the regions fed by data get a skeleton.
+- **Design the skeleton light and loose, not as a copy.** One group of `CONTENT` Loaders with
+  `contentStyle: "solid"` — a short title bar, two or three rounded card shapes, a larger block —
+  that only vaguely echoes the content's shapes. Every shape gets the same light fill one step off
+  the surface (for example `#F2F2F2FF` on white) and the same radius; give each a width AND a
+  height. Put them in one Stack with the one loading rule on the Stack, not on each shape.
+- **Hidden blocks take no space.** A section that appears pushes everything below it down, so the
+  skeleton should fill roughly the first screen the content will fill. Small differences further
+  down are fine.
+- **Give every data-bound image a fixed box.** The phone draws nothing until the picture arrives,
+  and an image with only one dimension set starts at a 16:9 guess and resizes when it loads. Set
+  both width and height, and give the container a neutral background so the empty box and the
+  loaded picture are the same size.
+- **Measuring blocks are empty for their first frame.** A `CONTENT` Loader and a circle or gauge
+  progress draw nothing until they have measured their box; inside a parent of fixed size that is
+  invisible, inside a parent that sizes to its content it is a collapse and then a jump.
+
+**Checking your work.** Read `get_page_outlines` — `settings.loader` for the pointer and the
+`unreferenced` list for the subtree. If the pointer names an id that is not in the block map, that
+is the case that blanks a placement, and it cannot be fixed from here: the pointer and the blocks
+are only ever made together.
+<!-- /gen -->
+
+## See also
+
+<!-- gen:see-also source=knowledge.ts -->
+- `ai-editing/condition-objects.md`
+- `blocks/loader.md`
+- `blocks/template-component.md`
+- `concepts/data-binding.md`
+- `concepts/pages/page-settings.md`
+- `concepts/template-components.md`
+<!-- /gen -->
+=== concepts/pages/page-layout ===
+---
+title: 'Page layout — the three regions a page''s own content is laid out in'
+type: reference
+surface: concept
+generatedFrom: packages/carbon/src/no-code/concepts/pageLayout/ai/validate.ts
+instead: concepts/pages/export-layout.md, concepts/pages/custom-code.md, concepts/pages/mobile-appearance.md, concepts/pages/loading-states.md
+---
+
+# Page layout — the three regions a page's own content is laid out in
+
+## Identity
+
+<!-- gen:identity source=sheet input -->
+- **Feature:** Page layout.
+- **What it is:** the three regions a page's own content is laid out in.
+- **Shape:** Configured by writing the keys below.
+- **Not to be confused with:** `concepts/pages/export-layout.md`, `concepts/pages/custom-code.md`, `concepts/pages/mobile-appearance.md`, `concepts/pages/loading-states.md`.
+<!-- /gen -->
+
+## How it is stored
+
+<!-- gen:authored-storage source=knowledge.ts -->
+The three sockets live at `properties.layout` on the page, as one flat object with at
+most three keys — `header`, `body`, `footer` — each holding a single block id string.
+
+```
+properties.layout = { header: "header_id", body: "root_id", footer: "footer_id" }
+```
+
+**The blocks themselves are not stored here.** A socket holds only an id; the block it names sits in
+the page's one `properties.blocks` map beside every other block on the page. So there is no second
+store and no special placement step — putting a block in the header is an ordinary `create_block`
+with `parentBlockId: "header_id"`.
+
+**There is exactly one layout per page.** It cannot vary by device: a page's device overrides carry
+block changes only, so the regions are the same on every screen size.
+
+**Reading it back gives you a different address from the one you write.** You write
+`properties.layout`; `get_page_outlines` with `view: "settings"` hands it back under `settings`,
+as `settings.layout`. The `tree` view does not show the sockets at all — it uses them to work out
+which blocks are roots and then prints the tree — so a reader that looked at the tree has not seen
+this config.
+
+`exportLayout` stores the *same three keys*, in the same shape, one level up at
+`properties.exportLayout`. They are two entirely separate pairs of subtrees and neither reads the
+other. See `concepts/pages/export-layout.md`.
+<!-- /gen -->
+
+## Working with it
+
+<!-- gen:authored-working source=knowledge.ts -->
+**You do not write this config. `create_pages` writes it, and it is the only thing
+that does.**
+
+Creating a page stamps all three sockets with their fixed ids and creates the three `Stack` blocks
+they name, in one call. From then on there is no verb that edits `properties.layout`: `update_pages`
+changes a page's name, slug and address and nothing else, and no `apply_page_edits` step targets
+the sockets. So the sequence for laying out a page is not "write the layout" — it is:
+
+1. **`create_pages`** — the three regions come into existence, wired and ready.
+2. **`create_block` with `parentBlockId`** — `"root_id"` for main content, `"header_id"` or
+   `"footer_id"` for the bands. This is the whole job; how the tree beneath a root is built is
+   `concepts/pages/block-hierarchy.md`.
+3. **turn the band on.** The header and footer roots are created with their visibility set to
+   `false`, so filling one is not enough to make it show. Set the header or footer BLOCK's
+   visibility to true — that is a change to the block, not to the socket, which is already correct.
+   Both bands also start as a ROW (`appearance.direction: 'row'`), so blocks in one sit side by
+   side; set `direction: 'column'` on the band in the same edit when they should stack.
+
+**The three roots are protected.** `delete_blocks`, `move_blocks`, `rename_blocks` and
+`duplicate_blocks` all refuse `header_id`, `root_id` and `footer_id` by name. You can fill them,
+style them and change their visibility; you cannot restructure them away. That refusal is the
+tooling keeping the page renderable, and there is no flag that overrides it.
+<!-- /gen -->
+
+## Config rules
+
+<!-- gen:contract source=packages/carbon/src/no-code/concepts/pageLayout/ai/validate.ts -->
+A `{{ }}` binding is read at every key except where `Binding` says `no`, and it SATISFIES that key's grammar. A binding at a `boolean` key is legal: what is stored is an expression, and the grammar describes what it resolves to.
+
+| Path | Grammar | Binding | Required | Notes |
+|---|---|---|---|---|
+| `layout.body` | text | no | yes | a page with no body renders no content region at all — only the header and footer bands, which collapse too when their own roots are empty. A binding here is dead config — the id is handed straight to the renderer with no expression pass, so a `{{ … }}` here is looked up as a block id spelled `{{ … }}` and finds nothing. The root block id of the page's main content — the socket that matters. In practice it is always the fixed string `root_id`, a Stack that `create_pages` writes for you along with the socket, and everything a maker builds hangs beneath it. Unlike the header and footer this one has no emptiness check and no hidden default: a body root with no children renders as an empty content area rather than disappearing, and it ships visible. Leave the socket empty and the page has no content region whatsoever, published and in the builder alike, with no message anywhere. |
+| `layout.footer` | text | no |  | A binding here is dead config — the id is handed straight to the renderer with no expression pass, so a `{{ … }}` here is looked up as a block id spelled `{{ … }}` and finds nothing. The root block id of the band BELOW the body. In practice it is always the fixed string `footer_id`. It behaves exactly like `header` in every respect — same empty forms, same starts-hidden-and-empty default on a new page, same collapse-when-childless rule that the builder does not apply, same ordinary place in the block map — and it is likewise independent of the export layout's footer. |
+| `layout.header` | text | no |  | A binding here is dead config — the id is handed straight to the renderer with no expression pass, so a `{{ … }}` here is looked up as a block id spelled `{{ … }}` and finds nothing. The root block id of the band ABOVE the body. In practice it is always the fixed string `header_id` — the platform mints no id for it, and the block it names is an ordinary Stack sitting in the page's normal block map, so you fill it with `create_block` using `parentBlockId: "header_id"`. **Wiring it is not the same as having a header.** A page made by `create_pages` already has this socket set, and still shows no header, because the block it points at starts hidden (`visibility.value` is `false`) and starts empty. A MOBILE page is the exception: its header starts visible, holding a `PageHeader` Stack. Leave the socket out, or set it to `null`, the string `"null"`, or the new-block placeholder, and there is no header band at all. It is entirely separate from the export layout's header: editing one never touches the other. |
+<!-- /gen -->
+
+## What the values become
+
+<!-- gen:authored-conversion source=knowledge.ts -->
+Each of the three ids goes through one emptiness test before anything is
+rendered, and it treats **four** written forms as "no region here":
+
+| what you wrote | what it becomes |
+|---|---|
+| the key omitted entirely | no region |
+| `null` | no region |
+| the STRING `"null"` | no region — this is the one that surprises people, because it looks like a value |
+| the placeholder string `"__PLACEHOLDER__"` | no region. This is the value the platform parks in a socket whose block went away, so you will meet it on real pages |
+| any other non-empty string | used as-is, handed to the renderer as a top-level block with no parent |
+
+Those are the complete set that the emptiness test itself catches. The empty string `""` is not one
+of them, and still produces no region — it is simply falsy where the renderer branches, so it drops
+out one step later with the same outcome.
+
+Nothing else is converted, and nothing here is resolved as an expression: a `{{ … }}` written at a
+socket is looked up as a block id spelled `{{ … }}` and matches nothing.
+
+**"Used as-is" is not the same as "works", and the three sockets fail differently.** An id that
+survives this test but names no block in the page's block map takes the third gate below at the
+header and footer — the band collapses on the published page exactly as an unfilled one would, so
+the symptom does not point at the id. At the `body` there is no such gate, so the content region is
+built and renders blank instead. Neither produces an error, a warning or a console line.
+<!-- /gen -->
+
+## What it changes
+
+<!-- gen:authored-changes source=knowledge.ts -->
+**A wired socket is only the first of three gates between the config and a visible
+region, and the other two are not in this config at all.**
+
+| gate | where it lives | what fails it |
+|---|---|---|
+| the socket holds a usable id | here | omitted, `null`, `"null"`, `"__PLACEHOLDER__"`, or `""` |
+| the root block is visible | on the BLOCK, not the layout | a new page ships `header_id` and `footer_id` hidden, and only `root_id` visible; a new MOBILE page also ships `header_id` visible, holding a `PageHeader` Stack |
+| the root block has children | on the BLOCK, header and footer only | an empty header or footer band is dropped from the published page — **and so is one whose id names no block at all**, because a block that does not exist has no children |
+
+The third gate is a **builder-versus-published split, and the stored JSON looks identical either
+way.** The childless check is skipped entirely while a page is being built, so an empty header band
+shows on the canvas and is absent for every visitor of the published page. Nothing in the config
+records the difference. There is no equivalent check for the body: an empty body root renders as an
+empty content area rather than disappearing.
+
+**Deleting a block that a socket points at does not clear the socket — it parks it.** Where
+`delete_blocks` removes a parentless block that the layout names, it sets that socket to the
+new-block placeholder rather than dropping the key, and the placeholder is one of the values that
+reads as empty. So the region quietly stops rendering while `properties.layout` still has three
+keys. (This can only happen to a socket pointing somewhere unusual; the three standard roots are
+refused for deletion outright.)
+
+**Nothing here is what makes a page mobile-friendly, printable, or slow-loading.** The mobile system
+bars, the printed header and footer, and the loading skeleton are three separate page keys with
+their own sheets, all linked below.
+<!-- /gen -->
+
+## Tools that serve it
+
+<!-- gen:tools source=entityRef rules -->
+No key here points at another entity, so there is no id to fetch first.
+<!-- /gen -->
+
+## Examples
+
+<!-- gen:examples source=knowledge.ts -->
+**A page layout, exactly as every page the platform makes stores it**
+
+```
+"layout": {
+  "header": "header_id",
+  "body": "root_id",
+  "footer": "footer_id"
+}
+```
+
+**The three roots it names, in the page's ordinary block map**
+
+```
+"blocks": {
+  "header_id": {
+    "id": "header_id",
+    "displayName": "header",
+    "additional": { "isRootBlock": true },
+    "component": { "componentType": "Stack", "content": { "blockIds": ["__PLACEHOLDER__"] } },
+    "visibility": { "value": false }
+  },
+  "root_id": {
+    "id": "root_id",
+    "displayName": "body",
+    "additional": { "isRootBlock": true },
+    "component": { "componentType": "Stack", "content": { "blockIds": ["__PLACEHOLDER__"] } },
+    "visibility": { "value": true }
+  },
+  "footer_id": { "id": "footer_id", "displayName": "footer", "visibility": { "value": false } }
+}
+```
+
+**Putting something in the header — an ordinary placement, no special step**
+
+```
+create_block { "pageId": "<page>", "parentBlockId": "header_id", "componentType": "Text" }
+```
+<!-- /gen -->
+
+## Notes
+
+<!-- gen:authored-notes source=knowledge.ts -->
+**A block with no parent is not a root — the socket is what makes it one.** This is the
+failure worth guarding against, because it produces a page that reads as complete in storage and
+renders nothing. Building content as top-level blocks and never pointing `body` at one of them
+leaves every block unreachable; the renderer has no route to them and reports nothing.
+
+**`header`, `body` and `footer` are the whole vocabulary.** There is no fourth region, no sidebar
+socket, and no way to add one — the type has exactly three optional keys and the renderer emits
+exactly three areas, in that order, top to bottom.
+
+**The three ids are literals, not a naming convention you follow.** `header_id`, `root_id` and
+`footer_id` are fixed strings that every page in the platform carries. Nothing mints a variant of
+them, and there is no reason to write a different id into a socket.
+
+**The body root is one screen tall.** `root_id` is born a column Stack with `height: h-full` and
+`flexWrap: flex-nowrap`. Two things follow when its content is taller than the screen. A background
+colour on it ends one screen down: to cover the whole scroll, write `minHeight: min-h-full` and
+`layout: flex-shrink-0` on it and unset `height`. And its children shrink: a child's fixed
+`height` is only a starting size, so give a child that must keep its height a `minHeight` of the
+same value, or `layout: flex-shrink-0`, as the platform's own loader blocks do.
+
+**A page's own layout is not the app's chrome.** These three regions belong to one page. Navigation
+and furniture shared across pages are a different feature and do not appear in this config.
+<!-- /gen -->
+
+## Common mistakes
+
+<!-- gen:mistakes source=validate.ts -->
+- `layout.body` — Building a page's content as top-level blocks and never wiring this socket. Blocks with no parent are not roots — the socket is what makes a block a root. Nothing renders, nothing is reported, and the page reads as a working tree in storage. Point `body` at the block you meant, or let `create_pages` set it up.
+- `layout.body` — Pointing it at a block id that is not in the page's block map. Unlike the header and footer, the body has no emptiness check to fall back on, so the content region is built and renders BLANK rather than collapsing — a full-height empty page, in the builder and published alike, with nothing naming the id as the cause. Point it at `root_id`, or read the page back and confirm the block exists.
+- `layout.footer` — Pointing it at a block id that is not in the page's block map. Same two-faced outcome as the header: no footer at all on the published page, an empty band on the builder canvas, and nothing naming the id as the cause.
+- `layout.header` — Reading the builder canvas as proof the published page has a header. An empty header root collapses the whole band when the page is published, and does NOT collapse in the builder — the canvas shows the band unconditionally. So a header holding no children looks present while you are building and is absent for every visitor. Put a real block inside it, and turn the header root's visibility on, before believing it.
+- `layout.header` — Pointing it at a block id that is not in the page's block map. It fails as "empty band" rather than as a broken reference, so the published page shows no header at all while the builder canvas shows an empty one — the same two-faced symptom as a header you simply never filled, and no message telling you the id was the problem. Point it at `header_id`, or read the page back and confirm the block exists.
+- `Page layout` — Writing `head` on the page — `metaTags`, `stylesheets`, `scripts` — to add meta tags or load a stylesheet. **The page entity has no `head` key and nothing reads one.** Those names appear in exactly one stale JSON Schema file in our codebase that no code imports, and whose own idea of a page body contradicts the live one. Anything written there is inert config that will never load anything. For code that must ship with the page, use the page's custom-code slots instead — `concepts/pages/custom-code.md`.
+- `Page layout` — Writing a `layouts.drawer` variant, expecting a separate arrangement for when the page is shown as a drawer. **There is no `layouts` key on the page either** — same stale schema, same result. A page has exactly one layout. For a drawer inside a page, place a Drawer block on the canvas; that is an ordinary block and an overlay on the same page, which leaves the page underneath mounted and its variables untouched.
+- `Page layout` — Treating `layout` and `exportLayout` as one setting because they store the same three keys. They are separate pairs of subtrees: editing the on-screen header never changes what prints, and the printed header is not shown on screen at all.
+<!-- /gen -->
+
+## Beyond the keys
+
+<!-- gen:authored-beyond source=knowledge.ts -->
+**Checking your work.** Read the sockets back with `get_page_outlines` at
+`view: "settings"` and look at `settings.layout`. Then read the `tree` view: the blocks it prints
+as roots are the ones the sockets resolved to, so a root you expected and cannot find means the
+socket is empty or names nothing. A block that shows up under `unreferenced` is one nothing can
+reach — for a block you meant to be the page's content, that is the missing-socket failure above.
+
+**Debugging "my header does not show".** Walk the three gates in order and stop at the first that
+fails: is `settings.layout.header` a real id; is that block's visibility true; does it have
+children. Three different causes, one identical symptom, and only the first is visible in this
+config.
+
+**A module and a template component use the same three sockets.** They are pages too, created the
+same way with the same triple. What differs is the chrome the roots ship with — a module's roots
+carry no padding of their own, because a module renders inside whatever page embeds it — and none of
+that is stored in the layout.
+<!-- /gen -->
+
+## See also
+
+<!-- gen:see-also source=knowledge.ts -->
+- `concepts/pages/block-hierarchy.md`
+- `concepts/pages/custom-code.md`
+- `concepts/pages/export-layout.md`
+- `concepts/pages/loading-states.md`
+- `concepts/pages/mobile-appearance.md`
+- `concepts/pages/page-parameters.md`
+- `concepts/pages/page-variables.md`
+<!-- /gen -->
+

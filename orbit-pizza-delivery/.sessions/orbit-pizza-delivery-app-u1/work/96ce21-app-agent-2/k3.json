@@ -1,0 +1,2001 @@
+{"ok":true,"tokens":["concepts/data-binding/local-storage@b29260","actions/trigger-function@9ce78c","ai-editing/value-formatting@6024ee","concepts/data-source-events@0be68a","actions/set-page-variable@f8b57a","concepts/pages/page-variables@10c4e2","concepts/data-binding/binding-context@dbec10","concepts/data-sources/run-behavior-and-triggering@61f470","concepts/data-binding@62485f","ai-editing/action-nodes@c435da"],"alreadyHeld":[],"docs":[{"id":"concepts/data-binding/local-storage","surface":"context","reason":"requested","requiredBy":[],"bodyBlock":1},{"id":"actions/trigger-function","surface":"action","reason":"requested","requiredBy":[],"bodyBlock":2},{"id":"ai-editing/value-formatting","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":3},{"id":"concepts/data-source-events","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":4},{"id":"actions/set-page-variable","surface":"action","reason":"requested","requiredBy":[],"bodyBlock":5},{"id":"concepts/pages/page-variables","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":6},{"id":"concepts/data-binding/binding-context","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":7},{"id":"concepts/data-sources/run-behavior-and-triggering","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":8},{"id":"concepts/data-binding","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":9},{"id":"ai-editing/action-nodes","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":10}],"omitted":{},"notFound":[{"node":"concepts/data-source-outpout-schema","hint":"no knowledge node for 'concepts/data-source-outpout-schema' — did you mean concepts/data-source-output-schema, concepts/data-sources, concepts/data-source-events?. Call get_app_builder_knowledge_map with no topics to browse everything."}]}=== concepts/data-binding/local-storage ===
+---
+title: 'localStorage — values that survive a reload, scoped to this app and shared by every tab of it'
+type: reference
+surface: context
+partOf: binding-context
+generatedFrom: packages/carbon/src/no-code/hooks/computeContext/entities/localStorage/ai/validate.ts
+instead: concepts/data-binding/session-storage.md
+---
+
+# localStorage — values that survive a reload, scoped to this app and shared by every tab of it
+
+## Identity
+
+<!-- gen:identity source=sheet input -->
+- **Name:** `localStorage` — a bare name, reached without an id.
+- **Holds:** values that survive a reload, scoped to this app and shared by every tab of it.
+- **Read as:** `{{ localStorage['lastTab'] }}`
+- **Not to be confused with:** `concepts/data-binding/session-storage.md`.
+<!-- /gen -->
+
+## Reading it
+
+<!-- gen:authored-reading-it source=knowledge.ts -->
+Every stored key sits at the top level of this name, so a key is read directly:
+`{{ localStorage['lastTab'] }}`. The whole map is ALSO kept at `localStorage['values']`, so
+`{{ localStorage['values']['lastTab'] }}` gives back the same value. Neither form is more current
+than the other; both resolve.
+
+Keys are FLAT. A dot in a key is part of its name, not a path — a key written as `user.name` is
+one key, read back as `localStorage['user.name']`, and `localStorage['user']['name']` gives back
+nothing. This is the single difference most likely to be carried across wrongly from
+`sessionStorage`, where a dot DOES nest.
+
+Three names are taken by the entity itself: `values`, `setValue` and `clear`. Store a key under
+any of those three and reading it back gives you the entity's own member instead, with nobody
+told. Pick another name.
+
+A read of a key nothing has written gives back `undefined` — silently, exactly like a typo in the
+key. So there is no way to tell "never written" from "misspelled" by trying it.
+<!-- /gen -->
+
+## Members
+
+<!-- gen:members source=validate.ts -->
+A `{{ }}` binding is read at every key except where `Binding` says `no`, and it SATISFIES that key's grammar. A binding at a `boolean` key is legal: what is stored is an expression, and the grammar describes what it resolves to.
+
+| Path | Grammar | Binding | Required | Notes |
+|---|---|---|---|---|
+| `clear` | any |  |  | Wipes EVERY key this app has stored, not one, and there is no confirmation and no undo. Other apps in the same browser are untouched. To drop a single key, use the action instead. |
+| `setValue` | any |  |  | Writes the key and overwrites whatever was there. The key is FLAT: a dot is part of the name, so writing `user.name` creates one key read back as `localStorage['user.name']`, NOT a nested object. Every binding that reads local storage recomputes straight away. There is no method for dropping a single key — removing one is only reachable through the action. |
+| `values` | object |  |  | Every stored key in one object. The same entries are ALSO spread at the top level, so `localStorage['draftTitle']` and `localStorage['values']['draftTitle']` are one value and either form works. Before anything has been written it is an empty object rather than missing, so a length check on it is safe. |
+<!-- /gen -->
+
+## Availability
+
+<!-- gen:availability source=validate.ts -->
+Unless a row below says otherwise, every member is present in page and app contexts, on web and mobile, when only where a block can ACT, which is an event handler; a context built for reading does not carry it, filled by the time any binding runs.
+
+| Member | In which context | Platform | Mode | Filled |
+|---|---|---|---|---|
+| `values` | page and app contexts | web and mobile | reading or acting | by the time any binding runs |
+
+- `values` — an empty object on a page, never undefined; undefined only on the server-built first paint, where this whole entity is absent.
+- `setValue` — undefined in any context built for reading, which is every display binding — the methods exist only where a block can act.
+- `clear` — undefined in any context built for reading, same as the other method.
+<!-- /gen -->
+
+## Calling it
+
+<!-- gen:callable source=validate.ts -->
+| Member | Takes | Returns | When absent |
+|---|---|---|---|
+| `setValue` | a flat key, and any JSON-serializable value — a string, number, boolean, object, array or null | nothing; it is called for the write, not for a value | undefined. Calling it does throw, but nobody is told: in a binding the whole expression resolves to nothing, and in a script the throw is caught, written to the browser console, and the action still finishes as a SUCCESS — so the lines after the call never run while the chain carries on as though they had. The one exception is a stored key of that name, in which case the read gives that value back instead of a function |
+| `clear` | nothing | nothing; it is called for the wipe, not for a value | undefined. Calling it does throw, but nobody is told: in a binding the whole expression resolves to nothing, and in a script the throw is caught, written to the browser console, and the action still finishes as a SUCCESS — so the lines after the call never run while the chain carries on as though they had. The one exception is a stored key of that name, in which case the read gives that value back instead of a function |
+<!-- /gen -->
+
+## Where the keys come from
+
+<!-- gen:key-source source=knowledge.ts -->
+The keys are created at runtime by whatever action writes them, so nothing declares them ahead of time. Fetch this app’s set with `get_context_keys`, which also reports reads that nothing writes.
+<!-- /gen -->
+
+## Examples
+
+<!-- gen:examples source=knowledge.ts -->
+**read a key back**
+
+```
+{{ localStorage['onboardingDismissed'] }}
+```
+
+**the same key through the values map, which resolves identically**
+
+```
+{{ localStorage['values']['onboardingDismissed'] }}
+```
+
+**show a banner only until someone dismisses it**
+
+```
+{{ localStorage['onboardingDismissed'] !== true }}
+```
+
+**fall back when the key has never been written**
+
+```
+{{ localStorage['lastTab'] || 'overview' }}
+```
+
+**write a key from an event handler, where the methods exist**
+
+```
+{{ localStorage.setValue('lastTab', 'billing') }}
+```
+<!-- /gen -->
+
+## Writing it
+
+<!-- gen:writing-it source=knowledge.ts -->
+- `actions/set-local-storage.md`
+<!-- /gen -->
+
+## Notes
+
+<!-- gen:authored-notes source=knowledge.ts -->
+**One app's storage is its own.** The values live under a single per-app entry in the
+browser, so two apps open in the same browser never see each other's keys. Every TAB of the same
+app shares that entry — but a tab that is ALREADY OPEN does not pick up another tab's write while
+it runs. Each tab reads the stored values once when it starts and works from that copy afterwards,
+so the second tab keeps showing the old value until it is reloaded, with nothing to say the two
+disagree. Treat "shared across tabs" as true on the next load, not live. A phone has no tabs, so
+that whole paragraph is a web story.
+
+**A write can look like it worked and reach nothing durable.** When the browser refuses to
+persist — private mode, a full quota, storage switched off — the in-memory value still updates, so
+bindings recompute and the UI reacts, and nothing errors. After a reload the value is gone. There
+is no way to detect this from a binding, so do not build anything that must not lose the value on
+a storage that might not have it.
+
+**On a MOBILE app this does not survive signing out, and on web it does.** The whole entity is
+browser storage on web and MMKV device storage on a phone, and the two have different lifetimes.
+The native store is tiered as USER data, which a biometric "soft" logout keeps and a normal
+"hard" logout CLEARS. So a preference a mobile app parks here is gone the next time the visitor
+signs in, while the same config on web keeps it indefinitely. Nothing in a binding can tell the
+two apart. Anything that has to outlive a sign-out on a phone belongs in stored data, not here.
+
+**Writing is an action; reading is a binding.** The method on this entity is a convenience for an
+event handler and covers only writing one key and wiping all of them. Dropping a SINGLE key has no
+method at all — that needs the action.
+
+**A failed write does not stop the rest of a chain.** If a write throws, the action node that
+threw skips its own success branch and runs its error branch, and the actions queued after it
+still run. The throws all need input a real config never produces: a value that is not
+JSON-serializable, a circular object, or an operation name outside the three the action accepts.
+A write the browser simply refused to persist is not one of them and never reaches an error
+branch — verify a write by reading the key back.
+
+**The methods are not there in a display binding.** `setValue` and `clear` exist only where a
+block can act. Read `localStorage.setValue` from a piece of displayed text and you get nothing;
+call it there and the binding fails outright.
+<!-- /gen -->
+
+## Common mistakes
+
+<!-- gen:mistakes source=validate.ts -->
+- `setValue` — A stored key named `setValue` or `clear` is shadowed by the method wherever a block can act, and readable everywhere else, so the same binding gives back a function in an event handler and a value in a display binding. Never name a stored key `setValue`, `clear` or `values`.
+- `values` — A stored key literally named `values` is unreachable at the top level — `localStorage['values']` always gives back the whole map, never that key. It is still readable one level down at `localStorage['values']['values']`, but the way out is to not name a key `values`.
+<!-- /gen -->
+
+## Beyond the keys
+
+<!-- gen:authored-beyond source=knowledge.ts -->
+**Nothing declares the key set.** The keys are whatever some action wrote, so
+there is no list in code and none in the saved page either. Ask `get_context_keys` for this app's
+actual set — it also reports keys a binding READS that nothing anywhere writes, which is the one
+failure this entity cannot show you any other way, because a wrong key and an unwritten key look
+identical.
+
+**Choosing between the two storages.** Use this one when the value must outlive a reload and be
+the same in every tab — a dismissed banner, a last-used filter, a saved draft. Use
+`sessionStorage` when it must NOT: a per-tab working state, a wizard's progress, anything a second
+tab of the same app should start clean. They are not interchangeable and their write grammars
+differ. **A mobile app has no session storage**: there, this is the storage for anything that must
+survive the app being closed and reopened, and state that only lasts while the app is open goes in
+an app variable (a page variable declared on the global page).
+
+**Remembering something per record.** Build the record's id into the key, so
+`setValue('draft_' + id, …)`. There is no record scoping in this entity — a bare key is one value
+for the whole app, and reusing it across records silently overwrites.
+<!-- /gen -->
+
+## See also
+
+<!-- gen:see-also source=sheet input + aliases -->
+- `actions/set-local-storage.md`
+- `concepts/data-binding/binding-context.md`
+- `concepts/data-binding/session-storage.md`
+- `concepts/global-page.md`
+<!-- /gen -->
+=== actions/trigger-function ===
+---
+title: 'triggerFunction — run a page function on demand'
+type: reference
+surface: action
+generatedFrom: packages/carbon/src/no-code/hooks/useGlobalBlockActions/actions/triggerFunction/ai/validate.ts
+verified: 2026-08-09
+instead: actions/execute-script.md, actions/control-data-source.md, actions/set-page-variable.md
+---
+
+# triggerFunction — run a page function on demand
+
+## Identity
+
+<!-- gen:identity source=sheet input -->
+- **actionType:** `triggerFunction` — write this string exactly.
+- **Does:** run a page function on demand.
+- **Not to be confused with:**
+  - `executeScript` — runs JavaScript written inline in the action itself. Reach for a page function when the same logic is wanted in more than one place, or when its result needs to be readable from bindings.
+  - `controlDataSource` — re-runs a data source. A data source fetches and can await; a page function is your own synchronous logic.
+  - `setPageVariable` — writes a value you already have. Use it to feed a function that needs input, not instead of one.
+<!-- /gen -->
+
+## Wiring it
+
+<!-- gen:authored-wiring-it source=knowledge.ts -->
+`update_event_actions` writes this action, and the whole payload is one key:
+`functionId`.
+
+It is checked against the functions REACHABLE from the page being edited — that
+page's own, plus the app/global page's — so an id naming a function on some other
+page is refused with the nearest match rather than landing as a node that silently
+runs nothing.
+
+**Set up what the function reads first.** There is no key for arguments. A function
+that needs values reads them from page variables, and those have to be written by an
+earlier action in the same chain.
+<!-- /gen -->
+
+## Operations
+
+<!-- gen:operations source=knowledge.ts -->
+One operation. There is no discriminator key to set.
+<!-- /gen -->
+
+## Identifiers you must fetch
+
+<!-- gen:entity-refs source=entityRef rules -->
+- `payload.functionId` → a page function's `func_…` id — the map key of the entry, never its `name`, so a rename does not change what you write here. Page-scope ids come back as the `functions` list on `get_page_outlines`; app-scope ids come back as `appFunctions` on `get_app_overview`. Neither reports `runBehaviour`, so neither tells you whether a function is manual. Fetch with `get_page_outlines`. Wrong value: three outcomes, and none of them is an error you can catch. Absent or empty: a console error, then the action RESOLVES, so `onSuccessActions` run as though it worked. Well-formed but naming no function reachable from here: the lookup tries the firing page, then the app/global page, finds nothing, and also resolves silently. A `{{ }}` expression: the same silent miss, because the text is compared as written
+<!-- /gen -->
+
+## Payload rules
+
+<!-- gen:contract source=packages/carbon/src/no-code/hooks/useGlobalBlockActions/actions/triggerFunction/ai/validate.ts -->
+A `{{ }}` binding is read at every key except where `Binding` says `no`, and it SATISFIES that key's grammar. A binding at a `boolean` key is legal: what is stored is an expression, and the grammar describes what it resolves to.
+
+| Path | Grammar | Binding | Required | Notes |
+|---|---|---|---|---|
+| `payload.functionId` | text | no | yes | the page function to run. A binding here is dead config — this key is read straight off the payload and never resolved, so a binding is matched against real ids as the raw text you wrote. Not free text — fetch a legal value with `get_page_outlines`. The function's body runs immediately and the action waits for it, so the next step starts only once the body has returned. The result never comes back on the action; it lands on the FUNCTION, readable as `{{ func_<id>['value'] }}` and `{{ func_<id>['error'] }}`. It runs whatever the id names. Whether the function is manual or automatic is never checked here, so pointing at an automatic function is legal and simply forces one extra evaluation on top of the one the platform already does for it. The manual-only rule is the builder picker filtering its own list, not something the runtime enforces. The page the action fires from wins. An id is looked for on that page first and only then on the app/global page, so a page-scope function shadows an app-scope one with the same id — and a function that lives on a DIFFERENT page is unreachable, because page scope is not shared. Nothing else in the payload is read, so any extra key you leave in place is ignored rather than refused. A function you author for this action should be created with `runBehaviour: "manual"`. The page-function create and update verbs accept that key, and leaving it out gives you `automatic` — a function that already re-runs on its own, so triggering it here fires it a second time. |
+<!-- /gen -->
+
+## Keys never to write
+
+<!-- gen:residue source=packages/carbon/src/no-code/hooks/useGlobalBlockActions/actions/triggerFunction/ai/validate.ts -->
+Nothing outside the payload table above. A key the table itself marks never-write is still never-write.
+<!-- /gen -->
+
+## Examples
+
+<!-- gen:examples source=knowledge.ts -->
+**the whole action — the payload is one id and nothing else**
+
+```json
+{
+  "actionType": "triggerFunction",
+  "payload": { "functionId": "func_iPZON" }
+}
+```
+
+**an error branch that is worth wiring, because it catches the one case that gates: the body throwing**
+
+```json
+{
+  "actionType": "triggerFunction",
+  "payload": { "functionId": "func_iPZON" },
+  "onErrorActions": [
+    {
+      "actionType": "showNotification",
+      "payload": { "type": "error", "title": "Could not refresh the summary" }
+    }
+  ]
+}
+```
+
+**passing a value in, since there is no key for it — set the page variable the body reads, then trigger**
+
+```json
+[
+  {
+    "actionType": "setPageVariable",
+    "payload": {
+      "variableId": "var_gHQCb",
+      "operationDetails": { "operation": "SET", "value": "{{ b_input1['value'] }}" }
+    }
+  },
+  {
+    "actionType": "triggerFunction",
+    "payload": { "functionId": "func_iPZON" }
+  }
+]
+```
+<!-- /gen -->
+
+## What it changes
+
+<!-- gen:authored-what-it-changes source=knowledge.ts -->
+The function's body runs once, immediately, and the action waits for it.
+
+Its result lands on the FUNCTION, not on the action. On a clean run the function's
+state becomes the returned value; on a body that throws it becomes an error instead,
+and the value is emptied. Either way every binding reading that function recomputes:
+
+```
+{{ func_iPZON['value'] }}          the returned value
+{{ func_iPZON['value']['total'] }} one key of it, when the body returned an object
+{{ func_iPZON['error'] }}          { message, stack } when the body threw
+{{ func_iPZON['isEvaluated'] }}    true once the function has run at all
+```
+
+`isEvaluated` is the only one of the three that answers "has this run yet": it is
+ABSENT until the first run and `true` from then on, and it never goes back. It is not a
+success signal — a body that threw sets it exactly as a clean one does, and an automatic
+function already has it set without this action ever firing.
+
+The action itself produces no output to chain from. Nothing else on the page changes
+unless the body changes it.
+<!-- /gen -->
+
+## Chaining
+
+<!-- gen:chaining source=chainGate + knowledge.ts -->
+**Chain gate: DEPENDS.** This action can reject on some paths and not others, so an `onErrorActions` branch is live for some uses and dead config for others. Read the rest of this section before relying on either branch.
+
+**The failures a caller actually makes do NOT gate.** An absent `functionId`, an empty
+one, an id that names nothing, and a binding that was never going to match all finish
+as a success — `onSuccessActions` run, and nothing anywhere says the function did not
+run. So an error branch wired to catch "it did not run" is dead config for every one
+of those.
+
+**Only the body failing gates.** The action rejects when the function's body throws, or
+when the body cannot be built at all, and then `onSuccessActions` are skipped and
+`onErrorActions` fire. That second case is worth knowing because it has nothing to do
+with your payload: the body is built with every name currently in scope on the page,
+and one name anywhere on that page that is not a legal JavaScript identifier — a
+hyphen, a reserved word — breaks the build for the whole run. Nothing in the payload
+can fix that; the offending block, variable, function or data source has to be renamed.
+
+There is one more rejection, and it is an addressing bug rather than anything about the
+function: when the action fires inside an embedded page instance whose store no longer
+exists, the lookup throws before the function is ever found. It gates like a thrown body
+but means something else entirely, so do not read an error branch firing as proof the
+function ran and failed.
+
+**It waits, but only for synchronous work.** The action finishes when the body returns.
+Work the body kicked off and did not finish is still in flight when the next step
+starts, and a returned Promise is discarded rather than awaited.
+<!-- /gen -->
+
+## What is enforced, and what is not
+
+<!-- gen:enforcement source=the action validator -->
+These are the CONTRACT’s own checks. A write made through the editing tools passes a second gate as well, which refuses some things this list does not — an id that names nothing, most often — so treat what follows as the floor, not the ceiling.
+
+**Shape checked, target not.** A malformed value comes back. Whether it names something real is a question about the page rather than about this node, so the contract cannot ask it — the identifier's own row says what happens when one lands: `payload.functionId`.
+
+None of the above can tell whether an identifier points at something that exists in this app — that is a question about the page, not about this node. The write tools may refuse one anyway, and the identifier’s own row says so where they do. *Identifiers you must fetch* is where to start.
+<!-- /gen -->
+
+## Checking it worked
+
+<!-- gen:authored-verifying source=knowledge.ts -->
+**Verify the wiring, and be honest that you cannot verify the run.**
+
+Check `functionId` against the `functions` list from `get_page_outlines` (or
+`appFunctions` from `get_app_overview` for an app-scope function) — a literal, exact
+match, character for character. That match is the only check available: nothing refuses
+a wrong id, and no read tool exposes a function's result, so whether the function
+actually ran and what it produced can only be seen by a person opening the running app
+and reading `func_<id>['value']`.
+<!-- /gen -->
+
+## Notes
+
+<!-- gen:authored-notes source=knowledge.ts -->
+**No arguments key.** The way values get in is page state: write a page variable in an
+earlier action and read it from the body. The body also sees the triggering event's own
+context, so where the event carries a payload the body can read `eventPayload`
+directly — but only when it is triggered by that event, which makes it a manual-function
+pattern rather than a general one.
+
+**Ask for the function you actually want.** The page-function create and update verbs take
+`runBehaviour`, and omitting it gives you `automatic`. A function written for this action
+should be created with `runBehaviour: "manual"`, or it runs on its own as well as when
+the action fires it.
+
+**A silent success is the normal failure.** An id that names nothing produces no warning
+anywhere, no toast, no error state on the function, and a green chain — an absent id at
+least reaches the developer console, but a merely wrong one does not. Getting the id
+right the first time is the entire defence.
+<!-- /gen -->
+
+## Common mistakes
+
+<!-- gen:mistakes source=contract traps + operation traps -->
+- `payload.functionId` — Wrapping this in a binding — `"functionId": "{{ var_x['value'] }}"`. The text is never resolved, so it is matched against real `func_…` ids as the literal string `{{ var_x['value'] }}` and matches nothing. There is no way to choose the function at runtime; write the id.
+- `payload.functionId` — Looking for a key to pass arguments in. There is none — the payload is this id and nothing else. Write the values into page variables before this action runs and let the body read them.
+- `payload.functionId` — Wiring `onErrorActions` to catch "the function did not run". A missing id and an unknown id both resolve, so that branch never fires for either; only a body that throws or fails to build reaches it.
+- `payload.functionId` — Writing an async body and expecting the awaited value — `return fetchSomething()`. A returned Promise (and a returned function or symbol) is quietly replaced with `undefined` and NO error is recorded, so the function reports a clean run with an empty value. Anything that needs to wait belongs in a data source.
+<!-- /gen -->
+
+## Beyond the keys
+
+<!-- gen:facts source=knowledge.ts -->
+**A binding can trigger a function too.** Every page function is also reachable as `{{ func_<id>.trigger() }}` from anywhere a
+binding is evaluated. It dispatches this same action, so the same lookup and the same
+silent misses apply — but it is fire-and-forget: nothing waits for it, and it has no
+success or error branch. Prefer the action node whenever the result matters to what
+happens next.
+
+**Offered on every kind of app.** Unlike the actions whose payloads differ between web and mobile, this one is registered
+with no app-type condition, so it behaves the same wherever the page runs and there is
+no `appType` to check first.
+<!-- /gen -->
+
+## See also
+
+<!-- gen:see-also source=sheet input + cited paths -->
+- `actions/execute-script.md`
+- `ai-editing/action-nodes.md`
+- `concepts/functions.md`
+- `concepts/pages/page-variables.md`
+<!-- /gen -->
+=== ai-editing/value-formatting ===
+---
+title: 'Typed values and formatting — the shared value-type and formatting vocabulary'
+type: reference
+surface: concept
+generatedFrom: packages/blocks/src/common/ai/valueFormatting.ts
+---
+
+# Typed values and formatting
+
+Stored by: `KeyValue`, `StatCard`.
+
+Where this page and a host's own sheet disagree, **the host sheet wins** — it
+was verified against that host's reader.
+
+## How it is stored
+
+<!-- gen:authored-shape source=knowledge.prose.ts -->
+**Flat on whatever object holds the value, never nested under a wrapper.** A stat stores
+`content.type` and `content.currencyCode` directly beside `content.label`. A
+KeyValue field stores the same keys on that field's own `content`, beside its
+`label`. There is no `formatting` object anywhere.
+
+`type` is the switch, and it is the only key here that is always read. Every
+other key belongs to one or two types, and a key stored against the wrong type is
+not refused and not reported — it is simply never looked at. So a CURRENCY field
+carrying a leftover `precision` is harmless, and a NUMBER field carrying
+`currencyCode` renders no symbol however right the code is.
+
+Each host's own sheet lists which `type` values it accepts. They differ, and
+neither list is a subset of some master list: a stat takes five, a KeyValue field
+takes more than twice that.
+<!-- /gen -->
+
+## Every key
+
+<!-- gen:contract source=packages/blocks/src/common/ai/valueFormatting.ts -->
+A `{{ }}` binding is read at every key except where `Binding` says `no`, and it SATISFIES that key's grammar. A binding at a `boolean` key is legal: what is stored is an expression, and the grammar describes what it resolves to.
+
+| Path | Grammar | Binding | Required | Notes |
+|---|---|---|---|---|
+| `content.currencyCode` | text |  |  | CURRENCY. The picker lists INR, AED, USD, EUR, GBP, JPY, RUB and accepts any other ISO 4217 code typed in, so the list is a shortcut and not the limit. Leave it out and the amount formats as a PLAIN DECIMAL with no symbol at all — the most common reason a money field renders as a bare number. |
+| `content.decimalPlaces` | number |  |  | NUMBER, CURRENCY and PERCENT. A MAXIMUM, not a fixed width: `2` renders `1.5` as `1.5`, not `1.50`. Set `padDecimalPlaces` as well to get the fixed width. Omitted, the locale decides — which is 3 places for a plain number and the currency's own convention for money. |
+| `content.fallbackValue` | text |  |  | Shown instead of the value when the value is absent, empty, or not a number on a numeric type. Leave it out and a literal `-` is shown — never a blank space, so a row cannot silently collapse. |
+| `content.maxSignificantUnits` | number |  |  | TIME. How many units to show, counting from the largest non-zero one — `2` turns `1h 5m 3s` into `1h 5m`. Clamped to between 1 and 6, so a larger number is not an error and simply shows everything `precision` allows. |
+| `content.notation` | enum-closed: standard, scientific, engineering, compact, text, comfortable |  |  | Which set is live depends on the sibling `type`. NUMBER takes `standard`, `compact`, `scientific`, `engineering` and `text` — the panel offers standard, compact, scientific, and the other two work equally well. CURRENCY takes `standard` and `compact` only. TIME takes `compact` and `comfortable`, and defaults to `compact`. `text` is the one worth knowing: it prints the digits with NO thousands separators at all, which is what to reach for when the number is an id or a year rather than a quantity. A notation from another type's set is not refused — it fails inside the formatter and the raw number is printed. |
+| `content.padDecimalPlaces` | boolean |  |  | NUMBER only. Pads the fraction out to `decimalPlaces` with zeros, so `1.5` renders as `1.50`. Does nothing on its own — with no `decimalPlaces` there is no width to pad to. |
+| `content.precision` | enum-closed: years, months, days, hours, minutes, seconds, milliseconds |  |  | TIME. The smallest unit shown; everything below it is dropped. Omitted means `milliseconds`, so an unconfigured duration shows every unit down to the millisecond. Units above the largest non-zero one are never shown, so a two-minute duration reads `2m 0s` and not `0y 0mo 0d 0h 2m 0s`. |
+| `content.transform` | enum-closed: uppercase, lowercase, capitalize |  |  | STRING only. `capitalize` upper-cases the first letter and LOWER-cases everything after it, so `"NASA report"` becomes `"Nasa report"`. |
+| `content.unit` | text |  |  | NUMBER only. A unit identifier the browser knows — `kilometer-per-hour`, `byte`, `megabyte`, `percent`, `day`. Setting it appends the unit to the formatted number. A name the browser does not recognise is not refused: formatting fails and the bare number is printed, so confirm the identifier rather than inventing one. |
+| `content.value` | any |  |  | The value to show, stored as a string (or a binding that resolves to one). For NUMBER, CURRENCY, PERCENT and TIME it is converted to a number before formatting, so a value that is not numeric shows `fallbackValue` instead. What the number MEANS differs per type, and two of them are routinely written at the wrong scale — a PERCENT holds the percentage itself (`9.9` for 9.9%) and a TIME holds a duration in MILLISECONDS. |
+<!-- /gen -->
+
+## What the value must be
+
+<!-- gen:authored-what-the-value-must-be source=knowledge.prose.ts -->
+The five types below are the ones every host shares, and two of them are written at
+the wrong scale often enough to be worth stating first.
+
+| `type` | what `value` holds | `"1500"` renders as |
+| --- | --- | --- |
+| `STRING` | the text itself | `1500` |
+| `NUMBER` | a number, or a string that parses as one | `1,500` |
+| `CURRENCY` | the amount in MAJOR units — rupees, not paise | `₹1,500.00` |
+| `PERCENT` | the percentage ITSELF, not a fraction | `1,500%` |
+| `TIME` | a duration in MILLISECONDS | `1s 500ms` |
+
+**PERCENT takes the number you want to see.** Store `9.9` to render `9.9%`.
+Storing `0.099` renders `0.099%`, which looks close enough to right in a builder
+preview to survive review.
+
+**TIME is a duration, not a moment.** It is milliseconds, so a value in seconds
+renders a thousand times short — `90` reads as `90ms` rather than a minute and a
+half. It is also not a clock time; a host that wants a date or a time of day
+offers separate types for those.
+
+A numeric type whose value does not parse as a number falls straight to
+`fallbackValue`, so a CURRENCY bound to a field that turns out to hold
+`"₹1,500"` shows the fallback rather than the money.
+<!-- /gen -->
+
+## Traps
+
+<!-- gen:authored-traps source=knowledge.prose.ts -->
+**`decimalPlaces` is a ceiling, not a width.** `decimalPlaces: 2` shows `1.5`
+as `1.5`. Pair it with `padDecimalPlaces: true` when the column has to line up.
+
+**A missing `currencyCode` is silent.** The amount still renders — as a plain
+decimal, with no symbol — so a money value that looks slightly wrong is more
+likely a missing code than a wrong binding.
+
+**`transform` rewrites the words, not just the letters.** It splits the string
+and rejoins it with single spaces, dropping the punctuation between. Anything
+where the exact characters matter — an id, a code, a URL — should have no
+`transform` at all.
+
+**Formatting never refuses.** A unit the browser does not know, a notation that
+belongs to another type, a currency code that is not real: each one fails inside
+the formatter, is caught, and the raw value is printed. Nothing is logged and no
+state changes, so the only evidence is a value that renders unformatted.
+
+**The keys are read per type, so a type change leaves debris.** Switching a field
+from CURRENCY to NUMBER leaves `currencyCode` sitting in the JSON where nothing
+reads it. Harmless, and worth removing anyway — the next person to read the
+config will believe it.
+<!-- /gen -->
+
+## See also
+
+<!-- gen:see-also source=definedIn rules + sheet input + cited paths -->
+- `concepts/data-binding.md`
+- `concepts/data-source-output-schema.md`
+<!-- /gen -->
+
+## Common mistakes
+
+<!-- gen:mistakes source=contract traps -->
+- `content.transform` — Treating `transform` as a pure case change. It also SPLITS the text into words and rejoins them with single spaces, dropping punctuation on the way — `"UPI-transaction_failure"` becomes `"UPI TRANSACTION FAILURE"`, not `"UPI-TRANSACTION_FAILURE"`. Leave it out when the exact characters matter.
+<!-- /gen -->
+=== concepts/data-source-events ===
+---
+title: "Data-source events — running actions when a fetch finishes"
+type: reference
+surface: concept
+---
+
+# Data-source events — running actions when a fetch finishes
+
+## The model
+
+A data source is its own entity (id `e_…`). It has two events:
+
+- `onSuccess` — fires each time the source shows a successful result:
+  after every fetch (first load, refetch, polling), and also when
+  changed inputs go back to a result still fresh in the cache, which
+  shows that result without a call.
+- `onFailure` — fires when its run errors. (The platform word is
+  "failure", not "error".)
+
+Actions attached to these events are ordinary action nodes (see
+ai-editing/action-nodes.md). To edit them, target the DATA SOURCE by its
+own `e_…` id with `update_event_actions` — same tool as block events,
+different target type.
+
+## The classic pattern (and the classic mistake)
+
+Request: *"click the button → call the data source → then show a success
+snackbar and go to a URL."*
+
+- CORRECT: button `onClick` gets `showNotification` (info) +
+  `controlDataSource` (trigger). The success snackbar and `navigate` go
+  on the DATA SOURCE's `onSuccess` event.
+- WRONG: putting all four actions on `onClick` in a row. The later
+  actions would not wait for the fetch result and would run even if the
+  fetch fails.
+- ALSO WRONG for this case: hanging them as `onSuccessActions` of the
+  trigger action — for TWO code-verified reasons. (1) Timing: only the
+  automatic-loaded and manual paths resolve after the fetch completes;
+  the automatic-not-yet-loaded path resolves at STAGING time, before
+  any data exists. (2) Meaning:
+  the trigger's promise resolves on success AND on failure alike — its
+  `onSuccessActions` fire even when the fetch ERRORED.
+  The data source's own
+  success/failure events are the only true completion signal.
+
+## How it is stored (tool hides this — do not write it by hand)
+
+Real apps store these events under `properties.callbacks` of the data
+source entity, in two formats:
+
+- Arrays: `callbacks.successEvents` / `callbacks.failureEvents`, each
+  entry `{ "action": {…}, "id": "evt_…", "eventType": "onSuccess" }`.
+- Id-keyed objects: `callbacks.onSuccess` / `callbacks.onFailure` with
+  the same entry shape inside.
+
+`update_event_actions` with `event: "onSuccess"` on a data-source target
+handles both. Never write `callbacks` paths directly.
+
+## Reading a data source's result in bindings
+
+- `{{ e_<dsId>['data']…' }}` — the fetched data.
+- `{{ e_<dsId>['rawData']… }}` — raw response variant.
+- `{{ e_<dsId>['error']['message'] }}` — the error message (useful in
+  onFailure actions).
+- `{{ e_<dsId>['isLoading'] }}` — loading flag. (from the product docs)
+- `{{ e_<dsId>['executionInstanceId'] }}` — the id of the run behind the
+  result (the builder's "Run Id" pill). A callable-automation source
+  fills it from the response on success and from the error payload on
+  failure, so an onFailure handler reads the FAILED run's own id, not the
+  previous good run's. Storage "Fetch records" and streaming sources
+  leave it empty.
+
+## Run behavior
+
+`properties.advancedOptions.runBehaviour` holds `"manual"` (run only when
+triggered) vs automatic modes.
+A manual data source runs ONLY via a `controlDataSource` trigger action.
+=== actions/set-page-variable ===
+---
+title: 'setPageVariable — write a page variable'
+type: reference
+surface: action
+generatedFrom: packages/carbon/src/no-code/hooks/useGlobalBlockActions/actions/setPageVariable/ai/validate.ts
+verified: 2026-08-09
+---
+
+# setPageVariable — write a page variable
+
+## Identity
+
+<!-- gen:identity source=sheet input -->
+- **actionType:** `setPageVariable` — write this string exactly.
+- **Does:** write a page variable.
+<!-- /gen -->
+
+## Wiring it
+
+<!-- gen:authored-wiring-it source=knowledge.ts -->
+Wire it to whatever fires it: a block's `onClick`, a data source's
+`onSuccess`, a page's `onPageLoad`.
+
+**Read the target variable's `type` before you write anything.** It decides
+which operations do anything at all, and getting it wrong is invisible.
+`get_page_outlines` returns a `variables` list for the page — id, name, type,
+initialValue — and the id goes in `variableId` while the type picks the row in
+*Beyond the keys*.
+
+Declaring a variable is a `create_page_variables` STEP of `apply_page_edits`,
+not a tool of its own; `update_page_variables` and `delete_page_variables` are
+steps of the same tool. The create step's envelope returns the id and the type
+together, which is both halves of what you need.
+
+**One actionType covers page AND app-wide variables**, because an app-wide
+variable is just a page variable declared on the global page. There is no second
+action and no scope key. The write door checks `variableId` against the
+variables declared on the page you are editing PLUS the global page's, mirroring
+the runtime's own page → app fallback — so wiring an action on a normal page at a
+global-page variable is accepted. `concepts/pages/page-variables.md` has the
+scope rules.
+
+**The write door refuses**, so these come straight back rather than failing
+silently later: a missing or empty `variableId`; a `{{ }}` in `variableId`; an
+id not declared on the target page (with a nearest-id hint); a missing or
+non-object `operationDetails`; a missing `operationDetails.operation`; a
+non-number `operationDetails.index`; and `REMOVE_AT` with no `index`.
+Everything else this action gets wrong fails quietly.
+<!-- /gen -->
+
+## Operations
+
+<!-- gen:operations source=knowledge.ts -->
+`operationDetails.operation` picks the operation, but which values are legal is decided by the TARGET variable's declared `type`, which `get_page_outlines` returns beside its id — never by anything in this payload. An operation from the wrong menu is a silent no-op. The menu is in this sheet's own *Beyond the keys* section, one row per declared type.
+<!-- /gen -->
+
+## Identifiers you must fetch
+
+<!-- gen:entity-refs source=entityRef rules -->
+- `payload.variableId` → a page variable declared on this page — or on the global page, which is where an app-wide variable lives. Fetch with `get_page_outlines`. Wrong value: nothing happens on this page and nothing is logged, then the SAME action is retried in the enclosing scope — an outer page, then the app. So an id copied from another page lands on THAT page's variable if the id still exists there, and otherwise disappears without a trace.
+<!-- /gen -->
+
+## Payload rules
+
+<!-- gen:contract source=packages/carbon/src/no-code/hooks/useGlobalBlockActions/actions/setPageVariable/ai/validate.ts -->
+A `{{ }}` binding is read at every key except where `Binding` says `no`, and it SATISFIES that key's grammar. A binding at a `boolean` key is legal: what is stored is an expression, and the grammar describes what it resolves to.
+
+| Path | Grammar | Binding | Required | Notes |
+|---|---|---|---|---|
+| `payload.method` | any |  |  | Omit it. Nothing reads it on this action, so neither value does anything, and both are accepted. If you read a stored payload back and find `"trigger"` here, leave it — rewriting it changes nothing. |
+| `payload.operationDetails` | object |  | yes | {operation, value?, index?}. The whole instruction, in one object: the operation plus whatever that operation operates on. Nothing here is nested any deeper. Leaving it out is the one mistake on this action that is NOT quiet: the runtime reads straight into it, so the step throws instead of finishing, and the error reaches the browser console and Pulse. A bare string or number here throws the same way. Both write doors refuse the payload before it can be stored, so this is something you meet in config that already exists rather than a failure you can wire around. |
+| `payload.operationDetails.index` | number |  | payload.operationDetails.operation is "REMOVE_AT" | `REMOVE_AT` only, and 0-based. A non-number is refused at write time — the string `"2"` does not pass. Whether it is IN BOUNDS is only discovered at run time, and an index below 0 or at/past the array length leaves the array untouched. |
+| `payload.operationDetails.operation` | any |  | yes | which operation to run. SCREAMING_SNAKE. Across all five variable types the complete set is SET, APPEND, PREPEND, INCREMENT_BY, DECREMENT_BY, TOGGLE, MERGE, REMOVE_PROPERTY, POP, SHIFT, REMOVE_AT, REMOVE_BY_VALUE — but only the subset belonging to the TARGET variable's declared type does anything, and the per-type menu is in this sheet. Nothing in this payload decides which subset applies. |
+| `payload.operationDetails.value` | any |  |  | What the operation operates on. It is computed BEFORE the operation runs, and it is the RESULT that has to match what the operation expects — a binding resolving to the wrong type is rejected exactly like a literal of that type would be, and the per-operation contract is in this sheet. Undefined — omitted, or a binding that resolved to nothing — means different things per operation: `SET` clears the variable, `APPEND`/`PREPEND` on a STRING treat it as `""`, `MERGE` merges nothing, and every other operation that needs an operand rejects it and leaves the variable alone. `TOGGLE`, `POP` and `SHIFT` ignore this key entirely. |
+| `payload.variableId` | text | no | yes | the page variable to write. A binding here is dead config — the runtime matches it as a raw string, so a templated id never resolves and the action dies silently; use the static var_ id. Not free text — fetch a legal value with `get_page_outlines`. |
+
+**Across keys.**
+
+- `payload.operationDetails.index` is required when `payload.operationDetails.operation` is `"REMOVE_AT"`.
+<!-- /gen -->
+
+## Keys never to write
+
+<!-- gen:residue source=packages/carbon/src/no-code/hooks/useGlobalBlockActions/actions/setPageVariable/ai/validate.ts -->
+Nothing outside the payload table above. A key the table itself marks never-write is still never-write.
+<!-- /gen -->
+
+## Examples
+
+<!-- gen:examples source=knowledge.ts -->
+**string — store a block's current value**
+
+```json
+{
+  "actionType": "setPageVariable",
+  "payload": {
+    "variableId": "var_selectedAccount",
+    "operationDetails": { "operation": "SET", "value": "{{ b_G4xDJ['value'] }}" }
+  },
+  "id": "act_set_account"
+}
+```
+
+**number — bump a counter (`INCREMENT_BY` requires the operand)**
+
+```json
+{
+  "actionType": "setPageVariable",
+  "payload": {
+    "variableId": "var_cartCount",
+    "operationDetails": { "operation": "INCREMENT_BY", "value": "{{ 1 }}" }
+  }
+}
+```
+
+**boolean — flip a flag; `TOGGLE` takes no `value` at all**
+
+```json
+{
+  "actionType": "setPageVariable",
+  "payload": {
+    "variableId": "var_showFilters",
+    "operationDetails": { "operation": "TOGGLE" }
+  }
+}
+```
+
+**object — shallow overlay; nested objects are replaced, not deep-merged**
+
+```json
+{
+  "actionType": "setPageVariable",
+  "payload": {
+    "variableId": "var_draft",
+    "operationDetails": {
+      "operation": "MERGE",
+      "value": "{{ { \"status\": \"saved\", \"savedBy\": userContext['email'] } }}"
+    }
+  }
+}
+```
+
+**object — drop keys; `REMOVE_PROPERTY` takes one key or a list of keys**
+
+```json
+{
+  "actionType": "setPageVariable",
+  "payload": {
+    "variableId": "var_draft",
+    "operationDetails": { "operation": "REMOVE_PROPERTY", "value": ["tempId", "dirty"] }
+  }
+}
+```
+
+**array — push ONE item; `APPEND` concatenates, so the item must be wrapped**
+
+```json
+{
+  "actionType": "setPageVariable",
+  "payload": {
+    "variableId": "var_selectedIds",
+    "operationDetails": {
+      "operation": "APPEND",
+      "value": "{{ [b_table1['selectedRow']['id']] }}"
+    }
+  }
+}
+```
+
+**array — remove by position; `REMOVE_AT` reads `index`, never `value`**
+
+```json
+{
+  "actionType": "setPageVariable",
+  "payload": {
+    "variableId": "var_steps",
+    "operationDetails": { "operation": "REMOVE_AT", "index": 0 }
+  }
+}
+```
+
+**any type — clear a variable; `SET` with no `value` is the only clear there is**
+
+```json
+{
+  "actionType": "setPageVariable",
+  "payload": {
+    "variableId": "var_selectedAccount",
+    "operationDetails": { "operation": "SET" }
+  }
+}
+```
+<!-- /gen -->
+
+## What it changes
+
+<!-- gen:authored-what-it-changes source=knowledge.ts -->
+The variable's value in memory, and every binding that reads it recomputes and
+re-renders.
+
+**Nothing is persisted.** The live value never reaches the page JSON, so a reload
+starts over from the declaration's `initialValue` — see
+`concepts/pages/page-variables.md`. If the value has to outlive the session, this is
+the wrong action: `setLocalStorage` is the durable one.
+
+The write is in-memory and immediate, so a later action in the same chain reads
+the NEW value.
+<!-- /gen -->
+
+## Chaining
+
+<!-- gen:chaining source=chainGate + knowledge.ts -->
+**Chain gate: NO.** This action always resolves, so it can never stop a chain and an `onErrorActions` branch on it is dead config that will never fire.
+
+A rejected write is not an error to this action: the variable is left alone and the
+step still finishes as a success. So `onSuccessActions` runs whether or not
+anything was written, and there is no way to branch on "did the write land".
+
+The write is synchronous, so a step sequenced after this one reads the new value.
+There is nothing to wait for and nothing to poll.
+
+The action is ungated by app type, so the same node works on web and native.
+<!-- /gen -->
+
+## What is enforced, and what is not
+
+<!-- gen:enforcement source=the action validator -->
+These are the CONTRACT’s own checks. A write made through the editing tools passes a second gate as well, which refuses some things this list does not — an id that names nothing, most often — so treat what follows as the floor, not the ceiling.
+
+**Refused if wrong**, so a bad write comes straight back: `payload.operationDetails`, `payload.operationDetails.index`.
+
+**Shape checked, target not.** A malformed value comes back. Whether it names something real is a question about the page rather than about this node, so the contract cannot ask it — the identifier's own row says what happens when one lands: `payload.variableId`.
+
+**Refused only if MISSING.** The key has to be there; whatever you put in it is accepted as written, so a wrong value lands and fails silently later: `payload.operationDetails.operation`.
+
+**Nothing checks these.** A wrong value lands and the step quietly does nothing, so get them right the first time: `payload.method`, `payload.operationDetails.value`.
+
+None of the above can tell whether an identifier points at something that exists in this app — that is a question about the page, not about this node. The write tools may refuse one anyway, and the identifier’s own row says so where they do. *Identifiers you must fetch* is where to start.
+<!-- /gen -->
+
+## Checking it worked
+
+<!-- gen:authored-verifying source=knowledge.ts -->
+**Read the variable back. An `onSuccessActions` branch firing proves nothing** —
+it fires on every rejected write too.
+
+For the config, read it back with `get_page_outlines`. For the runtime value,
+read the variable's own binding, `{{ var_<id>['value'] }}`.
+
+A clean console is not evidence either. Only one of the three ways this fails
+says anything at all — see Notes.
+<!-- /gen -->
+
+## Notes
+
+<!-- gen:authored-notes source=knowledge.ts -->
+**Almost everything here fails silently, and the silences are not equal.**
+
+- An unknown `variableId` — nothing happens, nothing is logged, and the same
+  action is retried in the enclosing scope: an outer page, then the app. An id
+  copied from another page lands on THAT page's variable if it still exists
+  there. Otherwise the action disappears without a trace.
+- An operation the target type does not have, or a misspelled one — the variable
+  keeps its value and nothing is logged anywhere.
+- A matched operation given the wrong operand — the variable keeps its value, and
+  this one IS reported: to the browser console, and to Pulse as an error carrying
+  the variable id, the operation and the computed value.
+
+None of the three refuses, none of them fires `onErrorActions`, and all three
+finish as a success.
+
+**Every operation initialises gracefully from an unset variable.** String
+operations treat it as `""`, number as `0`, array as `[]`, object `MERGE` as
+`{}`, and boolean `TOGGLE` turns it `true`. So you never have to seed a variable
+before writing to it.
+
+**A value is only rejected against the CURRENT state's shape, not the
+declaration's.** If a `string` variable somehow holds a number, `APPEND` on it is
+rejected rather than coerced. In practice this only bites after an `initialValue`
+that did not parse to the declared type.
+<!-- /gen -->
+
+## Common mistakes
+
+<!-- gen:mistakes source=contract traps + operation traps -->
+- `payload.method` — Copying `"method": "trigger"` into a new payload because the stored ones have it. It is left over from the builder's picker, not part of the instruction — leave the key out.
+- `payload.operationDetails.operation` — Using an operation from another type's menu, or misspelling one. It is not refused and not logged — anywhere. The variable keeps its old value and the chain reports success.
+- `payload.operationDetails.operation` — Omitting it and expecting a default. There is none at runtime: an absent operation takes the same do-nothing branch as a misspelled one.
+- `payload.operationDetails.value` — Passing a bare item to an array `APPEND`/`PREPEND`. Both CONCATENATE, so the value must resolve to an array — wrap one item as `{{ [item] }}`. A bare item is rejected and the array is unchanged.
+- `payload.operationDetails.value` — Passing a list of values to `REMOVE_BY_VALUE` expecting each to be removed. The whole value is deep-compared against each ELEMENT, so `{{ ["draft","sent"] }}` only removes an element that IS that two-item array. Remove them one operation at a time.
+- `payload.variableId` — Binding it. A `{{ }}` here never resolves and never matches, and the action dies silently.
+<!-- /gen -->
+
+## Beyond the keys
+
+<!-- gen:facts source=knowledge.ts -->
+**Which operations a variable accepts.** The dispatch is on the variable DECLARATION's `type`, never on anything in the payload.
+An operation from another type's menu falls through to a do-nothing branch: variable unchanged,
+nothing logged, chain reports success.
+
+| Declared type | Operations | what `value` must resolve to |
+|---|---|---|
+| `string` | `SET`, `APPEND`, `PREPEND` | a string. `APPEND`/`PREPEND` also accept nothing, treating both the current value and the operand as `""` |
+| `number` | `SET`, `INCREMENT_BY`, `DECREMENT_BY` | put through `Number()`, so `"42"` works and `"abc"` is rejected. `INCREMENT_BY`/`DECREMENT_BY` REQUIRE an operand; `SET` alone may omit it |
+| `boolean` | `SET`, `TOGGLE` | `SET` accepts anything and never rejects: `"true"`/`"false"` in any casing parse as booleans, everything else by truthiness — so the string `"0"` stores `true`. `TOGGLE` ignores `value` |
+| `object` | `SET`, `MERGE`, `REMOVE_PROPERTY` | a plain object for the first two — not an array, not `null`. `MERGE` is SHALLOW, so a nested object replaces the old one wholesale. `REMOVE_PROPERTY` takes one key string or an array of key strings |
+| `array` | `SET`, `APPEND`, `PREPEND`, `POP`, `SHIFT`, `REMOVE_AT`, `REMOVE_BY_VALUE` | an array for the first three — `SET` replaces the whole thing, and `APPEND`/`PREPEND` CONCATENATE, so wrap one item as `{{ [item] }}`. `POP`/`SHIFT` take no operand and no-op on an empty array without complaint. `REMOVE_AT` reads `index`, never `value`. `REMOVE_BY_VALUE` takes any value and removes every element deep-equal to the WHOLE of it |
+
+`SET` with no `value` resets the variable to undefined, on every one of the five
+types. That is the only clear there is — there is no CLEAR or RESET operation.
+
+**Writing an object or a list.** `value` is stored as a string and computed before the operation runs, so a whole-string
+`{{ }}` gives you the real JS value: `"{{ [1, 2] }}"` stores an array, `"{{ { \"a\": 1 } }}"`
+stores an object. A JSON literal written directly into the key is legal too and is stored as-is.
+
+What you cannot do is write an object as text and expect it to be parsed: `"{a: 1}"` is a plain
+string, it fails the object check, and the variable is left alone.
+
+The computation recurses, so bindings nested inside a literal resolve —
+`"{{ { \"id\": b_table1['selectedRow']['id'] } }}"` builds the object from live state. A binding
+that cannot resolve becomes undefined rather than throwing, which on `SET` silently clears the
+variable.
+<!-- /gen -->
+
+## See also
+
+<!-- gen:see-also source=sheet input + cited paths -->
+- `ai-editing/action-nodes.md`
+- `ai-editing/condition-objects.md`
+- `concepts/data-binding.md`
+- `concepts/pages/page-variables.md`
+<!-- /gen -->
+=== concepts/pages/page-variables ===
+---
+title: 'Page variables — declaring a page''s in-memory state slots'
+type: reference
+surface: concept
+generatedFrom: packages/carbon/src/no-code/concepts/pageVariables/ai/validate.ts
+instead: actions/set-page-variable.md, concepts/data-binding/page-inputs.md, concepts/data-binding/page-params.md
+---
+
+# Page variables — declaring a page's in-memory state slots
+
+## Identity
+
+<!-- gen:identity source=sheet input -->
+- **Feature:** Page variables.
+- **What it is:** declaring a page's in-memory state slots.
+- **Shape:** Configured by writing the keys below.
+- **Not to be confused with:** `actions/set-page-variable.md`, `concepts/data-binding/page-inputs.md`, `concepts/data-binding/page-params.md`.
+<!-- /gen -->
+
+## How it is stored
+
+<!-- gen:authored-storage source=knowledge.ts -->
+Declarations live at `properties.pageVariables` on the page, as a map keyed by each
+variable's own id — one entry per variable, and the key repeats the `id` inside the entry.
+
+```
+properties.pageVariables["var_DSBrc"] = { id: "var_DSBrc", … }
+```
+
+**Reading it back gives you a different address from the one you write.** You write
+`properties.pageVariables`; a settings read hands the same map back under `settings`, and the
+tree view leaves it out entirely — so a reader that checked the tree and saw nothing has not
+learned that this page has no variables.
+<!-- /gen -->
+
+## Working with it
+
+<!-- gen:authored-working source=knowledge.ts -->
+Declarations are written through `apply_page_edits`, which is the only way to run
+any of them. There is no standalone create tool — `create_page_variables`,
+`update_page_variables` and `delete_page_variables` are STEPS of that one call, and a
+one-step call is the direct way to make a single change.
+
+- **create_page_variables** — `{ name?, type, initialValue?, parentId? }`. Only `type` is
+  required. The id and the creation stamp are assigned for you; omit `name` and it
+  auto-names `variable<N>`. A name you pass is kept as written or the step is refused — the
+  `name` row lists the checks, including the 3-character minimum. Read the envelope back
+  for the id, because that is the only handle a binding can use.
+- **update_page_variables** — `{ id, set: { name?, type?, initialValue? } }`. A rename reports
+  references to the old name as warnings and rewrites nothing.
+- **delete_page_variables** — `{ id }`. Reports remaining references as warnings and deletes
+  regardless.
+
+An app-wide variable is not a different entity or a different type. It is an ordinary page
+variable declared on the GLOBAL page, whose id is `e_global_<interfaceId>`, so making one
+means pointing the same call at that page.
+<!-- /gen -->
+
+## Config rules
+
+<!-- gen:contract source=packages/carbon/src/no-code/concepts/pageVariables/ai/validate.ts -->
+A `{{ }}` binding is read at every key except where `Binding` says `no`, and it SATISFIES that key's grammar. A binding at a `boolean` key is legal: what is stored is an expression, and the grammar describes what it resolves to.
+
+| Path | Grammar | Binding | Required | Notes |
+|---|---|---|---|---|
+| `pageVariables.<variableId>.createdTime` | number |  | yes | Epoch milliseconds, stamped by the create verb. Nothing at runtime reads it. It has a row because a reader inspecting an existing page will meet it, not because anyone should write it. |
+| `pageVariables.<variableId>.id` | text | no | yes | A binding here is dead config — the id IS the binding handle, so an expression here would be stored as the handle itself and match nothing. The stable handle, minted as `var_` plus a random suffix. **Every binding reaches the variable by this id, never by its name** — `{{ var_<id>['value'] }}` — so a rename leaves working bindings alone. Never write one by hand: `create_page_variables` assigns it and returns it, and an id that names nothing resolves to `undefined` with no error, no warning and no console line. |
+| `pageVariables.<variableId>.initialValue` | text |  |  | A STRING for every type — `"42"`, `"false"`, `"{'status':'new'}"` — or a `{{ … }}` expression. Never a raw number, boolean, object or array. The empty string `""` is a legal value too: the platform stores it, and the conversion table says what it becomes for each type. It is evaluated once when the page loads and the result is coerced to the declared `type`; whatever cannot be coerced becomes `undefined`, silently. Omit it and the variable starts `undefined`, which is a real choice rather than a blank. It is also the ONLY part of a variable that persists: the live value lives in memory and resets to this on every reload. |
+| `pageVariables.<variableId>.name` | text |  | yes | What a maker sees in the builder, and no binding reads it. Leave it out of `create_page_variables` and the variable is named `variable<N>` for you. A name you pass is stored exactly as written, or the whole step is refused with the reason — it is never adjusted. It must start with a letter, be at least 3 characters long (`me` is refused with "Name must be at least 3 characters long"), and hold only letters, digits and `_`. It must not be a reserved word: JavaScript, SQL and Java keywords, and browser globals such as `window`, `document` and `history`. It must also be free, ignoring case: not the name of another variable, function, block or folder on this page or the global page, of a walkthrough step on this page, or of any data source in the app. The same checks run on a rename. Renaming does not rewrite anything: `update_page_variables` REPORTS references to the old name as warnings and leaves them where they are, which is harmless for the id-based bindings everything actually uses. |
+| `pageVariables.<variableId>.parentId` | text |  |  | Groups the variable under a folder in the builder’s left-hand tree. It has no effect on scope, on bindings, or on anything at runtime — a variable is reachable from exactly the places its PAGE makes it reachable from, folder or no folder. The write verbs take it, and passing `null` on an update moves the variable back to the top level. |
+| `pageVariables.<variableId>.type` | enum-closed: string, number, boolean, object, array |  | yes | The five values are lowercase and exact; there is no `date`, `integer`, `json` or `any`. It decides two separate things: which `setPageVariable` operations are legal later, and how `initialValue` is turned into a starting value. Changing the type of a variable that already has an `initialValue` re-runs that conversion, so a seed that was valid can silently become `undefined`. |
+<!-- /gen -->
+
+## What the values become
+
+<!-- gen:authored-conversion source=knowledge.ts -->
+Only `initialValue` is converted; every other key is read exactly as stored.
+
+It is a STRING whatever the declared type says, and it is turned into the starting value once,
+when the page loads. **There are two conversion paths and they do not accept the same text.**
+
+| declared `type` | a LITERAL string becomes | a `{{ … }}` result becomes |
+|---|---|---|
+| `string` | itself. `"false"` stays the text `"false"` | the value as text — unless it is an object, a function or nothing at all, which all become `undefined` |
+| `number` | the number, or `undefined` if it is not numeric. An EMPTY string is `0` | the same |
+| `boolean` | `"true"` / `"false"` in any casing become the boolean; every other non-empty string is `true` and only the empty string is `false` | the same |
+| `object` | JSON, and failing that JS-style syntax — single quotes and unquoted keys are accepted. Anything that is not a plain object becomes `undefined` | a real object only. A STRING is parsed as strict JSON, so JS-style text becomes `undefined` |
+| `array` | JSON, and failing that the same JS-style syntax | a real array only. A string is NEVER parsed here, however much it looks like a list |
+
+The last two rows are the split worth remembering: the identical text is accepted written out and
+rejected arriving from an expression.
+
+Nothing reports any of this. A value that cannot be converted becomes `undefined`, which is what
+an omitted `initialValue` gives you too, so the two are indistinguishable from every binding.
+<!-- /gen -->
+
+## What it changes
+
+<!-- gen:authored-changes source=knowledge.ts -->
+Declaring a variable adds one entry to the page's variable map and one name at the
+context root, reachable as `{{ var_<id>['value'] }}`. Nothing else on the page changes and no
+block starts reading it until you bind something.
+
+**Where it can be read is decided by the page it sits on, and the fence is one-way.** A binding
+on a page sees that page's own variables AND every global one. A binding at app level — an
+app-level data source, an app event, a global-page variable's own seed — sees ONLY the global
+ones. So an app-level data source cannot read a page variable, and neither can a second page.
+Nothing reports the miss; the expression simply resolves to nothing. If a value has to be reached
+from anywhere outside one page, declare it on the global page.
+
+**A public page cannot read global variables.** A page anyone can open without signing in loads
+without the global page, so every app variable resolves to nothing there, silently. Declare what a
+public page needs — its constants, its field values, its touched flags — on that page itself, even
+when another public page repeats the same constant.
+
+**Deleting one changes nothing else either.** Every binding that referenced it stays exactly as it
+was and now resolves to `undefined`, silently. The delete step reports those references as
+warnings, and acting on them is yours to do.
+<!-- /gen -->
+
+## Tools that serve it
+
+<!-- gen:tools source=entityRef rules -->
+No key here points at another entity, so there is no id to fetch first.
+<!-- /gen -->
+
+## Examples
+
+<!-- gen:examples source=knowledge.ts -->
+**One stored declaration, as it sits on the page**
+
+```
+"pageVariables": {
+  "var_DSBrc": {
+    "id": "var_DSBrc",
+    "name": "show_pan",
+    "type": "boolean",
+    "createdTime": 1750196246281,
+    "initialValue": "false"
+  }
+}
+```
+
+**Reading it — always by id, always through value**
+
+```
+{{ var_DSBrc['value'] }}
+```
+
+**An object seed, written as a literal**
+
+```
+"initialValue": "{'status':'new','retries':0}"
+```
+<!-- /gen -->
+
+## Notes
+
+<!-- gen:authored-notes source=knowledge.ts -->
+**A page variable is not storage.** Only `initialValue` is written to the page. The live
+value lives in memory and is thrown away on every reload, so anything that has to survive one
+belongs in local storage or a user preference instead.
+
+**The starting value can be decided somewhere you cannot see from the page.** When an outside
+seed supplies a value for a variable — the app-variable values a delta-matrix hand-off carries —
+that value wins and `initialValue` is never evaluated at all. A page whose JSON plainly says
+`"initialValue": "false"` can therefore start at something else, and nothing on the page records
+that it happened.
+
+**A seed expression is evaluated against a deliberately thin context.** It can read blocks, page
+inputs, page params, and the whole app state including global variables. It cannot read this
+page's other variables — that map is empty at the moment seeds are computed — and if the context
+is not ready at all, evaluation is skipped and the variable simply starts `undefined`.
+<!-- /gen -->
+
+## Common mistakes
+
+<!-- gen:mistakes source=validate.ts -->
+- `pageVariables.<variableId>.id` — Reading a variable by its name. `{{ show_pan['value'] }}` resolves to nothing at all, because the context root is keyed by id — and the binding stores fine, so nothing reports it. Fetch the id from `get_page_outlines` and write `{{ var_<id>['value'] }}`.
+- `pageVariables.<variableId>.initialValue` — Writing the same object text in an expression that worked as a literal. A literal `"{'a':1}"` is accepted — single quotes and unquoted keys are converted for you — but the identical text arriving from a `{{ … }}` is parsed as strict JSON, fails, and lands as `undefined`. An array is worse: an expression that resolves to a STRING is never parsed at all, whatever it looks like. Have the expression resolve to a real object or array.
+- `pageVariables.<variableId>.initialValue` — Seeding one variable from another. An initialValue expression is evaluated against a context whose page-variable map is EMPTY, so `{{ var_<other>['value'] }}` reads nothing — even though the same expression works everywhere else on the page. Global variables are the exception and do resolve, because they arrive with the app state.
+- `pageVariables.<variableId>.initialValue` — Reading `"0"` into a boolean and expecting false. Only `"true"` and `"false"` (any casing) are parsed as words; every other non-empty string is truthy, so `"0"` and `"no"` both start the variable at true. And for a number, an EMPTY string is 0 rather than undefined.
+- `pageVariables.<variableId>.parentId` — Setting it to change where a variable can be read. Scope is decided by which page holds the variable and nothing else; moving it between folders changes what a maker sees in a tree and no behaviour at all.
+- `Page variables` — Treating an app variable as its own kind of thing. There is no app-variable entity and no sixth type — an app variable is this same declaration written on the global page, and the only difference is who can read it.
+- `Page variables` — Expecting a page variable to survive a reload because its value is in the page JSON. What is in the JSON is the SEED. The value resets to it every single time the page loads.
+<!-- /gen -->
+
+## Beyond the keys
+
+<!-- gen:authored-beyond source=knowledge.ts -->
+**Renaming is safe; re-typing is not.** Bindings address the id, so a rename cannot
+break one. Changing `type` re-runs the conversion over the stored `initialValue`, so a seed
+that was valid under the old type can quietly become `undefined` under the new one. Read the
+variable back after a type change.
+
+**Checking your work.** Read the config back with `get_page_outlines`; do not judge it by what the
+builder canvas shows. The declaration is the only part of a variable that is stored, so the
+config read-back is the whole evidence available.
+<!-- /gen -->
+
+## See also
+
+<!-- gen:see-also source=knowledge.ts -->
+- `actions/set-page-variable.md`
+- `ai-editing/condition-objects.md`
+- `concepts/data-binding.md`
+- `concepts/data-binding/page-inputs.md`
+- `concepts/data-binding/page-params.md`
+- `concepts/data-layer.md`
+- `concepts/global-page.md`
+<!-- /gen -->
+=== concepts/data-binding/binding-context ===
+---
+title: 'What a binding can reach — the index of every bare name in scope'
+type: reference
+surface: concept
+---
+
+# Context entities — the index of every bare name a binding reaches
+
+Outside an event's actions, everything a `{{ … }}` can see is one of two kinds. An **entity** is reached by
+its id (`var_…`, `func_…`, `b_…`, `e_…`). A **context entity** is reached by a
+bare name, and the set of those names is fixed by the platform.
+
+This sheet is the index of the second kind. It lists every bare name and points
+at that name's own sheet. The sheet is where the name's contents live: which
+members it has, when each one is filled, and what a read gives back when it is
+not. None of that is repeated here. Find the name in the table, then read its
+sheet.
+
+The grammar itself lives in `concepts/data-binding.md`. That sheet covers how
+the braces evaluate, why an entity is reached by id, and what happens to a
+value's type. Read that one for the syntax and this one to find the name you
+want.
+
+## The list is fixed, and the platform owns it
+
+The names come from one fixed list the platform owns, and they are assembled
+into the single object a `{{ … }}` is evaluated against. A name outside this
+list and outside the entity ids is not in scope, and reading it gives back
+nothing, silently.
+
+Being on the list means the name is known and reserved. It does not promise
+that the context you are binding in carries a value for it. Which contexts fill
+a name, and what a read gives back before it is filled, are on that name's own
+sheet.
+
+| Name                  | What it holds                                                                                        | Its sheet                                    |
+| --------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `pageInputs`          | The values a page was opened with, under the names that page itself declares                           | `concepts/data-binding/page-inputs.md`       |
+| `pageParams`          | The named segments of the page's own address, as text                                                  | `concepts/data-binding/page-params.md`       |
+| `userContext`         | The signed-in user's record, plus a second view of the device state                                    | `concepts/data-binding/user-context.md`      |
+| `deviceContext`       | The machine the page is running on, with a different member set on a mobile app than on the web        | `concepts/data-binding/device-context.md`    |
+| `interfaceRecord`     | The app the page belongs to, as a small fixed projection of its record                                 | `concepts/data-binding/interface-record.md`  |
+| `location`            | The URL of the page being viewed, split into its parts                                                 | `concepts/data-binding/location.md`          |
+| `localStorage`        | Values that survive a reload, scoped to this app and shared by every tab of it                         | `concepts/data-binding/local-storage.md`     |
+| `sessionStorage`      | Values that last the session and no longer, scoped to this app and private to one tab of it            | `concepts/data-binding/session-storage.md`   |
+| `envVariables`        | The environment's own configuration, as text, under names the environment declares                     | `concepts/data-binding/env-variables.md`     |
+| `utils`               | The helper functions a binding can call, and nothing else                                              | `concepts/data-binding/utils.md`             |
+| `mediaUploads`        | The files taken on this page, filed under the block that took them                                     | `concepts/data-binding/media-uploads.md`     |
+| `dataSourcesMeta`     | What the platform learned about a data source, keyed by that source's id, never its result             | `concepts/data-binding/data-sources-meta.md` |
+| `runtimeBlocks`       | The state of the per-row block copies a repeated list has generated, keyed by row instance id          | `concepts/data-binding/runtime-blocks.md`    |
+| `theme`               | The active appearance, as three members and nothing else                                               | `concepts/data-binding/theme.md`             |
+| `walkthrough`         | Where a running product tour has got to, and nothing at all when no tour is running                    | `concepts/data-binding/walkthrough.md`       |
+| `queryMeta`           | The backend origin this app calls and the URL prefix it is served under                                | `concepts/data-binding/query-meta.md`        |
+| `appsAndIntegrations` | What the two integration flows handed back, and nothing else                                           | `concepts/data-binding/apps-and-integrations.md` |
+| `actions`             | Five platform actions an expression can fire as it runs, present only where the binding may act        | `concepts/data-binding/actions.md`           |
+| `serverUtils`         | A reserved name no context carries. The helpers it hints at are served under `utils`                   | `concepts/data-binding/server-utils.md`      |
+
+Three more names sit on the same list and are wrapper aliases. They have no
+sheet of their own, and they are below.
+
+## The three wrapper aliases
+
+Three names are namespace wrappers around entities that are also reachable at the
+root. `__PAGE_VARS__` wraps the page-variable map,
+`__PAGE_FUNCTIONS__` wraps the page-function map, and `__SESSION_STORAGE__`
+wraps session storage. All three are still assembled into the context, so a page
+that carries one keeps working.
+
+They are the three names the expression editor hides from autocomplete, and each
+has a root form that reads the same value, which is the one to write.
+
+| Alias                                            | The current form                |
+| ------------------------------------------------ | ------------------------------- |
+| `{{ __PAGE_VARS__['var_<id>']['value'] }}`       | `{{ var_<id>['value'] }}`       |
+| `{{ __PAGE_FUNCTIONS__['func_<id>']['value'] }}` | `{{ func_<id>['value'] }}`      |
+| `{{ __SESSION_STORAGE__['data']['<key>'] }}`     | `{{ sessionStorage['<key>'] }}` |
+
+The current forms work because every page variable, page function and data
+source is spread at the root of the context under its own id. New work is
+written in the id form. The aliases are read only when an existing page already
+carries one.
+
+## Every one of these names is reserved for entity naming
+
+The platform refuses an entity name that collides with a context entity, matched
+case-insensitively. So no variable, function or block can be named
+`userContext`, `location`, `theme`, `actions` or any other name in the set, and
+the same list also reserves the per-entity state members `value`, `instances`,
+`context` and `item`. A read of a bare name is therefore never ambiguous. It is
+always the context entity, except inside an event's actions: there the values
+the event sent, such as `value` or `formData`, are bare names too (see
+`concepts/data-binding.md`).
+
+## See also
+
+- `concepts/data-binding.md` carries the `{{ … }}` grammar, and why every other
+  entity is reached by its id.
+- `concepts/pages/page-variables.md` and `concepts/functions.md` carry the two
+  entities the map aliases wrap.
+</content>
+=== concepts/data-sources/run-behavior-and-triggering ===
+---
+title: "Data-source run behavior — when and how a source fetches"
+type: reference
+surface: concept
+---
+
+# Data-source run behavior — when and how a source fetches
+
+A data source does NOT hold data until it RUNS. Before you bind to a
+source or chain steps after triggering it, know what makes it run and
+whether its data exists yet. Two independent settings decide this, both
+under `properties.advancedOptions`.
+
+## Axis 1 — `runBehaviour`: the decider
+
+`properties.advancedOptions.runBehaviour` is the single key that says
+whether a source runs on its own or only when told to.
+
+| Value | Meaning | Runs on its own? |
+|---|---|---|
+| `"automatic"` | Reactive source | Yes — see "when automatic runs" below |
+| `"manual"` | Trigger-only source | No — only via `controlDataSource` / `{{ ds.trigger() }}` |
+| *(key absent)* | — | Treated like automatic for running|
+
+Enum values are exactly `manual` / `automatic` — lowercase.
+
+## Axis 2 — `timing.runQueryOnPageLoad`: run at page load?
+
+`properties.advancedOptions.timing.runQueryOnPageLoad` (boolean,
+default `false`) decides whether the source is fired when the page first
+loads.
+
+This axis is SEPARATE from `runBehaviour`. Their combination is the
+whole story:
+
+- automatic + `runQueryOnPageLoad:true` → runs at page load, and again
+  on every reactive trigger below.
+- automatic + `runQueryOnPageLoad:false` → does NOT run just from page
+  load; runs when a rendered block references it, or on input change.
+- manual + `runQueryOnPageLoad:false` → runs ONLY on explicit trigger.
+- manual + `runQueryOnPageLoad:true` → runs ONCE at page load (it is
+  seeded as an initial manual trigger), then only on explicit trigger.
+  It still never reacts to input changes.
+
+## When an AUTOMATIC source runs (the key absent counts as automatic)
+
+Any of these fires it:
+
+1. **Page load** — only if `runQueryOnPageLoad:true`.
+2. **A consumer renders** — when a block OR a page function that
+   references the source (through its `dataSourceIds`) mounts, the
+   source is staged and run, even with `runQueryOnPageLoad:false`. A
+   page function's own data-source reads subscribe it the same way a
+   rendered block does — it does not need to be bound by any block on
+   the screen. This is why most automatic sources fetch without any
+   page-load flag: something reading them, a block or a function, does.
+3. **Its inputs change** — see reactive re-run below.
+4. **Window refocus** — a source that has already loaded refetches when
+   the user returns to the tab, unless turned off (see `refetchOnWindowFocus`).
+5. **On a timer** — if `runQueryPeriodically` is on (see polling).
+6. **A `controlDataSource` trigger** — for an already-loaded automatic
+   source this is a cache invalidation + refetch, not a fresh call. Full
+   branch table lives in `actions/control-data-source.md`; do not
+   restate it.
+
+## When a MANUAL source runs — and the trap
+
+A manual source runs ONLY when triggered: a `controlDataSource` action
+with `method:"trigger"`, or the script method `{{ myDs.trigger() }}`.
+ See
+`actions/control-data-source.md` for the trigger payload.
+
+The trap: a manual source referenced by a block returns NOTHING until
+triggered. Binding a block to a manual source and expecting data to
+appear on load is a silent empty render. If the user wants data on the
+screen without a button press, the source must be automatic (or manual
+with `runQueryOnPageLoad:true`) — confirm which, don't assume.
+
+## Reactive re-run on input change
+
+Only automatic sources, and sources with the key absent, form the reactive dependency graph;
+manual sources are excluded. So when
+an automatic source's resolved inputs change — because a value it binds
+to (another source's data, a block value, `pageInputs`) changed — it
+re-runs by itself. A manual source with the same binding does NOT
+re-run; its old result stays until the next explicit trigger. The
+`dpOn` / `dataSourceIds` wiring that drives this is bookkept
+automatically — see `concepts/dependency-bookkeeping.md`.
+
+## The run-behavior keys (all under `advancedOptions`)
+
+| Key | Type | Effect |
+|---|---|---|
+| `runBehaviour` | `"automatic"` / `"manual"` | The decider above. Absent behaves like automatic. |
+| `timing.runQueryOnPageLoad` | boolean (def false) | Run at page load. |
+| `timing.runQueryPeriodically` | boolean (def false) | Poll on an interval. |
+| `timing.runQueryPeriodInterval` | number (ms) | Poll period; used only when `runQueryPeriodically` is true and > 0. |
+| `refetchOnWindowFocus` | boolean (def true) | Refetch an already-loaded source when the tab regains focus. |
+| `queryDisabled` | condition object | When it evaluates truthy the source does NOT fire (run gate). |
+| `queryDisabledMessage` | string | Snackbar shown while `queryDisabled` blocks the run. |
+| `retryEnabled` | boolean | Turn retry-on-failure on/off explicitly. |
+| `retryCount` / `retryDelay` / `retryBackoffFactor` | number | Custom retry shape (only when `retryEnabled:true`). |
+| `useDirectApi` | boolean (def false) | Call the source straight from the client. |
+
+`queryEnabled` also exists but is internal-only (entity data sources
+forward a block's visibility condition through it) — do not write it by
+hand.
+
+## Caching, refetch, polling, retry (how the keys land)
+
+Under the hood a run is a react-query fetch; these keys become its query
+options:
+
+- **Caching / refetch:** a result is cached. Re-triggering an
+  already-loaded automatic source invalidates the cache and refetches
+  (detail in `actions/control-data-source.md`). When an automatic
+  source's inputs change back to values it fetched a few seconds ago,
+  the cached result is shown with no call — and `onSuccess` still fires
+  for it, so `onSuccess` means "a result for these inputs is shown".
+- **Window focus:** `refetchOnWindowFocus` defaults true on web; only an
+  explicit `false` disables it. (Native mobile defaults it OFF and
+  refetches only sources that opt in with `true`.)
+- **Polling:** `runQueryPeriodically:true` + `runQueryPeriodInterval>0`
+  → refetch every N ms, even when the tab is inactive.
+- **Retry:** if `retryEnabled` is unset, the default depends on type —
+  automatic sources retry once (delay ~1500 ms, backoff ×2, capped 30 s);
+  others do not retry. `retryEnabled:false` → no retry; `retryEnabled:true`
+  → your `retryCount`/`retryDelay`/`retryBackoffFactor`.
+
+## The run gate — `queryDisabled`
+
+`queryDisabled` holds a condition object (same shape as visibility /
+`runCondition` — see `ai-editing/condition-objects.md`). While it evaluates truthy,
+an automatic source is treated as finished WITHOUT fetching, and
+`queryDisabledMessage` (if set) shows a snackbar. Use it to hold a fetch
+back until inputs are ready (e.g. a filter is chosen) instead of firing
+with empty inputs.
+
+## Pagination / infinite loading
+
+Some sources load page-by-page through an infinite-query path instead of
+one fetch. This is NOT a free-standing config key — it is decided by the
+source's resource and inputs:
+
+- fetch-records with `inputs.numberOfRecordsToFetch: "MULTIPLE"` → infinite.
+  `"SINGLE"` → one plain fetch.
+- Audit, standard-entities-fetch, analytics-query-reports, and
+  call-automation resources → always infinite.
+
+Consequence for binding: an infinite/list source wraps its rows inside
+an envelope (`['data']['objects']`, etc.) — bind the inner array, never
+the envelope, and confirm the path against the schema. See
+`concepts/data-source-output-schema.md`.
+
+## Sequencing — a fetch is async (the part agents get wrong)
+
+Triggering a source does not mean its data is present on the next line.
+The reliable "the data arrived" signal is the source's own `onSuccess` /
+`onFailure` events — put anything that must react to fetched data THERE,
+not in the actions chained after the trigger. See
+`concepts/data-source-events.md` and, for the exact resolve timing of each
+trigger path, `actions/control-data-source.md`.
+
+Only two paths make chained-after-trigger steps see fresh data: a
+**manual** run and an **already-loaded automatic** refetch (both resolve
+after the run). An automatic source that has NOT loaded yet resolves at
+staging time — before the fetch — so a next step reads stale/empty data.
+
+## Common mistakes
+
+- Binding a block to a **manual** source and expecting data on load — it
+  stays empty until triggered. Make it automatic, or trigger it.
+- Assuming a just-triggered source's data is ready in the very next
+  chained action — only the manual and already-loaded-automatic paths
+  guarantee that; otherwise use the source's `onSuccess` event.
+- Expecting a **manual** source to re-run when its inputs change — it
+  does not; only automatic sources, and sources with the key absent, are reactive.
+- Firing an automatic source with empty inputs when it should wait — gate
+  it with `queryDisabled` instead.
+- Writing `runBehaviour` in the wrong case or a made-up value — the only
+  valid values are `manual` and `automatic`.
+=== concepts/data-binding ===
+---
+title: "Bindings — the `{{ … }}` expression grammar (entity by id, never by name)"
+type: reference
+surface: concept
+---
+
+# Bindings — the `{{ … }}` expression grammar (entity by id, never by name)
+
+A **binding** is a live value pulled into config with double curly braces:
+`{{ … }}`. It is the single most-used piece of syntax on the platform —
+block props, page-function bodies, variable initialValues, action payloads,
+and condition trees all read live values through it. Get this grammar wrong
+and the config renders **empty with no error** (platform physics: things
+fail silently). This sheet is the one authoritative home for the grammar;
+per-entity sheets link here.
+
+## The one fact everything follows from: the braces hold real JavaScript
+
+The text inside `{{ … }}` is **evaluated as real JavaScript**, against a
+context object where **every entity is already in scope as a variable named
+by its id** — `var_<id>`, `func_<id>`, `e_<id>` (data sources), `b_<id>`
+(blocks) — plus a few context globals (e.g. `userContext`).
+In a page-function
+body the braces are stripped and the referenced values injected before the
+script runs.
+
+Because it is real JavaScript over id-named objects, three things are true at
+once and none of them are guesses:
+
+- `{{ var_PQPB0['value'] }}` works — `var_PQPB0` is a real in-scope object.
+- `{{ variables.selectedPlan }}` **fails silently** — there is no object
+  named `variables` in scope, so it evaluates to `undefined` → empty.
+- `{{ b_form1.submitForm() }}` works — `b_form1` is in scope and the call is
+  a real method call.
+
+So the grammar is not "our convention"; it is what JavaScript does with the
+objects the platform puts in scope. Learn the scope, and every read form
+below is obvious.
+
+## The one rule: reference an entity by its ID, then its keys
+
+```
+{{ <entityId>['<key>']['<subkey>'] … }}
+```
+
+- The handle is always the **id**, and each id is one complete token with
+  its type prefix baked in — `e_…` (data sources), `var_…`, `func_…`,
+  `b_…`. Use the id exactly as a tool returned it; the prefix is part of the
+  id, never something you prepend or strip. Never the display name: there is
+  **no name-based read form** and **no `variables.` / `functions.` /
+  `blocks.` namespace** — those do not exist in the scope.
+- Get the id from a read tool (`get_page_outlines`) or from the create-tool
+  envelope. Never invent, guess, or abbreviate one.
+- **Bracket `['key']` and dot `.key` are equivalent** — both are ordinary
+  JavaScript property access. Real configs use both:
+  `{{ b_FzudK['data']['F_xx3Lo']['F_rc7RW'] }}` and
+  `{{ b_FzudK.data.F_xx3Lo.F_z905e }}` both appear.
+  Prefer
+  **bracket** — it survives keys that aren't valid identifiers (ids with
+  dashes, field keys, spaces). The builder writes the bracket form.
+
+## Why a name-based binding is the silent-failure trap
+
+This is the exact class of bug that motivated this sheet. An agent that
+writes `{{ variables.selectedPlan }}`, `{{ functions.planSummary() }}`, or
+`{{ selectedPlan.value }}` (by name) is reaching for a namespace that other
+low-code tools have but this platform does not. Each one evaluates against a
+scope with no such object → `undefined` → the block renders blank, the
+function returns nothing, the action becomes a no-op. **No error is thrown.**
+The fix is always the same: swap the name for the entity's id.
+
+| The generic-habit form (WRONG, renders empty) | The real form |
+|---|---|
+| `{{ variables.selectedPlan }}` | `{{ var_PQPB0['value'] }}` |
+| `{{ functions.planSummary() }}` | `{{ func_FnVNT['value'] }}` |
+| `{{ selectedPlan.value }}` (by name) | `{{ var_PQPB0['value'] }}` |
+| `{{ self['value'] }}` / `{{ actionContext.value }}` (a block's value in a handler) | `{{ b_<id>['value'] }}` — the block, by its id, or bare `{{ value }}` inside the actions of an event that sends it (§ Reading state inside an event handler) |
+| bare `{{ formData['field'] }}` outside a Form event's actions | `{{ b_<formId>['data']['field'] }}` — the form, by its id (§ Reading state inside an event handler) |
+
+**A read through a missing key voids the whole binding, fallback too.**
+`{{ e_<ds>['data']['properties']['stage'] || '—' }}` shows nothing, not `—`,
+while `['data']` or `['properties']` is absent (a source still loading, a
+record without that object): reading a key of `undefined` throws, and the
+platform catches the throw and gives the WHOLE expression `undefined`, so the
+`||` never runs. Guard each level that can be missing:
+`{{ (e_<ds>['data']?.['properties'] || {})['stage'] || '—' }}`.
+
+## Read forms per entity
+
+Each entity puts a small object in scope under its id. The common keys
+[all VERIFIED 2026-07-20 across real app exports unless noted]:
+
+| Entity | Read form | Notes |
+|---|---|---|
+| Page/app variable | `{{ var_<id>['value'] }}` | `['value']` is the current value. Name-based reads do not exist.|
+| Page function | `{{ func_<id>['value'] }}` | The computed result. If the body returned an object, add the key: `{{ func_<id>['value']['maskDob'] }}`. `['error']` holds a thrown failure. **Read, never called** — see next section. |
+| Data source | `{{ e_<dsId>['data']…path… }}` | The result. Also `['rawData']`, `['isLoading']`, and `['error']` / `['error']['message']` for state. A callable-automation source adds `['executionInstanceId']`, the run behind the result (the builder's "Run Id"). Bind the INNER array for lists (`['data']['objects']` or `['data']['content']`), never the wrapper.|
+| Block value | `{{ b_<id>['value'] }}` | Input-like blocks (SingleSelect, Checkbox…) expose the selected/entered value at `['value']`.|
+| Form data | `{{ b_<formId>['data']['<fieldKey>'] }}` | Field keys are opaque (`F_…` / `field1`); read them from `list_form_fields`.|
+| Repeatable item | `{{ b_<id>['context']['item']['<col>'] }}` | Inside a Repeatable's template: `['context']['item']`, `['context']['index']`, `['context']['primaryKey']`.|
+| Module I/O | `{{ b_<id>['output']['<key>'] }}`, `{{ b_<id>['state']['<key>'] }}` | For embedded module blocks.|
+| Global context keys | `{{ userContext.name }}`, `{{ localStorage… }}`, … | A FIXED, small set in scope directly by bare name (not id-keyed) — the only bare names outside an event's actions. Full list + the id-only rule → § Reading state inside an event handler.|
+
+## Reading state inside an event handler — and the handful of global keys
+
+Outside an event's actions, everything a `{{ }}` can see is one of two kinds:
+
+1. **A fixed, small set of GLOBAL keys**, always available by their bare
+   name: `localStorage`, `sessionStorage`, `location`,
+   `utils`, `pageInputs`, `pageParams`, `userContext`, `deviceContext`,
+   `interfaceRecord`, `runtimeBlocks`, `dataSourcesMeta`, `walkthrough`,
+   `envVariables`, `queryMeta`, `mediaUploads`, `theme`, `actions`,
+   `appsAndIntegrations`, `serverUtils`. That handful is the ENTIRE
+   bare-name vocabulary, apart from the values an event sends (below). (The aliases `__PAGE_VARS__` /
+   `__PAGE_FUNCTIONS__` / `__SESSION_STORAGE__` also exist but are
+   never the ones to author.)
+2. **Every entity's state — reached BY ITS ID.** Page variables
+   (`var_<id>`), functions (`func_<id>`), blocks (`b_<id>`), and data
+   sources (`e_<id>`) are spread at the root under their id. There is NO bare name for a block's value or a
+   form's data — the state store has ONE door: the id.
+
+**Inside an event's actions there is one more kind: the values the event
+sent.** A block sends values with most events, and the runtime spreads them
+onto the TOP level of the context for that event's actions
+(`getActionContext`). So they are read by their bare name, and only there:
+
+| Event | Sends | Read inside its actions as |
+|---|---|---|
+| an input's change event (Toggle `onChange`, Checkbox `onCheckChange`, Slider, PinInput, Password, …) | `{ value }` | `{{ value }}` |
+| a Form's `onChange` / `onFocus` / `onBlur` | `{ formData, fieldId }` | `{{ formData['<fieldKey>'] }}`, `{{ fieldId }}` |
+| a Form's `onSubmit` | `{ formData }` | `{{ formData['<fieldKey>'] }}` |
+
+Each block's sheet lists what its events send. The block's id still works
+too, once the block has stored the value: `{{ b_<id>['value'] }}`,
+`{{ b_<formId>['data']['<fieldKey>'] }}`.
+
+There is NO `actionContext` key: `{{ actionContext.value }}` reads nothing.
+`self` / `this` / `event` are not keys either. Outside the actions of the
+event that sent it, a bare `value` or `formData` is not a key. Each of these
+resolves to `undefined` with no error, and a `setPageVariable` SET fed that
+`undefined` silently CLEARS the variable. When in doubt about a state read,
+find the entity's id and go through it.
+
+**A `{{ }}` binding runs READ-ONLY.** `fetch`, `XMLHttpRequest`, the timers,
+`history`, `document` and the other browser hosts are replaced by quiet
+stand-ins, so a call there gives nothing and the block renders empty or wrong.
+The page's `localStorage` / `sessionStorage` / `location` values READ, but
+their write methods do not exist. The set, the silent failure shapes and where
+the work belongs instead are in § A `{{ }}` binding runs READ-ONLY in
+concepts/bindings.md.
+
+## Functions vs block methods vs actions — where `()` is legal
+
+The `()` in the incident (`{{ functions.planSummary() }}`) came from blurring
+three different things. Keep them apart:
+
+- **A page function is READ, not called.** It runs on its own (automatic) or
+  via the `triggerFunction` action (manual), and its result sits at
+  `func_<id>['value']`. You never write `func_<id>()` — there is no callable
+  there, only a value object.
+- **A block METHOD is called with `()`** — but through the block id, and
+  almost always inside an action/method context, not a display prop:
+  `{{ b_form1.submitForm() }}`. The
+  block object really does carry callable methods.
+- **An action DOES a thing** and is configured as an action node, not a
+  binding at all (see action-nodes.md). Never try to "call" an action from
+  inside `{{ }}`.
+
+Rule of thumb: inside `{{ }}` you READ values (`['value']`, `['data']`) and
+may call a block's own METHOD `(…)`; you never "call" a function or an
+action.
+
+## Where bindings are legal
+
+Anywhere the platform evaluates config against the page context: block prop
+values, page-function bodies (inline, braces stripped before the script
+runs — concepts/functions.md), variable `initialValue` strings
+(concepts/pages/page-variables.md), action payload fields, and the `property` leaves of a
+condition/`runCondition` tree (condition-objects.md). The reachability fence
+(which variables a given context can see) is a scope question, covered in
+concepts/pages/page-variables.md.
+
+**In a block's `content` and `appearance`, evaluation reaches EVERY
+position.** It is a single walk over the whole config that evaluates every
+string it meets; no schema is consulted and no key opts in or out. So nothing in a block's schema
+tells you whether a key "accepts" a binding — the schema is not what decides.
+
+**What decides is the key's editor in the property panel.** A key edited
+through a text input takes a binding in place of its declared type, string or
+not: `content.data` on Repeatable is an array key bound to
+`{{ e_<dsId>['data'] }}`, and a single option's `value` is bound the same way.
+A key edited through a STRUCTURED editor — a list builder, a lookup picker, a
+colour swatch — stores only the shape that editor writes, and that shape is
+the whole contract. `content.options` on the select blocks is the standing
+example: its editor adds, edits, reorders and deletes entries and writes back
+an array every time, so the option list is an array,
+and options that come from somewhere else have their own key —
+`optionsType: "LOOKUP"` with a `foreignKeyReference`. Blocks enforce this:
+`validateConfig` refuses a bound option list and points at the lookup source.
+
+The question to ask before binding an array or object key is therefore "what
+does the panel put here?" — a typed value, or a builder's output. The answer
+per key is carried as a Grammar label in every action and block sheet's key
+table; `config-key-grammar.md` is what those labels mean.
+
+**The exception is an action payload key its reader consumes RAW.** Action
+payloads do not all go through that walk, so here the per-key answer is real
+and has to be checked per action. `setPageVariable`'s `variableId` is matched
+as a literal string, so a bound id can never name a variable and the action
+dies silently — use the static `var_` id. Its
+sibling `controlBlockMethod.blockId` does tolerate one. `controlUser`'s
+`setLanguage` operation computes only the condition objects inside its
+payload, so its `language` key resolves a conditional-value object and passes
+a plain string through untouched.
+
+**Two questions hide behind the word "bindable", and their answers differ.**
+Whether a binding placed here is EVALUATED: everywhere in block config, and
+per-action inside a payload. Whether the key ACCEPTS one: decided by the key's
+editor in block config, and by the reader in an action payload. A key whose
+editor writes a structure takes that structure and nothing else, however
+reliably a binding put there would have been evaluated. So neither answer is
+automatic anywhere, and both are carried per key as the Grammar label in the
+block's or action's own key table.
+
+## Type preservation and coercion
+
+- A value that is **exactly one binding** keeps the referenced value's type
+  — an array stays an array, an object stays an object. This is what lets
+  Repeatable bind `content.data` to `{{ e_<dsId>['data'] }}` and get a real
+  array.
+- **The braces hold an expression, not only a read.** A literal is a legal
+  expression, so `{{ ['png','jpg','pdf'] }}` is a real array and `{{ 42 }}` a
+  real number. With type preservation above, that is how a non-string value
+  is written at a key whose grammar is `text` — the key stores a string, the
+  platform sees the array. See `concepts/config-key-grammar.md`.
+- **Mixing** literal text with a binding (`"Hi {{ b_x['value'] }}"`) makes
+  the whole value a **string** — the binding is stringified into the text.
+- Where a prop expects a string but the binding yields something else, the
+  renderer coerces it rather than erroring: Typography prints a non-string
+  as pretty JSON, Tag calls
+  `toString()`. No error is thrown, so a type mismatch shows
+  up as odd-looking output, never a crash.
+
+## Traps
+
+- **Never reference by name or a `variables.`/`functions.` namespace.** Use
+  the id. Name-based bindings resolve to `undefined` and render empty, with
+  no error — the most common silent break on the platform.
+- **A page function is read (`func_<id>['value']`), never called (`()`).**
+  Calling it is a generic-platform habit that resolves to nothing.
+- **Get the id from a tool, never guess it.** Ids are minted by tools; the
+  create envelope and `get_page_outlines` are the only sources.
+- **Bind the inner array of a data source, not the envelope.** A wrapper
+  object bound where an array is expected renders nothing (repeatable.md).
+- **An array key edited by a structured builder is not bindable.** A select
+  block's `content.options` is the list itself; dynamic options are
+  `optionsType: "LOOKUP"` plus a `foreignKeyReference`.
+- **A single binding preserves type; text + binding becomes a string.** If
+  you need the real array/object, the value must be the binding alone.
+
+## See also
+
+- `concepts/data-binding/binding-context.md` — the fixed set of bare names a binding can reach,
+  and what each one holds. This sheet is the grammar; that one is the contents.
+
+- `concepts/pages/page-variables.md` — declaring/reading variables, the
+  reachability fence (which context sees which variables).
+- `concepts/functions.md` — the `functionBody` contract; `{{ … }}`
+  inline inside a function body.
+- `concepts/data-sources.md` + `concepts/data-source-output-schema.md` —
+  the `e_<dsId>['data']…` shape and how to find the path.
+- `ai-editing/condition-objects.md` — bindings as the `property` leaves of a
+  condition tree (and the CODE proof that binding text is real JavaScript).
+- `actions/control-block-method.md` — calling a block's methods with `()`.
+=== ai-editing/action-nodes ===
+---
+title: "Action nodes — the shape every event action uses"
+type: reference
+surface: concept
+---
+
+# Action nodes — the shape every event action uses
+
+## Where actions live on a block
+
+A block's behavior is stored in its `events` array. Each entry wires ONE
+action to ONE event type. Several actions on the same event = several
+sibling entries sharing the same `eventType`, executed in array order.
+
+```json
+"events": [
+  { "eventType": "onClick", "id": "Evt_6VRjl",
+    "action": { "actionType": "showNotification",
+                "payload": { "type": "success", "title": "Saved" },
+                "id": "act_674C5" } }
+]
+```
+
+- Event entry keys: `eventType`, `id` (platform-minted, `Evt_…`/`evt_…`),
+  `action`, and optionally `targetId` and `disabled`.
+- `disabled: true` on an entry switches the whole handler off: the runtime
+  never runs it, the block no longer counts it as an interaction, and the
+  builder keeps it to switch back on. Set it with `disabled: true` on the
+  `update_event_actions` edit (not on the action node); every entry that
+  edit adds is stored switched off. To switch a stored handler off or on,
+  use mode `update` with its `eventId` and `disabled: true` or `false`.
+  An action's own `disabled` is different: it skips that one action and
+  its follow-ups, and the block still counts as interactive.
+- The click event key is exactly `onClick` — lowercase "on", capital "C".
+  NOT `OnClick`, NOT `on_click`.
+- Other event keys seen in real apps: `onChange`, `onSubmit`,
+  `onCheckChange`, `onSuccess`, `onFailure`, `onTimerExpire`,
+  `onRowSelect`, `onPageLoad`, `onCitationClick`.
+  Which events a given block supports comes from that block's spec —
+  never assume.
+- You never hand-write this array — `update_event_actions` is the only
+  way in, and it mints both ids. Its `replace_all` replaces only the named
+  event's chain, not the target's others, and needs at least one action.
+  To empty an event, use mode `remove` with `removeActionIds` listing every
+  top-level `act_` id it holds; `replace_all` with no actions is refused.
+- To add an action without minting new ids for the ones already there, use
+  `append`, `insert_before` or `insert_after`. The two inserts take
+  `anchorActionId`, a top-level `act_` id; a new first action is
+  `insert_before` the current first one.
+- `remove` also takes a follow-up's `act_` id (inside `onSuccessActions` or
+  `onErrorActions`): that follow-up leaves its list, and the handler and
+  every other action keep their ids.
+- Three events are matched on the entry's own `payload`, not on the event name
+  alone: `onReceiveNotification` on `payload.notificationType`,
+  `onReceiveMQTTEvent` on `payload.topicId`, and `onScrollVisibilityChange` on
+  `payload.targetBlockId` plus `payload.visibilityState`. A handler for one of
+  them stored without that payload never runs, and nothing warns.
+  `update_event_actions` takes it as `eventPayload` beside `event`, and refuses
+  a new handler that omits it. Which keys each event is matched on is one table,
+  `EVENT_PAYLOAD_KEYS` in `@unifyapps/defs/types/event`, the same one carbon's
+  `getEventsToTrigger` reads. The payload is part of what a mode scopes by, so
+  `replace_all`, `insert_after` and `remove` touch only the handlers carrying
+  that same payload — two handlers on one event with different payloads stay
+  apart. An edit that names no `eventPayload` is not scoped by one at all:
+  `update` and `remove` without it reach every handler on the event, whatever
+  payload it carries, which is how a handler an older write stored without one
+  is still updated or removed by its id.
+
+### Changing one key of an action that is already stored
+
+Use mode `update`, not `replace_all`. A whole resend mints new `evt_` and
+`act_` ids, and every sibling key has to be typed again exactly.
+
+`update` finds the handler by `eventId` (its `evt_` id) and the action by
+`actionId` (its `act_` id). The action may be a top-level one or a
+follow-up inside `onSuccessActions` or `onErrorActions`. `ops` is the same
+`{op, path, value}` list `update_blocks` takes. Each path starts inside the
+action, at `payload`, `runCondition`, `disabled`, `delayDuration`,
+`executionType` or `timeInterval`. Both ids and every key the ops do not
+name stay as they are. Read the ids with `get_blocks` first.
+
+```json
+{
+  "target": { "kind": "block", "id": "b_FKpqF", "pageId": "e_…" },
+  "event": "onClick",
+  "mode": "update",
+  "eventId": "evt_DLzSi",
+  "actionId": "act_H2MLd",
+  "ops": [{ "op": "set", "path": "payload.pageInputs.managerEmail", "value": "{{ … }}" }]
+}
+```
+
+The changed action is checked like a new one. A problem the stored action
+already had does not stop the edit.
+
+### Block events on different devices
+
+For a block, call `get_interaction_options` with its page and block id before
+wiring an event. Omit `device` to inspect the app's base device. Set `device`
+to `desktop`, `tablet`, or `mobile` to inspect that device's effective block.
+The result names `overriddenOn` (a stored device block or block diff) and
+`eventOverridesOn` (a stored event diff). A device with a layout or style diff
+but no event diff gets a new base event action when it is rebuilt. A device
+with no diff reads the base block unless it has a stored device block; that
+stored copy is not refreshed by a base edit.
+
+On each block `update_event_actions` edit, omit `device` when the requested
+behavior belongs on the app base. Set `device` when the request is for one
+specific device. A base edit rebuilds non-base devices with a non-empty block
+diff from the new base plus that diff. An event diff can change or hide the
+new base action there. The write warns about these devices. A device edit
+leaves the base and other device blocks untouched. Mobile and tablet edits
+are independent.
+
+After a base edit, inspect every device named in `overriddenOn` with
+`get_interaction_options`. An `eventOverridesOn` entry signals possible event
+shadowing, but the counts do not show which actions are stored. Check the
+action on that device in preview before sending another edit. Send a separate
+`update_event_actions` edit with `device` only when that action is missing or
+differs. Matching counts alone do not prove the behavior.
+
+## The action node itself
+
+```json
+{ "actionType": "<exact id from the registry>",
+  "payload": { …per-action fields… },
+  "id": "act_…",
+  "runCondition": { "type": "filter", "payload": { … } },
+  "onSuccessActions": [ …action nodes… ],
+  "onErrorActions": [ …action nodes… ] }
+```
+
+- `actionType` — exact machine id. All ~60, with one-liners, are indexed
+  in `../actions/README.md`. **Not every one of them can be wired through
+  these tools.** `get_interaction_options` returns `actions.configurable`,
+  which is the set that can; an id outside it is refused outright on the
+  write, with a did-you-mean when the spelling is close. Derive an id from
+  the list, never from a builder label — "Run Script" is `executeScript`
+  and "Set Language" is not an actionType at all.
+- `payload` — fields differ per action; see that action's sheet in
+  `../actions/`.
+- `id` — minted for you (`act_…`). Optional in the type only for
+  backward compatibility — always present in practice; never invent
+  one.
+- `runCondition` — optional condition gating the action. **The operator
+  menu, the exact operand grammar and the traps are in
+  `ai-editing/condition-objects.md` — read it before writing one.** The
+  shape below is the skeleton only; `filter.value` is text grammar, so
+  the operand is a STRING for every operator (`"0"`, never `0`), a list
+  for `IN`/`NOT_IN` has to be a `{{ … }}` binding, and an unknown
+  operator name makes the parser throw so the WHOLE tree reads false.
+  It is an OBJECT, not a string:
+  - `{ "type": "boolean", "payload": true|false }`, or
+  - `{ "type": "filter", "payload": { "operator": "AND", "filters": [
+      { "property": "{{ …binding… }}",
+        "filter": { "operator": "EQUAL", "value": "true" } } ] } }`
+  Writing a bare string here is WRONG and fails silently.
+- `onSuccessActions` / `onErrorActions` — optional arrays of follow-up
+  action nodes that run after THIS action succeeds/fails. Exactly ONE
+  level deep, enforced: nodes inside them cannot carry their own.
+- `timeInterval` (ms) — read by one block only: a Timer's
+  `onTimerIntervalElapsed` fires at this pace, and never fires without it.
+- Fields that exist on the type and that nothing on the run path reads —
+  including `confirmation`, despite the name, so writing one buys no
+  confirm dialog: `label`, `icon`, `description`, `confirmation`,
+  `visible`, `enabled`. The write drops them. Do not set these unless the
+  task asks.
+
+## Gating and timing, on any action
+
+Three keys change WHETHER and WHEN a node runs, and they are checked in
+this order — `disabled`, then `runCondition`, then the wait.
+
+- `disabled: true` — the node is skipped outright. Neither
+  `onSuccessActions` nor `onErrorActions` run, and nothing is reported.
+- `runCondition` false — same outcome: skipped silently, neither branch
+  runs. An absent `runCondition` runs the node.
+- `delayDuration` (ms) — waited out before the action starts, and the
+  rest of the event waits with it. A node that never gets past the two
+  gates above never reaches the wait.
+- `executionType` — `delay`, or the key left out, is the ordinary
+  awaited node. `debounce` and `throttle` take the node OUT of the
+  sequence: it is started on its own timer and NOTHING WAITS FOR IT, so
+  the next action begins straight away and cannot see this one's work.
+  - `debounce` — fires only once triggers stop for `delayDuration` ms.
+    A fresh trigger inside the window throws the pending run away
+    silently.
+  - `throttle` — fires immediately the first time, then at most once
+    per `delayDuration` ms. Triggers inside a window collapse into one
+    run at the window's end.
+  - The timer is keyed by the node's `id`, so two nodes sharing an id
+    share a timer. With `delayDuration` absent or `0` there is no timer
+    at all — the node runs immediately, still unawaited.
+  - Honored only on a node wired straight to an event. Inside
+    `onSuccessActions` / `onErrorActions` the key is ignored and the
+    follow-up is awaited like anything else; its `delayDuration` still
+    applies.
+
+## How the actions on one event run
+
+**ONE AT A TIME — each node is finished before the next one starts.**
+Array order is not the whole of it: the runner waits for a node to
+settle, and settling includes the node's own `onSuccessActions` or
+`onErrorActions` running to the end. Bindings are recomputed for each
+node at the moment it runs, so a later node reads what an earlier one
+wrote. The only nodes that step out of the queue are the
+`debounce`/`throttle` ones above.
+
+Waiting for the NODE is not waiting for its EFFECT. A great many actions
+resolve before their work lands — the node finishing means the handler
+returned, not that a modal is on screen, a page has loaded, or a fetch
+came back. Which of the two you get is per-action; that action's own
+sheet says.
+
+Confirm with `get_blocks`, which returns the stored config — that the
+node is stored is all it proves. The canvas proves less: it runs in
+builder mode, where some actions take another path entirely.
+
+**A failure is contained to the ONE NODE it happened in.** When an
+action rejects:
+
+1. its `onSuccessActions` are skipped,
+2. its `onErrorActions` run, awaited one at a time like any other list,
+3. **and then the NEXT SIBLING ACTION RUNS ANYWAY.**
+
+The failure never escapes. Nothing an action does can stop the rest of
+the event — not throwing, not an `onErrorActions` branch, at no depth.
+So "submit, then show success" written as two sibling nodes shows the
+success message over a form that failed validation. A step that must not
+happen on failure belongs in the failing node's `onSuccessActions`,
+never after it.
+
+Two actions can settle as NEITHER outcome: no success branch, no error
+branch. `controlMediaUploads` does when the user cancels the file
+picker, and `controlUser`'s `startImpersonation` and `stopImpersonation`
+do the moment their window opens, whatever the person then does in it,
+and anywhere but the published app, where they only warn.
+The next sibling still runs.
+
+## Choosing between the three chaining mechanisms
+
+1. **Sequential steps on the same event** → sibling event entries, array
+   order. Use for "do A, then B" where B does not depend on A's success.
+2. **Follow-up only if one action succeeds/fails** → `onSuccessActions` /
+   `onErrorActions` on that action node. ONE level only; for a second
+   stage put it on the parent or use a sibling event entry.
+3. **React to a data source finishing** → put actions on the DATA
+   SOURCE's own `onSuccess` / `onFailure` events — see
+   `data-source-events.md`. Use this when the work happens after an
+   async fetch completes, e.g. "call the data source, then show a
+   success snackbar".
+
+None of these is the `actions` name a `{{ }}` expression can reach. That is a
+separate, much smaller thing — a handful of platform actions an expression may
+fire as it evaluates, with no node, no chain and no success branch. It is not a
+substitute for an action node, and it is not filled everywhere a binding runs.
+See `concepts/data-binding/actions.md`.
+

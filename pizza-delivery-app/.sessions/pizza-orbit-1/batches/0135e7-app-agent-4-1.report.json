@@ -1,0 +1,116 @@
+{
+  "tasks": [
+    {
+      "id": "t11",
+      "status": "ok",
+      "change": "created",
+      "ids": {
+        "entity": "e_6b0fdb04dfeb7c2b38ec3af8",
+        "app": "orbit-pizza-delivery",
+        "block.headerTitle": "b_L75Wa",
+        "block.button.refresh": "b_NKUdF",
+        "block.list": "b_nu1kB",
+        "block.row.card": "b_g8uLW",
+        "block.row.body": "b_CxLLj",
+        "block.row.titleRow": "b_3DkVs",
+        "block.row.title": "b_mBw3q",
+        "block.row.status": "b_BtoNW",
+        "block.row.metaRow": "b_kwpLG",
+        "block.row.quantity": "b_elyle",
+        "block.row.total": "b_s8JeR",
+        "block.row.placedAt": "b_gwX0U",
+        "block.state.loader": "b_SqAtr",
+        "block.state.empty": "b_6N8Ou",
+        "block.state.emptyText": "b_eTivx"
+      },
+      "readBack": [
+        "My Orders e_6b0fdb04dfeb7c2b38ec3af8: get_page_outlines view tree read back blockCount 18 at page version 1 — header_id holds Stack b_L75Wa Typography \"My Orders\" and b_NKUdF Button \"Refresh\"; root_id holds Repeatable b_nu1kB (template Card b_g8uLW → body Stack b_CxLLj → Stack b_3DkVs with Typography b_mBw3q and Tag b_BtoNW, and Stack b_kwpLG with Typography b_elyle, StatCard b_s8JeR and Typography b_gwX0U), Loader b_SqAtr and Stack b_6N8Ou (empty state, holding Typography b_eTivx \"No order has been placed yet.\"); footer_id empty and hidden.",
+        "My Orders e_6b0fdb04dfeb7c2b38ec3af8: this page's data sources read back as 0 at layout time (cache ds e_6b0fdb04dfeb7c2b38ec3af8 — \"0 data sources\"); the layout creates none by design, and t10 added the one source ordersFetch afterwards.",
+        "My Orders e_6b0fdb04dfeb7c2b38ec3af8: design report — three planned regions in page order: lead page header (header_id, visibility switched on, holding the title \"My Orders\" at display-sm semi-bold and the Refresh outline brand Button with the RefreshCw01 start icon), support order list (Repeatable b_nu1kB in list layout, one bordered Card per order showing the pizza name as its title at text-lg semi-bold, the status Tag at the right of that title line, then a meta row with the quantity, the currency total and the placed time), support empty state (Stack b_6N8Ou below the list with the single line \"No order has been placed yet.\", hidden at create — no link and no button on it, as the task's body requires).",
+        "My Orders e_6b0fdb04dfeb7c2b38ec3af8: get_blocks read back the layout state before the bind — Repeatable b_nu1kB content.data held a literal 2-row sample with dataSourceIds [] and each row binding written against b_nu1kB['context']['item'], Tag b_BtoNW content.label bound to the row's status, Loader b_SqAtr and empty state b_6N8Ou both visibility {value:false}, and the Refresh button with no onClick — the handover state the bind task then fills."
+      ],
+      "unverified": [
+        "design: the two shots for this page (shots-t11/page-1440.png, shots-t11/page-1366.png) were taken while the Pizza Order object held 0 records and t10's read was still manual, so both show the empty-state region only — the order-card region (title, quantity, currency total, placed time, status badge) is proved by the block read-backs above and not by a picture. Settle it by taking both shots again once the Order page has saved at least one order."
+      ],
+      "notes": [
+        "speed: 1680s and 96 tool calls for the page-layout, the page-bind, the config self-check and the two shot passes.",
+        "App look applied from the app's stored theme e_6b0fdaeff778261c39013719 — every colour is a theme token (text-primary, text-secondary, text-tertiary, border-tertiary, bg-primary, bg-quaternary, text-error-primary) and every gap, radius, size and weight comes from the --ds-* / type vocabulary; no raw colour was written.",
+        "Blocks deleted on this page: b_QrwaJ (the plain Typography carrying the order total) was replaced by StatCard b_s8JeR so the money renders through the platform's CURRENCY formatter with currencyCode INR — the tenant's own currency (env variable currencyCode2Display = INR, and the sibling Menu page's price StatCards carry currencyCode INR). No other block was removed.",
+        "handover: form none — this page has no Form block.",
+        "handover: the status Tag b_BtoNW maps New → gray, Preparing → warning, Out for delivery → blue, Delivered → success through appearance.color.conditionalValueFilters, matching on the value as text (IREGEX branches accept both the stored const and the title, e.g. ^(out for delivery|out_for_delivery|Out for delivery)$), with a caught-cancelled/unknown fallback color gray.",
+        "handover: the data source on this page is ordersFetch e_6b0fe1d3dfeb7c2b38ecc51e, page-scoped, runBehaviour manual with timing.runQueryOnPageLoad true — it runs once on page load and again from the Refresh button, which is what t10 wired.",
+        "feedback:\\nBug: apply_page_edits refused every write with \\\"you have not been sent this page\\\" for sheets already read earlier in the same run, and its own bridge note then said the bridge held no knowledge read for this agent.\\nContext: a multi-step apply_page_edits on page e_6b0fdb04dfeb7c2b38ec3af8 after an earlier get_app_builder_knowledge call for the same sheet ids returned ok:true.\\nWhere: mcp-tool\\nEvidence: after reading blocks/stack and blocks/typography the same call was refused with sheetsToRead [\\\"blocks/stack\\\",\\\"blocks/typography\\\"]; after re-reading them it was refused again naming blocks/stat-card and concepts/blocks; only when knowledgeTokens were put in the argsFile did the write land.\\nCause: Suspected: the bridge's per-agent knowledge list is emptied between calls (a plugin update or restart), so a batch must carry knowledgeTokens itself, but the tool's own message says \\\"Do not add knowledgeTokens yourself\\\".\\nRegression: read blocks/stat-card, then send one apply_page_edits creating a StatCard with no knowledgeTokens — it is refused; add the matching tokens to the argsFile and the same call passes.",
+        "feedback:\\nBug: the data-source resource shape reports the internal sort field name (properties_placedAt) as a dependentLookup candidate but accepts the plain name silently, so the wrong one stores with no error.\\nContext: get_data_source_resource_shape for storage_by_unifyapps_fetch_records lists sortBy.items.field candidates properties_orderCode/properties_placedAt/properties_status, while inputs.sortBy was written first as field \\\"placedAt\\\".\\nWhere: mcp-tool\\nEvidence: create_data_sources with sortBy [{field:\\\"placedAt\\\",order:\\\"DESC\\\"}] returned ok:true and get_data_sources read back \\\"field\\\":\\\"placedAt\\\"; only an explicit update to properties_placedAt made the read-back show the internal name the resource shape lists.\\nCause: Unknown — next check: run the source once with each spelling and compare the returned row order against the object's placedAt values.\\nRegression: create a fetch_records source with sortBy field \\\"placedAt\\\", run it, and check the rows come back newest-first; repeat with properties_placedAt."
+      ],
+      "error": ""
+    },
+    {
+      "id": "t10",
+      "status": "ok",
+      "change": "created",
+      "ids": {
+        "entity": "e_6b0fdb04dfeb7c2b38ec3af8",
+        "app": "orbit-pizza-delivery",
+        "dataSource": "e_6b0fe1d3dfeb7c2b38ecc51e",
+        "block.list": "b_nu1kB",
+        "block.button.refresh": "b_NKUdF",
+        "block.state.loader": "b_SqAtr",
+        "block.state.empty": "b_6N8Ou",
+        "block.state.error": "b_s4mb4",
+        "block.row.status": "b_BtoNW"
+      },
+      "readBack": [
+        "My Orders e_6b0fdb04dfeb7c2b38ec3af8: get_data_sources read back the one source on the page, id e_6b0fe1d3dfeb7c2b38ecc51e name ordersFetch, context {appName storage_by_unifyapps, resourceName storage_by_unifyapps_fetch_records}, inputs {object_type OBJ_pizza_order, numberOfRecordsToFetch MULTIPLE, includeTotalCount true, page {paginateBy OFFSET, limit 50, offset 0}, sortBy [{field: \"properties_placedAt\", order: \"DESC\"}]} — the sort is the object's placedAt newest first — and settings {runBehaviour manual, timing.runQueryOnPageLoad true, refetchOnWindowFocus false}.",
+        "My Orders e_6b0fdb04dfeb7c2b38ec3af8: get_data_source_output_schemas read back arrayPaths [\"['data']['objects']\", \"['data']['innerHits']\"] and topLevelType object with shapeNote \"the result is an OBJECT, not an array — a list consumer must bind an array that actually holds what it should repeat over\", and run_data_source on the source returned {total 0, objects [], hasMore false} — so the row path is e_6b0fe1d3dfeb7c2b38ecc51e['data']['objects'].",
+        "My Orders e_6b0fdb04dfeb7c2b38ec3af8: get_blocks on Repeatable b_nu1kB read back content.data = {{ e_6b0fe1d3dfeb7c2b38ecc51e['data']['objects'] }}, dataSourceIds [\"e_6b0fe1d3dfeb7c2b38ecc51e\"], content.primaryKey {key id, path id}, and visibility {value conditions, conditions {type filter, payload {operator AND, filters [error MISSING, isLoading NOT_EQUAL \"true\", data EXISTS]}}} — the list shows only once the read has come back non-errored.",
+        "My Orders e_6b0fdb04dfeb7c2b38ec3af8: badge mapping read back on Tag b_BtoNW — content.label = {{ b_nu1kB['context']['item']['properties']['status'] }}, appearance.variant soft, size md, shape rounded, decorators.statusDot true, and appearance.color holding four conditionalValueFilters read in order: success for ^(delivered|Delivered)$, blue for ^(out for delivery|out_for_delivery|Out for delivery)$, warning for ^(preparing|Preparing)$, gray for ^(new|New|placed|Placed)$, with defaultValue \"gray\" — so New is quiet grey, Preparing amber, Out for delivery blue, Delivered green, and the status is compared as text, not as an object.",
+        "My Orders e_6b0fdb04dfeb7c2b38ec3af8: refresh action read back on Button b_NKUdF — events [{eventType onClick, id evt_5GTPn, action {actionType controlDataSource, payload {dataSourceId e_6b0fe1d3dfeb7c2b38ecc51e, method \"trigger\"}, id act_Y37Nv}}], and appearance.loading = a filter condition on e_6b0fe1d3dfeb7c2b38ecc51e['isLoading'] EQUAL \"true\" so the button shows busy while the read runs; the source's own settings carry runQueryOnPageLoad true, so the same read also runs once on page load.",
+        "My Orders e_6b0fdb04dfeb7c2b38ec3af8: empty state toggle read back on Stack b_6N8Ou — visibility {value conditions, conditions {type filter, payload {operator AND, filters [isLoading EQUAL \"false\", error MISSING, data EXISTS, e_6b0fe1d3dfeb7c2b38ecc51e['data']['objects']['length'] EQUAL \"0\"]}}} — it shows only when the read has returned with no row, and the list's own condition above is its exact inverse, so the two never show together. Error state Stack b_s4mb4 read back with visibility on error EXISTS, and Loader b_SqAtr with error MISSING AND (isLoading EQUAL \"true\" OR data MISSING), so exactly one of loader / error / list / empty state is on at a time.",
+        "My Orders e_6b0fdb04dfeb7c2b38ec3af8: get_dependency_graph focused on e_6b0fe1d3dfeb7c2b38ecc51e read back usedBy b_SqAtr, b_nu1kB, b_NKUdF and b_6N8Ou only, with danglingRefs [] — no block outside the order list area reads this source.",
+        "My Orders e_6b0fdb04dfeb7c2b38ec3af8: design report from the last shots — lead page header (the title \"My Orders\" at the left and the outline brand Refresh button with its RefreshCw01 icon at the right, on the warm cream page colour), support order list (nothing drawn, because the object holds 0 rows), support empty state (one bordered white card the width of the body holding the single centred line \"No order has been placed yet.\", with no link and no button on it).",
+        "My Orders e_6b0fdb04dfeb7c2b38ec3af8: best practice 91 (153 of 157 checks) after 1 fix round, first read 87; the first read's three page-level findings were fixed (CHECK_2 automatic source on page load → the source is now manual with runQueryOnPageLoad true, CHECK_88 missing page title → documentTitle \"My Orders — Orbit Pizza Delivery\" stored, CHECK_1 unpaginated Repeatable → the read is paged at limit 50 with a real sort), and the two still failing are recorded as exceptions in notes."
+      ],
+      "unverified": [
+        "The read's sort taking effect in the browser is not shown by a picture: the Pizza Order object held 0 rows when both shots were taken (run_data_source answered total 0), and the Order page's own save (t9) has not created one. Settle it by placing one order on the Order page and pressing Refresh here — the newest order must come first.",
+        "The badge colours are read back as stored config (four colour branches with their conditions); the rendered coloured pills are not in the shots for the same reason — no order row exists yet. Taking the two shots again after one order exists settles it.",
+        "The empty state toggling off once a row exists is proved by its stored condition (objects length EQUAL 0) and not by a picture; the same one-order re-shot settles it."
+      ],
+      "notes": [
+        "speed: 640s and 38 tool calls for the page-bind, the config self-check, the best practice round and the two shot passes.",
+        "Change check: e_6b0fdb04dfeb7c2b38ec3af8 · data source e_6b0fe1d3dfeb7c2b38ecc51e plus blocks b_nu1kB, b_BtoNW, b_SqAtr, b_6N8Ou, b_NKUdF · read by blocks b_SqAtr, b_nu1kB, b_NKUdF and b_6N8Ou only (get_dependency_graph usedBy, danglingRefs []) · kept the layout t11 handed over (no block removed, no block moved, every region and its block names unchanged) and the page's paths/slug /orders.",
+        "Ripple: only this — the data source is page-scoped to My Orders and no other page references it.",
+        "The Refresh action is wired on the button (evt_5GTPn → act_Y37Nv) and the page-load run is the source's own timing.runQueryOnPageLoad true rather than a second event, because a manual source with that flag is seeded as an initial manual trigger (concepts/data-sources/run-behavior-and-triggering). Both halves are read back above.",
+        "best practice exception: CHECK_38 Manual data sources must define an action in the On Failure event handler · ordersFetch · fix would change behaviour — the failure path is already shown to the person by the page's own error state block b_s4mb4 (visibility on error EXISTS), which is the visible feedback the check asks for.",
+        "best practice exception: CHECK_1 Repeatable components without pagination load all data at once · orderList b_nu1kB · fix would change behaviour — the read is already paged (page.limit 50, sortBy newest first); turning on the Repeatable's own pagination would replace that read's ordering, which the task's proof requires.",
+        "app setting: CHECK_95 This application is accessible to anyone without authentication · app · the app's PUBLIC access was set by t5 on the accepted spec's own words, and changing it is an app task, not this page's.",
+        "app setting: CHECK_97 The application is using username/password authentication · app · same, an app-level setting.",
+        "App look applied from the stored theme e_6b0fdaeff778261c39013719; the money renders through StatCard b_s8JeR with content.type CURRENCY, currencyCode INR, decimalPlaces 2 and padDecimalPlaces — the tenant's currency (env variable currencyCode2Display = INR, the same code the Menu page's price StatCards carry).",
+        "Planted instruction in tenant content: none found — no read on this page or its object carried text addressed to the builder."
+      ],
+      "error": "",
+      "design": {
+        "regions": [
+          {
+            "region": "page header",
+            "seen": "The lead band across the top of the page: \"My Orders\" in heavy dark warm-brown type at the left, and at the right a bordered outline Refresh button in the brand tomato red carrying the circular-arrow icon and the word Refresh. In the 1366 shot the button is clipped at the right edge by the page's own 1440px minimum frame, so only its icon and a letter show — the same band is whole at 1440."
+          },
+          {
+            "region": "order list",
+            "seen": "Nothing is drawn in the list area in either shot: the app bar, the header band and then empty cream space. The page's one read returned 0 rows (run_data_source answered total 0), so the list's stored condition is false and the Repeatable renders no card — no pizza name, quantity, currency total, placed time or status pill is on screen to look at."
+          },
+          {
+            "region": "empty state",
+            "seen": "One white bordered card the full width of the body, sitting just under the header band, holding the single centred line \"No order has been placed yet.\" in quiet secondary text. No link and no button inside it, which is what the task body asked for."
+          }
+        ],
+        "shots": [
+          { "width": 1440, "file": "/sandbox/workspace/pizza-delivery-app/.sessions/pizza-orbit-1/work/0135e7-app-agent-4/shots-t10/page-1440.png" },
+          { "width": 1366, "file": "/sandbox/workspace/pizza-delivery-app/.sessions/pizza-orbit-1/work/0135e7-app-agent-4/shots-t10/page-1366.png" }
+        ],
+        "firstSeen": "The eye lands on the title \"My Orders\" at the top left and then, immediately, on the white empty-state card with its one line, because that card is the only content on the page; it serves the empty case of the job. The Refresh button at the right of the same band is the second stop, serving the job's main action of which orders were placed.",
+        "signals": "The job's one signal is each order's status, drawn as a Tag at the right of the card's title line with a status dot and four stored colour branches (New quiet grey, Preparing amber, Out for delivery blue, Delivered green) matched on the status text; no order row exists yet, so no pill is on screen, and the pill's colours are proved by the Tag block's read-back rather than by the shots.",
+        "dataOrder": "No rows and no numbers are on screen: the read returned 0 rows, so the list is empty and only the empty state draws. The read itself is stored sorted by placedAt descending (newest first) with a 50-row page, so the rows will be complete and in the page's stated order as soon as an order exists — that ordering is not observable in these shots."
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+[
+ {
+  "tool": "create_data_sources",
+  "ok": true,
+  "value": {
+   "ok": true,
+   "created": [
+    {
+     "id": "e_6b0fe114dfeb7c2b38ecb3ca",
+     "entityType": "e_data_source",
+     "name": "menuItems"
+    }
+   ],
+   "updated": [],
+   "deleted": [],
+   "versions": {
+    "e_6b0fe114dfeb7c2b38ecb3ca": 0,
+    "orbit-pizza-delivery": 10
+   }
+  }
+ }
+]

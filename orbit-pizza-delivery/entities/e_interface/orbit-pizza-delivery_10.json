@@ -1,0 +1,282 @@
+{
+  "schemaVersion": 1,
+  "key": "e_interface:orbit-pizza-delivery",
+  "entityType": "e_interface",
+  "id": "orbit-pizza-delivery",
+  "version": 10,
+  "cachedAt": "2026-12-02T09:13:02.991Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796201159506,
+    "deleted": false,
+    "entityType": "e_interface",
+    "grants": {
+      "configs": [
+        {
+          "permissions": [
+            "A",
+            "C",
+            "S",
+            "VI",
+            "D",
+            "T",
+            "E",
+            "V",
+            "M_L"
+          ],
+          "principalIds": [
+            "40561"
+          ],
+          "principalType": "USER"
+        }
+      ]
+    },
+    "id": "orbit-pizza-delivery",
+    "lastModifiedBy": 40561,
+    "lastPlatformUpdateBy": 40561,
+    "lastPlatformUpdateOn": 1796202773451,
+    "modifiedTime": 1796202773451,
+    "ownerUserId": 40561,
+    "properties": {
+      "standard": false,
+      "deviceDetails": {
+        "base": "desktop"
+      },
+      "metadata": {
+        "logo": {
+          "small": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg",
+          "large": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-lg-4.svg",
+          "favicon": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg"
+        },
+        "_counter": {
+          "_mqttTopicCounter": 0,
+          "_pageCount": 3,
+          "_moduleCount": 0,
+          "_templateComponentCount": 0
+        }
+      },
+      "manifest": {
+        "type": "WEB"
+      },
+      "flags": {
+        "shouldReEvaluateUsingEntityIds": true,
+        "shouldSkipReEvaluationOnServer": true
+      },
+      "type": "application",
+      "locale": {
+        "defaultLocale": "en-US"
+      },
+      "navigation": {
+        "secondary": [],
+        "defaultPageId": "e_6b0fdb04dfeb7c2b38ec3af1",
+        "appearance": {
+          "SM": {
+            "primary": [],
+            "navigationItem": {
+              "selectionVariant": "stroke",
+              "labelVariant": "none"
+            },
+            "navigationBar": {
+              "overflowDetails": {
+                "icon": "Menu01",
+                "label": "More"
+              },
+              "position": "bottom",
+              "type": "fixed",
+              "navigatorType": "BottomTabsNavigator"
+            },
+            "styles": {
+              "width": "w-auto",
+              "height": {
+                "custom": "56px"
+              },
+              "borderWidth": {
+                "t": "border-t"
+              },
+              "borderColor": "border-secondary",
+              "borderRadius": {
+                "all": "rounded-none"
+              },
+              "padding": {
+                "all": "p-0"
+              }
+            },
+            "secondary": []
+          },
+          "LG": {
+            "primary": [],
+            "navigationItem": {
+              "selectionVariant": "stroke",
+              "labelVariant": "none"
+            },
+            "navigationBar": {
+              "overflowDetails": {
+                "icon": "Menu01",
+                "label": "More"
+              },
+              "position": "start",
+              "type": "fixed",
+              "navigatorType": "Standard"
+            },
+            "styles": {
+              "width": {
+                "custom": "56px"
+              },
+              "height": "h-auto",
+              "borderWidth": {
+                "r": "border-e"
+              },
+              "borderColor": "border-secondary",
+              "borderRadius": {
+                "all": "rounded-none"
+              },
+              "gap": {
+                "y": "gap-y-3xl"
+              },
+              "padding": {
+                "t": "pt-lg"
+              },
+              "gapSecondary": {
+                "y": "gap-y-lg"
+              }
+            },
+            "secondary": []
+          },
+          "XL": {
+            "primary": [],
+            "navigationItem": {
+              "selectionVariant": "stroke",
+              "labelVariant": "expandable"
+            },
+            "navigationBar": {
+              "overflowDetails": {
+                "icon": "Menu01",
+                "label": "More"
+              },
+              "position": "start",
+              "type": "fixed",
+              "navigatorType": "Standard"
+            },
+            "styles": {
+              "width": {
+                "custom": "56px"
+              },
+              "height": "h-auto",
+              "borderWidth": {
+                "r": "border-e"
+              },
+              "borderColor": "border-secondary",
+              "borderRadius": {
+                "all": "rounded-none"
+              },
+              "gap": {
+                "y": "gap-y-3xl"
+              },
+              "padding": {
+                "t": "pt-lg"
+              },
+              "gapSecondary": {
+                "y": "gap-y-lg"
+              }
+            },
+            "secondary": []
+          },
+          "MD": {
+            "primary": [],
+            "navigationItem": {
+              "selectionVariant": "stroke",
+              "labelVariant": "none"
+            },
+            "navigationBar": {
+              "overflowDetails": {
+                "icon": "Menu01",
+                "label": "More"
+              },
+              "position": "start",
+              "type": "fixed",
+              "navigatorType": "Standard"
+            },
+            "styles": {
+              "width": {
+                "custom": "56px"
+              },
+              "height": "h-auto",
+              "borderWidth": {
+                "r": "border-e"
+              },
+              "borderColor": "border-secondary",
+              "borderRadius": {
+                "all": "rounded-none"
+              },
+              "gap": {
+                "y": "gap-y-3xl"
+              },
+              "padding": {
+                "t": "pt-lg"
+              },
+              "gapSecondary": {
+                "y": "gap-y-lg"
+              }
+            },
+            "secondary": []
+          }
+        },
+        "primary": []
+      },
+      "security": {
+        "type": "PUBLIC"
+      },
+      "interfacePageIdVsSlugMap": {
+        "e_6b0fdb04f778261c3901377d": "order",
+        "e_global_orbit-pizza-delivery": "global-page-of-orbit-pizza-delivery",
+        "e_6b0fdb04dfeb7c2b38ec3af1": "menu",
+        "e_6b0fdb04dfeb7c2b38ec3af8": "orders"
+      },
+      "paths": {
+        "f_root": {
+          "id": "f_root",
+          "segment": "",
+          "children": [
+            "e_global_orbit-pizza-delivery",
+            "e_6b0fdb04dfeb7c2b38ec3af1",
+            "e_6b0fdb04f778261c3901377d",
+            "e_6b0fdb04dfeb7c2b38ec3af8"
+          ],
+          "path": "/"
+        }
+      },
+      "name": "Orbit Pizza Delivery",
+      "theme": {
+        "defaultThemeId": "e_6b0fdaeff778261c39013719"
+      },
+      "provisionApp": false,
+      "entityDetailsMap": {
+        "e_6b0fdb04f778261c3901377d": {
+          "slug": "order",
+          "isPublic": false,
+          "type": "PAGE"
+        },
+        "e_global_orbit-pizza-delivery": {
+          "slug": "global-page-of-orbit-pizza-delivery",
+          "isPublic": false,
+          "type": "PAGE"
+        },
+        "e_6b0fdb04dfeb7c2b38ec3af1": {
+          "slug": "menu",
+          "isPublic": false,
+          "type": "PAGE"
+        },
+        "e_6b0fdb04dfeb7c2b38ec3af8": {
+          "slug": "orders",
+          "isPublic": false,
+          "type": "PAGE"
+        }
+      }
+    },
+    "standard": false,
+    "tags": [
+      "UnifyApps Headless"
+    ],
+    "version": 10
+  }
+}

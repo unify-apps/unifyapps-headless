@@ -1,0 +1,24 @@
+{
+  "tasks": [
+    {
+      "id": "t5",
+      "status": "ok",
+      "change": "created",
+      "ids": { "entity": "6b0fdd32d405d842d97192c2" },
+      "readBack": [
+        "Place Pizza Order 6b0fdd32d405d842d97192c2: search_workflows read back workflowId 6b0fdd32d405d842d97192c2, name \"Place Pizza Order\", version 0, nodeCount 2, deployment {\"status\":\"DEPLOYED\",\"deployedVersion\":1,\"definitionVersion\":0,\"deploymentNotes\":\"Contract shell for Place Pizza Order\",\"savedAfterDeploy\":false}",
+        "Place Pizza Order 6b0fdd32d405d842d97192c2: describe_callable_workflow read back parameters customerName string required, phone string required, address string required, notes string optional, items array required (items items.itemId string required, items.quantity integer required); outputs orderCode string, status string, total number, itemCount integer",
+        "Place Pizza Order 6b0fdd32d405d842d97192c2: deploy_workflow returned ok:true, workflowVersion 0, deployedVersion 1, storedVersion 0, message \"Deployed version 0 of automation 6b0fdd32d405d842d97192c2.\"",
+        "Place Pizza Order 6b0fdd32d405d842d97192c2: search_workflows before the save read total 0 returned 0 for nameContains \"Place Pizza Order\" (no automation of that name existed)"
+      ],
+      "unverified": [],
+      "notes": [
+        "handover: Place Pizza Order workflow id 6b0fdd32d405d842d97192c2, saved version 0, deployed (deployedVersion 1, definitionVersion 0); t6 must load this id and compile_and_save its logic with workflowId 6b0fdd32d405d842d97192c2 and expectedVersion 0 rather than creating a new automation.",
+        "handover: the shell's callable results are orderCode string, status string, total number, itemCount integer; the stub body reads nothing and writes nothing and returns orderCode \"\", status \"placed\", total 0, itemCount 0, so any pre-logic caller sees status placed with zero totals.",
+        "handover: a second compile_and_save_workflow call for the same code with no workflowId created a second automation of the same name; it is 6b0fdd348aca6776f928c10b, renamed \"Place Pizza Order DUPLICATE SHELL - superseded, do not use\" (version 1), never deployed. A retry of a save must pass workflowId or it makes a duplicate.",
+        "speed: Place Pizza Order · waits: the Orbit Pizza Delivery app caller · runs: new (0 live runs) · test runs new (not run; automation-shell stub, task asks no test run) · slowest step: none (callable trigger plus one return) · reads: none — the stub reads no object and writes none, index needed: none"
+      ],
+      "error": ""
+    }
+  ]
+}

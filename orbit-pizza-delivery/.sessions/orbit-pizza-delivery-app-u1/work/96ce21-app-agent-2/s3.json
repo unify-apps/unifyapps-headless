@@ -1,0 +1,1566 @@
+[
+ {
+  "tool": "prepare_data_source",
+  "ok": true,
+  "value": {
+   "ok": true,
+   "status": "ready_to_create",
+   "preview": {
+    "type": "APPLICATION",
+    "name": "menuItems",
+    "properties": {
+     "context": {
+      "appName": "storage_by_unifyapps",
+      "resourceName": "storage_by_unifyapps_fetch_records",
+      "resourceVersion": 16567
+     },
+     "inputs": {
+      "object_type": "OBJ_pizza_menu_item",
+      "numberOfRecordsToFetch": "MULTIPLE",
+      "page": {
+       "limit": 50
+      }
+     }
+    }
+   },
+   "outputSchema": {
+    "hasTransformer": false,
+    "topLevelType": "object",
+    "arrayPaths": [
+     "['data']['objects']",
+     "['data']['innerHits']"
+    ],
+    "shapeNote": "the result is an OBJECT, not an array — a list consumer must bind an array that actually holds what it should repeat over (found: ['data']['objects'], ['data']['innerHits']), never ['data'] itself.",
+    "bindingHint": "result paths are read as {{ e_<dataSourceId>['data']…path… }}",
+    "outputSchema": {
+     "$schema": "http://json-schema.org/draft-07/schema#",
+     "type": "object",
+     "properties": {
+      "objects": {
+       "type": "array",
+       "items": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+         "id": {
+          "type": "string",
+          "title": "Id"
+         },
+         "entityType": {
+          "type": "string",
+          "title": "Entity Type"
+         },
+         "properties": {
+          "type": "object",
+          "properties": {
+           "name": {
+            "type": "string",
+            "title": "Name",
+            "nameField": true,
+            "searchable": true,
+            "sortable": true
+           },
+           "description": {
+            "type": "string",
+            "title": "Description",
+            "format": "textarea"
+           },
+           "price": {
+            "type": "number",
+            "title": "Price",
+            "help": "Price in the tenant's currency, shown with two decimals",
+            "sortable": true
+           },
+           "category": {
+            "type": "string",
+            "title": "Category",
+            "format": "single-select",
+            "oneOf": [
+             {
+              "const": "classic",
+              "title": "Classic"
+             },
+             {
+              "const": "veggie",
+              "title": "Veggie"
+             },
+             {
+              "const": "meat",
+              "title": "Meat"
+             },
+             {
+              "const": "specialty",
+              "title": "Specialty"
+             }
+            ]
+           },
+           "available": {
+            "type": "boolean",
+            "title": "Available",
+            "default": true
+           },
+           "imageUrl": {
+            "type": "string",
+            "title": "Image URL"
+           },
+           "prepMinutes": {
+            "type": "integer",
+            "title": "Prep Minutes"
+           }
+          },
+          "required": [
+           "name",
+           "price"
+          ]
+         },
+         "version": {
+          "type": "integer",
+          "title": "Version"
+         },
+         "createdTime": {
+          "type": "integer",
+          "title": "Created Time (Epoch)"
+         },
+         "modifiedTime": {
+          "type": "integer",
+          "title": "Modified Time (Epoch)"
+         },
+         "ownerUserId": {
+          "type": "integer",
+          "title": "Owner User Id",
+          "foreignKey": {
+           "reference": "USER"
+          }
+         },
+         "lastModifiedBy": {
+          "type": "integer",
+          "title": "Last Modified By User Id",
+          "foreignKey": {
+           "reference": "USER"
+          }
+         },
+         "projectId": {
+          "type": "integer",
+          "title": "Workspace"
+         },
+         "tags": {
+          "type": "array",
+          "title": "Tags",
+          "items": {
+           "type": "string"
+          }
+         },
+         "standard": {
+          "type": "boolean",
+          "title": "Standard"
+         },
+         "deleted": {
+          "type": "boolean",
+          "title": "Deleted"
+         }
+        }
+       }
+      },
+      "hasMore": {
+       "type": "boolean"
+      },
+      "cursor": {
+       "type": "object",
+       "properties": {
+        "next": {
+         "type": "string"
+        },
+        "previous": {
+         "type": "string"
+        }
+       }
+      },
+      "innerHits": {
+       "type": "array",
+       "description": "Per-hit inner_hits grouped documents, index-aligned with objects. Populated only when collapse.innerHits is configured.",
+       "items": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        }
+       }
+      }
+     }
+    },
+    "pills": {
+     "data": "this schema",
+     "rawData": "the same shape — with no transformer the two pills are identical"
+    },
+    "schemaSource": "derived-from-config",
+    "derivedIsDynamic": true
+   },
+   "violations": [],
+   "normalizedInputs": {
+    "object_type": "OBJ_pizza_menu_item",
+    "numberOfRecordsToFetch": "MULTIPLE",
+    "shouldSearchInAnalyticsStore": false,
+    "includeCurrentUserPermissions": false,
+    "includeRoleMappings": false,
+    "readThroughSessionVariables": false,
+    "translationsOption": "DEFAULT",
+    "page": {
+     "paginateBy": "OFFSET",
+     "limit": 50
+    },
+    "includeTotalCount": false
+   },
+   "notes": [
+    "page were normalized to the grammar this resource stores. This is the node's contract, not a platform error. Nothing normalizes a data source on save — `properties.inputs` is stored exactly as sent — so put these corrected values in your own `inputs` before you write.",
+    "Filled the resource's own defaults for includeCurrentUserPermissions, includeRoleMappings, includeTotalCount, readThroughSessionVariables, shouldSearchInAnalyticsStore, translationsOption."
+   ],
+   "note": "nothing was written. Show the user this payload and get a yes, then send it as one entry of create_data_sources' sources, adding the choices that have no default: scope ('page' or 'app'), pageId, and properties.advancedOptions.runBehaviour ('manual' or 'automatic'). `outputSchema` is the answer get_data_source_output_schemas would give for this source once written, so bind pages from it without that read; when it holds `unavailable` instead, that says why. `violations` is what the platform found wrong in the values sent — an input key the resource does not declare is named there together with the key it meant, and it is NOT refused, so a key left unfixed is stored as sent; `normalizedInputs` is the same values as the node would really hold them, with the resource's own defaults filled in; `notes` says in plain sentences what the read changed and what it could not settle, and a field it names as showing a PLACEHOLDER schema must not be filled from guesswork — take its shape from whatever really defines it and add no field neither source declares"
+  }
+ },
+ {
+  "tool": "get_data_source_resource_shape",
+  "ok": true,
+  "value": {
+   "ok": true,
+   "appName": "storage_by_unifyapps",
+   "resourceName": "storage_by_unifyapps_fetch_records",
+   "fields": [
+    {
+     "path": "help",
+     "name": "help",
+     "kind": "free",
+     "type": "string"
+    },
+    {
+     "path": "object_type",
+     "name": "object_type",
+     "kind": "lookup",
+     "type": "string",
+     "required": true,
+     "candidates": [
+      {
+       "value": "truity_external_sources_info",
+       "label": "Truity | External Sources Info"
+      },
+      {
+       "value": "da_government_digital_dubai_authority_uae_pass_sessions",
+       "label": "[DA] Government | Digital Dubai Authority | UAE Pass Sessions"
+      },
+      {
+       "value": "ocr",
+       "label": "ocr"
+      },
+      {
+       "value": "target_vs_achieved",
+       "label": "Target vs Achieved"
+      },
+      {
+       "value": "referral",
+       "label": "Referral"
+      },
+      {
+       "value": "travel_ad_mcc_mnc_codes_object",
+       "label": "TravelAD | MCC-MNC Codes object"
+      },
+      {
+       "value": "boehringer_ingleheim_copilot_case",
+       "label": "Boehringer Ingleheim | Copilot case"
+      },
+      {
+       "value": "portfolio_over_time",
+       "label": "Portfolio over time"
+      },
+      {
+       "value": "sas_leave_balance",
+       "label": "SAS | Leave Balance"
+      },
+      {
+       "value": "da_ajman_hints_pie_chart",
+       "label": "[DA] Ajman hints Pie Chart"
+      },
+      {
+       "value": "scale_prospecting_master_object",
+       "label": "Scale Prospecting Master Object"
+      },
+      {
+       "value": "pov_123",
+       "label": "POV | Company insights"
+      },
+      {
+       "value": "cmra",
+       "label": "CMRA"
+      },
+      {
+       "value": "head_fitted_poc_status_master",
+       "label": "HeadFitted POC Status Master"
+      },
+      {
+       "value": "pov_cases",
+       "label": "POV Cases"
+      },
+      {
+       "value": "rfpsquestionnaires_KwwRI",
+       "label": "rfpsquestionnaires_KwwRI"
+      },
+      {
+       "value": "pmi_years",
+       "label": "PMI Years"
+      },
+      {
+       "value": "da_medical_insurance_kaiser",
+       "label": "[DA] Medical Insurance | Kaiser "
+      },
+      {
+       "value": "job_request",
+       "label": "JobRequest"
+      },
+      {
+       "value": "performance_review",
+       "label": "Performance Review"
+      },
+      {
+       "value": "decks_SMLlF",
+       "label": "decks_SMLlF"
+      },
+      {
+       "value": "delivery_and_service_metrics",
+       "label": "Delivery and Service Metrics"
+      },
+      {
+       "value": "previously_submitted_documents_details",
+       "label": "Previously submitted documents details"
+      },
+      {
+       "value": "redshift_objects",
+       "label": "Redshift Objects"
+      },
+      {
+       "value": "pmi_month",
+       "label": "PMI month"
+      },
+      {
+       "value": "all_claims_kaiser",
+       "label": "All Claims | Kaiser"
+      },
+      {
+       "value": "users",
+       "label": "Delivery Brain | user"
+      },
+      {
+       "value": "leap_compliance_evaluation_db",
+       "label": "LEAP | Compliance Evaluation DB"
+      },
+      {
+       "value": "sheet1_QBKPy",
+       "label": "sheet1_QBKPy"
+      },
+      {
+       "value": "sheet1_EqyEG",
+       "label": "sheet1_EqyEG"
+      },
+      {
+       "value": "cust_transaction",
+       "label": "Cust Transaction"
+      },
+      {
+       "value": "testing",
+       "label": "testing"
+      },
+      {
+       "value": "revolut_journal_entry_leadsheet",
+       "label": "Revolut Journal Entry Leadsheet"
+      },
+      {
+       "value": "reports",
+       "label": "Reports"
+      },
+      {
+       "value": "sheet1_cfvvw",
+       "label": "sheet1_cfvvw"
+      },
+      {
+       "value": "det_name_categories_vector_database",
+       "label": "DET | Name Categories Vector database"
+      },
+      {
+       "value": "ethio_telecom_user_profiles",
+       "label": "Ethio Telecom | User Profiles"
+      },
+      {
+       "value": "headfitted_poc_under_maintenance",
+       "label": "Headfitted POC Under Maintenance "
+      },
+      {
+       "value": "dp_world_it_support_assets",
+       "label": "DP World | IT Support | Assets"
+      },
+      {
+       "value": "da_education_college_success_plan_emails",
+       "label": "[DA] Education | College Success Plan | Emails"
+      },
+      {
+       "value": "sheet1_CnllG",
+       "label": "sheet1_CnllG"
+      },
+      {
+       "value": "headfitted_orders_item_list",
+       "label": "Headfitted Orders Item list"
+      },
+      {
+       "value": "crm_object",
+       "label": "CRM Object"
+      },
+      {
+       "value": "da_education_college_success_plan_student_sessions",
+       "label": "[DA] Education | College Success Plan | Student Sessions"
+      },
+      {
+       "value": "talemia_rehab_clinic_rehab_planss",
+       "label": "Talemia Rehab Clinic Rehab Planss"
+      },
+      {
+       "value": "amn_provider_credentials_table",
+       "label": "AMN | Provider Credentials Table"
+      },
+      {
+       "value": "demo_videos_FfwQR",
+       "label": "demo_videos_FfwQR"
+      },
+      {
+       "value": "internal_poc_environments_list_wsrSI",
+       "label": "internal_poc_environments_list_wsrSI"
+      },
+      {
+       "value": "sas_leave_requests_table",
+       "label": "SAS | Leave Requests Table"
+      },
+      {
+       "value": "abb_customer_details",
+       "label": "ABB | Customer details"
+      },
+      {
+       "value": "dp_world_it_support_incidents",
+       "label": "DP World | IT Support | Incidents"
+      },
+      {
+       "value": "teams_messages",
+       "label": "Teams Messages"
+      },
+      {
+       "value": "internal_excalidraw_repository_pMyRw",
+       "label": "internal_excalidraw_repository_pMyRw"
+      },
+      {
+       "value": "headfitted_placed_o_rders_item",
+       "label": "Headfitted placed ORders Item "
+      },
+      {
+       "value": "headfitted_employee_data",
+       "label": "headfitted employee data"
+      },
+      {
+       "value": "da_invoice_reconciliation_nasdaq",
+       "label": "[DA] Invoice Reconciliation | NASDAQ"
+      },
+      {
+       "value": "ali_alghanim_automotive_agent_data_dump",
+       "label": "Ali Alghanim Automotive Agent Data Dump"
+      },
+      {
+       "value": "sheet1_vhnWF",
+       "label": "sheet1_vhnWF"
+      },
+      {
+       "value": "boehringer_ingleheim_grant_applications",
+       "label": "Boehringer Ingleheim | Grant Applications"
+      },
+      {
+       "value": "vertical__persona_use_cases_JiJMn",
+       "label": "vertical__persona_use_cases_JiJMn"
+      },
+      {
+       "value": "inventory_reorder_guidelines",
+       "label": "Inventory Reorder Guidelines"
+      },
+      {
+       "value": "talemia_session_exc_repeateable",
+       "label": "Talemia Session Exc repeateable"
+      },
+      {
+       "value": "parent_object_delegate",
+       "label": "Detailed Call Analytics"
+      },
+      {
+       "value": "contracts_contract_recon_app",
+       "label": "Contracts | Contract Recon App"
+      },
+      {
+       "value": "dp_world_it_support_users1",
+       "label": "DP World | IT Support | Users"
+      },
+      {
+       "value": "det_flagged_trade_names_dashboard",
+       "label": "DET | Flagged TradeNames - Dashboard"
+      },
+      {
+       "value": "deffered_expense_report",
+       "label": "Deffered expense report"
+      },
+      {
+       "value": "head_fitted_poc_room_service_master",
+       "label": "HeadFitted POC Room service Master"
+      },
+      {
+       "value": "employee",
+       "label": "employee"
+      },
+      {
+       "value": "headfitted_room_type",
+       "label": "Headfitted room type"
+      },
+      {
+       "value": "csv_templete_r_evolut",
+       "label": "CSV Templete REvolut"
+      },
+      {
+       "value": "dar_global_signals_configuration",
+       "label": "DAR Global Signals Configuration"
+      },
+      {
+       "value": "abb_orders_db",
+       "label": "ABB | Orders DB"
+      },
+      {
+       "value": "primary_object_delegate_poc",
+       "label": "Overall Call Analytics"
+      },
+      {
+       "value": "dp_world_it_support_change_requests",
+       "label": "DP World | IT Support | Change Requests"
+      },
+      {
+       "value": "incidents_data_stc",
+       "label": "Incidents Data STC "
+      },
+      {
+       "value": "dda_locale",
+       "label": "DDA | Locale"
+      },
+      {
+       "value": "sheet1_fEuPP",
+       "label": "sheet1_fEuPP"
+      },
+      {
+       "value": "lowes_inventory_database",
+       "label": "Lowe's | Inventory Database"
+      },
+      {
+       "value": "revops_customer_data",
+       "label": "Revops | Customer Data"
+      },
+      {
+       "value": "det_trade_name_audit_file_url",
+       "label": "DET | TradeName Audit File URL"
+      },
+      {
+       "value": "det_joined_table",
+       "label": "DET | Joined Table"
+      },
+      {
+       "value": "chatter",
+       "label": "chatter"
+      },
+      {
+       "value": "sas_meal_object_2",
+       "label": "SAS | Meal Object 2"
+      },
+      {
+       "value": "cart_items",
+       "label": "Cart Items"
+      },
+      {
+       "value": "rev_ops_prospects_db",
+       "label": "RevOps | Prospects DB"
+      },
+      {
+       "value": "amn_ai_analysis_obj",
+       "label": "amn | ai analysis obj"
+      },
+      {
+       "value": "sas_team_members_count",
+       "label": "SAS | Team Members Count"
+      },
+      {
+       "value": "sheet1_QPXtE",
+       "label": "sheet1_QPXtE"
+      },
+      {
+       "value": "mof_uae_mo_f_overview",
+       "label": "Mof UAE | MoF overview"
+      },
+      {
+       "value": "sas_meeting_room_booking_ui",
+       "label": "SAS | Meeting Room Booking UI"
+      },
+      {
+       "value": "sheet1_pbfaL",
+       "label": "sheet1_pbfaL"
+      },
+      {
+       "value": "da_tourism_visit_qatar_poc_key_objectives",
+       "label": "[DA] Tourism | Visit Qatar POC | Key Objectives"
+      },
+      {
+       "value": "sas_upcoming_events",
+       "label": "SAS | Upcoming Events"
+      },
+      {
+       "value": "abb_products_catalogue",
+       "label": "ABB | Products Catalogue"
+      },
+      {
+       "value": "mof_uae_payment_reconciliation",
+       "label": "Mof UAE | Payment Reconciliation"
+      },
+      {
+       "value": "employee_onboarding_form",
+       "label": "Employee Onboarding Form"
+      },
+      {
+       "value": "customerdata",
+       "label": "customerdata"
+      },
+      {
+       "value": "abb_open_order_value",
+       "label": "ABB | Open order value"
+      },
+      {
+       "value": "da_kaiser_documents_store",
+       "label": "[DA] Kaiser Documents Store"
+      },
+      {
+       "value": "news_report",
+       "label": "NEWS Report"
+      },
+      {
+       "value": "mof_uae_debtor_details",
+       "label": "Mof UAE | Debtor Details"
+      },
+      {
+       "value": "sheet1_jyWIo",
+       "label": "sheet1_jyWIo"
+      },
+      {
+       "value": "qdbhouseloan",
+       "label": "QDB"
+      },
+      {
+       "value": "honda_parivahan_database",
+       "label": "Honda - Parivahan Database"
+      },
+      {
+       "value": "sas_meals",
+       "label": "SAS | Meals"
+      },
+      {
+       "value": "chain_iq_approval_builder_temporary_object",
+       "label": "ChainIQ | Approval Builder Temporary Object"
+      },
+      {
+       "value": "hdfc_remitt",
+       "label": "HDFC remitt"
+      },
+      {
+       "value": "website_demo_booking_emails",
+       "label": "Website Demo Booking Emails"
+      },
+      {
+       "value": "boehringer_ingleheim_grant_evaluation",
+       "label": "Boehringer Ingleheim | Grant Evaluation"
+      },
+      {
+       "value": "sas_meeting_room_booking",
+       "label": "SAS Meeting Room Booking"
+      },
+      {
+       "value": "dp_world_hs_code_commodity_name_mapping",
+       "label": "DP World | HS Code - Commodity Name mapping"
+      },
+      {
+       "value": "keeper_securities_contract",
+       "label": "CSM App | Contract"
+      },
+      {
+       "value": "pmoi_faq",
+       "label": "PMOI FAQ"
+      },
+      {
+       "value": "strategic_prospecting_master_object",
+       "label": "Strategic Prospecting Master Object"
+      },
+      {
+       "value": "adp_orders_records",
+       "label": "ADP | Orders Records"
+      },
+      {
+       "value": "web_check_in_session",
+       "label": "Web Check In Session"
+      },
+      {
+       "value": "tasks_1_timesheet_tredence",
+       "label": "Tasks 2 | Timesheet | Tredence"
+      },
+      {
+       "value": "am_provider_db",
+       "label": "AM Provider DB"
+      },
+      {
+       "value": "sas_meeting_rooms",
+       "label": "SAS Meeting Rooms availability (Real time)"
+      },
+      {
+       "value": "suppliers_database",
+       "label": "Suppliers Database"
+      },
+      {
+       "value": "du_telecom",
+       "label": "DU Telecom"
+      },
+      {
+       "value": "test_13123",
+       "label": "test13123"
+      },
+      {
+       "value": "atlassian_opportunities_data",
+       "label": "Atlassian Opportunities Data"
+      },
+      {
+       "value": "keeper_securities_account",
+       "label": "CSM App| Account"
+      },
+      {
+       "value": "gmail_dumy",
+       "label": "gmail dumy"
+      },
+      {
+       "value": "relationship_master",
+       "label": "Relationship Master"
+      },
+      {
+       "value": "gartner_events_outreach",
+       "label": "Gartner Events Outreach"
+      },
+      {
+       "value": "thiqah_app_team_hierarchy_images",
+       "label": "Thiqah App | Team Hierarchy | Images"
+      },
+      {
+       "value": "junkobject_dp_world",
+       "label": "junkobjectDPWorld"
+      },
+      {
+       "value": "talemia_temp_sessions",
+       "label": "Talemia brief Sessions"
+      },
+      {
+       "value": "je_list_revolutt",
+       "label": "JE list revolutt"
+      },
+      {
+       "value": "test_sas",
+       "label": "testSAS"
+      },
+      {
+       "value": "insurance_dataset",
+       "label": "insurance_dataset"
+      },
+      {
+       "value": "rot_invoice_metadata",
+       "label": "[ROT] Invoice Metadata"
+      },
+      {
+       "value": "screening_card",
+       "label": "Screening card"
+      },
+      {
+       "value": "det_face_recognition",
+       "label": "det face recognition"
+      },
+      {
+       "value": "samsung_next_fit_check",
+       "label": "Samsung Next | Fit Check"
+      },
+      {
+       "value": "e_data_quality_check",
+       "label": "Data Quality Check"
+      },
+      {
+       "value": "elevation_vc_inventory_items",
+       "label": "Elevation VC | Inventory Items"
+      },
+      {
+       "value": "hdfc_bank_customer_database",
+       "label": " HDFC Bank | Customer Database"
+      },
+      {
+       "value": "education_loan_interest_vs_prinicipal",
+       "label": "Education Loan Interest vs Prinicipal"
+      },
+      {
+       "value": "shaw_call_details",
+       "label": "Shaw Call Details"
+      },
+      {
+       "value": "executive_decisions_gi_general_mills",
+       "label": "Executive Decisions | GI | General Mills"
+      },
+      {
+       "value": "shaw_company_db",
+       "label": "Shaw | Company DB"
+      },
+      {
+       "value": "adminid",
+       "label": "detailsmof"
+      },
+      {
+       "value": "da_digital_dubai_authority_vehicle_fine",
+       "label": "[DA] Digital Dubai Authority | Vehicle Fine "
+      },
+      {
+       "value": "qbr_topics",
+       "label": "QBR Topics"
+      },
+      {
+       "value": "det_flagged_trade_names",
+       "label": "DET | Flagged TradeNames"
+      },
+      {
+       "value": "sas_employees_database",
+       "label": "SAS Employees Database"
+      },
+      {
+       "value": "hdfc_ocr_poc",
+       "label": "HDFC OCR POC"
+      },
+      {
+       "value": "truity_loan_applications_db",
+       "label": "Truity | Loan Applications DB"
+      },
+      {
+       "value": "task_list",
+       "label": "task list"
+      },
+      {
+       "value": "temp_er",
+       "label": "tempER"
+      },
+      {
+       "value": "thiqah_document_summary",
+       "label": "Thiqah | Document Summary"
+      },
+      {
+       "value": "banking_agent_data_store",
+       "label": "Banking Agent DataStore"
+      },
+      {
+       "value": "travel_ad_traveller_data_object",
+       "label": "TravelAD | Traveller Data Object"
+      },
+      {
+       "value": "ministry_of_hajj_vehicle",
+       "label": "Ministry of Hajj | Vehicle"
+      },
+      {
+       "value": "sheet0",
+       "label": "sheet0"
+      },
+      {
+       "value": "detcomments",
+       "label": "DET_Comments"
+      },
+      {
+       "value": "amn_prov_details",
+       "label": "AMN | Prov Details"
+      },
+      {
+       "value": "gartner_credit_card_payment",
+       "label": "Gartner Credit Card Payment"
+      },
+      {
+       "value": "travel_ad_campaign_data_object",
+       "label": "TravelAD | Campaign Data Object"
+      },
+      {
+       "value": "portfolio_history_relationship_manager_app_gartner",
+       "label": "Portfolio History - Relationship Manager App [ Gartner ]"
+      },
+      {
+       "value": "rot_v_2_file_object",
+       "label": "[ROT_V2] File Object"
+      },
+      {
+       "value": "revops_signals_db",
+       "label": "Revops | Signals DB"
+      },
+      {
+       "value": "ministry_of_hajj_operator",
+       "label": "Ministry of Hajj | Operator"
+      },
+      {
+       "value": "ministry_of_hajj_guide",
+       "label": "Ministry of Hajj | Guide"
+      },
+      {
+       "value": "abb_marketing_doc",
+       "label": "ABB Marketing Doc"
+      },
+      {
+       "value": "boehringer_ingleheim_grant_list",
+       "label": "Boehringer Ingleheim | Grant List"
+      },
+      {
+       "value": "sabic_ai_insights_bank",
+       "label": "SABIC | AI Insights - Bank"
+      },
+      {
+       "value": "ministry_of_hajj_pilgrim",
+       "label": "Ministry of Hajj | Pilgrim"
+      },
+      {
+       "value": "asset_allocation",
+       "label": "Asset Allocation"
+      },
+      {
+       "value": "ministry_of_hajj_service_provider",
+       "label": "Ministry of Hajj | ServiceProvider"
+      },
+      {
+       "value": "website_analytics_database_website_visitors",
+       "label": "Website Analytics Database [Website Visitors]"
+      },
+      {
+       "value": "smart_tag_data",
+       "label": "SMART tag data"
+      },
+      {
+       "value": "award_details_wherex",
+       "label": "Award Details Wherex "
+      },
+      {
+       "value": "recurring_deposit",
+       "label": "Recurring Deposit"
+      },
+      {
+       "value": "dar_global_mock_ebs_data",
+       "label": "DAR Global | Mock EBS Data"
+      },
+      {
+       "value": "talemia_happy_score",
+       "label": "talemia happy score"
+      },
+      {
+       "value": "da_ajman_servicetype_pie_chart",
+       "label": "[DA] Ajman Servicetype Pie Chart"
+      },
+      {
+       "value": "tasks_timesheet_tredence",
+       "label": "Tasks 1 | Timesheet | Tredence"
+      },
+      {
+       "value": "hdfc_rd",
+       "label": "HDFC RD"
+      },
+      {
+       "value": "da_tourism_visit_qatar_submission_details_form",
+       "label": "[DA] Tourism | Visit Qatar | Submission Details Form "
+      },
+      {
+       "value": "sabic_ai_insights_region",
+       "label": "SABIC | AI Insights - Region"
+      },
+      {
+       "value": "fund",
+       "label": "HDFC Fund"
+      },
+      {
+       "value": "da_banking_hdfc_events",
+       "label": "[DA] Banking | HDFC | Events"
+      },
+      {
+       "value": "wig_object",
+       "label": "4DX | WIG Object"
+      },
+      {
+       "value": "account",
+       "label": "Account"
+      },
+      {
+       "value": "c_green_loan_repayment_transcript",
+       "label": "cGreen Loan Repayment Transcript"
+      },
+      {
+       "value": "ministry_of_hajj_service_center",
+       "label": "Ministry of Hajj | ServiceCenter"
+      },
+      {
+       "value": "da_dar_global_invoice_data",
+       "label": "[DA] DAR Global | Invoice Data"
+      },
+      {
+       "value": "ministry_of_hajj_driver",
+       "label": "Ministry of Hajj | Driver"
+      },
+      {
+       "value": "sip_investment",
+       "label": "sipInvestment"
+      },
+      {
+       "value": "decks_yMdqN",
+       "label": "decks_yMdqN"
+      },
+      {
+       "value": "rfpsquestionnaires_RThzl",
+       "label": "rfpsquestionnaires_RThzl"
+      },
+      {
+       "value": "internal_excalidraw_repository_BDLNF",
+       "label": "internal_excalidraw_repository_BDLNF"
+      },
+      {
+       "value": "sales_agent_data_test",
+       "label": "SalesAgentData_Test"
+      },
+      {
+       "value": "vertical__persona_use_cases_DZpuc",
+       "label": "vertical__persona_use_cases_DZpuc"
+      },
+      {
+       "value": "files_urls",
+       "label": "filesUrls"
+      }
+     ],
+     "truncated": true
+    },
+    {
+     "path": "numberOfRecordsToFetch",
+     "name": "numberOfRecordsToFetch",
+     "kind": "enum",
+     "type": "string",
+     "default": "SINGLE",
+     "required": true,
+     "options": [
+      {
+       "value": "SINGLE",
+       "title": "Single"
+      },
+      {
+       "value": "MULTIPLE",
+       "title": "Multiple"
+      }
+     ]
+    },
+    {
+     "path": "triggerInputCondition",
+     "name": "triggerInputCondition",
+     "kind": "free",
+     "type": "object",
+     "description": "A filter tree. The top level is a group { operator: 'AND' | 'OR', filters: [...] }: without operator the server ignores the whole filter, with no error, and returns every row. Each entry of filters is a leaf { property, filter: { operator, value? } }, a group { operator: \"AND\" | \"OR\", filters: [...] }, or { resolvedFilter: { filter } }. The rows under this one describe the leaf form, the one the builder's filter field starts with."
+    },
+    {
+     "path": "triggerInputCondition.filters",
+     "name": "filters",
+     "kind": "free",
+     "type": "array",
+     "required": true
+    },
+    {
+     "path": "triggerInputCondition.filters.items",
+     "name": "items",
+     "kind": "free",
+     "type": "object",
+     "default": {
+      "property": "",
+      "filter": {
+       "operator": "EQUAL",
+       "value": ""
+      }
+     }
+    },
+    {
+     "path": "triggerInputCondition.filters.items.property",
+     "name": "property",
+     "kind": "dependentLookup",
+     "type": "string",
+     "default": "",
+     "required": true,
+     "needs": [
+      "object_type"
+     ]
+    },
+    {
+     "path": "triggerInputCondition.filters.items.filter",
+     "name": "filter",
+     "kind": "free",
+     "type": "object",
+     "required": true
+    },
+    {
+     "path": "triggerInputCondition.filters.items.filter.operator",
+     "name": "operator",
+     "kind": "enum",
+     "type": "string",
+     "default": "EQUAL",
+     "options": [
+      {
+       "value": "EQUAL",
+       "title": "Equals to"
+      },
+      {
+       "value": "NOT_EQUAL",
+       "title": "Does not equal"
+      },
+      {
+       "value": "CONTAINS",
+       "title": "Contains"
+      },
+      {
+       "value": "NOT_CONTAINS",
+       "title": "Does not contain"
+      },
+      {
+       "value": "IN",
+       "title": "In"
+      },
+      {
+       "value": "NOT_IN",
+       "title": "Not in"
+      },
+      {
+       "value": "REGEX",
+       "title": "Match regex"
+      },
+      {
+       "value": "NOT_REGEX",
+       "title": "Does not match regex"
+      },
+      {
+       "value": "STARTS_WITH",
+       "title": "Starts with"
+      },
+      {
+       "value": "ENDS_WITH",
+       "title": "Ends with"
+      },
+      {
+       "value": "LT",
+       "title": "Less than"
+      },
+      {
+       "value": "LTE",
+       "title": "Less than or equal to"
+      },
+      {
+       "value": "GT",
+       "title": "Greater than"
+      },
+      {
+       "value": "GTE",
+       "title": "Greater than or equal to"
+      },
+      {
+       "value": "EXISTS",
+       "title": "Is present"
+      },
+      {
+       "value": "MISSING",
+       "title": "Is not present"
+      }
+     ]
+    },
+    {
+     "path": "triggerInputCondition.filters.items.filter.value",
+     "name": "value",
+     "kind": "free",
+     "type": "string",
+     "default": "",
+     "required": true
+    },
+    {
+     "path": "triggerInputCondition.operator",
+     "name": "operator",
+     "kind": "enum",
+     "type": "string",
+     "default": "AND",
+     "required": true,
+     "options": [
+      {
+       "value": "AND",
+       "title": "And"
+      },
+      {
+       "value": "OR",
+       "title": "Or"
+      }
+     ]
+    },
+    {
+     "path": "additional",
+     "name": "additional",
+     "kind": "free",
+     "type": "object"
+    },
+    {
+     "path": "searchField",
+     "name": "searchField",
+     "kind": "free",
+     "type": "object"
+    },
+    {
+     "path": "searchField.fields",
+     "name": "fields",
+     "kind": "dependentLookup",
+     "type": "array",
+     "needs": [
+      "object_type"
+     ]
+    },
+    {
+     "path": "searchField.expression",
+     "name": "expression",
+     "kind": "free",
+     "type": "string"
+    },
+    {
+     "path": "sortBy",
+     "name": "sortBy",
+     "kind": "free",
+     "type": "array"
+    },
+    {
+     "path": "sortBy.items",
+     "name": "items",
+     "kind": "free",
+     "type": "object"
+    },
+    {
+     "path": "sortBy.items.field",
+     "name": "field",
+     "kind": "dependentLookup",
+     "type": "string",
+     "needs": [
+      "object_type"
+     ]
+    },
+    {
+     "path": "sortBy.items.order",
+     "name": "order",
+     "kind": "enum",
+     "type": "string",
+     "options": [
+      {
+       "value": "ASC",
+       "title": "Ascending"
+      },
+      {
+       "value": "DESC",
+       "title": "Descending"
+      }
+     ]
+    },
+    {
+     "path": "shouldSearchInAnalyticsStore",
+     "name": "shouldSearchInAnalyticsStore",
+     "kind": "free",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "path": "includeCurrentUserPermissions",
+     "name": "includeCurrentUserPermissions",
+     "kind": "free",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "path": "includeRoleMappings",
+     "name": "includeRoleMappings",
+     "kind": "free",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "path": "inputFooter",
+     "name": "inputFooter",
+     "kind": "free",
+     "type": "string"
+    },
+    {
+     "path": "fetchDeployedEntity",
+     "name": "fetchDeployedEntity",
+     "kind": "free",
+     "type": "boolean"
+    },
+    {
+     "path": "readThroughSessionVariables",
+     "name": "readThroughSessionVariables",
+     "kind": "free",
+     "type": "boolean",
+     "default": false
+    },
+    {
+     "path": "translationsOption",
+     "name": "translationsOption",
+     "kind": "enum",
+     "type": "string",
+     "title": "Translations Option",
+     "default": "DEFAULT",
+     "options": [
+      {
+       "value": "DEFAULT"
+      },
+      {
+       "value": "INCLUDE_AND_RESOLVE_TRANSLATIONS"
+      },
+      {
+       "value": "RESOLVE_TRANSLATIONS_ONLY"
+      }
+     ]
+    },
+    {
+     "path": "fields",
+     "name": "fields",
+     "kind": "dependentLookup",
+     "type": "array",
+     "title": "Fields",
+     "needs": [
+      "object_type"
+     ]
+    },
+    {
+     "path": "collapse",
+     "name": "collapse",
+     "kind": "free",
+     "type": "object",
+     "title": "Collapse",
+     "description": "Collapse search results by a field. Returns one top document per distinct value of the field; optional inner_hits exposes additional grouped documents."
+    },
+    {
+     "path": "collapse.field",
+     "name": "field",
+     "kind": "dependentLookup",
+     "type": "string",
+     "title": "Field",
+     "description": "Field to collapse on (must be a keyword or numeric field).",
+     "needs": [
+      "object_type"
+     ]
+    },
+    {
+     "path": "collapse.maxConcurrentGroupSearches",
+     "name": "maxConcurrentGroupSearches",
+     "kind": "free",
+     "type": "integer",
+     "title": "Max concurrent group searches"
+    },
+    {
+     "path": "collapse.innerHits",
+     "name": "innerHits",
+     "kind": "free",
+     "type": "object",
+     "title": "Inner hits",
+     "description": "Return the top documents from each group."
+    },
+    {
+     "path": "collapse.innerHits.name",
+     "name": "name",
+     "kind": "free",
+     "type": "string",
+     "title": "Name"
+    },
+    {
+     "path": "collapse.innerHits.size",
+     "name": "size",
+     "kind": "free",
+     "type": "integer",
+     "title": "Size"
+    },
+    {
+     "path": "collapse.innerHits.from",
+     "name": "from",
+     "kind": "free",
+     "type": "integer",
+     "title": "From"
+    },
+    {
+     "path": "collapse.innerHits.sorts",
+     "name": "sorts",
+     "kind": "free",
+     "type": "array",
+     "title": "Sort"
+    },
+    {
+     "path": "collapse.innerHits.sorts.items",
+     "name": "items",
+     "kind": "free",
+     "type": "object"
+    },
+    {
+     "path": "collapse.innerHits.sorts.items.field",
+     "name": "field",
+     "kind": "free",
+     "type": "string"
+    },
+    {
+     "path": "collapse.innerHits.sorts.items.order",
+     "name": "order",
+     "kind": "enum",
+     "type": "string",
+     "options": [
+      {
+       "value": "ASC",
+       "title": "Ascending"
+      },
+      {
+       "value": "DESC",
+       "title": "Descending"
+      }
+     ]
+    },
+    {
+     "path": "page",
+     "name": "page",
+     "kind": "free",
+     "type": "object",
+     "condition": "numberOfRecordsToFetch is 'MULTIPLE'"
+    },
+    {
+     "path": "page.paginateBy",
+     "name": "paginateBy",
+     "kind": "enum",
+     "type": "string",
+     "default": "OFFSET",
+     "required": true,
+     "options": [
+      {
+       "value": "CURSOR",
+       "title": "Cursor"
+      },
+      {
+       "value": "OFFSET",
+       "title": "Offset"
+      }
+     ]
+    },
+    {
+     "path": "page.limit",
+     "name": "limit",
+     "kind": "free",
+     "type": "integer",
+     "default": 20
+    },
+    {
+     "path": "page.offset",
+     "name": "offset",
+     "kind": "free",
+     "type": "integer",
+     "default": 0,
+     "condition": "page.paginateBy is 'OFFSET'"
+    },
+    {
+     "path": "page.cursor",
+     "name": "cursor",
+     "kind": "free",
+     "type": "string",
+     "condition": "page.paginateBy is not 'OFFSET'"
+    },
+    {
+     "path": "includeTotalCount",
+     "name": "includeTotalCount",
+     "kind": "free",
+     "type": "boolean",
+     "default": false,
+     "condition": "numberOfRecordsToFetch is 'MULTIPLE'"
+    }
+   ],
+   "normalizedInputs": {
+    "numberOfRecordsToFetch": "SINGLE",
+    "shouldSearchInAnalyticsStore": false,
+    "includeCurrentUserPermissions": false,
+    "includeRoleMappings": false,
+    "readThroughSessionVariables": false,
+    "translationsOption": "DEFAULT",
+    "page": {
+     "paginateBy": "OFFSET",
+     "limit": 20
+    },
+    "includeTotalCount": false
+   },
+   "violations": [
+    {
+     "family": "inputSchema",
+     "phaseId": "validateInputs",
+     "stepId": "validateInputSchema",
+     "code": "REQUIRED_INPUT_MISSING",
+     "message": "Property 'object_type' is missing in type 'Inputs of storage_by_unifyapps::storage_by_unifyapps_fetch_records'. `node.inputs.object_type` is required but missing. Add a value for `object_type` under `node.inputs`.",
+     "nodeId": "n_probe",
+     "path": "object_type",
+     "details": {
+      "appName": "storage_by_unifyapps",
+      "resourceName": "storage_by_unifyapps_fetch_records",
+      "missingKey": "object_type"
+     }
+    }
+   ],
+   "notes": [
+    "Filled the resource's own defaults for includeCurrentUserPermissions, includeRoleMappings, includeTotalCount, numberOfRecordsToFetch, page, readThroughSessionVariables, shouldSearchInAnalyticsStore, translationsOption."
+   ],
+   "unresolvedLoaders": [],
+   "output": {
+    "schema": {
+     "$schema": "http://json-schema.org/draft-07/schema#",
+     "type": "object",
+     "properties": {
+      "objects": {
+       "type": "array",
+       "items": {
+        "type": "object"
+       }
+      },
+      "hasMore": {
+       "type": "boolean"
+      },
+      "cursor": {
+       "type": "object",
+       "properties": {
+        "next": {
+         "type": "string"
+        },
+        "previous": {
+         "type": "string"
+        }
+       }
+      },
+      "innerHits": {
+       "type": "array",
+       "description": "Per-hit inner_hits grouped documents, index-aligned with objects. Populated only when collapse.innerHits is configured.",
+       "items": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "array",
+         "items": {
+          "type": "object"
+         }
+        }
+       }
+      }
+     }
+    },
+    "source": "resolved",
+    "recordsPath": "objects"
+   },
+   "note": "a field reporting `needs` is not answerable yet; settle those paths, pass them back in `inputs`, and call again; one such round trip resolves everything gated on that choice, not one call per field; an id found through `search` is read back to the user before it is written, never taken silently from the top of the list; a `knownGap` field could not be resolved at all — it is unresolved, not absent, so ask rather than guess a value for it; a field reporting `needs` is NOT that, and is answered by settling the named paths yourself; `normalizedInputs` is the same values as the node would really hold them, with the resource's own defaults filled in — it does not strip anything `violations` flagged, so fix what `violations` names before you write"
+  }
+ }
+]

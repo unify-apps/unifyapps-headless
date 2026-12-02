@@ -1,0 +1,85 @@
+{
+  "wrote": true,
+  "steps": [
+    {
+      "index": 0,
+      "tool": "create_object",
+      "status": "ok",
+      "objectId": "OBJ_pizza_menu_item"
+    },
+    {
+      "index": 1,
+      "tool": "create_object",
+      "status": "ok",
+      "objectId": "OBJ_pizza_customer"
+    },
+    {
+      "index": 2,
+      "tool": "create_object",
+      "status": "ok",
+      "objectId": "OBJ_pizza_order"
+    }
+  ],
+  "objects": [
+    {
+      "id": "OBJ_pizza_menu_item",
+      "write": "create",
+      "fields": [
+        "name",
+        "description",
+        "price",
+        "category",
+        "available"
+      ],
+      "required": [
+        "name"
+      ],
+      "unmirroredFields": [],
+      "version": 0
+    },
+    {
+      "id": "OBJ_pizza_customer",
+      "write": "create",
+      "fields": [
+        "fullName",
+        "phone",
+        "email",
+        "address"
+      ],
+      "required": [
+        "fullName"
+      ],
+      "unmirroredFields": [],
+      "version": 0
+    },
+    {
+      "id": "OBJ_pizza_order",
+      "write": "create",
+      "fields": [
+        "customerName",
+        "customerPhone",
+        "deliveryAddress",
+        "pizzaName",
+        "quantity",
+        "unitPrice",
+        "totalPrice",
+        "status",
+        "placedAt"
+      ],
+      "required": [
+        "customerName",
+        "pizzaName",
+        "quantity",
+        "status",
+        "placedAt"
+      ],
+      "unmirroredFields": [],
+      "version": 0
+    }
+  ],
+  "written": [
+    "OBJ_pizza_menu_item",
+    "OBJ_pizza_customer",
+    "OBJ_pizza_order"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "key": "e_data_source:e_6b0fe114dfeb7c2b38ecb3ca",
+  "entityType": "e_data_source",
+  "id": "e_6b0fe114dfeb7c2b38ecb3ca",
+  "version": 0,
+  "cachedAt": "2026-12-02T09:20:17.091Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796202772772,
+    "deleted": false,
+    "entityType": "e_data_source",
+    "id": "e_6b0fe114dfeb7c2b38ecb3ca",
+    "lastModifiedBy": 40561,
+    "lastPlatformUpdateBy": 40561,
+    "lastPlatformUpdateOn": 1796202772772,
+    "modifiedTime": 1796202772772,
+    "ownerUserId": 40561,
+    "properties": {
+      "metadata": {
+        "isManuallyRenamed": true
+      },
+      "dpOn": [],
+      "advancedOptions": {
+        "refetchOnWindowFocus": false,
+        "timing": {
+          "runQueryOnPageLoad": true,
+          "runQueryPeriodically": false
+        },
+        "runBehaviour": "automatic"
+      },
+      "inputs": {
+        "triggerInputCondition": {
+          "operator": "AND",
+          "filters": [
+            {
+              "property": "properties_available",
+              "filter": {
+                "operator": "EQUAL",
+                "value": true
+              }
+            }
+          ]
+        },
+        "page": {
+          "limit": 50
+        },
+        "numberOfRecordsToFetch": "MULTIPLE",
+        "object_type": "OBJ_pizza_menu_item"
+      },
+      "name": "menuItems",
+      "context": {
+        "appName": "storage_by_unifyapps",
+        "resourceName": "storage_by_unifyapps_fetch_records",
+        "resourceVersion": 16567
+      },
+      "interfaceId": "orbit-pizza-delivery",
+      "type": "APPLICATION",
+      "interfacePageId": "e_6b0fdb04dfeb7c2b38ec3af1"
+    },
+    "standard": false,
+    "version": 0
+  }
+}

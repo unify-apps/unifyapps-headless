@@ -1,0 +1,20 @@
+{
+  "entities": [
+    {
+      "kind": "app",
+      "id": "orbit-pizza-delivery",
+      "name": null,
+      "version": null,
+      "stale": true
+    }
+  ],
+  "edges": [],
+  "unknown": [
+    {
+      "kind": "app",
+      "id": "orbit-pizza-delivery",
+      "name": null,
+      "reason": "interface-not-cached"
+    }
+  ]
+}

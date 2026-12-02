@@ -1,0 +1,7 @@
+[
+ {
+  "tool": "apply_page_edits",
+  "ok": false,
+  "error": "apply_page_edits: {\"ok\":false,\"code\":\"VERSION_CHANGED\",\"error\":\"Version changed: expected 2, found 3. Nothing was written. Read the page 'e_6b0fdb04dfeb7c2b38ec3af1' again, then redo only your change.\",\"bridge\":\"The bridge holds no knowledge read for agent \\\"96ce21-app-agent-2\\\": it started again since your reads (a plugin update or a restart empties its list), or you have not read a sheet yet. Read the sheets this refusal names again with get_app_builder_knowledge, agent \\\"96ce21-app-agent-2\\\" and have: [], then send the same call again.\"}"
+ }
+]

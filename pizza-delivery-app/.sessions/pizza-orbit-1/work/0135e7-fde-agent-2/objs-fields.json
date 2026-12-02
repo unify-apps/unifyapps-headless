@@ -1,0 +1,379 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_pizza_order",
+      "name": "Pizza Order",
+      "version": 1,
+      "fields": [
+        "customerName",
+        "phone",
+        "address",
+        "pizzaName",
+        "quantity",
+        "unitPrice",
+        "totalPrice",
+        "status",
+        "placedAt",
+        "orderCode",
+        "total",
+        "itemCount",
+        "notes"
+      ],
+      "required": [
+        "orderCode",
+        "customerName",
+        "phone",
+        "address"
+      ],
+      "unmirroredFields": [],
+      "fieldDefinitions": {
+        "customerName": {
+          "input": {
+            "type": "string",
+            "title": "Customer Name",
+            "nameField": true,
+            "searchable": true
+          },
+          "schema": {
+            "type": "string",
+            "title": "Customer Name",
+            "nameField": true,
+            "searchable": true
+          }
+        },
+        "phone": {
+          "input": {
+            "type": "string",
+            "title": "Customer Phone"
+          },
+          "schema": {
+            "type": "string",
+            "title": "Customer Phone"
+          }
+        },
+        "address": {
+          "input": {
+            "type": "string",
+            "title": "Delivery Address",
+            "format": "textarea"
+          },
+          "schema": {
+            "type": "string",
+            "title": "Delivery Address",
+            "format": "textarea"
+          }
+        },
+        "pizzaName": {
+          "input": {
+            "type": "string",
+            "title": "Pizza Name",
+            "searchable": true
+          },
+          "schema": {
+            "type": "string",
+            "title": "Pizza Name",
+            "searchable": true
+          }
+        },
+        "quantity": {
+          "input": {
+            "type": "integer",
+            "title": "Quantity",
+            "default": 1
+          },
+          "schema": {
+            "type": "integer",
+            "title": "Quantity",
+            "default": 1
+          }
+        },
+        "unitPrice": {
+          "input": {
+            "type": "number",
+            "title": "Unit Price",
+            "help": "Price in the tenant's currency, shown with two decimals"
+          },
+          "schema": {
+            "type": "number",
+            "title": "Unit Price",
+            "help": "Price in the tenant's currency, shown with two decimals"
+          }
+        },
+        "totalPrice": {
+          "input": {
+            "type": "number",
+            "title": "Total Price",
+            "help": "Price in the tenant's currency, shown with two decimals"
+          },
+          "schema": {
+            "type": "number",
+            "title": "Total Price",
+            "help": "Price in the tenant's currency, shown with two decimals"
+          }
+        },
+        "status": {
+          "input": {
+            "type": "string",
+            "title": "Status",
+            "format": "single-select",
+            "default": "placed",
+            "sortable": true,
+            "oneOf": [
+              {
+                "const": "placed",
+                "title": "Placed"
+              },
+              {
+                "const": "preparing",
+                "title": "Preparing"
+              },
+              {
+                "const": "out_for_delivery",
+                "title": "Out for delivery"
+              },
+              {
+                "const": "delivered",
+                "title": "Delivered"
+              },
+              {
+                "const": "cancelled",
+                "title": "Cancelled"
+              }
+            ]
+          },
+          "schema": {
+            "type": "string",
+            "title": "Status",
+            "format": "single-select",
+            "default": "placed",
+            "sortable": true,
+            "oneOf": [
+              {
+                "const": "placed",
+                "title": "Placed"
+              },
+              {
+                "const": "preparing",
+                "title": "Preparing"
+              },
+              {
+                "const": "out_for_delivery",
+                "title": "Out for delivery"
+              },
+              {
+                "const": "delivered",
+                "title": "Delivered"
+              },
+              {
+                "const": "cancelled",
+                "title": "Cancelled"
+              }
+            ]
+          }
+        },
+        "placedAt": {
+          "input": {
+            "type": "integer",
+            "title": "Placed At",
+            "format": "date-time",
+            "dateFormat": "epoch",
+            "sortable": true
+          },
+          "schema": {
+            "type": "integer",
+            "title": "Placed At",
+            "format": "date-time",
+            "dateFormat": "epoch",
+            "sortable": true
+          }
+        },
+        "orderCode": {
+          "input": {
+            "type": "string",
+            "title": "Order Code",
+            "format": "auto-generate",
+            "autoGeneratedFieldDefinition": {
+              "prefix": "ORD",
+              "startFrom": 1001
+            },
+            "primaryKey": true,
+            "searchable": true,
+            "sortable": true
+          },
+          "schema": {
+            "type": "string",
+            "title": "Order Code",
+            "format": "auto-generate",
+            "autoGeneratedFieldDefinition": {
+              "prefix": "ORD",
+              "startFrom": 1001
+            },
+            "primaryKey": true,
+            "searchable": true,
+            "sortable": true
+          }
+        },
+        "total": {
+          "input": {
+            "type": "number",
+            "title": "Total"
+          },
+          "schema": {
+            "type": "number",
+            "title": "Total"
+          }
+        },
+        "itemCount": {
+          "input": {
+            "type": "integer",
+            "title": "Item Count"
+          },
+          "schema": {
+            "type": "integer",
+            "title": "Item Count"
+          }
+        },
+        "notes": {
+          "input": {
+            "type": "string",
+            "title": "Notes",
+            "format": "textarea"
+          },
+          "schema": {
+            "type": "string",
+            "title": "Notes",
+            "format": "textarea"
+          }
+        }
+      },
+      "picklists": {
+        "status": [
+          "placed",
+          "preparing",
+          "out_for_delivery",
+          "delivered",
+          "cancelled"
+        ]
+      },
+      "settings": {
+        "details": {
+          "name": "Pizza Order",
+          "pluralName": "Pizza Orders",
+          "description": "One placed order of the Orbit Pizza Delivery shop",
+          "tags": [
+            "UnifyApps Headless"
+          ]
+        },
+        "data": {
+          "store": "MONGO"
+        },
+        "logging": {
+          "auditable": false,
+          "captureActivity": false,
+          "captureReporting": false,
+          "supportsWebhook": false,
+          "supportsDistinctValues": false
+        },
+        "access": {
+          "external": false,
+          "skipPermissionsFilter": false
+        },
+        "versioning": {
+          "versioningEnabled": false,
+          "deployable": false
+        }
+      }
+    },
+    {
+      "id": "OBJ_pizza_customer",
+      "name": "Pizza Customer",
+      "version": 0,
+      "fields": [
+        "fullName",
+        "phone",
+        "email",
+        "address"
+      ],
+      "required": [
+        "fullName"
+      ],
+      "unmirroredFields": [],
+      "fieldDefinitions": {
+        "fullName": {
+          "input": {
+            "type": "string",
+            "title": "Full Name",
+            "nameField": true
+          },
+          "schema": {
+            "type": "string",
+            "title": "Full Name",
+            "nameField": true
+          }
+        },
+        "phone": {
+          "input": {
+            "type": "string",
+            "title": "Phone"
+          },
+          "schema": {
+            "type": "string",
+            "title": "Phone"
+          }
+        },
+        "email": {
+          "input": {
+            "type": "string",
+            "title": "Email"
+          },
+          "schema": {
+            "type": "string",
+            "title": "Email"
+          }
+        },
+        "address": {
+          "input": {
+            "type": "string",
+            "title": "Address",
+            "format": "textarea"
+          },
+          "schema": {
+            "type": "string",
+            "title": "Address",
+            "format": "textarea"
+          }
+        }
+      },
+      "picklists": {},
+      "settings": {
+        "details": {
+          "name": "Pizza Customer",
+          "pluralName": "Pizza Customers",
+          "description": "One customer of the Orbit Pizza Delivery shop",
+          "tags": [
+            "UnifyApps Headless"
+          ]
+        },
+        "data": {
+          "store": "MONGO"
+        },
+        "logging": {
+          "auditable": false,
+          "captureActivity": false,
+          "captureReporting": false,
+          "supportsWebhook": false,
+          "supportsDistinctValues": false
+        },
+        "access": {
+          "external": false,
+          "skipPermissionsFilter": false
+        },
+        "versioning": {
+          "versioningEnabled": false,
+          "deployable": false
+        }
+      }
+    }
+  ],
+  "missing": []
+}

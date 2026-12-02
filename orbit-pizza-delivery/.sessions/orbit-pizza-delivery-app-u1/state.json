@@ -1,0 +1,29 @@
+{
+  "claudeSessionId": "orbit-pizza-delivery-app-u1",
+  "tenant": "orbit.uat.unifyapps.com",
+  "solutionId": "e_6b0fd9a1f778261c39012d66",
+  "solutionName": "Orbit Pizza Delivery",
+  "key": "orbit-pizza-delivery--orbit.uat.unifyapps.com--e_6b0fd9a1f778261c39012d66",
+  "mode": "sonic",
+  "storage": "platform",
+  "openingRequest": null,
+  "userEmail": "shailendra.singh@unifyapps.com",
+  "userId": "40561",
+  "environment": "uat",
+  "startedAt": "2026-12-02T08:42:29.496Z",
+  "planIds": [
+    "e_6b0fdc57466277122d96ce21"
+  ],
+  "pendingSave": null,
+  "planCreates": {},
+  "noResume": true,
+  "agentNames": [
+    "96ce21-fde-agent-1",
+    "96ce21-app-agent-1",
+    "96ce21-fde-agent-2",
+    "96ce21-automation-agent-1",
+    "96ce21-app-agent-2",
+    "96ce21-app-agent-3",
+    "96ce21-app-agent-4"
+  ]
+}

@@ -1,0 +1,12 @@
+[
+ { "tool": "apply_page_edits", "args": {
+   "host": "https://orbit.uat.unifyapps.com",
+   "interfaceId": "orbit-pizza-delivery",
+   "agent": "96ce21-app-agent-2",
+   "pageId": "e_6b0fdb04dfeb7c2b38ec3af1",
+   "expectedVersions": { "e_6b0fdb04dfeb7c2b38ec3af1": 8 },
+   "steps": [
+     { "tool": "update_blocks", "args": { "edits": [
+       { "blockId": "b_uhbsA", "ops": [
+         { "op": "set", "path": "appearance.loading", "value": { "type": "filter", "payload": { "operator": "AND", "filters": [ { "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['isLoading'] }}", "filter": { "operator": "EQUAL", "value": "true" } } ] } } } ] } ] } } ] } }
+]

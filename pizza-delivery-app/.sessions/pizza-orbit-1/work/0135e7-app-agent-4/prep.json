@@ -1,0 +1,1 @@
+{"host":"https://orbit.uat.unifyapps.com","interfaceId":"orbit-pizza-delivery","pageId":"e_6b0fdb04dfeb7c2b38ec3af8","appName":"storage_by_unifyapps","resourceName":"storage_by_unifyapps_fetch_records","name":"ordersFetch","inputs":{"object_type":"OBJ_pizza_order","numberOfRecordsToFetch":"MULTIPLE"}}

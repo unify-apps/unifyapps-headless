@@ -1,0 +1,67 @@
+{
+  "entities": [
+    {
+      "kind": "app",
+      "id": "orbit-pizza-delivery",
+      "name": null,
+      "version": null,
+      "stale": true
+    },
+    {
+      "kind": "automation",
+      "id": "6b0fdd32d405d842d97192c2",
+      "name": null,
+      "version": null,
+      "stale": true
+    },
+    {
+      "kind": "object",
+      "id": "OBJ_pizza_menu_item",
+      "name": "Pizza Menu Item",
+      "version": 2,
+      "stale": false
+    },
+    {
+      "kind": "object",
+      "id": "OBJ_pizza_customer",
+      "name": "Pizza Customer",
+      "version": 0,
+      "stale": false
+    },
+    {
+      "kind": "object",
+      "id": "OBJ_pizza_order",
+      "name": "Pizza Order",
+      "version": 1,
+      "stale": false
+    },
+    {
+      "kind": "object",
+      "id": "OBJ_pizza_order_item",
+      "name": null,
+      "version": null,
+      "stale": true
+    }
+  ],
+  "edges": [],
+  "unknown": [
+    {
+      "kind": "app",
+      "id": "orbit-pizza-delivery",
+      "name": null,
+      "reason": "interface-edit"
+    },
+    {
+      "kind": "automation",
+      "id": "6b0fdd32d405d842d97192c2",
+      "name": null,
+      "reason": "entity-not-cached"
+    },
+    {
+      "kind": "object",
+      "id": "OBJ_pizza_order_item",
+      "name": null,
+      "reason": "entity-not-cached"
+    }
+  ]
+}

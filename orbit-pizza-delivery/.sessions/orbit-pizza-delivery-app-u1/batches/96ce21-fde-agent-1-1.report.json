@@ -1,0 +1,66 @@
+{
+  "tasks": [
+    {
+      "id": "t1",
+      "status": "ok",
+      "change": "updated",
+      "ids": { "entity": "OBJ_pizza_menu_item" },
+      "readBack": [
+        "OBJ_pizza_menu_item: get_objects read back id OBJ_pizza_menu_item, version 2, name \"Pizza Menu Item\", unmirroredFields []",
+        "OBJ_pizza_menu_item: name type string (nameField true, searchable true, sortable true, required); description type string format textarea; price type number (sortable true, required); category type string format single-select oneOf classic \"Classic\", veggie \"Veggie\", meat \"Meat\", specialty \"Specialty\"; imageUrl type string; available type boolean default true; prepMinutes type integer; required [\"name\",\"price\"]; picklists {\"category\":[\"classic\",\"veggie\",\"meat\",\"specialty\"]}",
+        "OBJ_pizza_menu_item: indexes idx_menu_name SUCCESS, idx_menu_available_category_name SUCCESS, idx_menu_available_name SUCCESS; settings store MONGO, access external false skipPermissionsFilter false"
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: OBJ_pizza_menu_item · 0 records now, the 8 rows of t4 and a few a season · reads: Menu page available=true sorted by name → idx_menu_available_name (available, name) ; category view available=true + category → idx_menu_available_category_name · indexes: idx_menu_name SUCCESS, idx_menu_available_category_name SUCCESS, idx_menu_available_name SUCCESS · left without an index: none",
+        "Change check: OBJ_pizza_menu_item · category picklist codes, imageUrl, prepMinutes, required list and one new index · read by: no page or automation is bound to it yet (impact object OBJ_pizza_menu_item --change field-delete read 0 affected, 0 not affected, 0 not checked) · kept name, description, price, available and both pre-existing indexes, both still SUCCESS",
+        "Ripple: wider · the sibling plan e_6b0fda8b (session pizza-orbit-1) holds t4 seed values category Classic/Veg/Premium, which the codes now stored (classic/veggie/meat/specialty) refuse",
+        "handover: OBJ_pizza_menu_item reads back with unmirroredFields []; category stores the code, so t4 seeds classic/veggie/meat/specialty, never the label",
+        "plan_change: major — OBJ_pizza_menu_item already existed, made at 08:53 by the sibling plan e_6b0fda8b session pizza-orbit-1; this plan's contract was applied as an update, no second object was made"
+      ],
+      "error": ""
+    },
+    {
+      "id": "t2",
+      "status": "ok",
+      "change": "updated",
+      "ids": { "entity": "OBJ_pizza_order" },
+      "readBack": [
+        "OBJ_pizza_order: get_objects read back id OBJ_pizza_order, version 1, name \"Pizza Order\", unmirroredFields []",
+        "OBJ_pizza_order: orderCode type string format auto-generate prefix ORD startFrom 1001 primaryKey true searchable true sortable true (required); customerName type string required; phone type string required; address type string format textarea required; status type string format single-select default placed oneOf placed \"Placed\", preparing \"Preparing\", out_for_delivery \"Out for delivery\", delivered \"Delivered\", cancelled \"Cancelled\"; total type number; itemCount type integer; placedAt type integer format date-time dateFormat epoch; notes type string format textarea; required [\"orderCode\",\"customerName\",\"phone\",\"address\"]",
+        "OBJ_pizza_order: indexes idx_order_placed_at SUCCESS; settings store MONGO, access external false skipPermissionsFilter false",
+        "OBJ_pizza_order: still carries the earlier plan's fields pizzaName string, quantity integer default 1, unitPrice number, totalPrice number"
+      ],
+      "unverified": [
+        "OBJ_pizza_order keeps the four earlier fields pizzaName, quantity, unitPrice, totalPrice; removing a field is a delete that needs the person's yes and no task names it — settle with an approved remove_fields"
+      ],
+      "notes": [
+        "speed: OBJ_pizza_order · 0 records now, tens a day · reads: My Orders sorted by placedAt → idx_order_placed_at ; order code looked up by primaryKey orderCode · indexes: idx_order_placed_at SUCCESS · left without an index: none",
+        "Change check: OBJ_pizza_order · customerPhone renamed phone and deliveryAddress renamed address, orderCode/total/itemCount/notes added, status picklist and default placed, required list · read by: no page or automation bound yet (impact object OBJ_pizza_order --change field-rename read 0 affected, 0 not affected, 0 not checked) · kept customerName, pizzaName, quantity, unitPrice, totalPrice, placedAt and idx_order_placed_at SUCCESS",
+        "Ripple: wider · the sibling plan e_6b0fda8b wrote this object for one row per pizza and its t4/t7/t9 write status \"New\" and the per-pizza fields, which the status codes now stored no longer accept",
+        "plan_change: major — OBJ_pizza_order already existed, made at 08:53 by the sibling plan e_6b0fda8b session pizza-orbit-1 with a different shape (one row per pizza); this plan's contract was applied as an update, and the earlier per-pizza fields were left in place",
+        "note: apply_object_batch answered \"FAILED: the platform answered 200, but these changes are not in the object it stores now: OBJ_pizza_order.metadata.filterableFields\" while all steps were ok and the live read shows filterableFields over all 13 fields; recorded in feedbacks/records.md",
+        "handover: OBJ_pizza_order reads back v1 with orderCode, customerName, phone, address, status placed, total, itemCount, placedAt, notes; placedAt is epoch millis and status stores the code"
+      ],
+      "error": ""
+    },
+    {
+      "id": "t3",
+      "status": "ok",
+      "change": "created",
+      "ids": { "entity": "OBJ_pizza_order_item" },
+      "readBack": [
+        "OBJ_pizza_order_item: get_objects read back id OBJ_pizza_order_item, version 0, name \"Pizza Order Item\", unmirroredFields []",
+        "OBJ_pizza_order_item: orderId type string format single-select foreignKey reference ENTITY_ID:OBJ_pizza_order; itemId type string format single-select foreignKey reference ENTITY_ID:OBJ_pizza_menu_item; itemName type string; quantity type integer; unitPrice type number; lineTotal type number",
+        "OBJ_pizza_order_item: both lookup targets resolved and the batch answered wrote true with all three steps ok; indexes idx_order_item_order SUCCESS; settings store MONGO, access external false skipPermissionsFilter false"
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: OBJ_pizza_order_item · 0 records now, a few lines per order and tens of orders a day · reads: the lines of one order by its parent orderId → idx_order_item_order (orderId) SUCCESS · indexes: idx_order_item_order SUCCESS · left without an index: itemId is not read back by the app, only written",
+        "handover: OBJ_pizza_order_item is v0 with orderId → ENTITY_ID:OBJ_pizza_order and itemId → ENTITY_ID:OBJ_pizza_menu_item; the t6 automation writes orderId as the order's record id",
+        "note: both foreign-key targets already existed (made by the sibling plan e_6b0fda8b) and the create step's read-back reported unmirroredFields [] and resolved both lookups"
+      ],
+      "error": ""
+    }
+  ]
+}

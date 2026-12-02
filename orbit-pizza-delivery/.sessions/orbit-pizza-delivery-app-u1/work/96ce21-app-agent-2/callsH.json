@@ -1,0 +1,22 @@
+[
+ { "tool": "get_app_builder_knowledge", "args": {
+   "nodes": ["blocks/stat-card","blocks/typography","concepts/appearance-styles","ai-editing/value-formatting"],
+   "agent": "96ce21-app-agent-2", "have": [] } },
+ { "tool": "apply_page_edits", "args": {
+   "host": "https://orbit.uat.unifyapps.com",
+   "interfaceId": "orbit-pizza-delivery",
+   "agent": "96ce21-app-agent-2",
+   "pageId": "e_6b0fdb04dfeb7c2b38ec3af1",
+   "expectedVersions": { "e_6b0fdb04dfeb7c2b38ec3af1": 6 },
+   "steps": [
+     { "tool": "update_blocks", "args": { "edits": [
+       { "blockId": "b_sZ4ey", "ops": [
+         { "op": "unset", "path": "content.label" },
+         { "op": "set", "path": "appearance.styles.width", "value": "w-auto" },
+         { "op": "set", "path": "appearance.styles.minWidth", "value": { "custom": "80px" } },
+         { "op": "set", "path": "appearance.styles.layout", "value": "flex-shrink-0" } ] },
+       { "blockId": "b_VwnOo", "ops": [
+         { "op": "set", "path": "content.label", "value": "Total" },
+         { "op": "set", "path": "appearance.styles.width", "value": "w-auto" },
+         { "op": "set", "path": "appearance.styles.layout", "value": "flex-shrink-0" } ] } ] } } ] } }
+]

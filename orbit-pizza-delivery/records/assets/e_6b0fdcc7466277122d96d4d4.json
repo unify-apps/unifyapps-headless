@@ -1,0 +1,19 @@
+{
+  "createdTime": 1796201671579,
+  "deleted": false,
+  "entityType": "solution_linked_assets",
+  "id": "e_6b0fdcc7466277122d96d4d4",
+  "lastModifiedBy": 40561,
+  "lastPlatformUpdateBy": 40561,
+  "lastPlatformUpdateOn": 1796201671579,
+  "modifiedTime": 1796201671579,
+  "ownerUserId": 40561,
+  "properties": {
+    "asset_class": "ENTITY_TYPE",
+    "asset_id": "OBJ_pizza_order_item",
+    "state": "COMPLETED",
+    "solution_id": "e_6b0fd9a1f778261c39012d66"
+  },
+  "standard": false,
+  "version": 0
+}

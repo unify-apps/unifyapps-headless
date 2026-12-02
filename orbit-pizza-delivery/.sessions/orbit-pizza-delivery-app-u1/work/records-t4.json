@@ -1,0 +1,14 @@
+{
+  "host": "https://orbit.uat.unifyapps.com",
+  "objectId": "OBJ_pizza_menu_item",
+  "edits": [
+    {"op": "create", "properties": {"name": "Margherita", "description": "San Marzano tomato, fior di latte mozzarella and basil.", "price": 12, "category": "veggie", "imageUrl": "", "available": true, "prepMinutes": 14}},
+    {"op": "create", "properties": {"name": "Diavola", "description": "Tomato, mozzarella and spicy Calabrian salami.", "price": 14, "category": "meat", "imageUrl": "", "available": true, "prepMinutes": 14}},
+    {"op": "create", "properties": {"name": "Quattro Formaggi", "description": "Mozzarella, gorgonzola, taleggio and parmesan.", "price": 14, "category": "veggie", "imageUrl": "", "available": true, "prepMinutes": 14}},
+    {"op": "create", "properties": {"name": "Prosciutto e Funghi", "description": "Tomato, mozzarella, cooked ham and chestnut mushrooms.", "price": 15, "category": "meat", "imageUrl": "", "available": true, "prepMinutes": 14}},
+    {"op": "create", "properties": {"name": "Ortolana", "description": "Tomato, mozzarella, grilled courgette, aubergine and peppers.", "price": 14, "category": "veggie", "imageUrl": "", "available": true, "prepMinutes": 14}},
+    {"op": "create", "properties": {"name": "Tonno e Cipolla", "description": "Tomato, mozzarella, tuna and red onion.", "price": 14, "category": "meat", "imageUrl": "", "available": true, "prepMinutes": 14}},
+    {"op": "create", "properties": {"name": "Calzone Ripieno", "description": "Folded pizza with ricotta, mozzarella and salami.", "price": 18, "category": "specialty", "imageUrl": "", "available": true, "prepMinutes": 18}},
+    {"op": "create", "properties": {"name": "Nutella Dolce", "description": "Sweet pizza with hazelnut spread and icing sugar.", "price": 10, "category": "specialty", "imageUrl": "", "available": true, "prepMinutes": 10}}
+  ]
+}

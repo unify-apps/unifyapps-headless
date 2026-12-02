@@ -1,0 +1,38 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_pizza_menu_item",
+      "name": "Pizza Menu Item",
+      "version": 2,
+      "settings": {
+        "details": {
+          "name": "Pizza Menu Item",
+          "pluralName": "Pizza Menu Items",
+          "description": "One pizza on the Orbit Pizza Delivery menu",
+          "tags": [
+            "UnifyApps Headless"
+          ]
+        },
+        "data": {
+          "store": "MONGO"
+        },
+        "logging": {
+          "auditable": false,
+          "captureActivity": false,
+          "captureReporting": false,
+          "supportsWebhook": false,
+          "supportsDistinctValues": false
+        },
+        "access": {
+          "external": false,
+          "skipPermissionsFilter": false
+        },
+        "versioning": {
+          "versioningEnabled": false,
+          "deployable": false
+        }
+      }
+    }
+  ],
+  "missing": []
+}

@@ -1,0 +1,24 @@
+{
+  "objects": [
+    {
+      "id": "OBJ_pizza_menu_item",
+      "name": "Pizza Menu Item",
+      "version": 2,
+      "fields": [
+        "name",
+        "description",
+        "price",
+        "category",
+        "available",
+        "imageUrl",
+        "prepMinutes"
+      ],
+      "required": [
+        "name",
+        "price"
+      ],
+      "unmirroredFields": []
+    }
+  ],
+  "missing": []
+}

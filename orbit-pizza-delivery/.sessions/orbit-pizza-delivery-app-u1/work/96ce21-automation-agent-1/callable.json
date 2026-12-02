@@ -1,0 +1,130 @@
+{
+  "ok": true,
+  "automationId": "6b0fdd32d405d842d97192c2",
+  "parameters": [
+    {
+      "name": "customerName",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "phone",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "address",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "notes",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "items",
+      "type": "array",
+      "required": true
+    }
+  ],
+  "count": 5,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "customerName": {
+        "type": "string",
+        "title": "Customer Name"
+      },
+      "phone": {
+        "type": "string",
+        "title": "Phone"
+      },
+      "address": {
+        "type": "string",
+        "title": "Address"
+      },
+      "notes": {
+        "type": "string",
+        "title": "Notes"
+      },
+      "items": {
+        "type": "array",
+        "title": "Items",
+        "items": {
+          "type": "object",
+          "properties": {
+            "itemId": {
+              "type": "string",
+              "title": "Item Id"
+            },
+            "quantity": {
+              "type": "integer",
+              "title": "Quantity"
+            }
+          },
+          "required": [
+            "itemId",
+            "quantity"
+          ]
+        }
+      }
+    },
+    "required": [
+      "customerName",
+      "phone",
+      "address",
+      "items"
+    ]
+  },
+  "outputs": [
+    {
+      "name": "orderCode",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "total",
+      "type": "number",
+      "required": true
+    },
+    {
+      "name": "itemCount",
+      "type": "integer",
+      "required": true
+    }
+  ],
+  "result": {
+    "type": "object",
+    "properties": {
+      "orderCode": {
+        "type": "string",
+        "title": "Order Code"
+      },
+      "status": {
+        "type": "string",
+        "title": "Status"
+      },
+      "total": {
+        "type": "number",
+        "title": "Total"
+      },
+      "itemCount": {
+        "type": "integer",
+        "title": "Item Count"
+      }
+    },
+    "required": [
+      "orderCode",
+      "status",
+      "total",
+      "itemCount"
+    ]
+  },
+  "hint": "These names are the keys of `parameters` on callables_call_automation. Do not invent others. `outputs` are the fields the callable declares it returns."
+}

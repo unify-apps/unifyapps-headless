@@ -1,0 +1,196 @@
+{
+  "objectId": "OBJ_pizza_menu_item",
+  "records": [
+    {
+      "createdTime": 1796201771782,
+      "deleted": false,
+      "entityType": "OBJ_pizza_menu_item",
+      "id": "e_6b0fdd2bf778261c3901494c",
+      "lastModifiedBy": 40561,
+      "lastPlatformUpdateBy": 40561,
+      "lastPlatformUpdateOn": 1796201771782,
+      "modifiedTime": 1796201771782,
+      "ownerUserId": 40561,
+      "properties": {
+        "prepMinutes": 14,
+        "price": 14,
+        "imageUrl": "",
+        "name": "Tonno e Cipolla",
+        "available": true,
+        "description": "Tomato, mozzarella, tuna and red onion.",
+        "category": "meat"
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796201771782,
+      "deleted": false,
+      "entityType": "OBJ_pizza_menu_item",
+      "id": "e_6b0fdd2bf778261c39014949",
+      "lastModifiedBy": 40561,
+      "lastPlatformUpdateBy": 40561,
+      "lastPlatformUpdateOn": 1796201771782,
+      "modifiedTime": 1796201771782,
+      "ownerUserId": 40561,
+      "properties": {
+        "prepMinutes": 14,
+        "price": 14,
+        "imageUrl": "",
+        "name": "Quattro Formaggi",
+        "available": true,
+        "description": "Mozzarella, gorgonzola, taleggio and parmesan.",
+        "category": "veggie"
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796201771782,
+      "deleted": false,
+      "entityType": "OBJ_pizza_menu_item",
+      "id": "e_6b0fdd2bf778261c3901494a",
+      "lastModifiedBy": 40561,
+      "lastPlatformUpdateBy": 40561,
+      "lastPlatformUpdateOn": 1796201771782,
+      "modifiedTime": 1796201771782,
+      "ownerUserId": 40561,
+      "properties": {
+        "prepMinutes": 14,
+        "price": 15,
+        "imageUrl": "",
+        "name": "Prosciutto e Funghi",
+        "available": true,
+        "description": "Tomato, mozzarella, cooked ham and chestnut mushrooms.",
+        "category": "meat"
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796201771782,
+      "deleted": false,
+      "entityType": "OBJ_pizza_menu_item",
+      "id": "e_6b0fdd2bf778261c3901494b",
+      "lastModifiedBy": 40561,
+      "lastPlatformUpdateBy": 40561,
+      "lastPlatformUpdateOn": 1796201771782,
+      "modifiedTime": 1796201771782,
+      "ownerUserId": 40561,
+      "properties": {
+        "prepMinutes": 14,
+        "price": 14,
+        "imageUrl": "",
+        "name": "Ortolana",
+        "available": true,
+        "description": "Tomato, mozzarella, grilled courgette, aubergine and peppers.",
+        "category": "veggie"
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796201771782,
+      "deleted": false,
+      "entityType": "OBJ_pizza_menu_item",
+      "id": "e_6b0fdd2bf778261c3901494e",
+      "lastModifiedBy": 40561,
+      "lastPlatformUpdateBy": 40561,
+      "lastPlatformUpdateOn": 1796201771782,
+      "modifiedTime": 1796201771782,
+      "ownerUserId": 40561,
+      "properties": {
+        "prepMinutes": 10,
+        "price": 10,
+        "imageUrl": "",
+        "name": "Nutella Dolce",
+        "available": true,
+        "description": "Sweet pizza with hazelnut spread and icing sugar.",
+        "category": "specialty"
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796201771782,
+      "deleted": false,
+      "entityType": "OBJ_pizza_menu_item",
+      "id": "e_6b0fdd2bf778261c39014947",
+      "lastModifiedBy": 40561,
+      "lastPlatformUpdateBy": 40561,
+      "lastPlatformUpdateOn": 1796201771782,
+      "modifiedTime": 1796201771782,
+      "ownerUserId": 40561,
+      "properties": {
+        "prepMinutes": 14,
+        "price": 12,
+        "imageUrl": "",
+        "name": "Margherita",
+        "available": true,
+        "description": "San Marzano tomato, fior di latte mozzarella and basil.",
+        "category": "veggie"
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796201771782,
+      "deleted": false,
+      "entityType": "OBJ_pizza_menu_item",
+      "id": "e_6b0fdd2bf778261c39014948",
+      "lastModifiedBy": 40561,
+      "lastPlatformUpdateBy": 40561,
+      "lastPlatformUpdateOn": 1796201771782,
+      "modifiedTime": 1796201771782,
+      "ownerUserId": 40561,
+      "properties": {
+        "prepMinutes": 14,
+        "price": 14,
+        "imageUrl": "",
+        "name": "Diavola",
+        "available": true,
+        "description": "Tomato, mozzarella and spicy Calabrian salami.",
+        "category": "meat"
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796201771782,
+      "deleted": false,
+      "entityType": "OBJ_pizza_menu_item",
+      "id": "e_6b0fdd2bf778261c3901494d",
+      "lastModifiedBy": 40561,
+      "lastPlatformUpdateBy": 40561,
+      "lastPlatformUpdateOn": 1796201771782,
+      "modifiedTime": 1796201771782,
+      "ownerUserId": 40561,
+      "properties": {
+        "prepMinutes": 18,
+        "price": 18,
+        "imageUrl": "",
+        "name": "Calzone Ripieno",
+        "available": true,
+        "description": "Folded pizza with ricotta, mozzarella and salami.",
+        "category": "specialty"
+      },
+      "standard": false,
+      "version": 0
+    }
+  ],
+  "total": 8,
+  "query": {
+    "page": {
+      "offset": 0,
+      "limit": 50
+    },
+    "includeTotalHits": true,
+    "sorts": [
+      {
+        "field": "properties_name",
+        "order": "DESC"
+      }
+    ]
+  },
+  "note": "Each record is one row: `id` plus the values under `properties`. A field is filtered and sorted by its plain name here and stored as `properties_<name>`, so read the names back off `get_objects` rather than the row."
+}

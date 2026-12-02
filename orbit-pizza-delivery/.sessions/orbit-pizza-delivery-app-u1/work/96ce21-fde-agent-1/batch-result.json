@@ -1,0 +1,430 @@
+apply_object_batch: {
+  "wrote": true,
+  "steps": [
+    {
+      "index": 0,
+      "tool": "apply_object_edits",
+      "status": "ok",
+      "objectId": "OBJ_pizza_menu_item",
+      "applied": [
+        "add_fields",
+        "update_fields",
+        "set_required",
+        "add_index"
+      ],
+      "indexes": {
+        "total": 3,
+        "added": 1,
+        "removed": 0,
+        "message": "custom indexes now: 3 (added 1, removed 0). Index builds run async - re-read details and report each status."
+      }
+    },
+    {
+      "index": 1,
+      "tool": "apply_object_edits",
+      "status": "ok",
+      "objectId": "OBJ_pizza_order",
+      "applied": [
+        "update_fields",
+        "add_fields",
+        "update_fields",
+        "set_required"
+      ]
+    },
+    {
+      "index": 2,
+      "tool": "create_object",
+      "status": "ok",
+      "objectId": "OBJ_pizza_order_item"
+    }
+  ],
+  "objects": [
+    {
+      "id": "OBJ_pizza_menu_item",
+      "write": "update",
+      "changes": {
+        "fields.category.oneOf": {
+          "from": [
+            {
+              "const": "Classic",
+              "title": "Classic"
+            },
+            {
+              "const": "Veg",
+              "title": "Veg"
+            },
+            {
+              "const": "Premium",
+              "title": "Premium"
+            }
+          ],
+          "to": [
+            {
+              "const": "classic",
+              "title": "Classic"
+            },
+            {
+              "const": "veggie",
+              "title": "Veggie"
+            },
+            {
+              "const": "meat",
+              "title": "Meat"
+            },
+            {
+              "const": "specialty",
+              "title": "Specialty"
+            }
+          ]
+        },
+        "fields.imageUrl": {
+          "to": {
+            "type": "string",
+            "title": "Image URL"
+          }
+        },
+        "fields.prepMinutes": {
+          "to": {
+            "type": "integer",
+            "title": "Prep Minutes"
+          }
+        },
+        "required": {
+          "from": [
+            "name"
+          ],
+          "to": [
+            "name",
+            "price"
+          ]
+        },
+        "fieldOrder": {
+          "from": [
+            "name",
+            "description",
+            "price",
+            "category",
+            "available"
+          ],
+          "to": [
+            "name",
+            "description",
+            "price",
+            "category",
+            "available",
+            "imageUrl",
+            "prepMinutes"
+          ]
+        },
+        "indexes": {
+          "from": [
+            {
+              "name": "idx_menu_name",
+              "fields": [
+                {
+                  "field": "name",
+                  "direction": "asc"
+                }
+              ],
+              "status": "SUCCESS"
+            },
+            {
+              "name": "idx_menu_available_category_name",
+              "fields": [
+                {
+                  "field": "available",
+                  "direction": "asc"
+                },
+                {
+                  "field": "category",
+                  "direction": "asc"
+                },
+                {
+                  "field": "name",
+                  "direction": "asc"
+                }
+              ],
+              "status": "SUCCESS"
+            }
+          ],
+          "to": [
+            {
+              "name": "idx_menu_name",
+              "fields": [
+                {
+                  "field": "name",
+                  "direction": "asc"
+                }
+              ],
+              "status": "SUCCESS"
+            },
+            {
+              "name": "idx_menu_available_category_name",
+              "fields": [
+                {
+                  "field": "available",
+                  "direction": "asc"
+                },
+                {
+                  "field": "category",
+                  "direction": "asc"
+                },
+                {
+                  "field": "name",
+                  "direction": "asc"
+                }
+              ],
+              "status": "SUCCESS"
+            },
+            {
+              "name": "idx_menu_available_name",
+              "fields": [
+                {
+                  "field": "available",
+                  "direction": "asc"
+                },
+                {
+                  "field": "name",
+                  "direction": "asc"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "unmirroredFields": [],
+      "version": 2
+    },
+    {
+      "id": "OBJ_pizza_order",
+      "write": "update",
+      "changes": {
+        "fields.customerPhone": {
+          "from": {
+            "type": "string",
+            "title": "Customer Phone"
+          }
+        },
+        "fields.deliveryAddress": {
+          "from": {
+            "type": "string",
+            "title": "Delivery Address",
+            "format": "textarea"
+          }
+        },
+        "fields.status.default": {
+          "from": "New",
+          "to": "placed"
+        },
+        "fields.status.oneOf": {
+          "from": [
+            {
+              "const": "New",
+              "title": "New"
+            },
+            {
+              "const": "Preparing",
+              "title": "Preparing"
+            },
+            {
+              "const": "Out for delivery",
+              "title": "Out for delivery"
+            },
+            {
+              "const": "Delivered",
+              "title": "Delivered"
+            }
+          ],
+          "to": [
+            {
+              "const": "placed",
+              "title": "Placed"
+            },
+            {
+              "const": "preparing",
+              "title": "Preparing"
+            },
+            {
+              "const": "out_for_delivery",
+              "title": "Out for delivery"
+            },
+            {
+              "const": "delivered",
+              "title": "Delivered"
+            },
+            {
+              "const": "cancelled",
+              "title": "Cancelled"
+            }
+          ]
+        },
+        "fields.phone": {
+          "to": {
+            "type": "string",
+            "title": "Customer Phone"
+          }
+        },
+        "fields.address": {
+          "to": {
+            "type": "string",
+            "title": "Delivery Address",
+            "format": "textarea"
+          }
+        },
+        "fields.orderCode": {
+          "to": {
+            "type": "string",
+            "title": "Order Code",
+            "format": "auto-generate",
+            "autoGeneratedFieldDefinition": {
+              "prefix": "ORD",
+              "startFrom": 1001
+            },
+            "primaryKey": true,
+            "searchable": true,
+            "sortable": true
+          }
+        },
+        "fields.total": {
+          "to": {
+            "type": "number",
+            "title": "Total"
+          }
+        },
+        "fields.itemCount": {
+          "to": {
+            "type": "integer",
+            "title": "Item Count"
+          }
+        },
+        "fields.notes": {
+          "to": {
+            "type": "string",
+            "title": "Notes",
+            "format": "textarea"
+          }
+        },
+        "required": {
+          "from": [
+            "customerName",
+            "pizzaName",
+            "quantity",
+            "status",
+            "placedAt"
+          ],
+          "to": [
+            "orderCode",
+            "customerName",
+            "phone",
+            "address"
+          ]
+        },
+        "fieldOrder": {
+          "from": [
+            "customerName",
+            "customerPhone",
+            "deliveryAddress",
+            "pizzaName",
+            "quantity",
+            "unitPrice",
+            "totalPrice",
+            "status",
+            "placedAt"
+          ],
+          "to": [
+            "customerName",
+            "phone",
+            "address",
+            "pizzaName",
+            "quantity",
+            "unitPrice",
+            "totalPrice",
+            "status",
+            "placedAt",
+            "orderCode",
+            "total",
+            "itemCount",
+            "notes"
+          ]
+        },
+        "metadata.filterableFields": {
+          "from": [
+            "customerName",
+            "customerPhone",
+            "deliveryAddress",
+            "pizzaName",
+            "quantity",
+            "unitPrice",
+            "totalPrice",
+            "status",
+            "placedAt"
+          ],
+          "to": [
+            "customerName",
+            "phone",
+            "address",
+            "pizzaName",
+            "quantity",
+            "unitPrice",
+            "totalPrice",
+            "status",
+            "placedAt"
+          ]
+        }
+      },
+      "unmirroredFields": [],
+      "version": 1,
+      "notStored": {
+        "metadata.filterableFields": {
+          "sent": [
+            "customerName",
+            "phone",
+            "address",
+            "pizzaName",
+            "quantity",
+            "unitPrice",
+            "totalPrice",
+            "status",
+            "placedAt"
+          ],
+          "stored": [
+            "customerName",
+            "phone",
+            "address",
+            "pizzaName",
+            "quantity",
+            "unitPrice",
+            "totalPrice",
+            "status",
+            "placedAt",
+            "orderCode",
+            "total",
+            "itemCount",
+            "notes"
+          ]
+        }
+      }
+    },
+    {
+      "id": "OBJ_pizza_order_item",
+      "write": "create",
+      "fields": [
+        "orderId",
+        "itemId",
+        "itemName",
+        "quantity",
+        "unitPrice",
+        "lineTotal"
+      ],
+      "required": [],
+      "unmirroredFields": [],
+      "version": 0
+    }
+  ],
+  "written": [
+    "OBJ_pizza_menu_item",
+    "OBJ_pizza_order",
+    "OBJ_pizza_order_item"
+  ],
+  "note": "FAILED: the platform answered 200, but these changes are not in the object it stores now: OBJ_pizza_order.metadata.filterableFields. Each one is under that object's notStored with what was sent and what is stored."
+}

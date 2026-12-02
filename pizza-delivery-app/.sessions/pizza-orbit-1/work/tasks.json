@@ -1,0 +1,234 @@
+[
+  {
+    "id": "t1",
+    "kind": "object",
+    "entity": {
+      "kind": "object",
+      "name": "Pizza Menu Item"
+    },
+    "title": "Create the Pizza Menu Item object",
+    "body": "Create a new UnifyApps Storage object named exactly \"Pizza Menu Item\" on this solution, using the object MCP tools.\nFields it must hold: name (single line text, required, the pizza's name), description (multi line text, the toppings), price (number, 2 decimals, the price in the tenant's currency), category (single line text, one of Classic, Veg, Premium), available (boolean, default true).\nBefore creating, search the tenant for an object of that name; if one exists, read it and add only the missing fields instead of making a second one.\nLeave the object's records empty; the seed task t4 fills them.\nRead the object back after the save and quote, in readBack, the object's id, its name and the list of field names with their types.\nReport ids.entity as the object's id.",
+    "proof": "The object Pizza Menu Item reads back by id with fields name, description, price, category, available and the types named above.",
+    "dependsOn": []
+  },
+  {
+    "id": "t2",
+    "kind": "object",
+    "entity": {
+      "kind": "object",
+      "name": "Pizza Customer"
+    },
+    "title": "Create the Pizza Customer object",
+    "body": "Create a new UnifyApps Storage object named exactly \"Pizza Customer\" on this solution, using the object MCP tools.\nFields it must hold: fullName (single line text, required), phone (single line text), email (single line text), address (multi line text, the delivery address).\nBefore creating, search the tenant for an object of that name; if one exists, read it and add only the missing fields instead of making a second one.\nLeave the records empty: the ordering flow writes the customer's details onto the order itself.\nRead the object back after the save and quote, in readBack, the object's id, its name and the list of field names with their types.\nReport ids.entity as the object's id.",
+    "proof": "The object Pizza Customer reads back by id with fields fullName, phone, email, address and the types named above.",
+    "dependsOn": []
+  },
+  {
+    "id": "t3",
+    "kind": "object",
+    "entity": {
+      "kind": "object",
+      "name": "Pizza Order"
+    },
+    "title": "Create the Pizza Order object",
+    "body": "Create a new UnifyApps Storage object named exactly \"Pizza Order\" on this solution, using the object MCP tools.\nFields it must hold: customerName (single line text, required), customerPhone (single line text), deliveryAddress (multi line text), pizzaName (single line text, required), quantity (number, whole numbers, required, default 1), unitPrice (number, 2 decimals), totalPrice (number, 2 decimals), status (single line text, required, default New, the values New, Preparing, Out for delivery, Delivered), placedAt (date time, required, default the current time).\nDo not add a relation or lookup field to another object: the app writes plain values, so the pages stay simple.\nBefore creating, search the tenant for an object of that name; if one exists, read it and add only the missing fields instead of making a second one.\nRead the object back after the save and quote, in readBack, the object's id, its name, the list of field names with their types, and the exact status field type and its values.\nReport ids.entity as the object's id.",
+    "proof": "The object Pizza Order reads back by id with fields customerName, customerPhone, deliveryAddress, pizzaName, quantity, unitPrice, totalPrice, status, placedAt and the types named above; the status values New, Preparing, Out for delivery, Delivered are quotable.",
+    "dependsOn": []
+  },
+  {
+    "id": "t4",
+    "kind": "record",
+    "entity": {
+      "kind": "record",
+      "name": "Pizza Menu Item"
+    },
+    "title": "Seed six pizza menu items",
+    "body": "Using the Pizza Menu Item object created by task t1, whose id the router supplies as objects_menu_id, create six records so the menu page has real data.\nThe six pizzas: Margherita, 32.00, Classic, available true, description Tomato, mozzarella, basil; Pepperoni, 38.00, Classic, available true, description Pepperoni, mozzarella; Veggie Supreme, 36.00, Veg, available true, description Peppers, olives, onion, mushroom; Truffle Mushroom, 48.00, Premium, available true, description Mushroom, truffle cream, parmesan; BBQ Chicken, 44.00, Premium, available true, description Chicken, BBQ sauce, red onion; Hawaiian, 35.00, Classic, available false, description Ham, pineapple.\nWrite these through the object MCP tools, never by hand into the tenant screen.\nDo not create a seventh item and do not touch any other object.\nRead the records back and quote, in readBack, the six names with their prices and available flags, and the record ids.\nReport ids.entity as the Pizza Menu Item object id with the created record ids.",
+    "proof": "Reading the Pizza Menu Item object returns exactly the six named pizzas with the listed prices and available flags.",
+    "dependsOn": [
+      "t1"
+    ]
+  },
+  {
+    "id": "t5",
+    "kind": "app",
+    "entity": {
+      "kind": "app",
+      "name": "Orbit Pizza Delivery",
+      "id": "orbit-pizza-delivery"
+    },
+    "title": "Create the Orbit Pizza Delivery app with its three pages and store its look",
+    "body": "Create a new no-code app with the id orbit-pizza-delivery and the name Orbit Pizza Delivery in this solution, and give it exactly three pages with these titles and routes: Menu, the landing page, route /menu; Order, route /order; My Orders, route /orders.\nUse the application-builder MCP tools; read the app builder's own skill and knowledge before you start, as your instructions say.\nStore the app look the router gives you as the App look line, exactly as it reads, on the app the plan created; no page is built before it is stored.\nGive the app a warm pizzeria look: a header naming the shop, a warm accent and a simple light theme. No sign-in, no roles, no navigation guard: anyone may open it.\nBuild no page content in this task; the layouts of the three pages are tasks t6, t7 and t11 of this same plan.\nDo not create further pages and do not rename the three above.\nRead the app back and quote, in readBack, the app id, its name and the exact list of page titles with their route paths.\nReport ids.entity as the app id.",
+    "proof": "The app Orbit Pizza Delivery reads back with exactly the pages Menu, Order and My Orders and their routes /menu, /order, /orders, and the app look line is stored and read back.",
+    "dependsOn": []
+  },
+  {
+    "id": "t6",
+    "kind": "page-layout",
+    "entity": {
+      "kind": "page",
+      "name": "Menu",
+      "app": "Orbit Pizza Delivery",
+      "appId": "orbit-pizza-delivery"
+    },
+    "title": "Lay out the Menu page",
+    "body": "In the app Orbit Pizza Delivery, whose id the router supplies as app_id, lay out the Menu page: a header band with the shop name and one warm line of copy, then a menu list area.\nThe menu list shows one bordered card per pizza with the name, the category, the description and the price as currency, plus an icon placeholder since the objects hold no picture.\nAbove the list put a search box over the name and a category filter with the options All, Classic, Veg, Premium.\nEach card carries an Add to order button; its action is wired by the page-bind task t8 of this same plan.\nUse the app builder's design skill and the look already stored on the app; never write a raw colour of your own. Do not touch another page.\nRead the page back and quote, in readBack, the page id, the component tree summary and the data sources with their names, and the design report naming the three planned regions header band, menu list and order buttons.",
+    "proof": "The Menu page reads back with a header band, a search box, a category filter and a menu list of one card per pizza showing name, category, description and price.",
+    "dependsOn": [
+      "t5"
+    ]
+  },
+  {
+    "id": "t7",
+    "kind": "page-layout",
+    "entity": {
+      "kind": "page",
+      "name": "Order",
+      "app": "Orbit Pizza Delivery",
+      "appId": "orbit-pizza-delivery"
+    },
+    "title": "Lay out the Order page",
+    "body": "In the app Orbit Pizza Delivery, whose id the router supplies as app_id, lay out the Order page as one order form card, with these inputs and their labels: customer name, phone, delivery address, a pizza picker, a quantity stepper with whole numbers, a default of 1 and a minimum of 1, and a read-only pair of lines showing the unit price and the total price.\nBelow the form, in the same card, put one primary button labelled Place order; the action it runs is wired by the page-bind task t9 of this same plan.\nUnder the form, outside the card, put a confirmation area holding a short placed line and a link to the My Orders page; it stays hidden until an order is placed.\nHandle the state where no pizza is chosen yet: the price lines, the total and the Place order button are disabled and one line tells the person to choose a pizza.\nUse the app builder's design skill and the look already stored on the app; never write a raw colour of your own. Do not touch another page.\nRead the page back and quote, in readBack, the page id, the component tree summary, the input names and the data sources with their names, and the design report naming the three planned regions order form card, place button and confirmation area.",
+    "proof": "The Order page reads back with the customer name, phone, delivery address, pizza picker, quantity stepper, unit price and total lines, the Place order button inside the form card, and the hidden confirmation area with its link to the My Orders page.",
+    "dependsOn": [
+      "t5"
+    ]
+  },
+  {
+    "id": "t11",
+    "kind": "page-layout",
+    "entity": {
+      "kind": "page",
+      "name": "My Orders",
+      "app": "Orbit Pizza Delivery",
+      "appId": "orbit-pizza-delivery"
+    },
+    "title": "Lay out the My Orders page",
+    "body": "In the app Orbit Pizza Delivery, whose id the router supplies as app_id, lay out the My Orders page: a page header band with the title My Orders and a refresh button beside it, then an order list area with one card per order, and an empty state block.\nEach order card shows the pizza name as its title, the quantity, the total price as currency, the placed time, and a status badge at the right of the title line.\nPlace the empty state block below the list with a short line saying that no order has been placed yet; it stays hidden while orders exist. Do not put a link or a button on it.\nThe refresh action and the list binding are wired by the page-bind task t10 of this same plan.\nUse the app builder's design skill and the look already stored on the app; never write a raw colour of your own. Do not touch another page.\nRead the page back and quote, in readBack, the page id, the component tree summary and the data sources with their names, and the design report naming the three planned regions page header, order list and empty state.",
+    "proof": "The My Orders page reads back with a header band holding the title and a refresh button, an order card list with a status badge, and the empty state block.",
+    "dependsOn": [
+      "t5"
+    ]
+  },
+  {
+    "id": "t8",
+    "kind": "page-bind",
+    "entity": {
+      "kind": "page",
+      "name": "Menu",
+      "app": "Orbit Pizza Delivery",
+      "appId": "orbit-pizza-delivery"
+    },
+    "title": "Bind the Menu page to the menu object",
+    "body": "On the Menu page of the app Orbit Pizza Delivery, whose ids the router supplies as app_id and page_menu_id, wire the page's data and actions. The Pizza Menu Item object id comes as objects_menu_id.\nData source: read the Pizza Menu Item object with the filter available equals true, and bind its rows to the menu list; apply the search box to the name and the category filter to the category, so the list shows only the rows that match both.\nCurrency: show the price as the tenant's currency with two decimals; when the stored value arrives as text, cast it in the binding, never in the object.\nAction of the Add to order button: set the app variable chosenPizzaName to the card's pizza name and open the Order page's route.\nEmpty state: when the filtered list holds no row, show one short line over the list saying that nothing matches; never leave a blank area.\nMental model for the builder: this page is built after the app and its own layout, and its only write is the app variable.\nDo not change the layout this same plan already gave the page, and do not touch another page.\nRead the page back and quote, in readBack, the data source with its filter, the currency format, the chosenPizzaName variable and the Add to order action with each of its steps, plus the design report.",
+    "proof": "The Menu page reads back with a data source filtering Pizza Menu Item on available = true, the currency format on the price, the search and category filters applied to the list, the chosenPizzaName variable and the Add to order action that opens the Order page route.",
+    "dependsOn": [
+      "t6",
+      "t1",
+      "t7",
+      "t13"
+    ]
+  },
+  {
+    "id": "t9",
+    "kind": "page-bind",
+    "entity": {
+      "kind": "page",
+      "name": "Order",
+      "app": "Orbit Pizza Delivery",
+      "appId": "orbit-pizza-delivery"
+    },
+    "title": "Bind the Order page's place-order action",
+    "body": "On the Order page of the app Orbit Pizza Delivery, whose ids the router supplies as app_id and page_order_id, wire the page's data and actions. The Pizza Menu Item object id comes as objects_menu_id and the Pizza Order object id as objects_order_id.\nData source: read the Pizza Menu Item object filtered to available equals true, and use those rows as the pizza picker's options, labelled with the name and valued by the name.\nPrefill: when the app variable chosenPizzaName holds a name, put it into the picker and fill the unit price from the matching menu row; a person who opens the Order page without that variable gets an empty picker and no price.\nAction of the Place order button: create a Pizza Order record with customerName, customerPhone and deliveryAddress from the form, pizzaName from the picker, quantity from the stepper, unitPrice and totalPrice computed as unit price times quantity, status New and placedAt the current time; on success clear the form, fill the confirmation area with a short placed line and reveal its link to the My Orders page; on failure keep the form filled and show the error text in that area instead.\nGuard the button: while the picker or the customer name is empty, the button stays disabled and no record is written.\nDo not change the layout this same plan already gave the page, and do not touch another page.\nRead the page back and quote, in readBack, the data source, the prefill, and the Place order action with each step and the fields it writes, plus the design report.",
+    "proof": "The Order page reads back with the menu data source, the prefill from chosenPizzaName, and a Place order action that creates a Pizza Order with the named fields, reveals the placed line and opens the My Orders page.",
+    "dependsOn": [
+      "t7",
+      "t1",
+      "t3",
+      "t11",
+      "t14"
+    ]
+  },
+  {
+    "id": "t10",
+    "kind": "page-bind",
+    "entity": {
+      "kind": "page",
+      "name": "My Orders",
+      "app": "Orbit Pizza Delivery",
+      "appId": "orbit-pizza-delivery"
+    },
+    "title": "Bind the My Orders page to the order object",
+    "body": "On the My Orders page of the app Orbit Pizza Delivery, whose ids the router supplies as app_id and page_orders_id, wire the page's data and actions. The Pizza Order object id comes as objects_order_id.\nData source: read the Pizza Order object sorted by placedAt with the newest first, and bind its rows to the order list.\nEach card shows the pizza name, the quantity, the total price as the tenant's currency, the placed time and a status badge: New quiet grey, Preparing amber, Out for delivery blue, Delivered green. Read the status value as text so a stored value and a plain string both match.\nRefresh: run the same read again from the refresh button and once on page load, so an order placed on the Order page appears here without a manual reload.\nEmpty state: when the read returns no row, show the page's empty state block and hide the list; hide the empty state again as soon as a row exists.\nDo not change the layout this same plan already gave the page, and do not touch another page.\nRead the page back and quote, in readBack, the data source with its sort, the badge mapping, the refresh action and the empty state toggle, plus the design report.",
+    "proof": "The My Orders page reads back with a data source on Pizza Order sorted newest first, the four status badge styles, the refresh action that re-runs the read on load and on the button, and the empty state toggle.",
+    "dependsOn": [
+      "t11",
+      "t3"
+    ]
+  },
+  {
+    "id": "t12",
+    "kind": "page-review",
+    "entity": {
+      "kind": "page",
+      "name": "Menu",
+      "app": "Orbit Pizza Delivery",
+      "appId": "orbit-pizza-delivery"
+    },
+    "title": "Review the Menu page as its user",
+    "body": "Review the Menu page of the app Orbit Pizza Delivery, whose app id the router supplies as app_id, as its user would see it.\nRead the app builder's own review checklist before you judge anything, and take your two pictures as your own instructions say.\nJudge what the page shows: whether the header band reads as a pizza shop, whether the menu list shows the seeded pizzas with their prices and categories, whether the search box and the category filter change the rows shown, and whether the Add to order button reaches the Order page.\nJudge what a picture cannot show: the empty state line, the currency format, and whether the list is bound to the object rather than to sample values typed into the page.\nReport each finding as one line naming the page, the part and the one change you want, and say plainly when there is none.\nDo not change anything on the tenant: you only read, take your pictures and report.",
+    "proof": "A review report for the Menu page with two pictures and either no finding or one line per finding naming the page, the part and the change wanted.",
+    "dependsOn": [
+      "t8"
+    ]
+  },
+  {
+    "id": "t13",
+    "kind": "page-review",
+    "entity": {
+      "kind": "page",
+      "name": "Order",
+      "app": "Orbit Pizza Delivery",
+      "appId": "orbit-pizza-delivery"
+    },
+    "title": "Review the Order page as its user",
+    "body": "Review the Order page of the app Orbit Pizza Delivery, whose app id the router supplies as app_id, as its user would see it.\nRead the app builder's own review checklist before you judge anything, and take your two pictures as your own instructions say.\nJudge what the page shows: the customer name, phone, delivery address, pizza picker and quantity inputs with their labels, the price lines, and the Place order button's enabled and disabled states.\nJudge the state with no pizza chosen and the state where a pizza arrives from the Menu page: the picker must be filled with that name and the price lines must follow the quantity.\nJudge what a picture cannot show: that placing an order writes a Pizza Order record with the customer's details, the quantity, the unit price, the total and the status New.\nReport each finding as one line naming the page, the part and the one change you want, and say plainly when there is none.\nDo not change anything on the tenant: you only read, take your pictures and report.",
+    "proof": "A review report for the Order page with two pictures and either no finding or one line per finding naming the page, the part and the change wanted.",
+    "dependsOn": [
+      "t9"
+    ]
+  },
+  {
+    "id": "t14",
+    "kind": "page-review",
+    "entity": {
+      "kind": "page",
+      "name": "My Orders",
+      "app": "Orbit Pizza Delivery",
+      "appId": "orbit-pizza-delivery"
+    },
+    "title": "Review the My Orders page as its user",
+    "body": "Review the My Orders page of the app Orbit Pizza Delivery, whose app id the router supplies as app_id, as its user would see it.\nRead the app builder's own review checklist before you judge anything, and take your two pictures as your own instructions say.\nJudge what the page shows: the header band with its title and refresh button, the order cards with the pizza name, quantity, total, placed time and status badge, and the empty state block when there is no order.\nJudge the refresh: an order placed on the Order page must appear here after the button is pressed or the page is opened again.\nJudge what a picture cannot show: that the badges follow the status values, and that the list reads the object rather than a fixed sample list.\nReport each finding as one line naming the page, the part and the one change you want, and say plainly when there is none.\nDo not change anything on the tenant: you only read, take your pictures and report.",
+    "proof": "A review report for the My Orders page with two pictures and either no finding or one line per finding naming the page, the part and the change wanted.",
+    "dependsOn": [
+      "t10"
+    ]
+  },
+  {
+    "id": "t15",
+    "kind": "publish",
+    "entity": {
+      "kind": "app",
+      "name": "Orbit Pizza Delivery",
+      "id": "orbit-pizza-delivery"
+    },
+    "title": "Publish the Orbit Pizza Delivery app",
+    "body": "Publish the app Orbit Pizza Delivery, whose id the router supplies as app_id, on this tenant.\nThe person approved this publish in this build; send it only after the three page reviews t12, t13 and t14 of this plan are settled.\nUse the application-builder publish tool and change nothing about the app's content in this task.\nAfter the publish answers, read the published app's address back and open it once in a browser to check the Menu page loads with the seeded pizzas.\nDo not deploy any automation and publish nothing but this app.\nRead the result back and quote, in readBack, the publish result line, the published address and what the browser showed.",
+    "proof": "The publish tool answers ok for the app Orbit Pizza Delivery, and the published address loads the Menu page showing the seeded pizzas.",
+    "dependsOn": [
+      "t12",
+      "t13",
+      "t14"
+    ]
+  }
+]

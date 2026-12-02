@@ -1,0 +1,1542 @@
+{
+  "schemaVersion": 1,
+  "key": "e_component:e_6b0fdb04dfeb7c2b38ec3af1",
+  "entityType": "e_component",
+  "id": "e_6b0fdb04dfeb7c2b38ec3af1",
+  "version": 9,
+  "cachedAt": "2026-12-02T09:22:46.511Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796201220611,
+    "deleted": false,
+    "entityType": "e_component",
+    "id": "e_6b0fdb04dfeb7c2b38ec3af1",
+    "lastModifiedBy": 40561,
+    "lastPlatformUpdateBy": 40561,
+    "lastPlatformUpdateOn": 1796203235802,
+    "modifiedTime": 1796203235802,
+    "ownerUserId": 40561,
+    "properties": {
+      "componentType": "PAGE",
+      "metadata": {
+        "_version": 2,
+        "_blockCounter": {
+          "Repeatable": 1,
+          "Button": 3,
+          "Loader": 3,
+          "StatCard": 2,
+          "Stack": 8,
+          "Typography": 7,
+          "Card": 1
+        }
+      },
+      "blocks": {
+        "b_B75tk": {
+          "component": {
+            "componentType": "Typography",
+            "content": {
+              "type": "PLAIN_TEXT",
+              "value": "{{ b_kfgH9['context']['item']['properties']['description'] }}"
+            },
+            "appearance": {
+              "weight": "regular",
+              "variant": "text-sm",
+              "color": "text-secondary",
+              "align": "left"
+            },
+            "slots": {}
+          },
+          "id": "b_B75tk",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "displayName": "menuCardDescription",
+          "dpOn": [
+            {
+              "id": "b_kfgH9",
+              "p": [
+                "b_kfgH9['context']['item']['properties']['description']"
+              ]
+            }
+          ],
+          "dP": [
+            {
+              "p": "content.value"
+            }
+          ],
+          "dataSourceIds": [],
+          "parentId": "b_yBA4d"
+        },
+        "b_d47UC": {
+          "component": {
+            "componentType": "Button",
+            "content": {
+              "value": "Add",
+              "type": "default"
+            },
+            "appearance": {
+              "color": "brand",
+              "size": "sm",
+              "variant": "solid",
+              "styles": {
+                "width": "w-fit"
+              },
+              "startDecorator": "Plus"
+            },
+            "slots": {}
+          },
+          "id": "b_d47UC",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "parentId": "b_N3J2s",
+          "displayName": "menuCardAdd",
+          "dpOn": [],
+          "dataSourceIds": [],
+          "events": [
+            {
+              "eventType": "onClick",
+              "id": "evt_cwXpg",
+              "action": {
+                "actionType": "setPageVariable",
+                "payload": {
+                  "variableId": "var_tYTI4",
+                  "operationDetails": {
+                    "operation": "SET",
+                    "value": "{{ b_kfgH9['context']['item'] }}"
+                  }
+                },
+                "id": "act_Of3oG"
+              }
+            },
+            {
+              "eventType": "onClick",
+              "id": "evt_TG8r4",
+              "action": {
+                "actionType": "triggerFunction",
+                "payload": {
+                  "functionId": "func_lTYgK"
+                },
+                "id": "act_UNUXZ"
+              }
+            },
+            {
+              "eventType": "onClick",
+              "id": "evt_iq8q7",
+              "action": {
+                "actionType": "setLocalStorage",
+                "payload": {
+                  "operation": "SET",
+                  "key": "cart",
+                  "value": "{{ func_lTYgK['value'] }}"
+                },
+                "id": "act_hX4Jt"
+              }
+            },
+            {
+              "eventType": "onClick",
+              "id": "evt_Ea8Cl",
+              "action": {
+                "actionType": "triggerFunction",
+                "payload": {
+                  "functionId": "func_eQZmh"
+                },
+                "id": "act_3ZA3m"
+              }
+            },
+            {
+              "eventType": "onClick",
+              "id": "evt_3iEJj",
+              "action": {
+                "actionType": "triggerFunction",
+                "payload": {
+                  "functionId": "func_nStVQ"
+                },
+                "id": "act_2lmO0"
+              }
+            },
+            {
+              "eventType": "onClick",
+              "id": "evt_jjegf",
+              "action": {
+                "actionType": "showNotification",
+                "payload": {
+                  "type": "success",
+                  "title": "Added to your cart"
+                },
+                "id": "act_wAYYZ"
+              }
+            }
+          ]
+        },
+        "b_ZAFDu": {
+          "component": {
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "b_0NPIc",
+                "b_kfgH9",
+                "__PLACEHOLDER__"
+              ]
+            },
+            "appearance": {
+              "direction": "column",
+              "alignItems": "stretch",
+              "justifyContent": "flex-start",
+              "reverseOrder": false,
+              "styles": {
+                "gap": {
+                  "all": "gap-lg"
+                },
+                "backgroundColor": "bg-transparent",
+                "padding": {
+                  "all": "p-0"
+                }
+              },
+              "wrapContent": false,
+              "theme": "inherit"
+            }
+          },
+          "id": "b_ZAFDu",
+          "v": 0,
+          "visibility": {
+            "value": "conditions",
+            "conditions": {
+              "type": "filter",
+              "payload": {
+                "operator": "AND",
+                "filters": [
+                  {
+                    "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['isLoading'] }}",
+                    "filter": {
+                      "operator": "NOT_EQUAL",
+                      "value": "true"
+                    }
+                  },
+                  {
+                    "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['error'] }}",
+                    "filter": {
+                      "operator": "MISSING"
+                    }
+                  },
+                  {
+                    "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['data'] }}",
+                    "filter": {
+                      "operator": "EXISTS"
+                    }
+                  },
+                  {
+                    "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['data']['objects']['length'] }}",
+                    "filter": {
+                      "operator": "GT",
+                      "value": "0"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "displayName": "menuSection",
+          "dpOn": [
+            {
+              "id": "e_6b0fe114dfeb7c2b38ecb3ca",
+              "p": [
+                "e_6b0fe114dfeb7c2b38ecb3ca['isLoading']",
+                "e_6b0fe114dfeb7c2b38ecb3ca['error']",
+                "e_6b0fe114dfeb7c2b38ecb3ca['data']",
+                "e_6b0fe114dfeb7c2b38ecb3ca['data']['objects']['length']"
+              ]
+            }
+          ],
+          "dataSourceIds": [
+            "e_6b0fe114dfeb7c2b38ecb3ca"
+          ],
+          "parentId": "root_id",
+          "cP": [
+            {
+              "p": "visibility.conditions"
+            }
+          ],
+          "dP": [
+            {
+              "p": "visibility.conditions.payload.filters[0].property"
+            },
+            {
+              "p": "visibility.conditions.payload.filters[1].property"
+            },
+            {
+              "p": "visibility.conditions.payload.filters[2].property"
+            },
+            {
+              "p": "visibility.conditions.payload.filters[3].property"
+            }
+          ]
+        },
+        "header_id": {
+          "additional": {
+            "isRootBlock": true
+          },
+          "id": "header_id",
+          "displayName": "header",
+          "dataSourceIds": [],
+          "dpOn": [],
+          "component": {
+            "appearance": {
+              "direction": "row",
+              "alignItems": "stretch",
+              "justifyContent": "flex-start",
+              "reverseOrder": false,
+              "styles": {
+                "width": "w-full",
+                "flexWrap": "flex-nowrap",
+                "gap": {
+                  "all": "gap-xl"
+                },
+                "padding": {
+                  "all": "p-xl"
+                }
+              },
+              "theme": "inherit"
+            },
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "__PLACEHOLDER__"
+              ]
+            }
+          },
+          "visibility": {
+            "value": false
+          }
+        },
+        "b_0NPIc": {
+          "component": {
+            "componentType": "Typography",
+            "content": {
+              "type": "PLAIN_TEXT",
+              "value": "Tonight's menu"
+            },
+            "appearance": {
+              "weight": "semi-bold",
+              "variant": "display-sm",
+              "color": "text-primary",
+              "align": "left"
+            },
+            "slots": {}
+          },
+          "id": "b_0NPIc",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "parentId": "b_ZAFDu",
+          "displayName": "menuHeading",
+          "dpOn": [],
+          "dataSourceIds": []
+        },
+        "b_8cGKW": {
+          "component": {
+            "componentType": "Typography",
+            "slots": {},
+            "appearance": {
+              "color": "text-primary",
+              "variant": "text-lg",
+              "weight": "semi-bold",
+              "align": "left"
+            },
+            "content": {
+              "type": "PLAIN_TEXT",
+              "value": "{{ b_kfgH9['context']['item']['properties']['name'] }}"
+            }
+          },
+          "id": "b_8cGKW",
+          "v": 0,
+          "parentId": "b_yBA4d",
+          "displayName": "text2",
+          "dpOn": [
+            {
+              "id": "b_kfgH9",
+              "p": [
+                "b_kfgH9['context']['item']['properties']['name']"
+              ]
+            }
+          ],
+          "dP": [
+            {
+              "p": "content.value"
+            }
+          ],
+          "dataSourceIds": []
+        },
+        "b_w5b5Z": {
+          "component": {
+            "componentType": "Button",
+            "content": {
+              "value": "View cart",
+              "type": "default"
+            },
+            "appearance": {
+              "color": "brand",
+              "size": "md",
+              "variant": "solid",
+              "styles": {
+                "width": "w-fit"
+              }
+            },
+            "slots": {}
+          },
+          "id": "b_w5b5Z",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "parentId": "b_Q6Pht",
+          "displayName": "cartBarButton",
+          "dpOn": [],
+          "dataSourceIds": [],
+          "events": [
+            {
+              "eventType": "onClick",
+              "id": "evt_YM5ev",
+              "action": {
+                "actionType": "navigateToPage",
+                "payload": {
+                  "pageId": "e_6b0fdb04f778261c3901377d"
+                },
+                "id": "act_2Pnfn"
+              }
+            }
+          ]
+        },
+        "b_znKPy": {
+          "component": {
+            "componentType": "Typography",
+            "content": {
+              "type": "PLAIN_TEXT",
+              "value": "We couldn't load the menu. Please try again."
+            },
+            "appearance": {
+              "weight": "regular",
+              "variant": "text-lg",
+              "color": "text-secondary",
+              "align": "left"
+            },
+            "slots": {}
+          },
+          "id": "b_znKPy",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "parentId": "b_v5alm",
+          "displayName": "errorMessage",
+          "dpOn": [],
+          "dataSourceIds": []
+        },
+        "b_N3J2s": {
+          "component": {
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "b_sZ4ey",
+                "b_d47UC",
+                "__PLACEHOLDER__"
+              ]
+            },
+            "appearance": {
+              "direction": "row",
+              "alignItems": "center",
+              "justifyContent": "space-between",
+              "reverseOrder": false,
+              "styles": {
+                "gap": {
+                  "all": "gap-md"
+                },
+                "backgroundColor": "bg-transparent",
+                "padding": {
+                  "all": "p-0"
+                }
+              },
+              "wrapContent": false,
+              "theme": "inherit"
+            }
+          },
+          "id": "b_N3J2s",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "displayName": "menuCardFooter",
+          "dpOn": [],
+          "dataSourceIds": [],
+          "parentId": "b_yBA4d"
+        },
+        "b_yBA4d": {
+          "component": {
+            "componentType": "Stack",
+            "appearance": {
+              "alignItems": "center",
+              "reverseOrder": false,
+              "styles": {
+                "padding": {
+                  "all": "p-lg"
+                },
+                "borderColor": "border-transparent",
+                "flexWrap": "flex-nowrap",
+                "gap": {
+                  "all": "gap-md"
+                },
+                "height": {
+                  "custom": "56px"
+                }
+              },
+              "wrapContent": false,
+              "justifyContent": "flex-start",
+              "direction": "row"
+            },
+            "content": {
+              "blockIds": [
+                "b_8cGKW",
+                "b_B75tk",
+                "b_N3J2s",
+                "__PLACEHOLDER__"
+              ]
+            }
+          },
+          "id": "b_yBA4d",
+          "v": 0,
+          "parentId": "b_X6vk7",
+          "displayName": "body1",
+          "dpOn": [],
+          "dataSourceIds": []
+        },
+        "footer_id": {
+          "dataSourceIds": [],
+          "dpOn": [],
+          "additional": {
+            "isRootBlock": true
+          },
+          "id": "footer_id",
+          "displayName": "footer",
+          "component": {
+            "appearance": {
+              "direction": "row",
+              "alignItems": "stretch",
+              "justifyContent": "flex-start",
+              "reverseOrder": false,
+              "styles": {
+                "width": "w-full",
+                "flexWrap": "flex-nowrap",
+                "gap": {
+                  "all": "gap-md"
+                },
+                "padding": {
+                  "all": "p-xl"
+                }
+              },
+              "theme": "inherit"
+            },
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "__PLACEHOLDER__"
+              ]
+            }
+          },
+          "visibility": {
+            "value": false
+          }
+        },
+        "b_sciXh": {
+          "component": {
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "b_xVEvJ",
+                "b_3MiW6",
+                "b_CJf5p",
+                "__PLACEHOLDER__"
+              ]
+            },
+            "appearance": {
+              "direction": "row",
+              "alignItems": "stretch",
+              "justifyContent": "flex-start",
+              "reverseOrder": false,
+              "styles": {
+                "gap": {
+                  "all": "gap-4xl"
+                },
+                "backgroundColor": "bg-transparent",
+                "padding": {
+                  "all": "p-0"
+                }
+              },
+              "wrapContent": true,
+              "theme": "inherit"
+            }
+          },
+          "id": "b_sciXh",
+          "v": 0,
+          "visibility": {
+            "value": "conditions",
+            "conditions": {
+              "type": "filter",
+              "payload": {
+                "operator": "OR",
+                "filters": [
+                  {
+                    "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['isLoading'] }}",
+                    "filter": {
+                      "operator": "EQUAL",
+                      "value": "true"
+                    }
+                  },
+                  {
+                    "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['data'] }}",
+                    "filter": {
+                      "operator": "MISSING"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "displayName": "loadingState",
+          "dpOn": [
+            {
+              "id": "e_6b0fe114dfeb7c2b38ecb3ca",
+              "p": [
+                "e_6b0fe114dfeb7c2b38ecb3ca['isLoading']",
+                "e_6b0fe114dfeb7c2b38ecb3ca['data']"
+              ]
+            }
+          ],
+          "dataSourceIds": [
+            "e_6b0fe114dfeb7c2b38ecb3ca"
+          ],
+          "parentId": "root_id",
+          "cP": [
+            {
+              "p": "visibility.conditions"
+            }
+          ],
+          "dP": [
+            {
+              "p": "visibility.conditions.payload.filters[0].property"
+            },
+            {
+              "p": "visibility.conditions.payload.filters[1].property"
+            }
+          ]
+        },
+        "b_CJf5p": {
+          "component": {
+            "componentType": "Loader",
+            "content": {},
+            "appearance": {
+              "type": "CONTENT",
+              "size": "md",
+              "styles": {
+                "width": "w-full",
+                "height": {
+                  "custom": "140px"
+                },
+                "borderRadius": {
+                  "all": "rounded-7xl"
+                },
+                "backgroundColor": "bg-quaternary"
+              },
+              "contentStyle": "solid"
+            }
+          },
+          "id": "b_CJf5p",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "parentId": "b_sciXh",
+          "displayName": "skeletonThree",
+          "dpOn": [],
+          "dataSourceIds": []
+        },
+        "b_kfgH9": {
+          "component": {
+            "componentType": "Repeatable",
+            "content": {
+              "data": "{{ e_6b0fe114dfeb7c2b38ecb3ca['data']['objects'] }}",
+              "blockId": "b_X6vk7",
+              "autoSelect": "none",
+              "scrollable": false,
+              "primaryKey": {
+                "key": "id",
+                "path": "id"
+              }
+            },
+            "appearance": {
+              "layout": "grid",
+              "direction": "vertical",
+              "separator": {
+                "enabled": false,
+                "appearance": {
+                  "styles": {
+                    "backgroundColor": "bg-quaternary",
+                    "width": {
+                      "custom": "1px"
+                    }
+                  }
+                }
+              },
+              "styles": {
+                "gap": {
+                  "all": "gap-xl"
+                }
+              },
+              "columns": 3
+            }
+          },
+          "id": "b_kfgH9",
+          "v": 0,
+          "displayName": "menuGrid",
+          "dpOn": [
+            {
+              "id": "e_6b0fe114dfeb7c2b38ecb3ca",
+              "p": [
+                "e_6b0fe114dfeb7c2b38ecb3ca['data']['objects']"
+              ]
+            }
+          ],
+          "dP": [
+            {
+              "p": "content.data"
+            }
+          ],
+          "dataSourceIds": [
+            "e_6b0fe114dfeb7c2b38ecb3ca"
+          ],
+          "parentId": "b_ZAFDu"
+        },
+        "b_Q6Pht": {
+          "component": {
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "b_fBWOl",
+                "b_w5b5Z",
+                "__PLACEHOLDER__"
+              ]
+            },
+            "appearance": {
+              "direction": "row",
+              "alignItems": "center",
+              "justifyContent": "space-between",
+              "reverseOrder": false,
+              "styles": {
+                "gap": {
+                  "all": "gap-lg"
+                },
+                "backgroundColor": "bg-primary",
+                "padding": {
+                  "all": "p-xl"
+                },
+                "borderRadius": {
+                  "all": "rounded-7xl"
+                },
+                "borderWidth": {
+                  "all": "border"
+                }
+              },
+              "wrapContent": false,
+              "theme": "inherit"
+            }
+          },
+          "id": "b_Q6Pht",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "displayName": "cartBar",
+          "dpOn": [],
+          "dataSourceIds": [],
+          "parentId": "root_id"
+        },
+        "b_X6vk7": {
+          "component": {
+            "componentType": "Card",
+            "slots": {
+              "body": {
+                "blockId": "b_yBA4d",
+                "wrappedInLayout": true
+              }
+            },
+            "appearance": {
+              "showDivider": true,
+              "styles": {
+                "boxShadow": "shadow-none",
+                "backgroundColor": "bg-primary",
+                "borderColor": "border-tertiary",
+                "borderRadius": {
+                  "all": "rounded-7xl"
+                },
+                "borderWidth": {
+                  "all": "border"
+                },
+                "width": "w-full",
+                "minWidth": {
+                  "custom": "260px"
+                },
+                "gap": {
+                  "all": "gap-lg"
+                }
+              }
+            },
+            "content": {
+              "collapsible": {
+                "isInitiallyExpanded": true,
+                "enabled": false
+              }
+            }
+          },
+          "id": "b_X6vk7",
+          "v": 0,
+          "parentId": "b_kfgH9",
+          "displayName": "card1",
+          "dpOn": [],
+          "dataSourceIds": []
+        },
+        "b_XjEWr": {
+          "component": {
+            "componentType": "Typography",
+            "content": {
+              "type": "PLAIN_TEXT",
+              "value": "Nothing on the menu tonight - the oven is off. Please check back tomorrow."
+            },
+            "appearance": {
+              "weight": "regular",
+              "variant": "text-lg",
+              "color": "text-secondary",
+              "align": "left"
+            },
+            "slots": {}
+          },
+          "id": "b_XjEWr",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "parentId": "b_bSbOb",
+          "displayName": "emptyMessage",
+          "dpOn": [],
+          "dataSourceIds": []
+        },
+        "b_sZ4ey": {
+          "component": {
+            "componentType": "StatCard",
+            "content": {
+              "type": "CURRENCY",
+              "notation": "standard",
+              "style": "decimal",
+              "decimalPlaces": 2,
+              "value": "{{ b_kfgH9['context']['item']['properties']['price'] }}",
+              "enableTrendColor": false,
+              "thresholdValue": 0,
+              "invertTrend": false,
+              "addOns": {},
+              "currencyCode": "INR",
+              "padDecimalPlaces": true
+            },
+            "appearance": {
+              "label": {
+                "truncate": true,
+                "variant": "text-sm",
+                "weight": "medium",
+                "color": "text-tertiary"
+              },
+              "value": {
+                "variant": "text-xl",
+                "weight": "semi-bold",
+                "color": "text-primary"
+              },
+              "description": {
+                "variant": "text-sm",
+                "weight": "regular",
+                "color": "text-quaternary"
+              },
+              "styles": {
+                "padding": {
+                  "all": "p-0"
+                },
+                "borderRadius": {
+                  "all": "rounded-md"
+                },
+                "borderWidth": {
+                  "all": "border"
+                },
+                "borderColor": "border-tertiary",
+                "gap": {
+                  "all": "gap-sm"
+                },
+                "overflow": {
+                  "all": "overflow-hidden"
+                },
+                "width": "w-auto",
+                "backgroundColor": "bg-transparent",
+                "minWidth": {
+                  "custom": "80px"
+                },
+                "layout": "flex-shrink-0"
+              }
+            }
+          },
+          "id": "b_sZ4ey",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "parentId": "b_N3J2s",
+          "displayName": "menuCardPrice",
+          "dpOn": [
+            {
+              "id": "b_kfgH9",
+              "p": [
+                "b_kfgH9['context']['item']['properties']['price']"
+              ]
+            }
+          ],
+          "dP": [
+            {
+              "p": "content.value"
+            }
+          ],
+          "dataSourceIds": []
+        },
+        "root_id": {
+          "dataSourceIds": [],
+          "dpOn": [],
+          "additional": {
+            "isRootBlock": true
+          },
+          "id": "root_id",
+          "displayName": "body",
+          "component": {
+            "appearance": {
+              "direction": "column",
+              "alignItems": "stretch",
+              "justifyContent": "flex-start",
+              "wrapContent": false,
+              "reverseOrder": false,
+              "styles": {
+                "height": "h-full",
+                "width": "w-full",
+                "flexWrap": "flex-nowrap",
+                "gap": {
+                  "all": "gap-4xl"
+                },
+                "backgroundColor": "bg-workspace",
+                "padding": {
+                  "all": "p-3xl"
+                }
+              },
+              "theme": "inherit"
+            },
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "b_ZAFDu",
+                "b_Q6Pht",
+                "b_bSbOb",
+                "b_sciXh",
+                "b_v5alm",
+                "__PLACEHOLDER__"
+              ]
+            }
+          },
+          "visibility": {
+            "value": true
+          }
+        },
+        "b_xVEvJ": {
+          "component": {
+            "componentType": "Loader",
+            "content": {},
+            "appearance": {
+              "type": "CONTENT",
+              "size": "md",
+              "styles": {
+                "width": "w-full",
+                "height": {
+                  "custom": "140px"
+                },
+                "borderRadius": {
+                  "all": "rounded-7xl"
+                },
+                "backgroundColor": "bg-quaternary"
+              },
+              "contentStyle": "solid"
+            }
+          },
+          "id": "b_xVEvJ",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "parentId": "b_sciXh",
+          "displayName": "skeletonOne",
+          "dpOn": [],
+          "dataSourceIds": []
+        },
+        "b_fBWOl": {
+          "component": {
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "b_awkQJ",
+                "b_VwnOo",
+                "__PLACEHOLDER__"
+              ]
+            },
+            "appearance": {
+              "direction": "column",
+              "alignItems": "stretch",
+              "justifyContent": "flex-start",
+              "reverseOrder": false,
+              "styles": {
+                "gap": {
+                  "all": "gap-xs"
+                },
+                "backgroundColor": "bg-transparent",
+                "padding": {
+                  "all": "p-0"
+                }
+              },
+              "wrapContent": false,
+              "theme": "inherit"
+            }
+          },
+          "id": "b_fBWOl",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "parentId": "b_Q6Pht",
+          "displayName": "cartReadout",
+          "dpOn": [],
+          "dataSourceIds": []
+        },
+        "b_uhbsA": {
+          "component": {
+            "componentType": "Button",
+            "content": {
+              "value": "Retry",
+              "type": "default"
+            },
+            "appearance": {
+              "color": "neutral",
+              "size": "md",
+              "variant": "outline",
+              "styles": {
+                "width": "w-fit"
+              },
+              "loading": {
+                "type": "filter",
+                "payload": {
+                  "operator": "AND",
+                  "filters": [
+                    {
+                      "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['isLoading'] }}",
+                      "filter": {
+                        "operator": "EQUAL",
+                        "value": "true"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "slots": {}
+          },
+          "id": "b_uhbsA",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "parentId": "b_v5alm",
+          "displayName": "retryButton",
+          "dpOn": [
+            {
+              "id": "e_6b0fe114dfeb7c2b38ecb3ca",
+              "p": [
+                "e_6b0fe114dfeb7c2b38ecb3ca['isLoading']"
+              ]
+            }
+          ],
+          "dataSourceIds": [
+            "e_6b0fe114dfeb7c2b38ecb3ca"
+          ],
+          "events": [
+            {
+              "eventType": "onClick",
+              "id": "evt_I6pXS",
+              "action": {
+                "actionType": "controlDataSource",
+                "payload": {
+                  "dataSourceId": "e_6b0fe114dfeb7c2b38ecb3ca",
+                  "method": "trigger"
+                },
+                "id": "act_rOCrn"
+              }
+            }
+          ],
+          "cP": [
+            {
+              "p": "appearance.loading"
+            }
+          ],
+          "dP": [
+            {
+              "p": "appearance.loading.payload.filters[0].property"
+            }
+          ]
+        },
+        "b_VwnOo": {
+          "component": {
+            "componentType": "StatCard",
+            "content": {
+              "type": "CURRENCY",
+              "notation": "standard",
+              "style": "decimal",
+              "decimalPlaces": 2,
+              "value": "{{ func_nStVQ['value'] }}",
+              "label": "Total",
+              "enableTrendColor": false,
+              "thresholdValue": 0,
+              "invertTrend": false,
+              "addOns": {},
+              "currencyCode": "INR",
+              "padDecimalPlaces": true
+            },
+            "appearance": {
+              "label": {
+                "truncate": true,
+                "variant": "text-sm",
+                "weight": "medium",
+                "color": "text-tertiary"
+              },
+              "value": {
+                "variant": "text-lg",
+                "weight": "semi-bold",
+                "color": "text-primary"
+              },
+              "description": {
+                "variant": "text-sm",
+                "weight": "regular",
+                "color": "text-quaternary"
+              },
+              "styles": {
+                "padding": {
+                  "all": "p-0"
+                },
+                "borderRadius": {
+                  "all": "rounded-md"
+                },
+                "borderWidth": {
+                  "all": "border"
+                },
+                "borderColor": "border-tertiary",
+                "gap": {
+                  "all": "gap-sm"
+                },
+                "overflow": {
+                  "all": "overflow-hidden"
+                },
+                "width": "w-auto",
+                "backgroundColor": "bg-transparent",
+                "layout": "flex-shrink-0"
+              }
+            }
+          },
+          "id": "b_VwnOo",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "displayName": "cartTotal1",
+          "dpOn": [
+            {
+              "id": "func_nStVQ",
+              "p": [
+                "func_nStVQ['value']"
+              ]
+            }
+          ],
+          "dataSourceIds": [],
+          "parentId": "b_fBWOl",
+          "dP": [
+            {
+              "p": "content.value"
+            }
+          ]
+        },
+        "b_3MiW6": {
+          "component": {
+            "componentType": "Loader",
+            "content": {},
+            "appearance": {
+              "type": "CONTENT",
+              "size": "md",
+              "styles": {
+                "width": "w-full",
+                "height": {
+                  "custom": "140px"
+                },
+                "borderRadius": {
+                  "all": "rounded-7xl"
+                },
+                "backgroundColor": "bg-quaternary"
+              },
+              "contentStyle": "solid"
+            }
+          },
+          "id": "b_3MiW6",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "parentId": "b_sciXh",
+          "displayName": "skeletonTwo",
+          "dpOn": [],
+          "dataSourceIds": []
+        },
+        "b_bSbOb": {
+          "component": {
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "b_XjEWr",
+                "__PLACEHOLDER__"
+              ]
+            },
+            "appearance": {
+              "direction": "column",
+              "alignItems": "stretch",
+              "justifyContent": "flex-start",
+              "reverseOrder": false,
+              "styles": {
+                "gap": {
+                  "all": "gap-lg"
+                },
+                "backgroundColor": "bg-secondary",
+                "padding": {
+                  "all": "p-2xl"
+                },
+                "borderRadius": {
+                  "all": "rounded-7xl"
+                }
+              },
+              "wrapContent": false,
+              "theme": "inherit"
+            }
+          },
+          "id": "b_bSbOb",
+          "v": 0,
+          "visibility": {
+            "value": "conditions",
+            "conditions": {
+              "type": "filter",
+              "payload": {
+                "operator": "AND",
+                "filters": [
+                  {
+                    "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['isLoading'] }}",
+                    "filter": {
+                      "operator": "EQUAL",
+                      "value": "false"
+                    }
+                  },
+                  {
+                    "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['error'] }}",
+                    "filter": {
+                      "operator": "MISSING"
+                    }
+                  },
+                  {
+                    "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['data'] }}",
+                    "filter": {
+                      "operator": "EXISTS"
+                    }
+                  },
+                  {
+                    "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['data']['objects']['length'] }}",
+                    "filter": {
+                      "operator": "EQUAL",
+                      "value": "0"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "displayName": "emptyState",
+          "dpOn": [
+            {
+              "id": "e_6b0fe114dfeb7c2b38ecb3ca",
+              "p": [
+                "e_6b0fe114dfeb7c2b38ecb3ca['isLoading']",
+                "e_6b0fe114dfeb7c2b38ecb3ca['error']",
+                "e_6b0fe114dfeb7c2b38ecb3ca['data']",
+                "e_6b0fe114dfeb7c2b38ecb3ca['data']['objects']['length']"
+              ]
+            }
+          ],
+          "dataSourceIds": [
+            "e_6b0fe114dfeb7c2b38ecb3ca"
+          ],
+          "parentId": "root_id",
+          "cP": [
+            {
+              "p": "visibility.conditions"
+            }
+          ],
+          "dP": [
+            {
+              "p": "visibility.conditions.payload.filters[0].property"
+            },
+            {
+              "p": "visibility.conditions.payload.filters[1].property"
+            },
+            {
+              "p": "visibility.conditions.payload.filters[2].property"
+            },
+            {
+              "p": "visibility.conditions.payload.filters[3].property"
+            }
+          ]
+        },
+        "b_v5alm": {
+          "component": {
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "b_znKPy",
+                "b_uhbsA",
+                "__PLACEHOLDER__"
+              ]
+            },
+            "appearance": {
+              "direction": "column",
+              "alignItems": "flex-start",
+              "justifyContent": "flex-start",
+              "reverseOrder": false,
+              "styles": {
+                "gap": {
+                  "all": "gap-lg"
+                },
+                "backgroundColor": "bg-secondary",
+                "padding": {
+                  "all": "p-2xl"
+                },
+                "borderRadius": {
+                  "all": "rounded-7xl"
+                }
+              },
+              "wrapContent": false,
+              "theme": "inherit"
+            }
+          },
+          "id": "b_v5alm",
+          "v": 0,
+          "visibility": {
+            "value": "conditions",
+            "conditions": {
+              "type": "filter",
+              "payload": {
+                "operator": "AND",
+                "filters": [
+                  {
+                    "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['error'] }}",
+                    "filter": {
+                      "operator": "EXISTS"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "displayName": "errorState",
+          "dpOn": [
+            {
+              "id": "e_6b0fe114dfeb7c2b38ecb3ca",
+              "p": [
+                "e_6b0fe114dfeb7c2b38ecb3ca['error']"
+              ]
+            }
+          ],
+          "dataSourceIds": [
+            "e_6b0fe114dfeb7c2b38ecb3ca"
+          ],
+          "parentId": "root_id",
+          "cP": [
+            {
+              "p": "visibility.conditions"
+            }
+          ],
+          "dP": [
+            {
+              "p": "visibility.conditions.payload.filters[0].property"
+            }
+          ]
+        },
+        "b_awkQJ": {
+          "component": {
+            "componentType": "Typography",
+            "content": {
+              "type": "PLAIN_TEXT",
+              "value": "{{ func_eQZmh['value'] }}"
+            },
+            "appearance": {
+              "weight": "regular",
+              "variant": "text-md",
+              "color": "text-secondary",
+              "align": "left"
+            },
+            "slots": {}
+          },
+          "id": "b_awkQJ",
+          "v": 0,
+          "visibility": {
+            "value": true
+          },
+          "parentId": "b_fBWOl",
+          "displayName": "cartCount",
+          "dpOn": [
+            {
+              "id": "func_eQZmh",
+              "p": [
+                "func_eQZmh['value']"
+              ]
+            }
+          ],
+          "dataSourceIds": [],
+          "dP": [
+            {
+              "p": "content.value"
+            }
+          ]
+        }
+      },
+      "flags": {
+        "shouldUseBuiltDependencies": true
+      },
+      "pageVariables": {
+        "var_tYTI4": {
+          "id": "var_tYTI4",
+          "createdTime": 1796202905212,
+          "name": "pickedPizza",
+          "type": "object"
+        }
+      },
+      "interactions": {
+        "events": [
+          {
+            "action": {
+              "actionType": "triggerFunction",
+              "payload": {
+                "functionId": "func_eQZmh"
+              },
+              "id": "act_f1Z4y"
+            },
+            "eventType": "onPageLoad",
+            "id": "evt_Qm6cm"
+          },
+          {
+            "action": {
+              "actionType": "triggerFunction",
+              "payload": {
+                "functionId": "func_nStVQ"
+              },
+              "id": "act_x82uY"
+            },
+            "eventType": "onPageLoad",
+            "id": "evt_qbt92"
+          }
+        ]
+      },
+      "dependencies": {
+        "documentTitle": {
+          "dpOn": []
+        }
+      },
+      "layout": {
+        "body": "root_id",
+        "header": "header_id",
+        "footer": "footer_id"
+      },
+      "interfaceType": "application",
+      "name": "Menu",
+      "interfaceId": "orbit-pizza-delivery",
+      "documentTitle": "Menu · Orbit Pizza Delivery",
+      "dataSources": {},
+      "pageFunctions": {
+        "func_nStVQ": {
+          "id": "func_nStVQ",
+          "createdTime": 1796202931167,
+          "name": "cartAmount",
+          "functionBody": "const cart = ({{ localStorage['cart'] }} || []);\n\nreturn cart.reduce(function (sum, line) {\n  return sum + Number(line['price'] || 0) * Number(line['quantity'] || 0);\n}, 0);",
+          "runBehaviour": "manual",
+          "dataSourceIds": [],
+          "dpOn": [
+            {
+              "id": "localStorage",
+              "p": [
+                "localStorage['cart']"
+              ]
+            }
+          ]
+        },
+        "func_lTYgK": {
+          "id": "func_lTYgK",
+          "createdTime": 1796202931165,
+          "name": "cartAdd",
+          "functionBody": "const cart = ({{ localStorage['cart'] }} || []);\nconst picked = ({{ var_tYTI4['value'] }} || {});\nconst itemId = picked['id'];\nconst row = (picked['properties'] || {});\nconst kept = cart.filter(function (line) {\n  return line['itemId'] !== itemId;\n});\nconst existing = cart.filter(function (line) {\n  return line['itemId'] === itemId;\n})[0];\nconst quantity = (existing ? Number(existing['quantity']) : 0) + 1;\n\nkept.push({\n  itemId: itemId,\n  name: row['name'],\n  price: row['price'],\n  quantity: quantity,\n});\n\nreturn kept;",
+          "runBehaviour": "manual",
+          "dataSourceIds": [],
+          "dpOn": [
+            {
+              "id": "localStorage",
+              "p": [
+                "localStorage['cart']"
+              ]
+            },
+            {
+              "id": "var_tYTI4",
+              "p": [
+                "var_tYTI4['value']"
+              ]
+            }
+          ]
+        },
+        "func_eQZmh": {
+          "id": "func_eQZmh",
+          "createdTime": 1796202931166,
+          "name": "cartCountText",
+          "functionBody": "const cart = ({{ localStorage['cart'] }} || []);\nconst count = cart.reduce(function (sum, line) {\n  return sum + Number(line['quantity'] || 0);\n}, 0);\n\nreturn String(count) + (count === 1 ? ' pizza in your cart' : ' pizzas in your cart');",
+          "runBehaviour": "manual",
+          "dataSourceIds": [],
+          "dpOn": [
+            {
+              "id": "localStorage",
+              "p": [
+                "localStorage['cart']"
+              ]
+            }
+          ]
+        }
+      },
+      "slug": "menu"
+    },
+    "standard": false,
+    "version": 9
+  }
+}

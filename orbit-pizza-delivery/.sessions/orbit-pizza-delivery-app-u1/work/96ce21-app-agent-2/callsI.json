@@ -1,0 +1,10 @@
+[
+ { "tool": "apply_page_edits", "args": {
+   "host": "https://orbit.uat.unifyapps.com",
+   "interfaceId": "orbit-pizza-delivery",
+   "agent": "96ce21-app-agent-2",
+   "pageId": "e_6b0fdb04dfeb7c2b38ec3af1",
+   "expectedVersions": { "e_6b0fdb04dfeb7c2b38ec3af1": 7 },
+   "steps": [
+     { "tool": "update_page_settings", "args": { "documentTitle": "Menu · Orbit Pizza Delivery" } } ] } }
+]

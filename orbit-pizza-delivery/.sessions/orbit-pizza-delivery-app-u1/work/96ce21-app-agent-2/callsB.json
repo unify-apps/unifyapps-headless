@@ -1,0 +1,34 @@
+[
+ { "tool": "apply_page_edits", "args": {
+   "host": "https://orbit.uat.unifyapps.com",
+   "interfaceId": "orbit-pizza-delivery",
+   "agent": "96ce21-app-agent-2",
+   "pageId": "e_6b0fdb04dfeb7c2b38ec3af1",
+   "expectedVersions": { "e_6b0fdb04dfeb7c2b38ec3af1": 2 },
+   "steps": [
+     { "tool": "update_blocks", "args": { "edits": [
+       { "blockId": "b_kfgH9", "ops": [
+         { "op": "set", "path": "content.data", "value": "{{ e_6b0fe114dfeb7c2b38ecb3ca['data']['objects'] }}" },
+         { "op": "set", "path": "content.primaryKey", "value": { "key": "id", "path": "id" } } ] },
+       { "blockId": "b_ZAFDu", "ops": [
+         { "op": "set", "path": "visibility", "value": { "value": "conditions", "conditions": { "type": "filter", "payload": { "operator": "AND", "filters": [
+           { "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['isLoading'] }}", "filter": { "operator": "NOT_EQUAL", "value": "true" } },
+           { "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['error'] }}", "filter": { "operator": "MISSING" } },
+           { "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['data'] }}", "filter": { "operator": "EXISTS" } },
+           { "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['data']['objects']['length'] }}", "filter": { "operator": "GT", "value": "0" } } ] } } } } ] },
+       { "blockId": "b_bSbOb", "ops": [
+         { "op": "set", "path": "visibility", "value": { "value": "conditions", "conditions": { "type": "filter", "payload": { "operator": "AND", "filters": [
+           { "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['isLoading'] }}", "filter": { "operator": "EQUAL", "value": "false" } },
+           { "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['error'] }}", "filter": { "operator": "MISSING" } },
+           { "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['data'] }}", "filter": { "operator": "EXISTS" } },
+           { "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['data']['objects']['length'] }}", "filter": { "operator": "EQUAL", "value": "0" } } ] } } } } ] },
+       { "blockId": "b_sciXh", "ops": [
+         { "op": "set", "path": "visibility", "value": { "value": "conditions", "conditions": { "type": "filter", "payload": { "operator": "OR", "filters": [
+           { "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['isLoading'] }}", "filter": { "operator": "EQUAL", "value": "true" } },
+           { "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['data'] }}", "filter": { "operator": "MISSING" } } ] } } } } ] },
+       { "blockId": "b_v5alm", "ops": [
+         { "op": "set", "path": "visibility", "value": { "value": "conditions", "conditions": { "type": "filter", "payload": { "operator": "AND", "filters": [
+           { "property": "{{ e_6b0fe114dfeb7c2b38ecb3ca['error'] }}", "filter": { "operator": "EXISTS" } } ] } } } } ] } ] } },
+     { "tool": "create_page_variables", "args": { "variables": [
+       { "name": "pickedPizza", "type": "object" } ] } } ] } }
+]

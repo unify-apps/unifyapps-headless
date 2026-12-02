@@ -1,0 +1,602 @@
+{"ok":false,"error":"9 of 9 step(s) failed — nothing was written; fix them and retry. This batch needs pages it has not read, for every step at once. Those pages come with this reply: `sheets.tokens` holds their tokens and each page follows as its own block after this one, so read them there. A page listed under `sheets.omitted` did not fit; read it with get_app_builder_knowledge before you retry. Then send the same call again, unchanged: the bridge has put those tokens on your list and adds them to the write. Do not add knowledgeTokens yourself.","errors":[{"step":0,"tool":"create_block","error":"component type Card → blocks/card (you have not been sent this page) — this write needs a page you have not proved a read of. Each one carries the keys its subject reads, the shapes they are stored in, and what it silently ignores. Those pages come with this reply: `sheets.tokens` holds their tokens and each page follows as its own block after this one, so read them there. A page listed under `sheets.omitted` did not fit; read it with get_app_builder_knowledge before you retry. Then send the same call again, unchanged: the bridge has put those tokens on your list and adds them to the write. Do not add knowledgeTokens yourself.","sheetsToRead":["blocks/card","concepts/blocks"]},{"step":1,"tool":"create_block","error":"depends on step 0, which failed — fix that step and this one runs as written","sheetsToRead":["blocks/form","concepts/blocks"]},{"step":2,"tool":"delete_blocks","error":"depends on step 1, which failed — fix that step and this one runs as written"},{"step":3,"tool":"set_form_fields","error":"depends on step 1, which failed — fix that step and this one runs as written","sheetsToRead":["blocks/form/fields/string","blocks/form/fields/phone-number","blocks/form/fields/textarea","blocks/form/fields/single-select-dropdown","blocks/form/fields/integer","blocks/form","blocks/form/fields/common","concepts/blocks"]},{"step":4,"tool":"create_block","error":"depends on step 0, which failed — fix that step and this one runs as written","sheetsToRead":["blocks/stack","blocks/typography","concepts/blocks"]},{"step":5,"tool":"create_block","error":"depends on step 0, which failed — fix that step and this one runs as written","sheetsToRead":["blocks/typography","concepts/blocks"]},{"step":6,"tool":"create_block","error":"depends on step 0, which failed — fix that step and this one runs as written","sheetsToRead":["blocks/button","concepts/icon-names","concepts/blocks"]},{"step":7,"tool":"create_block","error":"depends on step 0, which failed and also names block 'root_id' — this step is checked once that step passes","sheetsToRead":["blocks/stack","blocks/typography","blocks/link","concepts/blocks","concepts/icon-names"]},{"step":8,"tool":"update_blocks","error":"depends on step 0, which failed — fix that step and this one runs as written","sheetsToRead":["blocks/card","blocks/form","blocks/button","concepts/appearance-styles","ai-editing/condition-objects","concepts/blocks","concepts/icon-names"]}],"sheetsToRead":["blocks/card","concepts/blocks","blocks/form","blocks/form/fields/string","blocks/form/fields/phone-number","blocks/form/fields/textarea","blocks/form/fields/single-select-dropdown","blocks/form/fields/integer","blocks/form/fields/common","blocks/stack","blocks/typography","blocks/button","concepts/icon-names","blocks/link","concepts/appearance-styles","ai-editing/condition-objects"],"sheets":{"tokens":["blocks/card@4d1da5","concepts/blocks@b85fa5","blocks/form/fields/string@09d9d8"],"alreadyHeld":[],"docs":[{"id":"blocks/card","surface":"block","reason":"requested","requiredBy":[],"bodyBlock":1},{"id":"concepts/blocks","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":2},{"id":"blocks/form/fields/string","surface":"field","reason":"requested","requiredBy":[],"bodyBlock":3}],"omitted":{"budget":{"hint":"Left out to keep this response inside its size budget — nothing else is wrong with them. Ask for them by key in a follow-up get_app_builder_knowledge call, in smaller batches.","nodes":[{"id":"blocks/form","surface":"block","summary":"collects values from a user and hands them to something else"},{"id":"blocks/form/fields/phone-number","surface":"field","summary":"the phone box, its country picker and what it submits"},{"id":"blocks/form/fields/textarea","surface":"field","summary":"the multi-line text box, and how tall it grows"},{"id":"blocks/form/fields/single-select-dropdown","surface":"field","summary":"the pick-one dropdown, and where its options come from"},{"id":"blocks/form/fields/integer","surface":"field","summary":"the whole-number box, and what it does with a decimal"},{"id":"blocks/form/fields/common","surface":"field","summary":"one field of a form, and the keys every type carries"},{"id":"blocks/stack","surface":"block","summary":"lay children out in a row or a column"},{"id":"blocks/typography","surface":"block","summary":"render text in one of four modes"},{"id":"blocks/button","surface":"block","summary":"trigger an action when clicked"},{"id":"concepts/icon-names","surface":"concept","summary":"how to get a name that renders, for any key that takes one"},{"id":"blocks/link","surface":"block","summary":"send someone somewhere, as text or as a whole clickable area"},{"id":"concepts/appearance-styles","surface":"concept","summary":"the style-key universe and how it stores"},{"id":"ai-editing/condition-objects","surface":"concept","summary":"the stored operator menu for show/hide and run/skip logic, never a raw expression"}]}},"notFound":[]}}=== blocks/card ===
+---
+title: 'Card — frame content in a bordered, collapsible panel'
+type: reference
+surface: block
+generatedFrom: packages/blocks/src/Card/ai/validate.ts
+verified: 2026-08-09
+defines: concepts/appearance-styles.md, concepts/add-on-slots.md
+instead: Stack, Modal, Drawer
+---
+
+# Card — frame content in a bordered, collapsible panel
+
+## Identity
+
+<!-- gen:identity source=BlockEditorDefinition -->
+- **componentType:** `Card` — builder label "Card", category Rich.
+- **Kind:** composite.
+- **Not to be confused with:**
+  - `Stack` — the same job without framing — no border, background or shadow, and an ordered child list instead of named slots. If you are stripping a Card back to nothing, you want a Stack.
+  - `Modal` — a framed panel that sits above the page and takes focus. A Card is part of the page flow.
+  - `Drawer` — a framed panel that slides in from an edge. Also above the flow, unlike a Card.
+<!-- /gen -->
+
+## Building this
+
+<!-- gen:authored-building-this source=knowledge.prose.ts -->
+**Composite.** Create it name-only — `create_block` with
+`componentType: "Card"` and no props or children — and the scaffold arrives with
+it: a header Stack already holding a "Card Title" Typography, and an empty body
+Stack. Set props afterwards with `update_blocks`.
+
+A Card dropped in as a `children[]` subtree node instead gets registry defaults
+and NO scaffold, so it comes bare. Create it on its own if you want the scaffold.
+
+Content goes INTO a slot, never into the Card itself, and each slot holds exactly
+one block. The scaffold already fills `header` and `body` with a Stack, so put
+content inside those Stacks — the Children section names them. `footer` starts
+empty: place one block there with `placement.insertPos: "footer"`, a Stack when it
+needs several things. A placement with no `insertPos` is refused, because a Card
+has no default slot.
+<!-- /gen -->
+
+## Config rules
+
+<!-- gen:contract source=packages/blocks/src/Card/ai/validate.ts -->
+Every option this block supports under `content` and `appearance`. Generated
+from the validator, so a create or update that breaks any rule below is
+**refused whole** — nothing lands, and the fix is one corrected write of the
+same payload rather than a patch.
+
+A key this block stores but nothing reads is left out: writing one is accepted
+and changes nothing. Grammar labels → `concepts/config-key-grammar.md`.
+
+**Identifiers to fetch before you write.**
+
+- `permissions` → permission-group ids, each mapped to a list of permission names drawn from that same group — both sides are exact platform identifiers and neither is guessable. Fetch with `get_permission_group_options`. Wrong value: the block disappears for everyone in the deployed app. `hasAccess` looks each group up in the signed-in user's own permission map and fails the whole check when it is missing, so an id or a permission name that does not exist is not ignored — it is a requirement nobody can meet. Nothing is reported, and the builder and the preview always show the block, so it only shows up in the running app.
+
+A `{{ }}` binding is read at every key except where `Binding` says `no`, and it SATISFIES that key's grammar. A binding at a `boolean` key is legal: what is stored is an expression, and the grammar describes what it resolves to.
+
+**What the block holds.**
+
+| Path | Grammar | Binding | Required | Notes |
+|---|---|---|---|---|
+| `content.addOns` | object |  |  | Holds `tooltip` and `draggable`, each independent of the other. |
+| `content.addOns.draggable.data` | any |  |  | Makes the card draggable onto a **Calendar** block, and carries the payload that arrives with it. Its PRESENCE is the switch — there is no separate enable flag, and `{}` is enough to turn dragging on. Store an OBJECT: on drop it is spread into the calendar event, so a plain string arrives as its characters keyed by index, silently. A string `title` inside it becomes the dropped event's title; without one the event is titled "New Event". The Calendar adds the card's block id itself, so you do not need to write one, but put whatever else the drop handler has to act on — a record id, a status — in here. `draggable` with no `data` under it is NOT draggable. WEB only; on a mobile app this add-on does not exist. |
+| `content.addOns.tooltip` | any |  |  | Shape defined in `concepts/add-on-slots.md` — the shared block tooltip add-on; setting its `type` to `slot` is what mints the `tooltip` slot. |
+| `content.collapsible` | any |  |  | Holds `enabled` and `isInitiallyExpanded`, both booleans. Seeded `{ "enabled": false, "isInitiallyExpanded": true }` on a new card. Leave it out, write `{}`, or write something that is not an object, and you get the same card either way: not collapsible, starting open, with no complaint. Setting `enabled` is what turns the feature on; `isInitiallyExpanded` on its own does nothing. |
+| `content.collapsible.enabled` | boolean |  |  | Whether the card can be collapsed at all. False or absent means no toggle affordance and the three collapse events never fire, so wiring `onCollapse`, `onExpand` or `onToggle` while this is off leaves dead config. Turning it on makes the HEADER the toggle — which is why a collapsible card with an empty header cannot be collapsed by a user at all, only by a method. |
+| `content.collapsible.isInitiallyExpanded` | boolean |  |  | The STARTING state, read once to seed the runtime `isCollapsed` as `!(isInitiallyExpanded ?? true)` — so absent means the card starts open. Only read while `collapsible.enabled` is true. It is not a live switch: changing it later does not move a card that is already on screen, and the runtime never writes back to it. To collapse a card at runtime, call the `collapse` method rather than editing this. |
+
+**How it looks.**
+
+| Path | Grammar | Binding | Required | Notes |
+|---|---|---|---|---|
+| `appearance.customStyles` | any |  |  | A flat object of camelCase style properties, set on the card as inline style over the ones computed from `appearance.styles` — a property set here wins over the same one set there. On a WEB app, WRITE IT HERE: nothing else fills this key in and nothing clears it, so a hand-written value is the only value it will ever have, and `additional.customCSS` will not reach it because on web that string is served as a real stylesheet instead. On a MOBILE app do NOT write it: the next builder save regenerates it from `additional.customCSS`, and deletes it when that string is gone — put the JSON in `additional.customCSS` at the block root and let this key follow. A `linearGradient` or `blurConfig` written in here paints nothing on a Card. On mobile, `hideDefaultIcon: true` in here hides the collapsible card's built-in chevron and stops the header responding to taps. |
+| `appearance.showDivider` | any |  |  | Draws the rules that separate header, body and footer. A new card is seeded `true`, but the key is not defaulted on read — leave it out and the card has NO dividers. At most two are drawn: one below the header, one above the footer, and each only where that slot holds a block, so a card with an empty footer shows no line above it however this is set. There is never a rule around the body on its own, and none at all while the card is collapsed. Store a BOOLEAN: the value is read as a plain truth test, so any non-empty string turns dividers ON. |
+| `appearance.styles` | any |  |  | Shape defined in `concepts/appearance-styles.md` — the shared style object; Card's own style panel offers gap, padding, margin, width, minWidth, maxWidth, height, minHeight, maxHeight, overflow, layout, borderColor, borderWidth, borderStyle, borderRadius, backgroundColor, backgroundImage, backgroundSize, backgroundRepeat, boxShadow and visibility. This is where the framing lives, and a new card is seeded a full set — background, border, radius, shadow and a 360px minimum width. The keys named here describe this block; the full set of style keys, each key’s legal values and its stored shape come from `get_style_options`. |
+| `appearance.theme` | enum-closed: light, dark, inherit | no |  | A binding here is dead config — only the stored text is read, so a binding pins nothing. `light` or `dark` pins the palette of this block and everything inside it, whatever the page uses; `inherit` or no value follows the palette around it. |
+
+**Stored at the block root, outside `component`.**
+
+| Path | Grammar | Binding | Required | Notes |
+|---|---|---|---|---|
+| `block.permissions` | any |  |  | Not free text — fetch a legal value with `get_permission_group_options`. Who may see this block in the RUNNING app: a map of permission-group id to the permission names required from that group. The shape, and the rule that adding a group NARROWS access rather than widening it, are in `concepts/permissions.md` — read it before writing one. Leave the key out, or write `{}`, and everyone sees the block; that is the default and the way back from a restriction. A group with an EMPTY name list requires nothing from that group. Get an id or a name wrong and the block disappears for everyone in the deployed app. `hasAccess` looks each group up in the signed-in user's own permission map and fails the whole check when it is missing, so an id or a permission name that does not exist is not ignored — it is a requirement nobody can meet. Nothing is reported, and the builder and the preview always show the block, so it only shows up in the running app. Hiding the block does not stop its data source loading, so gate the data source too when it is the DATA that is sensitive. |
+
+**Also enforced, and not visible in the table above.**
+
+- Visibility lives at the BLOCK root as `block.visibility`, never under `component` — see `concepts/blocks.md`.
+- A Card has NO ordered child list. Content goes in a named slot — `header`, `body` or `footer` — and each slot holds exactly ONE block, conventionally a Stack whose own `content.blockIds` carries the real content. Writing `content.blockIds` on a Card does nothing.
+- The runtime `isCollapsed` state is derived, not stored: it is seeded from `content.collapsible.isInitiallyExpanded` and then moves on its own. There is no `isCollapsed` key to write in block config.
+- On a WEB app a collapsed card removes its body and footer from the tree rather than hiding them; the header stays. So anything living only in the rendered view — a scroll position, an open menu — is lost when it reopens, and a Form inside clears its data unless that Form sets `content.resetFormWhenHidden` to false. On a mobile app nothing unmounts: the card animates its height and everything inside stays put.
+<!-- /gen -->
+
+## Children
+
+<!-- gen:children source=BlockEditorDefinition + sheet input -->
+- **Mechanism:** named slots. Children live at `component.slots.<name>`.
+- **Scaffolds at create:** `cardHeaderContainer` (a Stack, seeded with `width: w-full`, in slot `header`), `cardHeaderText` (a Typography, seeded with `width: w-full`), `cardBody` (a Stack, seeded with `width: w-full`, `minHeight: min-h-[200px]`, in slot `body`).
+- **Slots the scaffold fills:** `header`, `body`. A slot holds one block, so a block placed straight into one of these is refused while the scaffold's block is there. Put content inside that block instead, or delete it first and then fill the slot. In the same `apply_page_edits` call name it by the composite's tempId and its key — `<tempId>.cardHeaderContainer`, `<tempId>.cardBody` — in `placement.parentBlockId` or `delete_blocks`; after that call, its id is under the same key in the reply's `blockIdsByKey`.
+
+| Slot | Mints | Notes |
+|---|---|---|
+| `component.slots.header` | Stack | The top band, and the toggle target when the card is collapsible. It stays in the tree while the card is collapsed, which is what makes it the thing you can click to reopen. |
+| `component.slots.body` | Stack | The main content. A new card already holds a Stack here, so content goes inside that Stack. On a web app it leaves the tree while the card is collapsed. |
+| `component.slots.footer` | Stack | The bottom band, usually actions. On a web app it leaves the tree while the card is collapsed, like the body. |
+<!-- /gen -->
+
+## Events
+
+<!-- gen:events source=BlockEditorDefinition -->
+| Event | Label | Fires when |
+|---|---|---|
+| `onClick` | On Click | the user clicks the card body, outside any control that handles the click itself. |
+| `onMouseEnter` | On Mouse Enter | the pointer enters the card. Web desktop only — a mobile app type or a mobile/tablet layout offers onLongPress instead. |
+<!-- /gen -->
+
+## Methods
+
+<!-- gen:methods source=defs methodSchema -->
+| methodName | Label | methodPayload | Effect |
+|---|---|---|---|
+| `toggleCollapse` | Toggle Collapse State | — | Flip the card between collapsed and expanded. Works while the card is off screen, and fires onToggle plus whichever of onCollapse/onExpand matches the new state. |
+| `collapse` | Collapse Card | — | Collapse the card, or do nothing if it is already collapsed — the events only fire on a real change. |
+| `expand` | Expand Card | — | Expand the card, or do nothing if it is already expanded. |
+| `generatePreview` | Generate Preview | — | Snapshot the card into its `preview` state, which is empty until this runs. Use it when you need an image of what the card currently shows. |
+
+Every block also answers `exportBlock`, `scrollIntoView`, `copyBlock` — appended by the platform, so ANY block can be the target of a `controlBlockMethod`. A MOBILE app offers none of the three. See `actions/control-block-method.md`.
+<!-- /gen -->
+
+## Exposed state
+
+<!-- gen:state source=defs stateSchema -->
+| Binding | Type | Notes |
+|---|---|---|
+| `{{ b_<id>['preview'] }}` | string | A snapshot image of the card, empty until something calls the generatePreview method. |
+| `{{ b_<id>['isCollapsed'] }}` | boolean | Whether the card is currently collapsed. Seeded from content.collapsible.isInitiallyExpanded and then moved by the user or by a method — it is never written back to config. |
+<!-- /gen -->
+
+> This is the DECLARED state surface, from the block's state schema. A block
+> writes more into its runtime state than it declares, so a key's absence here
+> is not proof the block does not hold it.
+
+<!-- gen:state-note source=knowledge.prose.ts -->
+`{{ <id>.isCollapsed }}` is the live open/closed flag — derived at runtime from
+`content.collapsible.isInitiallyExpanded`, never stored back. `{{ <id>.preview }}`
+holds a snapshot image of the card, and is empty until something calls the
+`generatePreview` method. `appearance.isCollapsed` mirrors the
+first one; always read the top-level key.
+<!-- /gen -->
+
+## Defaults for a new block
+
+<!-- gen:defaults source=getInitialFormData -->
+```json
+{
+  "componentType": "Card",
+  "content": {
+    "collapsible": {
+      "enabled": false,
+      "isInitiallyExpanded": true
+    }
+  },
+  "appearance": {
+    "showDivider": true,
+    "styles": {
+      "backgroundColor": "bg-primary",
+      "margin": {
+        "all": "m-0"
+      },
+      "borderColor": "border-tertiary",
+      "borderRadius": {
+        "all": "rounded-3xl"
+      },
+      "borderWidth": {
+        "all": "border"
+      },
+      "width": "w-full",
+      "minWidth": {
+        "custom": "360px"
+      },
+      "boxShadow": "shadow-overflow-bottom"
+    },
+    "theme": "inherit"
+  },
+  "slots": {}
+}
+```
+<!-- /gen -->
+
+## Notes
+
+<!-- gen:authored-notes source=knowledge.prose.ts -->
+**A Card has no ordered children.** There is no `content.blockIds` — everything
+lives in a named slot, and each slot holds exactly ONE block. That is why the
+scaffold puts a Stack in each one: the Stack is what gives you a list.
+
+**On WEB, collapsing unmounts — it does not hide.** While a card is collapsed the
+body and footer are gone from the tree; the header stays, which is what you click
+to reopen it. A scroll position or an open menu inside them is therefore lost, and
+a Form inside clears its data on the way out unless that Form sets
+`content.resetFormWhenHidden` to false. A value a block keeps in its own state —
+a TextInput's text, say — survives and comes back as it was.
+
+**On a MOBILE app nothing unmounts.** The card animates its own height and the body
+and footer stay in the tree the whole time, so none of the above applies there.
+
+**A collapsible card with an empty header cannot be opened by a user.** The header
+IS the toggle. If you make a card collapsible, put something in the header — or
+accept that only the `toggleCollapse` / `expand` methods can move it.
+
+**The starting state is config, the current state is not.** Set
+`content.collapsible.isInitiallyExpanded` to choose how it first renders. After
+that `isCollapsed` is runtime state; to change it live, call a method rather than
+writing config.
+<!-- /gen -->
+
+## Common mistakes
+
+<!-- gen:mistakes source=contract traps -->
+- `content.addOns.draggable.data` — Writing a plain string here because the panel field looks like a text box. It is spread as an object on drop, so `"order-42"` arrives as `{"0":"o","1":"r",…}` and the calendar event is titled "New Event". Write `{ "id": "order-42" }`.
+- `appearance.showDivider` — Writing `showDivider: "false"` as a string to turn dividers off. Any non-empty string is truthy, so that turns them on. Write the boolean `false`, or leave the key out.
+- `block.permissions` — Writing it under `component`, beside `content` and `appearance`. It is a block-ROOT key, a sibling of `component`. One written in the wrong place gates nothing, and nothing refuses it.
+<!-- /gen -->
+
+## Beyond the keys
+
+<!-- gen:facts source=knowledge.prose.ts -->
+**Making a card collapsible, in order.** 1. `content.collapsible.enabled: true` — without this the affordance and all three
+   collapse events do not exist.
+2. Put something in the `header` slot. It is the toggle; an empty header leaves
+   the card stuck.
+3. `content.collapsible.isInitiallyExpanded` — omit or `true` to start open,
+   `false` to start closed.
+4. Wire `onCollapse` / `onExpand`, or `onToggle` for both. Not both kinds —
+   `onToggle` fires alongside the other two, so a handler on each runs twice.
+
+**Moving a card from an event.** `toggleCollapse`, `collapse` and `expand` all work through
+`controlBlockMethod` and take no payload. They work even while the card is off
+screen, which is the way to reset a set of cards before showing them.
+
+None of them writes back to `content.collapsible.isInitiallyExpanded` — that key
+only ever describes the first render.
+
+**Dragging a card onto a calendar.** Set `content.addOns.draggable.data` to an object and the card becomes draggable;
+leave it absent and it does not. There is no separate enable flag — the presence
+of the data IS the switch, and even `{}` turns dragging on.
+
+The drop target is a **Calendar** block, and the object becomes the calendar
+event that lands there. A string `title` inside it is what the new event is
+called; without one it is called "New Event". Put whatever the drop handler needs
+alongside it — the Calendar adds the card's own block id for you:
+
+```json
+{ "title": "{{ b_row['context']['item']['name'] }}", "id": "{{ b_row['context']['item']['id'] }}" }
+```
+
+Wire the receiving side on the Calendar's `onDropBlock`, not on the card. WEB
+only — a mobile app does not offer this add-on at all.
+<!-- /gen -->
+
+## See also
+
+<!-- gen:see-also source=definedIn rules + sheet input + cited paths -->
+- `actions/control-block-method.md`
+- `ai-editing/condition-objects.md`
+- `ai-editing/creating-blocks.md`
+- `blocks/stack.md`
+- `concepts/add-on-slots.md`
+- `concepts/appearance-styles.md`
+- `concepts/blocks.md`
+- `concepts/config-key-grammar.md`
+- `concepts/permissions.md`
+<!-- /gen -->
+=== concepts/blocks ===
+---
+title: 'Blocks — the shape every block shares'
+type: reference
+surface: concept
+---
+
+# Blocks — the shape every block shares
+
+Read this before configuring any block. A per-block sheet documents what is
+special about that block. This documents what is true of all of them, so the
+per-block sheets do not repeat it and cannot disagree about it.
+
+## Where config lives
+
+```
+block
+├── component
+│   ├── componentType     the exact id, PascalCase, e.g. "SingleSelect"
+│   ├── content           what the block holds or shows
+│   ├── appearance        how it looks
+│   └── slots             named positions holding other blocks
+├── visibility            whether it renders at all
+├── permissions           who can see it in the running app
+├── additional            customCSS, htmlAttributes
+├── events                what it does when something happens
+└── computed bookkeeping  written for you, never by you
+```
+
+A per-block sheet writes paths from `content` and `appearance` down, because that
+is where nearly every setting lives. **Those paths sit under `component`.**
+`content.label` in a table is `component.content.label` in the block JSON that
+`get_blocks` reads back.
+
+**A write path never starts with `component.`** An `update_blocks` op path and a
+`create_block` prop path begin inside `component`, so they take the sheet's path
+as it is: `content.label`, never `component.content.label`, which is refused. The
+only block-root keys a write names are `visibility` and `permissions`, each
+written whole by `update_blocks`, and `additional.customCSS` and
+`additional.htmlAttributes`.
+
+Anything at the block root is written as `block.x` or named as a root key, so the
+two levels stay distinguishable.
+
+**`content` versus `appearance` is not a judgement call.** A block's sheet lists
+every key it accepts in one half or the other. If a key is not where you expect,
+read the sheet rather than guessing, because a key written into the wrong half is
+stored and ignored, silently.
+
+## Whether a block renders
+
+`visibility` is at the **block root**, a sibling of `component`.
+
+```json
+{ "visibility": { "value": true } }
+```
+
+Absent means visible. `{"value": false}` hides it. `{"value": "conditions"}`
+defers to a `conditions` object beside it, whose shape is in
+`ai-editing/condition-objects.md`. The direction is that a condition evaluating
+TRUE **shows** the block.
+
+**The trap.** The runtime reads exactly one path. A condition written at
+`component.visibility`, `component.appearance.visibility` or
+`component.appearance.styles.visibility` is **silently ignored**, and the block
+renders unconditionally. There is no error. The page simply shows something that
+was supposed to be hidden.
+
+**Hidden means not mounted.** A block whose visibility is false is not rendered
+at all: it and everything under it leave the page, so page or app custom code
+that queries the DOM (a `[data-block-id]` selector, a `data-*` attribute, a
+click relayed to it) finds nothing, and a Repeatable that is hidden renders no
+rows.
+
+## Who can see it
+
+`permissions` is at the **block root** too, a sibling of `component` and
+`visibility`. It is a permission-group map, not a role name and not a condition.
+
+It only HIDES the block in the running app — it does not stop the block's data
+source from loading, and it does nothing in the builder preview, so a maker
+always sees the block while editing.
+
+**No `permissions` key means everyone sees the block.** That is the default, and
+writing `{}` is the way back to it. A group listed with an EMPTY name list
+requires nothing from that group.
+
+**A wrong id does the opposite of nothing.** A map naming a group id or a
+permission name that does not exist is accepted with nothing reported, and it
+hides the block from EVERYONE. The check asks whether the signed-in user holds
+that group and every name listed under it, and nobody holds one that is not
+real. The builder and the preview always show the block, so this only appears in
+the running app. Resolve real ids and names first.
+
+The map shape, the AND rule that makes every listed group required, and the tool
+that returns the real ids are all in `concepts/permissions.md`. Read it before
+writing one.
+
+## Bindings
+
+A `{{ }}` expression is read at nearly every key. Where it is not, that key's row
+says so.
+
+**A binding satisfies the grammar of the key it sits on.** A `{{ }}` string at a
+key whose grammar says `boolean` is legal: what is stored is an expression, and
+the grammar describes what it resolves to. So "disable this until a region is
+picked" is a binding at a boolean key, not a shape you have to invent.
+
+Grammar for the expressions themselves is in `concepts/data-binding.md`.
+
+## Reading a block's own value
+
+Inside an event handler on the block, read its value by the block's **id**:
+
+```
+{{ b_<id>['value'] }}
+```
+
+Inside the actions of an event that sends the value (most input blocks send
+`{ value }` with their change event), bare `{{ value }}` reads it too. The
+block's sheet lists what each event sends.
+
+Not `{{ self['value'] }}`. Not `{{ this.value }}`. Not
+`{{ actionContext.value }}`.
+
+None of those is in scope. Each resolves to `undefined`, and each
+**silently clears** whatever you were writing. There is no error to tell you.
+
+**A control's click does not reach its parent's `onClick`.** A Button,
+IconButton, Link, Checkbox, RadioButton or Toggle marks its own click as
+handled, and a parent Stack's or Card header's `onClick` skips a marked click.
+A nested Stack with its own `onClick` does not mark it, so both fire. A
+Repeatable row's `onSelectItem` ignores the mark: when a row holds controls,
+put the row's click on its template block's `onClick`.
+
+## Two kinds of state, and the difference matters
+
+**Declared state** is what a block's sheet lists under Exposed state. It comes
+from the block's own state schema and is the surface its author committed to.
+
+**Runtime state** mirrors the block's resolved config, with bindings already
+evaluated. It exists whether or not anything was declared, which is why a block
+whose Exposed state reads `— none` can still be read from elsewhere.
+
+So `— none` under Exposed state means "its author declared nothing", not "nothing
+here is readable". When a per-block sheet knows what its runtime state holds, it
+says so beneath that table.
+
+## `appearance.theme`: the palette a block pins
+
+`appearance.theme` sets which palette a block and everything inside it resolve
+their colour tokens against. `light` or `dark` pins that palette whatever the page
+uses, so a dark panel keeps its own colours on a light page. `inherit` (what a new
+Stack, Card or Container is seeded with) or no value takes the palette around the
+block. Blocks inside follow it unless they pin their own.
+
+The shared block renderer reads it, not the block. But it only paints where the
+block draws itself inside the element the renderer marks, and a few blocks — the
+dialogs that build their own frame — do not. So on a WEB app the block's own sheet
+decides:
+
+- **Its Appearance table lists `appearance.theme`:** the key works on that block.
+  Where it covers only part of the block, that row says which part.
+- **Its sheet does not list it:** the key does nothing on that block, and the write
+  is refused. Leave it out.
+
+It is read from the block's RAW stored `appearance`, not from evaluated state, so a
+`{{ }}` expression written there pins nothing — write a literal `light`, `dark` or
+`inherit`. Dropdown lists, menus and pop-overs a block opens are drawn in a
+floating layer outside the block, so they do not take its palette.
+
+On a MOBILE app nothing reads it: every block is drawn in the app's current light
+or dark palette. Where a phone sheet lists `appearance.theme`, it is only accepted
+and stored.
+
+## Keys you never write
+
+Some keys on a block are computed. Writing them by hand produces config that is
+either overwritten or wrong.
+
+- `dP`, `cP`, `dpOn` and `dataSourceIds` are dependency bookkeeping. The tools
+  maintain them. See `concepts/dependency-bookkeeping.md`, which is the one place
+  their shapes are described.
+- A key a block's sheet leaves out entirely is a key that block stores and reads
+  with nothing. Writing one is accepted and changes nothing.
+
+## The escape hatches
+
+`additional.customCSS` takes a raw CSS string on a WEB app; on a MOBILE app it
+takes strict JSON of phone style keys instead, parsed into
+`appearance.customStyles` (see `ai-editing/native-custom-styles.md`).
+`additional.htmlAttributes` takes
+an ARRAY of `{ key, value }` pairs, not an object — each pair is emitted onto the
+rendered element as an attribute, and the `value` may be a `{{ }}` binding.
+
+```json
+{ "additional": { "htmlAttributes": [{ "key": "data-role", "value": "primary" }] } }
+```
+
+Both live at the **block root**, not under `appearance`, and both are rarely the
+right answer. Reach for a block's own appearance keys first. Carry them forward
+where a block already has them; do not invent them.
+
+## See also
+
+- `concepts/data-binding.md`
+- `ai-editing/condition-objects.md`
+- `concepts/permissions.md`
+- `concepts/dependency-bookkeeping.md`
+- `concepts/slots.md`
+- `concepts/config-key-grammar.md`
+=== blocks/form/fields/string ===
+---
+title: 'STRING field — the one-line text box, its character cap and its as-you-type recasing'
+type: reference
+surface: field
+generatedFrom: packages/blocks/src/common/ai/formFields/types/string.ts
+partOf: Form
+requires: blocks/form/fields/common.md
+---
+
+# STRING field
+
+Stored by: `Form`.
+
+Where this page and a host's own sheet disagree, **the host sheet wins** — it
+was verified against that host's reader.
+
+## How it is stored
+
+<!-- gen:authored-shape source=knowledge.prose.ts -->
+One entry of a form's `fields` list, with `type` set to `STRING`. It draws a
+single-line text box, and it is the type a field gets when nothing else fits.
+
+A complete entry, with the keys every field shares alongside the ones only this type reads:
+
+```json
+{
+  "type": "STRING",
+  "key": "fullName",
+  "label": "Full name",
+  "placeholder": "Ada Lovelace",
+  "required": true,
+  "width": "50%",
+  "maxCharacters": 60,
+  "textTransform": "capitalize",
+  "textFieldAddOns": { "prefixIcon": { "name": "Mail01" } },
+  "blockClipboard": false
+}
+```
+
+`type`, `key`, `label`, `required`, `placeholder`, `default`, `width`, `help`,
+`description`, `tooltip`, `disabled`, `readOnly`, `visibility` and `validationRules`
+are the shared wrapper and are documented in `blocks/form/fields/common.md`, which also says where this
+list lives on the form. The four below it are this type's own.
+
+This field draws its placeholder, so `placeholder` is worth setting.
+<!-- /gen -->
+
+## Every key
+
+<!-- gen:contract source=packages/blocks/src/common/ai/formFields/types/string.ts -->
+A `{{ }}` binding is read at every key except where `Binding` says `no`, and it SATISFIES that key's grammar. A binding at a `boolean` key is legal: what is stored is an expression, and the grammar describes what it resolves to.
+
+| Path | Grammar | Binding | Required | Notes |
+|---|---|---|---|---|
+| `fields[].blockClipboard` | any |  |  | Stops copy, cut and paste inside this field, so the value has to be typed by hand. A new password or code field starts with this ON; a new text, number or whole-number field starts with it OFF — so leaving the key out is not the same choice across the types that offer it. Only `true` and the exact string `"true"` switch it on; every other string reads as off and nothing says so. The string form is there so a `{{ }}` binding can drive it — make sure the expression resolves to a boolean or to the word `true`. It only closes the keyboard-and-menu route: a value put in by `default`, by a binding or by a `setValue` still lands in the field. |
+| `fields[].inputMode` | text |  |  | Which on-screen keyboard a phone opens for this field. The picker offers three: `numeric` for a digits pad, `text` for the full keyboard, and `none` for no keyboard at all. Omitted means `text`. `none` keeps the field focusable — tapping it still fires its focus events — but the phone opens no keyboard and the caret is hidden, which is how a field acts as a tap trigger for a picker or bottom sheet wired to focus; the user cannot type into it, so its value has to arrive from `default`, a binding or a `setValue`. Mobile apps only — on a web app the key is stored and never reaches the input, so setting it there changes nothing at all. |
+| `fields[].maxCharacters` | number |  |  | Caps the field at this many characters. The box simply stops accepting more — the user cannot type or paste past it — and there is no counter, so nothing on screen says why typing stopped. It is also re-checked at submit, which is the only way it can ever fail: a longer value that arrived from `default`, from a binding or from a `setValue` never passed through the box, and that one is refused with a message naming the limit. Omitted means no cap. It counts characters, not words, and a value exactly at the limit passes. |
+| `fields[].textFieldAddOns` | object |  |  | Puts a plain icon inside the box, at the start, the end, or both: `{ "prefixIcon": { "name": "<icon id>" }, "suffixIcon": { "name": "<icon id>" } }`. Resolve each id with `get_icon_options` and write its `id` back verbatim — an id nothing matches draws no icon, leaves the box looking untouched, and reports nothing. Omitted leaves both ends empty. Naming either icon also switches the field OFF its start/end block slots and onto these plain icons, so a text field that was meant to hold a block beside the input should not carry this key at all. |
+| `fields[].textTransform` | enum-closed: none, uppercase, lowercase, capitalize |  |  | Recases what the user types, on every keystroke, before the value is stored — so the box shows the transformed text as it is typed and the transformed text is what submits. `none`, `uppercase`, `lowercase`, `capitalize`. `none` is the default and leaves the value alone. `uppercase` and `lowercase` recase the whole value. `capitalize` upper-cases the first letter of every word and leaves the rest of each word EXACTLY as typed, so `hELLO wORLD` becomes `HELLO WORLD`, not `Hello World`. This is not display styling: the stored value really changes. It is also re-checked at submit, so a value put in by `default` or by a binding in a shape the transform would change is REFUSED with a message rather than quietly fixed — pre-fill with a value already in the right case. A name outside the four transforms nothing and reports nothing. |
+<!-- /gen -->
+
+## What it stores
+
+<!-- gen:authored-what-it-stores source=knowledge.prose.ts -->
+A plain string, under the field's `key` in the form's data —
+`{{ b_<formId>['data']['fullName'] }}`. What the whole data object holds is `blocks/form.md`.
+
+```json
+{ "fullName": "Ada Lovelace" }
+```
+
+An untouched field contributes NOTHING: the key is absent from the form data entirely, not
+present and empty. Clearing a box that had text in it goes back to absent as well — it does not
+leave `""` behind — so a consumer testing for the key's presence never sees the empty state.
+Test the value.
+
+With `textTransform` set, the value stored is the TRANSFORMED one. There is no second copy of
+what the user actually typed, so a binding on this field reads `ADA LOVELACE` and not
+`ada lovelace`.
+<!-- /gen -->
+
+## Traps
+
+<!-- gen:authored-traps source=knowledge.prose.ts -->
+**`maxCharacters` stops the typing, with no counter.** The box just refuses the next
+character and nothing on screen explains why. If the user needs to see how much room is left,
+this is not the type for it — a text-area field draws a live counter for the same key.
+
+**A `default` is not filtered by `maxCharacters` or `textTransform`.** Both are re-checked
+at submit precisely because a pre-filled value never passed through the box, so a default that is
+too long, or in the wrong case, blocks the form with a validation error the user cannot fix by
+retyping. Pre-fill with a value that already satisfies both.
+
+**Naming a start or end icon takes the field's start and end block slots away.** The two are the
+same real estate: a plain icon or a block, never both. Leave `textFieldAddOns` off entirely if
+something other than an icon belongs beside the input.
+
+**An icon id nothing matches draws nothing and reports nothing.** Resolve every icon with
+`get_icon_options` and write the `id` it gives back verbatim — and search for the OBJECT the
+glyph shows rather than the action, so a bin is found by "trash" and never by "delete".
+<!-- /gen -->
+
+## Common mistakes
+
+<!-- gen:mistakes source=contract traps -->
+- `fields[].blockClipboard` — Reading this as "the value cannot be pasted in at all". It blocks the user's clipboard, not the field — anything the page writes into the field still arrives.
+- `fields[].textTransform` — Using this to make a field look upper-case while keeping what the user typed. There is no display-only version — the transformed text is the value, and every binding reading this field reads it transformed.
+<!-- /gen -->
+
+## See also
+
+<!-- gen:see-also source=definedIn rules + sheet input + cited paths -->
+- `blocks/form.md`
+- `blocks/form/fields/common.md`
+<!-- /gen -->
+

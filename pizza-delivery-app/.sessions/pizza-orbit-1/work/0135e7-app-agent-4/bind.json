@@ -1,0 +1,317 @@
+{
+ "pageId": "e_6b0fdb04dfeb7c2b38ec3af8",
+ "knowledgeTokens": [
+  "ai-editing/batch-edits@c9442b",
+  "ai-editing/creating-blocks@6b14eb",
+  "concepts/blocks@b85fa5",
+  "ai-editing/condition-objects@642bcb",
+  "concepts/data-sources@ff1c91",
+  "actions/control-data-source@a9bd37",
+  "concepts/pages/loading-states@45e719",
+  "blocks/repeatable@363102",
+  "blocks/tag@272ae3",
+  "blocks/button@8b5037",
+  "concepts/appearance-styles@ce7640"
+ ],
+ "steps": [
+  {
+   "tool": "update_blocks",
+   "args": {
+    "edits": [
+     {
+      "blockId": "b_nu1kB",
+      "ops": [
+       {
+        "op": "set",
+        "path": "content.data",
+        "value": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['data']['objects'] }}"
+       },
+       {
+        "op": "set",
+        "path": "content.primaryKey",
+        "value": {
+         "key": "id",
+         "path": "id"
+        }
+       },
+       {
+        "op": "set",
+        "path": "visibility",
+        "value": {
+         "value": "conditions",
+         "conditions": {
+          "type": "filter",
+          "payload": {
+           "operator": "AND",
+           "filters": [
+            {
+             "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['error'] }}",
+             "filter": {
+              "operator": "MISSING"
+             }
+            },
+            {
+             "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['isLoading'] }}",
+             "filter": {
+              "operator": "NOT_EQUAL",
+              "value": "true"
+             }
+            },
+            {
+             "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['data'] }}",
+             "filter": {
+              "operator": "EXISTS"
+             }
+            }
+           ]
+          }
+         }
+        }
+       }
+      ]
+     },
+     {
+      "blockId": "b_BtoNW",
+      "ops": [
+       {
+        "op": "set",
+        "path": "content.label",
+        "value": "{{ b_nu1kB['context']['item']['properties']['status'] }}"
+       },
+       {
+        "op": "set",
+        "path": "content.tooltip",
+        "value": "Order status"
+       },
+       {
+        "op": "set",
+        "path": "appearance.color",
+        "value": {
+         "conditionalValueFilters": [
+          {
+           "propertyValue": "success",
+           "conditions": {
+            "type": "filter",
+            "payload": {
+             "operator": "AND",
+             "filters": [
+              {
+               "property": "{{ b_nu1kB['context']['item']['properties']['status'] }}",
+               "filter": {
+                "operator": "IREGEX",
+                "value": "^(delivered|Delivered)$"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "propertyValue": "blue",
+           "conditions": {
+            "type": "filter",
+            "payload": {
+             "operator": "AND",
+             "filters": [
+              {
+               "property": "{{ b_nu1kB['context']['item']['properties']['status'] }}",
+               "filter": {
+                "operator": "IREGEX",
+                "value": "^(out for delivery|out_for_delivery|Out for delivery)$"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "propertyValue": "warning",
+           "conditions": {
+            "type": "filter",
+            "payload": {
+             "operator": "AND",
+             "filters": [
+              {
+               "property": "{{ b_nu1kB['context']['item']['properties']['status'] }}",
+               "filter": {
+                "operator": "IREGEX",
+                "value": "^(preparing|Preparing)$"
+               }
+              }
+             ]
+            }
+           }
+          },
+          {
+           "propertyValue": "gray",
+           "conditions": {
+            "type": "filter",
+            "payload": {
+             "operator": "AND",
+             "filters": [
+              {
+               "property": "{{ b_nu1kB['context']['item']['properties']['status'] }}",
+               "filter": {
+                "operator": "IREGEX",
+                "value": "^(new|New|placed|Placed)$"
+               }
+              }
+             ]
+            }
+           }
+          }
+         ],
+         "defaultValue": "gray"
+        }
+       },
+       {
+        "op": "set",
+        "path": "appearance.decorators.statusDot",
+        "value": true
+       }
+      ]
+     },
+     {
+      "blockId": "b_SqAtr",
+      "ops": [
+       {
+        "op": "set",
+        "path": "visibility",
+        "value": {
+         "value": "conditions",
+         "conditions": {
+          "type": "filter",
+          "payload": {
+           "operator": "AND",
+           "filters": [
+            {
+             "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['error'] }}",
+             "filter": {
+              "operator": "MISSING"
+             }
+            },
+            {
+             "operator": "OR",
+             "filters": [
+              {
+               "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['isLoading'] }}",
+               "filter": {
+                "operator": "EQUAL",
+                "value": "true"
+               }
+              },
+              {
+               "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['data'] }}",
+               "filter": {
+                "operator": "MISSING"
+               }
+              }
+             ]
+            }
+           ]
+          }
+         }
+        }
+       }
+      ]
+     },
+     {
+      "blockId": "b_6N8Ou",
+      "ops": [
+       {
+        "op": "set",
+        "path": "visibility",
+        "value": {
+         "value": "conditions",
+         "conditions": {
+          "type": "filter",
+          "payload": {
+           "operator": "AND",
+           "filters": [
+            {
+             "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['isLoading'] }}",
+             "filter": {
+              "operator": "EQUAL",
+              "value": "false"
+             }
+            },
+            {
+             "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['error'] }}",
+             "filter": {
+              "operator": "MISSING"
+             }
+            },
+            {
+             "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['data'] }}",
+             "filter": {
+              "operator": "EXISTS"
+             }
+            },
+            {
+             "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['data']['objects']['length'] }}",
+             "filter": {
+              "operator": "EQUAL",
+              "value": "0"
+             }
+            }
+           ]
+          }
+         }
+        }
+       }
+      ]
+     },
+     {
+      "blockId": "b_NKUdF",
+      "ops": [
+       {
+        "op": "set",
+        "path": "appearance.loading",
+        "value": {
+         "type": "filter",
+         "payload": {
+          "operator": "AND",
+          "filters": [
+           {
+            "property": "{{ e_6b0fe1d3dfeb7c2b38ecc51e['isLoading'] }}",
+            "filter": {
+             "operator": "EQUAL",
+             "value": "true"
+            }
+           }
+          ]
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "tool": "update_event_actions",
+   "args": {
+    "edits": [
+     {
+      "target": {
+       "kind": "block",
+       "id": "b_NKUdF",
+       "pageId": "e_6b0fdb04dfeb7c2b38ec3af8"
+      },
+      "event": "onClick",
+      "mode": "replace_all",
+      "actions": [
+       {
+        "actionType": "controlDataSource",
+        "payload": {
+         "dataSourceId": "e_6b0fe1d3dfeb7c2b38ecc51e",
+         "method": "trigger"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

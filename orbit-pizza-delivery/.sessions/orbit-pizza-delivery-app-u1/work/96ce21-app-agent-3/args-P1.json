@@ -1,0 +1,96 @@
+{
+  "pageId": "e_6b0fdb04f778261c3901377d",
+  "expectedVersions": { "e_6b0fdb04f778261c3901377d": 1 },
+  "steps": [
+    {
+      "tool": "update_blocks",
+      "args": {
+        "edits": [
+          {
+            "blockId": "b_0pD68",
+            "ops": [
+              { "op": "set", "path": "appearance.alignItems", "value": "center" },
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-lg" } },
+              { "op": "set", "path": "appearance.styles.padding", "value": { "all": "p-4xl" } },
+              { "op": "set", "path": "appearance.styles.backgroundColor", "value": "bg-primary" },
+              { "op": "set", "path": "appearance.styles.borderColor", "value": "border-tertiary" },
+              { "op": "set", "path": "appearance.styles.borderWidth", "value": { "all": "border" } },
+              { "op": "set", "path": "appearance.styles.borderRadius", "value": { "all": "rounded-7xl" } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tool": "move_blocks",
+      "args": {
+        "moves": [
+          { "blockId": "b_0pD68", "placement": { "parentBlockId": "b_4ND7W", "insertPos": "2" } }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Card",
+        "name": "deliveryCard",
+        "tempId": "t_del",
+        "placement": { "parentBlockId": "b_4ND7W", "insertPos": "1" }
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Card",
+        "name": "placedCard",
+        "tempId": "t_placed",
+        "placement": { "parentBlockId": "b_4ND7W" }
+      }
+    },
+    {
+      "tool": "update_blocks",
+      "args": {
+        "edits": [
+          {
+            "blockId": "t_del.cardHeaderText",
+            "ops": [
+              { "op": "set", "path": "content.value", "value": "Delivery details" },
+              { "op": "set", "path": "appearance.variant", "value": "display-xs" },
+              { "op": "set", "path": "appearance.weight", "value": "semi-bold" }
+            ]
+          },
+          {
+            "blockId": "t_del.cardBody",
+            "ops": [
+              { "op": "set", "path": "appearance.styles.padding", "value": { "all": "p-xl" } },
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-lg" } },
+              { "op": "unset", "path": "appearance.styles.minHeight" }
+            ]
+          },
+          {
+            "blockId": "t_placed.cardHeaderText",
+            "ops": [
+              { "op": "set", "path": "content.value", "value": "Order placed" },
+              { "op": "set", "path": "appearance.variant", "value": "display-xs" },
+              { "op": "set", "path": "appearance.weight", "value": "semi-bold" }
+            ]
+          },
+          {
+            "blockId": "t_placed.cardBody",
+            "ops": [
+              { "op": "set", "path": "appearance.styles.padding", "value": { "all": "p-xl" } },
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-lg" } },
+              { "op": "unset", "path": "appearance.styles.minHeight" }
+            ]
+          },
+          {
+            "blockId": "t_placed",
+            "ops": [
+              { "op": "set", "path": "visibility", "value": { "value": false } }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

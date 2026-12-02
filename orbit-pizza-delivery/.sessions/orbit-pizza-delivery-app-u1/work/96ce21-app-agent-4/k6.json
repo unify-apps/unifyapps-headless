@@ -1,0 +1,490 @@
+{"ok":true,"tokens":["concepts/config-key-grammar@81d9ce","concepts/slots@4243d5"],"alreadyHeld":[],"docs":[{"id":"concepts/config-key-grammar","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":1},{"id":"concepts/slots","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":2}],"omitted":{},"notFound":[]}=== concepts/config-key-grammar ===
+---
+title: "Config key grammar — what shapes a single key is allowed to hold"
+type: reference
+surface: concept
+---
+
+# Config key grammar — what shapes a single key is allowed to hold
+
+A key's declared JSON type is not the whole contract. What a key can hold
+is decided by the EDITOR the property panel mounts on it, and that editor
+is chosen from the key's schema plus its `ui:`/`ua:` options together.
+Two keys both declared `type: 'string'` can have completely different
+contracts: one takes any text including a binding, the other takes one of
+47 fixed codes and nothing else.
+
+Every payload-key and prop table in the action and block sheets carries a
+**Grammar** column holding one of the labels below. This sheet is what
+those labels mean. Bindings themselves are in `concepts/data-binding.md`; the condition
+object's operators are in `ai-editing/condition-objects.md`.
+
+## The vocabulary
+
+Nine base labels and two modifiers. A cell reads `enum-closed +conditional`,
+or `list<enum-closed> +js`, or plain `text`.
+
+| Label | What the key may hold |
+|---|---|
+| `text` | Any string. A `{{ … }}` binding may appear inline or as the whole value, and the string is stored exactly as written. |
+| `number` | A JSON number. Not a numeric string. |
+| `boolean` | A JSON `true` or `false`. Not the strings `"true"` / `"false"`. |
+| `enum-closed` | One of the listed constants, spelled exactly. Nothing else. No binding, no typed value. |
+| `enum-open` | One of the listed constants, OR a typed string, OR a `{{ … }}` binding. |
+| `icon name` | An icon id from `get_icon_options`, a picture address starting `/`, `https://` or `data:`, or a `{{ … }}` binding. Some keys also take raw `<svg …>` markup, and their note says so. Any other text is refused. See `concepts/icon-names.md`. |
+| `list<T>` | A JSON array whose elements are all grammar `T`, itself one of these labels. A bare scalar is not a legal value. |
+| `object` | A JSON object with a declared inner shape. |
+| `any` | No shape constraint. Any JSON value, including an object or an array. |
+| `+conditional` | Modifier. The key may INSTEAD hold a conditional-value object (below). The values inside it follow the base label. |
+| `+js` | Modifier. The key may INSTEAD hold a `{{ … }}` string regardless of its base label. |
+
+The two modifiers are independent of the base label and of each other. A
+key can be `enum-closed` with neither, with one, or with both.
+
+**A `text` key holds a string, so a non-string goes in as a binding.** The
+braces hold real JavaScript, and a literal is as legal an expression as a
+read — `{{ ['png','jpg'] }}` is a list, `{{ { colour: 'red' } }}` an object,
+`{{ 42 }}` a number. A value that is exactly one binding keeps the type of
+what it evaluates to (`concepts/data-binding.md`), so the key stores a
+string, round-trips through its text input as readable text, and the
+platform still sees the real array, object or number. Writing the raw JSON
+array or object at a `text` key instead stores a shape that key's editor
+can neither display nor write back. This is what `IN` / `NOT_IN` filter
+values look like (`ai-editing/condition-objects.md`), and it is the same move wherever
+a `text` key needs a value that is not a string.
+
+**A `list` always names its element grammar.** `list` on its own does not
+state a contract, because an array of free strings, an array of fixed
+constants and an array of objects are three different things to write.
+`payload.config.supportedFileTypes` on `controlMediaUploads` is
+`list<enum-closed>`: `type: 'array'` whose `items` carry their own `oneOf`.
+
+**`object` and `list<object>` spell the inner keys out.** The label says a
+shape exists; it does not say what it is. The sheet gives each inner key
+its own row with a dotted path (`autoStopConfig.duration`), or its own
+sub-table where the object is large. An `object` label with no inner keys
+written anywhere states nothing the agent can act on.
+
+**`any` is not a fallback for "we did not check".** It is the real contract
+where the platform accepts any JSON. It is also where the declared type is
+most often wrong on its own: `setUserPreference`'s `value` declares
+`type: 'string'` while its inspector value schema is `{ type: 'any' }` and
+the reader forwards whatever the key computed to, so objects, numbers and
+booleans are all legal there.
+
+## Why `text` and `enum-closed` differ, and why it is not a schema fact
+
+All three property panels (content, appearance, events/actions) replace the
+default text widget with the variable input editor, which is a `{{ … }}`
+editor. None of them replaces the
+default SELECT widget. So a plain string key gets binding capability for
+free, and the same string key carrying `oneOf` becomes a closed picker for
+free. The difference comes from which default widget the schema selects,
+not from any key opting in or out.
+
+Inside a block's `content` and `appearance` this distinction does not
+restrict what RUNS — that walk evaluates every string it meets
+(`concepts/data-binding.md`). It restricts what the builder itself can produce, which
+is the shape our tools write and the shape a later builder edit will
+round-trip.
+
+## `+conditional` — the stored shape
+
+The conditional-value object replaces the scalar at the key. It is a list
+of value-plus-condition pairs and a fallback:
+
+```json
+{
+  "conditionalValueFilters": [
+    {
+      "propertyValue": "SvgArrowNarrowUpRight",
+      "conditions": {
+        "type": "filter",
+        "payload": {
+          "operator": "AND",
+          "filters": [
+            { "property": "{{ b_Cosur['context']['item']['change'] }}",
+              "filter": { "operator": "GTE", "value": "0" } }
+          ]
+        }
+      }
+    }
+  ],
+  "defaultValue": "SvgArrowNarrowDownLeft"
+}
+```
+
+`conditions` holds the same `{type, payload}` condition object documented
+in `ai-editing/condition-objects.md`, in its UNEVALUATED form — `type: 'filter'` with
+a `UIFilter` payload. The evaluated form (`conditions` reduced to a
+boolean) is what the runtime produces, never what is stored.
+
+`defaultValue` is optional and resolves when no condition evaluates true;
+with no matching condition and no `defaultValue` the key resolves to
+nothing.
+
+The dependency scanner walks a `conditions` key only when `type` is
+`'filter'` with an object payload, or `'boolean'` with a boolean payload.
+A `conditions` value in any other shape is skipped, so
+bindings written inside it register no dependency.
+
+## `+js` — the stored shape
+
+A key with the JS toggle stores a `{{ … }}` string in place of its base
+shape. Plain text typed while the toggle is on is stored WRAPPED as a
+JavaScript string literal: `hello` is stored as `{{ "hello" }}`. The toggle state
+is re-derived from the value when the panel loads rather than stored, so a
+`{{ … }}` string sitting at a key whose base label is `enum-closed` or
+`list` is a legal state that round-trips.
+
+A `text` key does not wrap; it stores the raw string.
+
+## Action payloads are the exception to "bindable everywhere"
+
+A block's `content` and `appearance` are walked and evaluated whole. An
+action payload is not. Each action's reader decides what it computes, so
+`+js` on an action payload key is a per-action fact carried by that
+action's sheet.
+
+Two readers show the range. `controlUser`'s `setLanguage` operation
+computes only condition objects inside its payload and reads everything
+else raw, so its `language` key resolves a conditional-value object and
+passes a plain string through untouched. `setPageVariable`
+matches `variableId` as a literal string. Where a reader consumes a key raw,
+a binding at that key resolves to nothing the platform recognises and the
+step completes without effect.
+
+## What a label does not tell you
+
+- **A branch can give one key two grammars.** Where a schema selects
+  between shapes with `if`/`then`/`else` on a sibling key, each branch has
+  its own grammar and the sheet names the branch beside the label.
+  `ButtonGroup`'s `content.options.data` is a `list<object>` under
+  `mode: 'manual'` and `text` under `mode: 'mapped'`.
+- **Some option lists are built at runtime.** A schema assembled by a
+  function varies its properties and its constant lists with the app type
+  and the app's own configuration, so the constants a sheet lists are the
+  ones for the stated context.
+- **`list` element identity.** Whether a multi-select stores each element
+  as the raw constant or as an option object is not settled from code
+  (unconfirmed — the platform may not support this).
+
+## See also
+
+- `concepts/data-binding.md` — the `{{ … }}` grammar and where evaluation reaches.
+- `ai-editing/condition-objects.md` — the operator menu and what each returns.
+- `concepts/dependency-bookkeeping.md` — what a binding must register to stay live.
+=== concepts/slots ===
+---
+title: "Slots — the named regions of a block, each holding exactly one child block"
+type: reference
+surface: concept
+---
+
+# Slots — the named regions of a block, each holding exactly one child block
+
+A **slot** is a named region of a block that holds exactly one child block. A
+Card's `header`, a Form's `footer`, a Table's `emptyState` are slots. The name
+is the key; the value is a pointer to a block living in the same page's `blocks`
+map.
+
+This sheet has three parts:
+
+- **Part A** — the slots ordinary blocks carry. Their names come from the block
+  registry and the block's own current config.
+- **Part B** — declaring a slot on a template component with the `SlotOutlet`
+  block, where the author of a component opens an area for a consumer to fill.
+- **Part C** — filling those author-declared slots on a placement.
+
+Slots that a CONFIG VALUE calls into existence rather than the schema declaring
+them are covered in `concepts/add-on-slots.md`; the storage and the fill grammar
+below are the same for those.
+
+---
+
+## Part A — a block's own slots
+
+### The slot menu belongs to the block instance, not to the block type
+
+A block's content uiSchema carries its slot menu at `slots['ua:options'].slots`
+as a `SlotConfig[]`, and the builder's slot panel reads it straight off the
+registry for the block in hand.
+The registry answers against that block's CURRENT config, so two blocks of the
+same type can offer different menus, and one block's menu changes as its config
+changes.
+
+Menus read off the real web registry:
+
+| Block | Slots it declares |
+|---|---|
+| Card | `header`, `body`, `footer` |
+| Form | `header`, `footer` |
+| Repeatable | `header` |
+| Table | `emptyState`, `detailPanel` |
+| Button with `content.contentMode: 'custom'` | `content` |
+| Button, Typography in their default configs | none |
+
+A Form additionally declares a slot pair per field that supports one; those are
+per-target slots, described below.
+
+### Reading the menu
+
+`get_slot_options` takes a `pageId` and up to 10 `blockIds` and asks the
+registry the same question the builder's slot panel asks. Each entry carries:
+
+| Field | What it is |
+|---|---|
+| `insertPos` | The token to pass as `placement.insertPos` to fill this slot. |
+| `label` | The human label the slot shows in the builder. |
+| `mints` | The block type the slot creates when `componentType` is omitted. |
+| `filled` | Whether the slot already holds a real block. |
+| `filledBy` | The block id occupying it, when filled. |
+| `storedAs` | The key the slot is actually stored under, when that differs from `insertPos`. |
+| `targetId` | The sub-entity that owns the slot, for per-target slots. |
+
+### Stored shape
+
+```
+block.component.slots["<key>"] = { "blockId": "<a block on this page>", "wrappedInLayout": true }
+```
+
+`targetId` rides along on the entry for a per-target slot.
+The map is block-level, a sibling of `component.content` and
+`component.appearance`, never nested under `content`. A block that has never
+had a slot filled carries no `slots` key at all; the map is created on the first
+fill.
+
+### Filling a slot
+
+`create_block` with `placement.insertPos` set to the slot's `insertPos`.
+
+- **Omit `componentType`** and the slot mints the block it declares, carrying
+  that slot's own layout seed and scaffold. This is what the builder's own
+  "add slot" button does.
+- **Name a `componentType`** and exactly that block goes in instead, with the
+  registry defaults for its type.
+
+One slot holds one block. To put several things in a slot, fill it with a Stack
+and build inside that.
+
+### Per-target slots
+
+A slot belonging to a sub-entity — a form field, a table column — is stored
+under a MINTED key: the slot's `idPrefix` plus a fresh random suffix, with the
+entry's `targetId` naming the owner.
+That is why several fields can each own a `footer` slot on the same Form without
+colliding: `footer` is the slot's id, `field_footer_<suffix>` is its key.
+
+A second key shape for the same slot is also readable —
+`<targetKey>_field_<kind>`, built by `getLegacyTargetedSlotKey` in the same file
+— and a lookup accepts the declared id, the minted key, or that one.
+
+### Slots a field layout declares
+
+A field of type `SLOT` declares a slot on its Form, keyed by that field's own
+KEY. The declaration is the field's layout entry carrying
+`'ui:field': 'BlockRendererField'`, and that renderer reads the block held at
+`slots[<the field's key>]`.
+
+So adding a `SLOT` field to a Form adds a slot to that Form, and the field's key
+is a valid `create_block` `placement.insertPos` on the Form.
+A Form keeps its field layout
+at `content.schema.layout`; a block that lays fields out directly keeps it at
+`content.layout`, and the same rule applies to both.
+
+### Deleting a slot's block
+
+Deleting the block that sits in a slot removes the slot ENTRY as well, so the
+slot returns to the block's addable menu. The builder empties the pointer, then
+`_omit`s the key.
+
+Index sockets and item sockets behave differently: their entry stays and the
+pointer resets to `__PLACEHOLDER__`.
+
+Moving a block OUT of a slot is a detach, not a delete: the entry stays and the
+slot keeps its place in the panel.
+
+### A block with no slots
+
+A block whose registry entry declares no slots, and which holds children in no
+other shape (`content.blockIds`, `content.blockId`, `content.items`), cannot
+take one. `get_slot_options` returns an empty `slots` list for it.
+
+**A TemplateComponent is read differently.** It declares its slots nowhere in
+the registry — the properties panel derives them from the source page while it
+renders — so `get_slot_options` reads that page too and lists one slot per
+`SlotOutlet` on it. When the page cannot be read, the entry carries
+`slotsUnknown` with the reason and an empty `slots` list; that list then means
+"not read", never "no slots".
+
+---
+
+## Part B — declaring a slot on a template component (the `SlotOutlet` block)
+
+Part A's slots are named by the platform. A template component's author opens
+their own areas by dropping `SlotOutlet` blocks where consumer content should
+appear. Those names are minted per block, so they differ for every component,
+and they cross an entity boundary: the name is declared on the SOURCE page and
+used as a key on the CONSUMER page. See `concepts/template-components.md` for
+the rest of that feature.
+
+`componentType` is the string `'SlotOutlet'`. In the block picker it is named
+**Slot** and sits in the **Layout** category. It is a composite block, and the
+picker hides it whenever an ancestor is already a SlotOutlet — slots cannot be
+nested directly inside slots.
+
+`content` keys:
+
+| Key | Type | Meaning |
+|---|---|---|
+| `slotName` | string, required | The slot KEY. This is the string a consumer must use verbatim. Pattern-guarded to `^[a-zA-Z0-9_-]+$` because the name is packed into a separator-joined lookup key at runtime. |
+| `slotLabel` | string, required | The human label a consumer sees for this area. |
+| `slotDescription` | string | Optional hint about what belongs here. |
+| `blockIds` | `string[]`, required | The author's default children, living in the SOURCE page's blocks map. Authoring-canvas only — see the render rule below. |
+| `contextSchema` | `SchemaAndLayout` | Declares the data this slot publishes to whatever a consumer places in it. |
+| `contextValue` | unknown | The author's values matching `contextSchema`. Leaf values are binding expressions, evaluated against the component's own compute context. |
+
+A SlotOutlet has **no appearance and no block-level visibility condition**,
+deliberately, since the slot itself is always present and styling belongs to the
+block placed in it.
+
+### `slotName` is minted, not chosen
+
+When a Slot block is created, the builder stamps
+`content.slotName = 'slot_' + <the block's own id>` and
+`content.slotLabel = <the block's display name>`.
+A fresh Slot's initial form
+data has all three name fields empty and one placeholder child.
+The type file's comment naming
+the seed `slot1`, `slot2`, … predates that code; the minted value is
+`slot_<blockId>`.
+
+Two consequences. Slot names are **not guessable** — they must be read off the
+source component. And a slot name is **permanent**: consumers key their filled
+content by it, so changing it after placements exist orphans their content.
+`slotLabel` and `slotDescription` are safe to rename any time.
+
+### Reading a component's slots
+
+A component's slots are derived by walking its page's block tree depth-first
+from `layout.body`, collecting every `SlotOutlet` and reading its `slotName`,
+`slotLabel`, `slotDescription`, its default-child count, and its `contextSchema`.
+The
+walk descends through every child shape — Stack `blockIds`, Repeatable
+`blockId`, Card-style `slots`, Tabs `items` — so a SlotOutlet nested inside any
+composite is still found.
+
+That derived list is the authoritative set of legal keys for a placement's
+`component.slots` map.
+
+`get_template_component_options` does that walk for you. Its `slots` — each with
+`slotName`, `label`, `description`, `hasContextSchema` and `defaultBlockCount` —
+is the list. Once a placement points at the template, `get_slot_options`
+lists the same slots for it.
+
+---
+
+## Part C — filling an author-declared slot on a placement
+
+A consumer fills a slot on the TemplateComponent block's block-level `slots`
+map, in the same stored shape as Part A. `create_block` with
+`placement: { parentBlockId: <the placement>, insertPos: <slotName> }` and no
+`componentType` does it the way the builder does: it creates a Stack stamped
+`additional.isSlotRoot` and `additional.slotName`, holding copies of the blocks
+the author put in that `SlotOutlet` (an empty Stack when there are none), and a
+slot name the template does not declare is refused with the list it does:
+
+```
+block.component.slots["<slotName>"] = { blockId: "<a block on the consumer page>", wrappedInLayout: true }
+```
+
+The filled block lives in the **consumer** page's `blocks` map and keeps the
+consumer page's bindings.
+
+### The slot-name foreign key
+
+The key in `component.slots` must equal, character for character, a
+`content.slotName` on a `SlotOutlet` block inside the source component's page.
+At render time the block builds a bridge keyed by exactly those strings
+ and each
+SlotOutlet looks itself up by its own `slotName`.
+
+A key with no matching `slotName` is legal JSON. The SlotOutlet takes the "no
+entry" branch and renders `null`; the consumer's block sits in the consumer
+page's blocks map, unreferenced and invisible, and nothing warns.
+Read the source component's real slot names,
+then write the map.
+
+### An unfilled slot renders nothing
+
+The render rule is bridge-keyed and has exactly three branches:
+
+1. The bridge has an entry for this `slotName` → render the consumer's block
+   subtree.
+2. Inside a template component with no entry → render **nothing**. No
+   placeholder, no reserved space.
+3. Outside any template component, in builder mode → render the authoring
+   canvas (this is what the author sees while designing).
+
+The author's `content.blockIds` default children are rendered only on branch 3.
+They are not cloned into a placement and not shown when a slot is left empty;
+the consumer-facing count is labelled in-source as a panel hint, not the content.
+Design a
+component's layout so it still reads well with every slot empty.
+
+A Slot block placed on an ordinary page, outside any template component, also
+renders nothing in the running app — branch 2 covers every non-builder mode.
+
+### Slot context — what the component hands to the content you place
+
+When a slot declares a `contextSchema`, the TemplateComponent block publishes
+that slot's values as block state, and blocks placed in the slot read them with:
+
+```
+{{ <templateComponentBlockId>.slots.<slotName>.context.<field> }}
+```
+
+The namespace exists only for slots whose `contextSchema` is a NON-EMPTY schema.
+The gate is `isEmptyJsonSchema`, not mere presence, so a slot carrying an empty
+`{}` schema publishes nothing, exactly like a slot with no `contextSchema` at
+all, and the binding resolves to `undefined` in both cases.
+
+When a template component instance sits inside a repeating block, the content
+placed in its slots renders once per item, each copy scoped to its own item.
+
+### Nesting depth
+
+Slots can carry content that contains further template components. The depth cap
+is **16** and only TemplateComponent increments it.
+Past
+the cap the deepest instance renders an error placeholder. This is also what
+stops a component that contains itself.
+
+## Common mistakes
+
+- **Writing the slot map under `content`.** The block's inspector shows a Slots
+  panel inside Content, but the stored key is block-level `component.slots`; the
+  content transformer strips `slots` before writing content.
+- **Reading a slot menu off the block TYPE.** The menu is per block instance;
+  `get_slot_options` is the reading, a TemplateComponent included — its slots
+  are read off the template page.
+- **Inventing a readable slot name** like `footer` or `body` for an
+  author-declared slot. Those names are minted as `slot_<blockId>`.
+- **Putting several blocks in one slot.** A slot pointer holds exactly one
+  `blockId`; wrap them in a Stack.
+- **Nesting a Slot directly inside another Slot.** The builder hides the option,
+  and the shape is ambiguous by construction.
+- **Binding to a slot's context when the slot declares no `contextSchema`.** The
+  namespace is not published and the binding resolves to `undefined`.
+
+## See also
+
+- `concepts/add-on-slots.md` — slots a config value calls into existence, and
+  the tooltip add-on that uses them.
+- `concepts/template-components.md` — the source page and the instance block
+  Parts B and C hang off.
+- `ai-editing/creating-blocks.md` — the full placement grammar and the
+  scaffolds composite types are born with.
+- `concepts/component-overrides.md` — the other per-placement customization
+  channel.
+

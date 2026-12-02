@@ -1,0 +1,39 @@
+{
+  "tasks": [
+    {
+      "id": "t5",
+      "status": "ok",
+      "change": "created",
+      "ids": {
+        "entity": "orbit-pizza-delivery",
+        "theme": "e_6b0fdaeff778261c39013719",
+        "page.menu": "e_6b0fdb04dfeb7c2b38ec3af1",
+        "page.order": "e_6b0fdb04f778261c3901377d",
+        "page.orders": "e_6b0fdb04dfeb7c2b38ec3af8"
+      },
+      "readBack": [
+        "Orbit Pizza Delivery orbit-pizza-delivery: create_app returned created:true, appId orbit-pizza-delivery, entity id orbit-pizza-delivery, entityType e_interface.",
+        "Orbit Pizza Delivery orbit-pizza-delivery: get_app_overview read back name \"Orbit Pizza Delivery\", appType WEB, mode config, access PUBLIC, baseDeviceVariant desktop.",
+        "Orbit Pizza Delivery orbit-pizza-delivery: get_app_overview components read back exactly three pages, Menu e_6b0fdb04dfeb7c2b38ec3af1, Order e_6b0fdb04f778261c3901377d and My Orders e_6b0fdb04dfeb7c2b38ec3af8, plus the app global page; no other page.",
+        "Orbit Pizza Delivery orbit-pizza-delivery: get_page_paths read back pages menu /menu, order /order, orders /orders with params [] and problems [].",
+        "Orbit Pizza Delivery orbit-pizza-delivery: create_pages returned created Menu e_6b0fdb04dfeb7c2b38ec3af1, Order e_6b0fdb04f778261c3901377d, My Orders e_6b0fdb04dfeb7c2b38ec3af8, with warnings \"'Menu' (e_6b0fdb04dfeb7c2b38ec3af1) is at /menu\", \"'Order' (e_6b0fdb04f778261c3901377d) is at /order\", \"'My Orders' (e_6b0fdb04dfeb7c2b38ec3af8) is at /orders\".",
+        "Orbit Pizza Delivery orbit-pizza-delivery: get_app_theme read back ownedByApp true, standard false, themeId e_6b0fdaeff778261c39013719, version 1, defaultScheme light, radius Rounded, typography.textFont var(--font-figtree), baseFontSizePx 14.",
+        "Orbit Pizza Delivery orbit-pizza-delivery: get_app_theme colors read back primary #C8321E, secondary #C8321E, gray #7A6259, text #2B1A15, background #FFFFFF, workspace #FFF8F2, navigation #FFFFFF, success #2E7D32, warning #9A6700, error #C0392B, and 31 --ds-* names with values, --ds-gap-inside 8px, --ds-gap-between 24px, --ds-text-size-1 12px to --ds-text-size-5 48px, --ds-weight-regular 400, --ds-weight-strong 600, --ds-radius-small/medium/large set.",
+        "Orbit Pizza Delivery orbit-pizza-delivery: get_app_settings panel theme read back defaultThemeId e_6b0fdaeff778261c39013719 at app version 6.",
+        "Orbit Pizza Delivery orbit-pizza-delivery: set_app_visibility returned updated true, stored {type: PUBLIC}, warnings []; public only because this task body says anyone may open it (no sign-in, no roles, no navigation guard), and rule 1 of ua-secure-by-default allows it on exactly those words."
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: 340s and 19 tool calls for one app task (create_app, create_pages, theme write and read-backs).",
+        "App look stored on the theme path, not in the app header: node skills/app-craft/scripts/app-look-args.mjs theme --look-file <work>/look.txt --app-id orbit-pizza-delivery --out-dir <work> wrote theme-args.json and typography-args.json, then set_app_theme (themeId e_6b0fdaeff778261c39013719) and set_theme_typography both returned ok; the script printed no header-args.json because this is a new app. App look line: app look · Orbit Pizza Delivery: warm pizzeria counter, tomato red on cream, kraft-paper warmth · light because a walk-in orders from a phone in a bright room · use demo because the person shows this finished product once to convince someone · primary #C8321E / #A82715 / #7E1D10 · page #FFF8F2 · surface #FFFFFF / #FDEDE3 · text #2B1A15 / #7A6259 · borders #E8D5C8 / #D8BFAE · status #2E7D32 / #9A6700 / #C0392B · font Figtree (warm, plain, legible) · type 12 / 14 / 18 / 30 / 48 · weights 400 / 600 · radius 4px / 8px / 12px · compact · gaps 8 inside / 24 between · groups one bordered card per pizza and one card around the order form · depth borders with one soft shadow on the order card · icons Lucide outlined, 16 and 20px, 1.5px stroke · bold the price on every menu row, large and heavy at the end of each row · motion one short fade-up of the list after a refresh, none on load · brand none named, the tenant icon registry holds no pizza glyph · not a dark neon delivery look with a green button because it is the default food-app skin and reads as a chain, not a local shop · leads the menu list and its prices, then Add to order; header and footer step back",
+        "handover: app orbit-pizza-delivery pages Menu e_6b0fdb04dfeb7c2b38ec3af1 at /menu, Order e_6b0fdb04f778261c3901377d at /order, My Orders e_6b0fdb04dfeb7c2b38ec3af8 at /orders; page layouts t6/t7/t11 apply the app theme e_6b0fdaeff778261c39013719 (light, Figtree, radius Rounded) through tokens and --ds-* names, never hex.",
+        "handover: the app access is PUBLIC (anyone with the link), the app menu is empty and no menu items exist; t5 added none because the task names no menu, and a menu item for a page may only be added after its layout exists.",
+        "handover: the Menu page's lead header band (shop name and one warm line of copy) is page content and belongs to the Menu layout task t6; the app header holds no look block and the App look line says header and footer step back.",
+        "The three pages arrived with the platform's own 3-block scaffold each and nothing else; t5 built no page content, as its body says.",
+        "builder URL: https://orbit.uat.unifyapps.com/p/0/interfaces/orbit-pizza-delivery/builder/page/e_6b0fdb04dfeb7c2b38ec3af1",
+        "feedback:\nBug: the App look line reaches a builder with exact tokens replaced by a placeholder, so it cannot be stored as it reads from the message alone.\nContext: app task t5, plan e_6b0fda8bf778261c390135e7; the batch file and every tool read of the line render its colour-scheme word as \"[agent secret]\", while the same line on disk in specs/orbit-pizza-delivery-a-pizza-delivery-app-on-e_6b0fda8b466277122d96bf43.md holds the real word.\nWhere: UnifyApps Headless\nEvidence: the message line and the batch file both show \"· [agent secret] because a walk-in orders from a phone in a bright room ·\", while app-look-args.mjs plus scripts/lib/app-look.mjs require /\\b(light|dark)\\s+because\\s+\\S/ and refuse the line otherwise; writing the message text to look.txt verbatim stores a placeholder word and produces the wrong theme.\nCause: Suspected: a redaction pass on plan text before it reaches a builder, applied to the plan file and the message but not to the spec file.\nRegression: write the batch's App look line to look.txt verbatim and run the app-look-args.mjs theme command; it fails or stores a placeholder colour scheme, while the same line read from the spec file succeeds."
+      ],
+      "error": ""
+    }
+  ]
+}

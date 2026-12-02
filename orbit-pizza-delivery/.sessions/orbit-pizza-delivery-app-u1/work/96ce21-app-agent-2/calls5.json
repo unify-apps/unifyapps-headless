@@ -1,0 +1,21 @@
+[
+ { "tool": "create_data_sources", "args": {
+   "host": "https://orbit.uat.unifyapps.com",
+   "interfaceId": "orbit-pizza-delivery",
+   "sources": [
+     { "pageId": "e_6b0fdb04dfeb7c2b38ec3af1", "type": "APPLICATION", "name": "menuItems", "scope": "page",
+       "properties": {
+         "context": { "appName": "storage_by_unifyapps", "resourceName": "storage_by_unifyapps_fetch_records", "resourceVersion": 16567 },
+         "inputs": {
+           "object_type": "OBJ_pizza_menu_item",
+           "numberOfRecordsToFetch": "MULTIPLE",
+           "page": { "limit": 50 },
+           "triggerInputCondition": {
+             "operator": "AND",
+             "filters": [ { "property": "properties_available", "filter": { "operator": "EQUAL", "value": true } } ]
+           }
+         },
+         "advancedOptions": { "runBehaviour": "automatic", "timing": { "runQueryOnPageLoad": true }, "refetchOnWindowFocus": false }
+       } }
+   ] } }
+]

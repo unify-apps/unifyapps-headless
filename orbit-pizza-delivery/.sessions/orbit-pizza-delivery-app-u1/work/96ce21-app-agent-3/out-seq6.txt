@@ -1,0 +1,13 @@
+file:///sandbox/workspace/scripts/mcp-bridge.mjs:1409
+      if (!ctx) throw new UaError('NOT_STARTED');
+                      ^
+
+UaError: Run /ua:setup first.
+    at forward (file:///sandbox/workspace/scripts/mcp-bridge.mjs:1409:23)
+    at async Object.call (file:///sandbox/workspace/scripts/tool-calls.mjs:38:21)
+    at async file:///sandbox/workspace/orbit-pizza-delivery/.sessions/orbit-pizza-delivery-app-u1/work/96ce21-app-agent-3/seq6.mjs:5:12 {
+  code: 'NOT_STARTED',
+  details: {}
+}
+
+Node.js v22.23.5

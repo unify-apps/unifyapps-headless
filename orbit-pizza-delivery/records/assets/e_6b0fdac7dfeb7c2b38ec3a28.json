@@ -1,0 +1,19 @@
+{
+  "createdTime": 1796201159783,
+  "deleted": false,
+  "entityType": "solution_linked_assets",
+  "id": "e_6b0fdac7dfeb7c2b38ec3a28",
+  "lastModifiedBy": 40561,
+  "lastPlatformUpdateBy": 40561,
+  "lastPlatformUpdateOn": 1796201159783,
+  "modifiedTime": 1796201159783,
+  "ownerUserId": 40561,
+  "properties": {
+    "asset_class": "e_interface",
+    "asset_id": "orbit-pizza-delivery",
+    "state": "COMPLETED",
+    "solution_id": "e_6b0fd9a1f778261c39012d66"
+  },
+  "standard": false,
+  "version": 0
+}

@@ -1,0 +1,155 @@
+{
+ "pageId": "e_6b0fdb04dfeb7c2b38ec3af8",
+ "steps": [
+  {
+   "tool": "create_block",
+   "args": {
+    "componentType": "StatCard",
+    "name": "orderTotalPrice",
+    "tempId": "t_totalcard",
+    "placement": {
+     "parentBlockId": "b_kwpLG"
+    }
+   }
+  },
+  {
+   "tool": "update_blocks",
+   "args": {
+    "edits": [
+     {
+      "blockId": "t_totalcard",
+      "ops": [
+       {
+        "op": "set",
+        "path": "content.type",
+        "value": "CURRENCY"
+       },
+       {
+        "op": "set",
+        "path": "content.value",
+        "value": "{{ b_nu1kB['context']['item']['properties']['totalPrice'] }}"
+       },
+       {
+        "op": "set",
+        "path": "content.currencyCode",
+        "value": "INR"
+       },
+       {
+        "op": "set",
+        "path": "content.decimalPlaces",
+        "value": 2
+       },
+       {
+        "op": "set",
+        "path": "content.notation",
+        "value": "standard"
+       },
+       {
+        "op": "set",
+        "path": "content.label",
+        "value": ""
+       },
+       {
+        "op": "set",
+        "path": "content.enableTrendColor",
+        "value": false
+       },
+       {
+        "op": "unset",
+        "path": "content.addOns"
+       },
+       {
+        "op": "set",
+        "path": "appearance.value.variant",
+        "value": "text-lg"
+       },
+       {
+        "op": "set",
+        "path": "appearance.value.weight",
+        "value": "semi-bold"
+       },
+       {
+        "op": "set",
+        "path": "appearance.value.color",
+        "value": "text-primary"
+       },
+       {
+        "op": "set",
+        "path": "appearance.styles.padding.all",
+        "value": "p-0"
+       },
+       {
+        "op": "set",
+        "path": "appearance.styles.backgroundColor",
+        "value": "bg-transparent"
+       },
+       {
+        "op": "set",
+        "path": "appearance.styles.borderWidth.all",
+        "value": "border-0"
+       },
+       {
+        "op": "set",
+        "path": "appearance.styles.width",
+        "value": "w-fit"
+       },
+       {
+        "op": "set",
+        "path": "appearance.styles.layout",
+        "value": "flex-shrink-0"
+       }
+      ]
+     },
+     {
+      "blockId": "b_kwpLG",
+      "ops": [
+       {
+        "op": "set",
+        "path": "appearance.justifyContent",
+        "value": "space-between"
+       },
+       {
+        "op": "set",
+        "path": "appearance.styles.gap.all",
+        "value": "gap-md"
+       }
+      ]
+     },
+     {
+      "blockId": "b_gwX0U",
+      "ops": [
+       {
+        "op": "set",
+        "path": "appearance.align",
+        "value": "left"
+       },
+       {
+        "op": "set",
+        "path": "appearance.styles.layout",
+        "value": "flex-shrink-0"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "tool": "delete_blocks",
+   "args": {
+    "blockIds": [
+     "b_QrwaJ"
+    ]
+   }
+  }
+ ],
+ "knowledgeTokens": [
+  "blocks/stat-card@94212f",
+  "concepts/blocks@b85fa5",
+  "blocks/stack@af6398",
+  "ai-editing/value-formatting@6024ee",
+  "blocks/typography@8ff481",
+  "concepts/appearance-styles@ce7640",
+  "ai-editing/batch-edits@c9442b",
+  "ai-editing/creating-blocks@6b14eb"
+ ]
+}

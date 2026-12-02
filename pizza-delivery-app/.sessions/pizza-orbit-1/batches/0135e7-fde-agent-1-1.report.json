@@ -1,0 +1,66 @@
+{
+  "tasks": [
+    {
+      "id": "t1",
+      "status": "ok",
+      "change": "created",
+      "ids": { "entity": "OBJ_pizza_menu_item" },
+      "readBack": [
+        "Pizza Menu Item: get_objects(objectIds [OBJ_pizza_menu_item], parts fields/settings/indexes/definition) returned id OBJ_pizza_menu_item, name \"Pizza Menu Item\", version 0, missing [] and unmirroredFields []",
+        "Pizza Menu Item: fields are name {type string, nameField true, searchable true, sortable true}, description {type string, format textarea}, price {type number}, category {type string, format single-select, oneOf Classic/Veg/Premium}, available {type boolean, default true}; required [name]",
+        "Pizza Menu Item: settings read back store MONGO and access {external false, skipPermissionsFilter false}, so the platform permission filter is kept",
+        "Pizza Menu Item: indexes read back idx_menu_name(SUCCESS) and idx_menu_available_category_name(available, category, name, SUCCESS); get_records with filter available EQUAL true answered total 0, the records left empty for t4",
+        "Pizza Menu Item: find_entity_solutions answered direct [e_6b0fd9a1f778261c39012d66 Orbit Pizza Delivery]"
+      ],
+      "unverified": [
+        "The Menu page search box over name reads with a contains match, which no index can serve; at 100 times it would look at every menu row (a shop menu, hundreds of rows at most)"
+      ],
+      "notes": [
+        "speed: Pizza Menu Item · 0 records now, slow growth (one shop's menu, tens of rows) · reads: Menu page list filter available = true → idx_menu_available_category_name ; Menu page category filter → idx_menu_available_category_name ; a lookup by the pizza name people read on a card → idx_menu_name ; seed read of all rows (t4) → none (full scan of a tiny object) · indexes: idx_menu_name(SUCCESS), idx_menu_available_category_name(available, category, name, SUCCESS) · left without an index: Menu page search box on name (contains match, which no index serves), looks at every row",
+        "handover: Pizza Menu Item object id is OBJ_pizza_menu_item (t4 seeds six records into it, t8 and t9 read it). Its category options are stored as the consts Classic, Veg, Premium and its available field is a boolean with default true."
+      ],
+      "error": ""
+    },
+    {
+      "id": "t2",
+      "status": "ok",
+      "change": "created",
+      "ids": { "entity": "OBJ_pizza_customer" },
+      "readBack": [
+        "Pizza Customer: get_objects(objectIds [OBJ_pizza_customer], parts fields/settings/indexes/definition) returned id OBJ_pizza_customer, name \"Pizza Customer\", version 0, missing [] and unmirroredFields []",
+        "Pizza Customer: fields are fullName {type string, nameField true}, phone {type string}, email {type string}, address {type string, format textarea}; required [fullName]",
+        "Pizza Customer: settings read back store MONGO and access {external false, skipPermissionsFilter false}, so the platform permission filter is kept",
+        "Pizza Customer: get_records with limit 1 answered total 0, the records left empty as the body says",
+        "Pizza Customer: find_entity_solutions answered direct [e_6b0fd9a1f778261c39012d66 Orbit Pizza Delivery]"
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: Pizza Customer · 0 records now, no growth (this solution writes none) · reads: none in this solution → none · indexes: none · left without an index: none",
+        "handover: Pizza Customer object id is OBJ_pizza_customer. No task of the plan reads or writes it; the Order page (t9) writes the customer's name, phone and address onto the Pizza Order record itself."
+      ],
+      "error": ""
+    },
+    {
+      "id": "t3",
+      "status": "ok",
+      "change": "created",
+      "ids": { "entity": "OBJ_pizza_order" },
+      "readBack": [
+        "Pizza Order: get_objects(objectIds [OBJ_pizza_order], parts fields/settings/indexes/definition) returned id OBJ_pizza_order, name \"Pizza Order\", version 0, missing [] and unmirroredFields []",
+        "Pizza Order: fields are customerName {type string, nameField true, searchable true}, customerPhone {type string}, deliveryAddress {type string, format textarea}, pizzaName {type string, searchable true}, quantity {type integer, default 1}, unitPrice {type number}, totalPrice {type number}, status {type string, format single-select, default New, sortable true}, placedAt {type integer, format date-time, dateFormat epoch, sortable true}; required [customerName, pizzaName, quantity, status, placedAt]",
+        "Pizza Order: the status field reads back as type string, format single-select, default \"New\", with the four quotable values New, Preparing, Out for delivery, Delivered (const and title the same text)",
+        "Pizza Order: settings read back store MONGO and access {external false, skipPermissionsFilter false}, so the platform permission filter is kept",
+        "Pizza Order: indexes read back idx_order_placed_at(placedAt, SUCCESS); get_records with sort {field placedAt, direction desc} answered total 0; no relation or lookup field was added to another object",
+        "Pizza Order: find_entity_solutions answered direct [e_6b0fd9a1f778261c39012d66 Orbit Pizza Delivery]"
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: Pizza Order · 0 records now, grows one row per order (daily inflow) · reads: My Orders list sorted by placedAt newest first (t10) → idx_order_placed_at ; Order page writes one row per order (t9) → none needed · indexes: idx_order_placed_at(SUCCESS) · left without an index: none",
+        "handover: Pizza Order object id is OBJ_pizza_order. The status field stores the labels themselves as its option consts (New, Preparing, Out for delivery, Delivered), so t9 writes status \"New\" and t10 can match the stored text directly; placedAt is epoch milliseconds in an integer date-time field; quantity is an integer with default 1.",
+        "handover: get_records takes `sort` as one object {\"field\":\"<name>\",\"direction\":\"desc\"}, not a list; the list form is refused with `Invalid input: expected object, received array at sort`. t10's newest-first read should use that shape.",
+        "feedback:\nBug: The `sort` argument of `get_records` has no documented shape, so the first call is a guess.\nContext: object task t3 of plan e_6b0fda8bf778261c390135e7, proving the Pizza Order list read sorts by `placedAt` newest first; the skill documents the `filters` grammar but says nothing about `sort`.\nWhere: UnifyApps Headless\nEvidence: get_records with \"sort\":[{\"field\":\"placedAt\",\"direction\":\"desc\"}] answers `MCP error -32602: Input validation error: Invalid arguments for tool get_records: Invalid input: expected object, received array at sort`; the same call with \"sort\":{\"field\":\"placedAt\",\"direction\":\"desc\"} succeeds and echoes \"sorts\":[{\"field\":\"properties_placedAt\",\"order\":\"DESC\"}].\nCause: Confirmed: skills/object-storage-manager/SKILL.md gives `sort` no shape at all.\nRegression: run both commands above against any object; the array form fails and the single-object form succeeds."
+      ],
+      "error": ""
+    }
+  ]
+}
