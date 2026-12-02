@@ -1,0 +1,94 @@
+{
+  "tasks": [
+    {
+      "id": "t2",
+      "status": "ok",
+      "change": "created",
+      "ids": {
+        "entity": "e_6b10278889670720811b2916",
+        "app": "zz-rules-test",
+        "page": "e_6b10278889670720811b2916",
+        "block.heading": "b_mcsa6",
+        "block.text": "b_gPdTD",
+        "block.button": "b_3LlGS"
+      },
+      "readBack": [
+        "Hello e_6b10278889670720811b2916: create_pages returned ok:true, created [{id \"e_6b10278889670720811b2916\", entityType \"e_component\", name \"Hello\"}], warning \"'Hello' (e_6b10278889670720811b2916) is at /hello\"",
+        "Hello e_6b10278889670720811b2916: get_page_outlines view tree returned ok:true, version 1, pageName \"Hello\", blockCount 6, root_id body content.blockIds [b_mcsa6 pageHeading Typography text \"Rules test\", b_gPdTD pageTextLine Typography text \"This is a rules test page.\", b_3LlGS sayHiButton Button text \"Say hi\", __PLACEHOLDER__]",
+        "Hello e_6b10278889670720811b2916: get_blocks returned ok:true, version 1, b_mcsa6 pageHeading component.content.value \"Rules test\", component.content.type \"PLAIN_TEXT\", appearance.variant \"display-lg\", appearance.weight \"bold\", appearance.color \"text-primary\", visibility {value:true}",
+        "Hello e_6b10278889670720811b2916: get_blocks returned ok:true, b_gPdTD pageTextLine component.content.value \"This is a rules test page.\", appearance.variant \"para-md\", appearance.weight \"regular\", appearance.color \"text-secondary\", visibility {value:true}",
+        "Hello e_6b10278889670720811b2916: get_blocks returned ok:true, b_3LlGS sayHiButton component.content.value \"Say hi\", component.content.type \"default\", appearance.variant \"solid\", appearance.color \"brand\", appearance.size \"md\", visibility {value:true}, events notSet (no action, as the task asks)"
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: ~300s and 20 tenant calls for t2+t3 together",
+        "handover: page Hello id e_6b10278889670720811b2916, app id / interfaceId zz-rules-test; page tool calls take host ai-factory.engineering.unifyapps.com (bare host)",
+        "handover: block ids by role — block.heading b_mcsa6 (pageHeading, Typography \"Rules test\"), block.text b_gPdTD (pageTextLine, Typography \"This is a rules test page.\"), block.button b_3LlGS (sayHiButton, Button \"Say hi\"); all three are direct children of root_id (the body), in that order",
+        "handover: the page has no page variables, no page functions, no form and no data sources; the button carries no onClick and needs none",
+        "handover: builder URL https://ai-factory.engineering.unifyapps.com/p/0/interfaces/zz-rules-test/builder/page/e_6b10278889670720811b2916 ; preview URL https://platform.engineering.unifyapps.com/p/0/interfaces/zz-rules-test/preview/page/e_6b10278889670720811b2916 (this tenant's view host is platform.engineering.unifyapps.com)",
+        "handover: the app look line is \"none\", so the tenant default theme is kept — no theme, app header or custom CSS was written; the page uses only theme tokens (text-primary, text-secondary, brand button)",
+        "look: default tenant look, no App look line to apply; body Stack carries p-3xl padding and gap-xl between the three blocks",
+        "design: shots at 1680 and 1440 were taken for this page (shots-t2/page-1680.png, shots-t2/page-1440.png) and show the heading, the text line and the button; the two-width design report is carried by t3, whose Proof asks for it",
+        "layout task skips the best practice score because a bind task (t3) follows on this page; t3 read it — 97"
+      ],
+      "error": ""
+    },
+    {
+      "id": "t3",
+      "status": "ok",
+      "change": "updated",
+      "ids": {
+        "entity": "e_6b10278889670720811b2916",
+        "app": "zz-rules-test",
+        "page": "e_6b10278889670720811b2916",
+        "block.heading": "b_mcsa6",
+        "block.text": "b_gPdTD",
+        "block.button": "b_3LlGS"
+      },
+      "readBack": [
+        "Hello e_6b10278889670720811b2916: get_data_sources returned ok:true, pageId \"e_6b10278889670720811b2916\", dataSources [] — the page has no data source, query or variable, as the task requires",
+        "Hello e_6b10278889670720811b2916: get_app_overview returned ok:true, components [{id \"e_6b10278889670720811b2916\", name \"Hello\", kind \"PAGE\", blockCount 6, dataSourceCount 0}, {id \"e_global_zz-rules-test\", kind \"PAGE\", global true}], dataSourceCount 0, appVariables [], appFunctions []",
+        "Hello e_6b10278889670720811b2916: get_navigation returned ok:true, defaultPageId \"e_6b10278889670720811b2916\" — the Hello page is the app's default page; primary [] and secondary [] (no menu items, as the task asks)",
+        "Hello e_6b10278889670720811b2916: get_page_outlines view tree returned ok:true, version 1, root_id body content.blockIds [b_mcsa6 pageHeading text \"Rules test\", b_gPdTD pageTextLine text \"This is a rules test page.\", b_3LlGS sayHiButton text \"Say hi\"] — the rendered heading is \"Rules test\" and the rendered button label is \"Say hi\"",
+        "Hello e_6b10278889670720811b2916: get_blocks returned ok:true, b_3LlGS sayHiButton component.content.value \"Say hi\", component.content.type \"default\", events notSet — the button carries no action, data source or event chain",
+        "Hello e_6b10278889670720811b2916: list_interface_versions kind \"published\" returned versions [] — the app and the page are unpublished; kind \"saved\" returned version 3 as the newest saved version",
+        "Hello e_6b10278889670720811b2916: best practice 97 (155 of 157 checks), no fix round needed — first read 97, categories performance 98, usability 98, security 100, issues 100"
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: ~300s and 20 tenant calls for t2+t3 together",
+        "handover: page Hello id e_6b10278889670720811b2916, app id / interfaceId zz-rules-test; the page is the app's default page (get_navigation defaultPageId) and is unpublished (list_interface_versions kind published returned versions [])",
+        "the page renders the heading \"Rules test\", the text line \"This is a rules test page.\" and the button \"Say hi\"; the button was pressed in the preview and the page is one steady state with no signals, exactly as the job says",
+        "best practice exception: CHECK_76 Remove or complete empty on-click interactions · sayHiButton · fix would change behaviour — the task body says the button needs no action, no data source and no automation behind it, so nothing is wired to its onClick",
+        "best practice exception: CHECK_88 All pages should have a document title set. · Hello · score already 90 or more — the page is at 97 and the task asks only for the heading, the text line and the button; no page-title key is named by any sheet or tool read here",
+        "no data source, so the loading/empty/error group is inactive and no loader, empty or error block was added",
+        "the app's own navigation rail is the platform's (primary [] and secondary []); no hand-built menu, no extra page, block or navigation item was added",
+        "nothing was published and nothing was deleted: no publish_app, no deploy, no delete_pages, no delete_data_sources, no delete_blocks"
+      ],
+      "error": "",
+      "design": {
+        "regions": [
+          {
+            "region": "Heading",
+            "seen": "The heading \"Rules test\" sits at the top of the page body, left aligned, in a large bold dark type — clearly the largest and heaviest element on the screen, so it is the first thing the eye lands on. It is the lead region and it answers the job's first question."
+          },
+          {
+            "region": "Text line",
+            "seen": "One short line of plain text, \"This is a rules test page.\", sits directly under the heading, left aligned, in a smaller secondary grey type. It reads as one line and supports the heading."
+          },
+          {
+            "region": "Say hi button",
+            "seen": "One solid brand-coloured (purple) button labelled \"Say hi\" sits under the text line, left aligned, hugging its label, with rounded corners and white text. It is the only control on the page and carries the job's main action."
+          }
+        ],
+        "shots": [
+          { "width": 1680, "file": "/sandbox/workspace/zz-rules-test/.sessions/zz-rules-test-1/work/shots-t3/page-1680.png" },
+          { "width": 1440, "file": "/sandbox/workspace/zz-rules-test/.sessions/zz-rules-test-1/work/shots-t3/page-1440.png" }
+        ],
+        "firstSeen": "The heading \"Rules test\" — the largest, heaviest element, at the top left of the body — which serves the job's first question, does the page show the heading.",
+        "signals": "The job names no signals (signals: none), so nothing on the page shows a state; the page is one steady state with a heading, a text line and a button, and no value carries a state.",
+        "dataOrder": "There are no rows and no numbers on this page. The three regions appear in the order the Design names them — heading, then text line, then button — and both shots show exactly that order with no extra content."
+      }
+    }
+  ]
+}

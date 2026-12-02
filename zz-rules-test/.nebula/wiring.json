@@ -1,0 +1,31 @@
+{
+  "entities": [
+    {
+      "kind": "app",
+      "id": "zz-rules-test",
+      "name": "zz-rules-test",
+      "version": 3,
+      "stale": false
+    },
+    {
+      "kind": "page",
+      "id": "e_global_zz-rules-test",
+      "name": "global-page-of-zz-rules-test",
+      "version": 0,
+      "stale": false,
+      "appId": "zz-rules-test",
+      "dataSources": []
+    },
+    {
+      "kind": "page",
+      "id": "e_6b10278889670720811b2916",
+      "name": "Hello",
+      "version": 1,
+      "stale": false,
+      "appId": "zz-rules-test",
+      "dataSources": []
+    }
+  ],
+  "edges": [],
+  "unknown": []
+}

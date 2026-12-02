@@ -1,0 +1,55 @@
+{
+  "tasks": [
+    {
+      "id": "t4",
+      "status": "ok",
+      "ids": {
+        "entity": "e_6b10278889670720811b2916",
+        "app": "zz-rules-test",
+        "page": "e_6b10278889670720811b2916",
+        "block.heading": "b_mcsa6",
+        "block.text": "b_gPdTD",
+        "block.button": "b_3LlGS"
+      },
+      "readBack": [
+        "Hello e_6b10278889670720811b2916: cache blocks b_mcsa6 -> Typography pageHeading, content.value \"Rules test\", appearance weight bold variant display-lg, parent root_id",
+        "Hello e_6b10278889670720811b2916: cache blocks b_gPdTD -> Typography pageTextLine, content.value \"This is a rules test page.\", appearance weight regular variant para-md, parent root_id",
+        "Hello e_6b10278889670720811b2916: cache blocks b_3LlGS -> Button sayHiButton, content.value \"Say hi\", appearance color brand size md variant solid, parent root_id",
+        "Hello e_6b10278889670720811b2916: cache outline shows 6 of 6 blocks - root_id (Stack body), b_mcsa6, b_gPdTD, b_3LlGS, header_id (hidden), footer_id (hidden); no other content block",
+        "Hello e_6b10278889670720811b2916: cache ds = 0 data sources; cache deps = 0 edges; cache events = 0 events",
+        "zz-rules-test: cache app -> 2 pages (global-page-of-zz-rules-test, Hello/hello), mode config, access PRIVATE, version 3, deployed.version null",
+        "zz-rules-test: get_navigation -> version 3, defaultPageId e_6b10278889670720811b2916, primary [] secondary [] destinations {}",
+        "shots-review-t4/page-1680.png (1680px) and shots-review-t4/page-1440.png (1440px): the two ua-browser shots I took and read; page shows heading 'Rules test', text line 'This is a rules test page.', button labelled 'Say hi'"
+      ],
+      "unverified": [
+        "Nothing deleted: a delete leaves no record to read, so I checked the live app, page and nav instead - zz-rules-test has only its 2 pages and Hello its 3 content blocks; the check that would settle a past delete is the tenant's audit/version history, which no read tool here exposes."
+      ],
+      "notes": [
+        "Element check 1 - heading: b_mcsa6 Typography content.value \"Rules test\" at the top of the page; seen as the loudest line in both shots; MATCH.",
+        "Element check 2 - text line: b_gPdTD Typography content.value \"This is a rules test page.\" directly under the heading, one line; MATCH.",
+        "Element check 3 - button: b_3LlGS Button content.value \"Say hi\", solid brand button under the text; MATCH.",
+        "Nothing else on Hello: 3 visible blocks only; header_id and footer_id are the hidden platform chrome; MATCH (nothing extra added).",
+        "No object: object search query zz-rules-test returned total 0; no object carries this app; MATCH.",
+        "No automation: automation-code search_workflows nameContains zz-rules-test returned total 0; MATCH.",
+        "No data source: cache ds on Hello returned 0 data sources; MATCH.",
+        "Nothing published: list_interface_versions kind=published returned versions []; app cache deployed.version null; MATCH.",
+        "shooting: two ua-browser shots, both outcome passed on https://platform.engineering.unifyapps.com/p/0/interfaces/zz-rules-test/preview/hello, 1680px and 1440px; 4.7s + 4.1s, 2 calls.",
+        "console noise seen in both shots (not a page finding): 'Failed to load resource: the server responded with a status of 500' and 'UAFetchError: PLATFORM with id MQTT:PLATFORM:0 not found' on /api/mqtt/connectionDetails - platform preview MQTT channel, unrelated to the three requested elements."
+      ],
+      "error": "",
+      "review": {
+        "verdict": "pass",
+        "qualities": {
+          "hierarchy": "pass",
+          "grouping": "pass",
+          "alignment": "pass",
+          "contrast": "pass",
+          "readability": "pass",
+          "consistency": "pass",
+          "states": "pass"
+        },
+        "findings": []
+      }
+    }
+  ]
+}

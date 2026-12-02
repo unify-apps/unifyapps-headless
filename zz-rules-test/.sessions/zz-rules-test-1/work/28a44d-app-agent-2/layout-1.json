@@ -1,0 +1,83 @@
+{
+  "pageId": "e_6b10278889670720811b2916",
+  "expectedVersions": { "e_6b10278889670720811b2916": 0 },
+  "knowledgeTokens": [
+    "ai-editing/batch-edits@c9442b",
+    "ai-editing/creating-blocks@6b14eb",
+    "concepts/blocks@b85fa5",
+    "ai-editing/condition-objects@642bcb",
+    "concepts/add-on-slots@1036e2",
+    "concepts/icon-names@f0f9a7",
+    "blocks/stack@af6398",
+    "blocks/typography@8ff481",
+    "blocks/button@8b5037",
+    "concepts/appearance-styles@ce7640"
+  ],
+  "steps": [
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Typography",
+        "tempId": "t_heading",
+        "name": "pageHeading",
+        "placement": { "parentBlockId": "root_id", "insertPos": "0" },
+        "props": [
+          { "path": "content.type", "value": "PLAIN_TEXT" },
+          { "path": "content.value", "value": "Rules test" },
+          { "path": "appearance.variant", "value": "display-lg" },
+          { "path": "appearance.weight", "value": "bold" },
+          { "path": "appearance.color", "value": "text-primary" }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Typography",
+        "tempId": "t_text",
+        "name": "pageTextLine",
+        "placement": { "parentBlockId": "root_id", "insertPos": "1" },
+        "props": [
+          { "path": "content.type", "value": "PLAIN_TEXT" },
+          { "path": "content.value", "value": "This is a rules test page." },
+          { "path": "appearance.variant", "value": "para-md" },
+          { "path": "appearance.weight", "value": "regular" },
+          { "path": "appearance.color", "value": "text-secondary" }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Button",
+        "tempId": "t_button",
+        "name": "sayHiButton",
+        "placement": { "parentBlockId": "root_id", "insertPos": "2" },
+        "props": [
+          { "path": "content.type", "value": "default" },
+          { "path": "content.value", "value": "Say hi" },
+          { "path": "appearance.variant", "value": "solid" },
+          { "path": "appearance.color", "value": "brand" },
+          { "path": "appearance.size", "value": "md" }
+        ]
+      }
+    },
+    {
+      "tool": "update_blocks",
+      "args": {
+        "edits": [
+          {
+            "blockId": "root_id",
+            "ops": [
+              { "op": "set", "path": "appearance.direction", "value": "column" },
+              { "op": "set", "path": "appearance.alignItems", "value": "flex-start" },
+              { "op": "set", "path": "appearance.justifyContent", "value": "flex-start" },
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-xl" } },
+              { "op": "set", "path": "appearance.styles.padding", "value": { "all": "p-3xl" } }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

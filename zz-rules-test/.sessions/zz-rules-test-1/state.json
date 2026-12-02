@@ -1,0 +1,25 @@
+{
+  "claudeSessionId": "zz-rules-test-1",
+  "tenant": "ai-factory.engineering.unifyapps.com",
+  "solutionId": "e_6b10267a331ccc395aefb72d",
+  "solutionName": "zz-rules-test",
+  "key": "zz-rules-test--ai-factory.engineering.unifyapps.com--e_6b10267a331ccc395aefb72d",
+  "mode": "sonic",
+  "storage": "platform",
+  "openingRequest": null,
+  "userEmail": "shailendra.singh@unifyapps.com",
+  "userId": "509520",
+  "environment": "uat",
+  "startedAt": "2026-12-02T14:09:02.433Z",
+  "planIds": [
+    "e_6b1026b46e722b213028a44d"
+  ],
+  "pendingSave": null,
+  "planCreates": {},
+  "noResume": true,
+  "agentNames": [
+    "28a44d-app-agent-1",
+    "28a44d-app-agent-2",
+    "28a44d-page-reviewer-1"
+  ]
+}

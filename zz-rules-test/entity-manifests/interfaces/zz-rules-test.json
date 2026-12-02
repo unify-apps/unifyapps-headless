@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "interfaceId": "zz-rules-test",
+  "validatedAt": "2026-12-02T14:22:40.986Z",
+  "retiredKeys": [],
+  "members": [
+    {
+      "key": "e_interface:zz-rules-test",
+      "entityType": "e_interface",
+      "id": "zz-rules-test",
+      "parentKey": null
+    },
+    {
+      "key": "e_component:e_global_zz-rules-test",
+      "entityType": "e_component",
+      "id": "e_global_zz-rules-test",
+      "parentKey": "e_interface:zz-rules-test"
+    },
+    {
+      "key": "e_component:e_6b10278889670720811b2916",
+      "entityType": "e_component",
+      "id": "e_6b10278889670720811b2916",
+      "parentKey": "e_interface:zz-rules-test"
+    }
+  ]
+}

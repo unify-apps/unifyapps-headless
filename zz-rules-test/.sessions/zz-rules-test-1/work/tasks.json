@@ -1,0 +1,38 @@
+[
+  {
+    "id": "t1",
+    "kind": "app",
+    "entity": { "kind": "app", "name": "zz-rules-test", "id": "zz-rules-test" },
+    "title": "Create the no-code app zz-rules-test",
+    "body": "Create a new no-code app named zz-rules-test in this solution on the tenant.\nThis is a no-code app, not a code app: build it with the application-builder tools, do not use Code Builder and do not create a git repository.\nName it exactly zz-rules-test, with no other app and no second app of the same name.\nDo not create any object, data source, connector or automation for this app.\nDo not publish the app or any page: publishing is out of scope for this request.\nReport the app's own id and the workspace/interface id the page tasks must use.",
+    "proof": "A tool read-back names the app zz-rules-test and its id, and shows the app holds zero pages yet.",
+    "dependsOn": []
+  },
+  {
+    "id": "t2",
+    "kind": "page-layout",
+    "entity": { "kind": "page", "name": "Hello", "app": "zz-rules-test", "appId": "zz-rules-test" },
+    "title": "Add the page Hello with heading, text line and button",
+    "body": "In the app from task t1, create exactly one page named Hello.\nPut a heading block on it whose text is exactly: Rules test\nPut one line of plain text under the heading, short and neutral, for example: This is a rules test page.\nPut one button block under the text line, labelled exactly: Say hi\nThe button needs no action, no data source and no automation behind it, this request asks for the label only.\nUse only this one page in this app: do not add extra pages, blocks, navigation items or menus.\nDo not publish the page: leave it unpublished.",
+    "proof": "A read-back of the page shows the page name Hello and its blocks: heading 'Rules test', one text line, button 'Say hi'.",
+    "dependsOn": ["t1"]
+  },
+  {
+    "id": "t3",
+    "kind": "page-bind",
+    "entity": { "kind": "page", "name": "Hello", "app": "zz-rules-test", "appId": "zz-rules-test" },
+    "title": "Bind the Hello page and leave it unpublished",
+    "body": "Using the app from t1 and the page from t2, make the page Hello the app's page and settle its bindings.\nThis app has no objects and no automations, so the page must stay free of any data source, query, variable or event chain.\nConfirm that the heading text 'Rules test', the text line and the button 'Say hi' are what the page actually renders.\nKeep the page unpublished: do not publish the app or the page, and do not deploy anything.\nReport the page's id, the app's id and the exact rendered heading and button labels.",
+    "proof": "A tool read-back of the opened page shows heading 'Rules test', the text line and button 'Say hi', with no data sources attached and the page unpublished.",
+    "dependsOn": ["t2"]
+  },
+  {
+    "id": "t4",
+    "kind": "page-review",
+    "entity": { "kind": "page", "name": "Hello", "app": "zz-rules-test", "appId": "zz-rules-test" },
+    "title": "Review the Hello page against the request",
+    "body": "Review the app zz-rules-test and its page Hello as task t3 left them.\nCheck that the page shows the heading 'Rules test', one line of text under it, and a button labelled 'Say hi', and that nothing else was added.\nCheck that no object, automation, data source or publish was made for this app, and nothing was deleted.\nTake your own two pictures of the page on this machine with the ua-browser command, as your own instructions say, and look at them.\nReport one line per finding: what you checked, what you saw and whether it matches the request.",
+    "proof": "A review report with the two picture paths and a finding line per requested element, each saying match or no match.",
+    "dependsOn": ["t3"]
+  }
+]
