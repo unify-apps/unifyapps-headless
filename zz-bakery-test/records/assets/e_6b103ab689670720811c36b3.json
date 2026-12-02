@@ -1,0 +1,19 @@
+{
+  "createdTime": 1796225718530,
+  "deleted": false,
+  "entityType": "solution_linked_assets",
+  "id": "e_6b103ab689670720811c36b3",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796225718530,
+  "modifiedTime": 1796225718530,
+  "ownerUserId": 509520,
+  "properties": {
+    "asset_class": "e_interface",
+    "asset_id": "app-c6c0537531b9",
+    "state": "COMPLETED",
+    "solution_id": "e_6b103609331ccc395af067b0"
+  },
+  "standard": false,
+  "version": 0
+}

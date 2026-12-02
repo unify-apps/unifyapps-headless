@@ -1,0 +1,43 @@
+{
+  "tasks": [
+    {
+      "id": "t4",
+      "status": "ok",
+      "change": "created",
+      "ids": {
+        "entity": "obj_9q0wu",
+        "records": [
+          "sourdough-loaf",
+          "croissant",
+          "chocolate-cake",
+          "blueberry-muffin",
+          "baguette",
+          "oatmeal-cookie",
+          "cinnamon-roll",
+          "flat-white"
+        ]
+      },
+      "readBack": [
+        "zz-bakery-test-product obj_9q0wu: get_objects before the write returned fields sku,name,category,description,imageUrl,price,available; required sku,name,category,price; picklists.category bread,cake,pastry,cookie,beverage",
+        "zz-bakery-test-product obj_9q0wu: get_records before the write returned total 0 (no rows stored)",
+        "zz-bakery-test-product obj_9q0wu: apply_record_edits returned 8 create results each ok:true, recordId sourdough-loaf, croissant, chocolate-cake, blueberry-muffin, baguette, oatmeal-cookie, cinnamon-roll, flat-white",
+        "zz-bakery-test-product obj_9q0wu: get_records after the write returned total 8; sourdough-loaf | sku=sourdough-loaf | name=Sourdough Loaf | category=bread | price=24 | available=true",
+        "zz-bakery-test-product obj_9q0wu: oatmeal-cookie | sku=oatmeal-cookie | name=Oatmeal Cookie | category=cookie | price=6 | available=true",
+        "zz-bakery-test-product obj_9q0wu: flat-white | sku=flat-white | name=Flat White | category=beverage | price=14 | available=true",
+        "zz-bakery-test-product obj_9q0wu: croissant | sku=croissant | name=Butter Croissant | category=pastry | price=9 | available=true",
+        "zz-bakery-test-product obj_9q0wu: cinnamon-roll | sku=cinnamon-roll | name=Cinnamon Roll | category=pastry | price=11 | available=false",
+        "zz-bakery-test-product obj_9q0wu: chocolate-cake | sku=chocolate-cake | name=Chocolate Fudge Cake | category=cake | price=85 | available=true",
+        "zz-bakery-test-product obj_9q0wu: blueberry-muffin | sku=blueberry-muffin | name=Blueberry Muffin | category=cake | price=12 | available=true",
+        "zz-bakery-test-product obj_9q0wu: baguette | sku=baguette | name=French Baguette | category=bread | price=8 | available=true",
+        "zz-bakery-test-product obj_9q0wu: every row stores the picklist code (bread, cake, pastry, cookie, beverage), never the label; no record id was sent, the platform set each id from the sku primary key"
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: 65s, 5 tool calls (claim, get_objects, get_records read, apply_record_edits, get_records read-back)",
+        "handover: zz-bakery-test-product obj_9q0wu now holds 8 catalog rows with ids equal to their sku values: sourdough-loaf, croissant, chocolate-cake, blueberry-muffin, baguette, oatmeal-cookie, cinnamon-roll, flat-white; category codes are bread, cake, pastry, cookie, beverage; cinnamon-roll has available false, the other 7 true.",
+        "Security: the object keeps access.external false and skipPermissionsFilter false; the write set only the field names the task listed (sku, name, category, price, available, description)."
+      ],
+      "error": ""
+    }
+  ]
+}

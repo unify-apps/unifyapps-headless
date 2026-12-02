@@ -1,0 +1,55 @@
+{
+  "tasks": [
+    {
+      "id": "t1",
+      "status": "ok",
+      "change": "created",
+      "ids": { "entity": "obj_9q0wu" },
+      "readBack": [
+        "zz-bakery-test-product obj_9q0wu: get_objects fields sku,name,category,description,imageUrl,price,available; required sku,name,category,price; sku schema {\"type\":\"string\",\"title\":\"SKU\",\"primaryKey\":true,\"searchable\":true}; name schema {\"type\":\"string\",\"title\":\"Name\",\"nameField\":true,\"searchable\":true,\"sortable\":true}; category schema type string format single-select; picklists.category bread,cake,pastry,cookie,beverage; description {\"type\":\"string\",\"format\":\"textarea\"}; imageUrl {\"type\":\"string\"}; price {\"type\":\"number\"}; available {\"type\":\"boolean\"}; unmirroredFields []",
+        "zz-bakery-test-product obj_9q0wu: get_objects settings.data.store MONGO, settings.access.external false, skipPermissionsFilter false; index catalog_available_category_name on available,asc + category,asc + name,asc status SUCCESS"
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: zz-bakery-test-product · 0 records, slow (one row per product in the catalog) · reads: catalog list page filters available + category and sorts name → catalog_available_category_name ; order lookup by sku (EQUAL) → sku primaryKey index ; catalog search box ICONTAINS name → none (text search cannot use an index) · indexes: catalog_available_category_name SUCCESS · left without an index: search box ICONTAINS on name, looks at all rows at 100 times (the catalog is expected to stay small)",
+        "handover: zz-bakery-test-product is obj_9q0wu; primaryKey sku, nameField name; picklist category codes bread, cake, pastry, cookie, beverage.",
+        "speed: 1 create call, 2 read calls, ~40s."
+      ],
+      "error": ""
+    },
+    {
+      "id": "t2",
+      "status": "ok",
+      "change": "created",
+      "ids": { "entity": "obj_y8ho6" },
+      "readBack": [
+        "zz-bakery-test-order obj_y8ho6: get_objects fields orderRef,customerName,phone,address,deliverySlot,status,subtotal,deliveryFee,total,notes,placedAt; required orderRef,customerName,phone,address,deliverySlot,status; orderRef schema {\"type\":\"string\",\"title\":\"Order reference\",\"primaryKey\":true,\"searchable\":true,\"nameField\":true}; customerName/phone/address type string; deliverySlot format single-select oneOf asap,morning,afternoon,evening; status format single-select oneOf placed,preparing,out_for_delivery,delivered,cancelled; subtotal/deliveryFee/total type number; notes format textarea; placedAt {\"type\":\"integer\",\"format\":\"date\",\"dateFormat\":\"epoch\",\"sortable\":true}; unmirroredFields []",
+        "zz-bakery-test-order obj_y8ho6: get_objects picklists.deliverySlot asap,morning,afternoon,evening; picklists.status placed,preparing,out_for_delivery,delivered,cancelled; settings.data.store MONGO; access.external false, skipPermissionsFilter false; index status_recent on status,asc + placedAt,desc status SUCCESS"
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: zz-bakery-test-order · 0 records, grows one row per order · reads: order lookup screen filters orderRef EQUAL → orderRef primaryKey index ; order list filters status and sorts placedAt desc → status_recent · indexes: status_recent SUCCESS · left without an index: none",
+        "handover: zz-bakery-test-order is obj_y8ho6; primaryKey orderRef (nameField orderRef); deliverySlot codes asap, morning, afternoon, evening; status codes placed, preparing, out_for_delivery, delivered, cancelled; placedAt is integer format date dateFormat epoch (epoch milliseconds).",
+        "speed: 1 create call, 2 read calls, ~40s."
+      ],
+      "error": ""
+    },
+    {
+      "id": "t3",
+      "status": "ok",
+      "change": "created",
+      "ids": { "entity": "obj_sbl70" },
+      "readBack": [
+        "zz-bakery-test-order-item obj_sbl70: get_objects fields orderRef,sku,productName,unitPrice,quantity,lineTotal; required orderRef,sku; orderRef {\"type\":\"string\",\"title\":\"Order reference\",\"searchable\":true}; sku {\"type\":\"string\",\"title\":\"SKU\"}; productName {\"type\":\"string\",\"title\":\"Product name\",\"nameField\":true}; unitPrice/quantity/lineTotal type number; no foreignKey on the object, so an order and its lines can be written in one checkout; unmirroredFields []",
+        "zz-bakery-test-order-item obj_sbl70: get_objects index lines_by_order on orderRef,asc status SUCCESS; settings.data.store MONGO; access.external false, skipPermissionsFilter false"
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: zz-bakery-test-order-item · 0 records, grows several rows per order (the fastest-growing of the three) · reads: order confirmation/lookup reads the lines of one order, filters orderRef EQUAL → lines_by_order · indexes: lines_by_order SUCCESS · left without an index: none",
+        "handover: zz-bakery-test-order-item is obj_sbl70; it carries the order's orderRef as plain text (no lookup), so the checkout can write the order and its lines in one pass.",
+        "speed: 1 create call, 2 read calls, ~40s."
+      ],
+      "error": ""
+    }
+  ]
+}

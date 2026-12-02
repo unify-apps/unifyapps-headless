@@ -1,0 +1,56 @@
+{
+  "host": "https://ai-factory.engineering.unifyapps.com",
+  "steps": [
+    {
+      "tool": "create_object",
+      "args": {
+        "name": "zz-bakery-test-order-item",
+        "pluralName": "zz-bakery-test-order-items",
+        "description": "One line of a zz-bakery-test order; carries the order's orderRef as plain text so an order and its lines can be written in one checkout.",
+        "fields": {
+          "orderRef": {
+            "type": "string",
+            "title": "Order reference",
+            "searchable": true
+          },
+          "sku": {
+            "type": "string",
+            "title": "SKU"
+          },
+          "productName": {
+            "type": "string",
+            "title": "Product name",
+            "nameField": true
+          },
+          "unitPrice": {
+            "type": "number",
+            "title": "Unit price"
+          },
+          "quantity": {
+            "type": "number",
+            "title": "Quantity"
+          },
+          "lineTotal": {
+            "type": "number",
+            "title": "Line total"
+          }
+        },
+        "required": [
+          "orderRef",
+          "sku"
+        ],
+        "indexes": [
+          {
+            "name": "lines_by_order",
+            "fields": [
+              {
+                "field": "orderRef",
+                "direction": "asc"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

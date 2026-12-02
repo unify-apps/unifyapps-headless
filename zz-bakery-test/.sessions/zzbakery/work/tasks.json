@@ -1,0 +1,56 @@
+[
+  {
+    "id": "t1",
+    "kind": "object",
+    "entity": { "kind": "object", "name": "zz-bakery-test-product" },
+    "title": "Create the zz-bakery-test-product object",
+    "body": "Read the live object list for an object named zz-bakery-test-product first: search the tenant for that exact name and read the planned OBJ_ id.\nIf an object of that name already exists, stop and report it: this task creates a new object only.\nCreate the object zz-bakery-test-product in one apply_object_batch create_object step, with that name as its display name.\nAdd every field this body lists: sku string required primaryKey; name string required; category picklist required with codes bread, cake, pastry, cookie, beverage labelled Bread, Cake, Pastry, Cookie, Beverage; description string optional; imageUrl string optional; price number required; available boolean optional.\nFollow the object schema format the object storage skill gives for every field property, and point any read of the format at that skill rather than inventing one.\nRead the object back with get_objects and confirm sku is the primary key and every field above is present with the type this body gives.\nReport the object id in ids.entity.",
+    "proof": "get_objects on the new object id shows every field this body lists, with sku as primaryKey and the picklist codes bread, cake, pastry, cookie and beverage.",
+    "dependsOn": []
+  },
+  {
+    "id": "t2",
+    "kind": "object",
+    "entity": { "kind": "object", "name": "zz-bakery-test-order" },
+    "title": "Create the zz-bakery-test-order object",
+    "body": "Read the live object list for an object named zz-bakery-test-order first: search the tenant for that exact name and read the planned OBJ_ id.\nIf an object of that name already exists, stop and report it: this task creates a new object only.\nCreate the object zz-bakery-test-order in one apply_object_batch create_object step, with that name as its display name.\nAdd every field this body lists: orderRef string required primaryKey; customerName string required; phone string required; address string required; deliverySlot picklist required with codes asap, morning, afternoon, evening labelled As soon as possible, Morning, Afternoon, Evening; status picklist required with codes placed, preparing, out_for_delivery, delivered, cancelled labelled Placed, Preparing, Out for delivery, Delivered, Cancelled; subtotal number; deliveryFee number; total number; notes string optional; placedAt date storing epoch milliseconds.\nFollow the object schema format the object storage skill gives for every field property.\nRead the object back with get_objects and confirm every field above is present with the type this body gives and both picklists carry the codes named here.\nReport the object id in ids.entity.",
+    "proof": "get_objects on the new object id shows every field this body lists, with orderRef as primaryKey and both picklists carrying the codes named here.",
+    "dependsOn": []
+  },
+  {
+    "id": "t3",
+    "kind": "object",
+    "entity": { "kind": "object", "name": "zz-bakery-test-order-item" },
+    "title": "Create the zz-bakery-test-order-item object",
+    "body": "Read the live object list for an object named zz-bakery-test-order-item first: search the tenant for that exact name and read the planned OBJ_ id.\nIf an object of that name already exists, stop and report it: this task creates a new object only.\nCreate the object zz-bakery-test-order-item in one apply_object_batch create_object step, with that name as its display name.\nAdd every field this body lists: orderRef string required holding the order's orderRef; sku string required; productName string; unitPrice number; quantity number; lineTotal number.\nFollow the object schema format the object storage skill gives for every field property, and keep this object free of a lookup so the order and this line can be written in one checkout.\nRead the object back with get_objects and confirm every field above is present with the type this body gives.\nReport the object id in ids.entity.",
+    "proof": "get_objects on the new object id shows every field this body lists with the types this body gives.",
+    "dependsOn": []
+  },
+  {
+    "id": "t4",
+    "kind": "record",
+    "entity": { "kind": "record", "name": "zz-bakery-test-product" },
+    "title": "Seed the bakery catalog",
+    "body": "Read the object zz-bakery-test-product with get_objects and read its stored rows with get_records before writing.\nWrite these rows with apply_record_edits, one edit per row, each with the plain field names: sku sourdough-loaf, name Sourdough Loaf, category bread, price 24, available true, description A slow-fermented country loaf.\nsku croissant, name Butter Croissant, category pastry, price 9, available true, description Laminated with French butter.\nsku chocolate-cake, name Chocolate Fudge Cake, category cake, price 85, available true, description A whole eight-inch cake for sharing.\nsku blueberry-muffin, name Blueberry Muffin, category cake, price 12, available true, description Baked with fresh blueberries.\nsku baguette, name French Baguette, category bread, price 8, available true, description A crisp crust and a soft crumb.\nsku oatmeal-cookie, name Oatmeal Cookie, category cookie, price 6, available true, description Chewy, with rolled oats and raisins.\nsku cinnamon-roll, name Cinnamon Roll, category pastry, price 11, available false, description Sold out today; back tomorrow.\nsku flat-white, name Flat White, category beverage, price 14, available true, description Two shots with steamed milk.\nStore the picklist codes, never their labels, and write no record id: the platform sets each id.\nRead the rows back with get_records and confirm every row above is stored with its price and its category code.\nReport the object id in ids.entity and the row ids it wrote in ids.records.",
+    "proof": "get_records on the object shows the rows this body names, each with its sku, name, category code, price and available value.",
+    "dependsOn": ["t1"]
+  },
+  {
+    "id": "t5",
+    "kind": "code-app",
+    "entity": { "kind": "code-app", "name": "zz-bakery-test-shop" },
+    "title": "Create the shop code app with catalog, cart and checkout",
+    "body": "Read the app with get_code_app for the app this plan calls zz-bakery-test-shop; when it answers that the app is not there, create it with create_code_app, name zz-bakery-test-shop, and report the appId it answers.\nDownload the branch source with get_branch_codebase and work in the localPath it answers; never create a branch.\nBuild the catalog screen: the zz-bakery-test-product records that are available, as a grid of cards with the product name, its price and its image, with a category filter over bread, cake, pastry, cookie and beverage and a search box over the product name.\nBuild the product detail view with the product's name, description, price and an add-to-cart action, and build the cart screen: the lines with their quantity steppers and a remove action, and the subtotal worked out from the lines.\nBuild the checkout screen: customer name, phone, delivery address, delivery slot as asap, morning, afternoon or evening, and an optional note, showing a flat delivery fee of 5 and the total of subtotal plus delivery fee.\nOn submit write one zz-bakery-test-order record and one zz-bakery-test-order-item record per cart line through the app's Storage data sources, set orderRef from a reference the app builds, set status to the code placed, set placedAt to the current time in epoch milliseconds, then clear the cart and open the order confirmation screen.\nGive the app its Storage data sources with create_code_app_data_sources when the FETCH id in app/src/data/bindings.ts is empty, and add each object this app reads or writes to ENTITY in that file with the object id its object task reported.\nShow a loading state, an empty state and an error state with a retry on the catalog screen.\nHold the branch, push the whole change with push_code_patch, and release the branch; report the commit it answers and the appId in ids.entity.",
+    "proof": "get_code_app answers the commit this task pushed as its head.sha, and the change names the catalog, detail, cart and checkout files; a [visual] look at the local dev server shows the catalog with products.",
+    "dependsOn": ["t1", "t2", "t3"]
+  },
+  {
+    "id": "t6",
+    "kind": "code-app",
+    "entity": { "kind": "code-app", "name": "zz-bakery-test-shop" },
+    "title": "Add the confirmation and order lookup screens",
+    "body": "Pull the branch with get_branch_codebase before editing, so this change builds on the push the earlier task made.\nBuild the order confirmation screen: the order reference of the order just placed, its delivery address, its delivery slot and its total, with a link back to the catalog.\nBuild the order lookup screen: a reference box that finds one zz-bakery-test-order record by its orderRef through the app's Storage data sources, and shows its status, its delivery details, its lines and its total.\nShow the status codes placed, preparing, out_for_delivery, delivered and cancelled on that screen with their labels Placed, Preparing, Out for delivery, Delivered and Cancelled, and show an empty state when no order matches the reference.\nPut both screens in the app's navigation beside the catalog and the cart.\nRead the app's settings with get_code_app_settings, and when its name is not zz-bakery-test-shop set it with update_code_app_settings and read the panel back.\nHold the branch, push the whole change with push_code_patch, and release the branch; report the commit it answers and the appId in ids.entity.",
+    "proof": "get_code_app answers the commit this task pushed as its head.sha, and the change names the confirmation and order lookup files; a [visual] look at the local dev server shows the lookup screen with an order found by its reference.",
+    "dependsOn": ["t5"]
+  }
+]

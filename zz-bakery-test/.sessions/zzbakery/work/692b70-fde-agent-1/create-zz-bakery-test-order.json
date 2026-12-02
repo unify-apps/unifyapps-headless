@@ -1,0 +1,131 @@
+{
+  "host": "https://ai-factory.engineering.unifyapps.com",
+  "steps": [
+    {
+      "tool": "create_object",
+      "args": {
+        "name": "zz-bakery-test-order",
+        "pluralName": "zz-bakery-test-orders",
+        "description": "One placed delivery order of the zz-bakery-test shop.",
+        "fields": {
+          "orderRef": {
+            "type": "string",
+            "title": "Order reference",
+            "primaryKey": true,
+            "searchable": true,
+            "nameField": true
+          },
+          "customerName": {
+            "type": "string",
+            "title": "Customer name"
+          },
+          "phone": {
+            "type": "string",
+            "title": "Phone"
+          },
+          "address": {
+            "type": "string",
+            "title": "Delivery address"
+          },
+          "deliverySlot": {
+            "type": "string",
+            "title": "Delivery slot",
+            "format": "single-select",
+            "oneOf": [
+              {
+                "const": "asap",
+                "title": "As soon as possible"
+              },
+              {
+                "const": "morning",
+                "title": "Morning"
+              },
+              {
+                "const": "afternoon",
+                "title": "Afternoon"
+              },
+              {
+                "const": "evening",
+                "title": "Evening"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "format": "single-select",
+            "oneOf": [
+              {
+                "const": "placed",
+                "title": "Placed"
+              },
+              {
+                "const": "preparing",
+                "title": "Preparing"
+              },
+              {
+                "const": "out_for_delivery",
+                "title": "Out for delivery"
+              },
+              {
+                "const": "delivered",
+                "title": "Delivered"
+              },
+              {
+                "const": "cancelled",
+                "title": "Cancelled"
+              }
+            ]
+          },
+          "subtotal": {
+            "type": "number",
+            "title": "Subtotal"
+          },
+          "deliveryFee": {
+            "type": "number",
+            "title": "Delivery fee"
+          },
+          "total": {
+            "type": "number",
+            "title": "Total"
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes",
+            "format": "textarea"
+          },
+          "placedAt": {
+            "type": "integer",
+            "title": "Placed at",
+            "format": "date",
+            "dateFormat": "epoch",
+            "sortable": true
+          }
+        },
+        "required": [
+          "orderRef",
+          "customerName",
+          "phone",
+          "address",
+          "deliverySlot",
+          "status"
+        ],
+        "indexes": [
+          {
+            "name": "status_recent",
+            "fields": [
+              {
+                "field": "status",
+                "direction": "asc"
+              },
+              {
+                "field": "placedAt",
+                "direction": "desc"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

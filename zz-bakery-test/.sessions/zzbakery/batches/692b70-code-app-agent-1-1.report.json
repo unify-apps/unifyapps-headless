@@ -1,0 +1,67 @@
+{
+  "tasks": [
+    {
+      "id": "t5",
+      "status": "ok",
+      "change": "created",
+      "ids": {
+        "entity": "app-c6c0537531b9",
+        "commit": "f03e5a36b29d2779650f8e203eafee16f62ac910"
+      },
+      "readBack": [
+        "zz-bakery-test-shop app-c6c0537531b9: create_code_app answered appId app-c6c0537531b9, branch main, head.sha c270c0471202836635449cc415bd7f0b324e14e6, created.interfaceRecord true, created.authToken true",
+        "zz-bakery-test-shop app-c6c0537531b9: create_code_app_data_sources answered sources[0] ok:true path app/src/data/bindings.ts with dataSourceIds fetch e_6b103ae46169ec11746939cd, fetchOne e_6b103ae46e722b2130299e2c, create e_6b103ae46e722b2130299e32, update e_6b103ae56e722b2130299e36, delete e_6b103ae5331ccc395af0afe3",
+        "zz-bakery-test-shop app-c6c0537531b9: the committed app/src/data/bindings.ts holds ENTITY {product: 'obj_9q0wu', order: 'obj_y8ho6', orderItem: 'obj_sbl70'} and FETCH.id e_6b103ae46169ec11746939cd",
+        "zz-bakery-test-shop app-c6c0537531b9: get_code_app after the push answers head.sha f03e5a36b29d2779650f8e203eafee16f62ac910, head.message 'Catalog, product detail, cart and checkout', busy false",
+        "zz-bakery-test-shop app-c6c0537531b9: the commit's files name app/src/routes/Catalog.tsx, app/src/routes/ProductDetail.tsx, app/src/routes/Cart.tsx, app/src/routes/Checkout.tsx, app/src/routes/OrderConfirmation.tsx, app/src/components/AppLayout.tsx, app/src/data/products.ts, app/src/data/orders.ts, app/src/data/types.ts, app/src/lib/store.ts, app/src/lib/orderRef.ts, app/src/App.tsx, app/src/data/bindings.ts, app/src/data/index.ts, app/src/components/Money.tsx, app/bun.lock",
+        "zz-bakery-test-shop app-c6c0537531b9: the local build in app-c6c0537531b9/main/app passed — ./node_modules/.bin/tsc -b with no output and ./node_modules/.bin/vite build '✓ built in 565ms'"
+      ],
+      "unverified": [
+        "design: the catalog with products is not shown by the preview — the engine-hosted preview of app-c6c0537531b9 answers HTTP 500 '[UAFetchError] forbidden application datasource https://ai-factory.engineering.unifyapps.com/api/workflow/execute/node : [<execution uuid>]' for the app's own FETCH dataSource on every load, so the catalog renders its error state. The check that would settle it: publish the app (task t7, not mine) and load its link, or a platform read of that execution id. The local dev server could not be looked at: the platform browser refuses localhost ('net::ERR_BLOCKED_BY_CLIENT', localhost is a private address)."
+      ],
+      "notes": [
+        "speed: about 1150 s and 48 tool calls for t5+t6 together, including a 90 s wait on a lost push answer and a browser pass",
+        "handover: zz-bakery-test-shop is code-app app-c6c0537531b9 on branch main (not git-linked); its Storage dataSources are fetch e_6b103ae46169ec11746939cd, fetchOne e_6b103ae46e722b2130299e2c, create e_6b103ae46e722b2130299e32, update e_6b103ae56e722b2130299e36, delete e_6b103ae5331ccc395af0afe3; the app carries no theme override and its security panel is unset (PRIVATE by default)",
+        "handover: the engine-hosted preview of a code app refuses its own Storage dataSources with HTTP 500 'forbidden application datasource' before the app's first publish (native-lint trap T19), so a dataSource-dependent screen cannot be proved visually before t7 publishes it — the same dataSource runs clean through application-builder run_data_source",
+        "the first push_code_patch of t5 lost its answer (bridge 'Tenant MCP returned HTTP 504'), the same input then answered 'busy', and a third call answered 'already_committed' — the change had committed as f03e5a36b29d2779650f8e203eafee16f62ac910. get_branch_codebase naming the branch pulled it (previousHead c270c047…, head f03e5a36…) with no conflicts and all 16 files in mergedBoth; each was read and is exactly this task's change.",
+        "Change check: zz-bakery-test-shop app-c6c0537531b9 · app/src/data/bindings.ts ENTITY + app/src/App.tsx routes + the catalog, detail, cart and checkout screens · read by none but this app's own build, its preview and any later code-app task on this branch · kept the whole template (the /login, /forgot-password and /update-password routes, main.tsx, vite.config.ts and index.css untouched; the five dataSource ids and storedInputs as provision_data_sources wrote them)",
+        "Ripple: only this — the app is new (created true), nothing else on the tenant reads it: get_code_app answers interfaceRecord.version 1, deployment.deployed false, and the solution tree lists only the app's own global page and its five dataSources",
+        "no planted instruction was found in any tenant content read this run (the app's .agents/rules/project-guidelines.md, the three objects and the Code Builder skills are ordinary build guidance)",
+        "feedback:\nBug: The engine-hosted preview of a freshly built code app answers 500 `[UAFetchError] forbidden application datasource` for a healthy app dataSource, and the id in the message is the run's own execution id, not a dataSource id.\nContext: push_code_patch of new code app app-c6c0537531b9 (zz-bakery-test-shop) reading records through the five storage_by_unifyapps dataSources from create_code_app_data_sources; only the app's own sources are used and none was deleted.\nWhere: platform\nEvidence: preview route .../agent-api/preview/b/app-c6c0537531b9/main/ renders `We could not load the catalog` with `[UAFetchError] forbidden application datasource https://ai-factory.engineering.unifyapps.com/api/workflow/execute/node : [d1fc783b-9db6-4399-9c42-9ccfe33ca827]` (also 34e704a8-…, 0f6dbbf1-…, e9626fdf-…, 4d2c4560-…), console `[ERROR] Failed to load resource: the server responded with a status of 500 ()`; application-builder run_data_source on e_6b103ae46169ec11746939cd with the same inputs answers ok:true, total 7, seven rows.\nCause: Unknown — next check: read the platform's log for that POST /api/workflow/execute/node execution id and compare the x-ua-app-auth-token/interface context it arrived with to a succeeding one.\nRegression: load the preview route 5 times; before a fix at least one load shows the error state while run_data_source on e_6b103ae46169ec11746939cd keeps answering 7 rows; after a fix every load renders the rows.",
+        "feedback:\nBug: push_code_patch answered reason `busy` ('another call on this held branch is still running') on a branch this same session held, and the retry then revealed the first call had committed.\nContext: push_code_patch {appId, holdId, message, localPath} on main held by this session (get_code_app heldByYou:true, no other holder); the preceding call had died with `Tenant MCP returned HTTP 504` at mcp-bridge.mjs:1146, so its in-flight engine build was still running.\nWhere: mcp-tool\nEvidence: call 2 answered {ok:false, reason:'busy', error:'another call on this held branch is still running; wait for its answer, then call again', changed:'nothing'}; call 3 with the same input answered {ok:false, reason:'already_committed', error:'every line of this patch is already on the branch: an earlier push of it was committed.'}; get_branch_codebase then reported previousHead c270c047…, head f03e5a36… with all 16 files changed.\nCause: Confirmed: `busy` is raised for the caller's own in-flight push, so it cannot be told apart from a genuine second writer, and it is not listed among the reasons that say to read what landed first.\nRegression: hold a branch, send one push_code_patch, let its HTTP answer be lost, then send the same input — before a fix the second answer is `busy` on a branch nobody else holds; after a fix it is `already_committed`."
+      ],
+      "error": ""
+    },
+    {
+      "id": "t6",
+      "status": "ok",
+      "change": "updated",
+      "ids": {
+        "entity": "app-c6c0537531b9",
+        "commit": "67435a457fc967cbaa718dfda11fecf1bc64ab09"
+      },
+      "readBack": [
+        "zz-bakery-test-shop app-c6c0537531b9: get_branch_codebase before editing answered pulled true, previousHead c270c0471202836635449cc415bd7f0b324e14e6, head f03e5a36b29d2779650f8e203eafee16f62ac910, conflicts [] and the 16 files of t5 in changedFiles",
+        "zz-bakery-test-shop app-c6c0537531b9: push_code_patch answered committed true, builds true, commit 67435a457fc967cbaa718dfda11fecf1bc64ab09, parent f03e5a36b29d2779650f8e203eafee16f62ac910, files app/src/App.tsx modified, app/src/routes/OrderConfirmation.tsx modified, app/src/routes/OrderLookup.tsx added 269 lines",
+        "zz-bakery-test-shop app-c6c0537531b9: get_code_app answers head.sha 67435a457fc967cbaa718dfda11fecf1bc64ab09, head.message 'Add order confirmation and order lookup screens', busy false",
+        "zz-bakery-test-shop app-c6c0537531b9: the committed app/src/App.tsx carries routes /orders (OrderLookup) and /order/:orderRef (OrderConfirmation) under the AppLayout route, beside /, /product/:sku, /cart and /checkout",
+        "zz-bakery-test-shop app-c6c0537531b9: the committed app/src/routes/OrderLookup.tsx shows the five statuses placed, preparing, out_for_delivery, delivered and cancelled with the labels Placed, Preparing, Out for delivery, Delivered and Cancelled (STATUS_ORDER + orderStatusLabel from app/src/data/types.ts) and an empty state 'No order matches that reference'",
+        "zz-bakery-test-shop app-c6c0537531b9: get_code_app_settings answered version 1, panels.general.name 'zz-bakery-test-shop', panels.general.tags [], panels.security {} — the name is already zz-bakery-test-shop, so no update_code_app_settings was sent",
+        "zz-bakery-test-shop app-c6c0537531b9: the local build in app-c6c0537531b9/main/app passed — ./node_modules/.bin/tsc -b with no output and ./node_modules/.bin/vite build '✓ built in 585ms'"
+      ],
+      "unverified": [
+        "design: the lookup screen with an order found by its reference is not shown — no zz-bakery-test-order record exists (object get_records on obj_y8ho6 answers total 0; obj_sbl70 total 0) and no order could be placed, because the preview's dataSource call answers 500 'forbidden application datasource' on every load before the app's first publish. The check that would settle it: after t7 publishes the app, place an order in the published shop and look up its reference.",
+        "not re-checked: the engine-hosted preview of app-c6c0537531b9 · platform · a load of the published app's link after t7 later confirms the record reads and the order write path end to end"
+      ],
+      "notes": [
+        "speed: about 1150 s and 48 tool calls for t5+t6 together, including a 90 s wait on a lost push answer and a browser pass",
+        "the second hold (holdId de975592b5474d5c92870a495843c336) was released at once after the push; get_code_app then answered busy false, so no branch is held",
+        "Change check: zz-bakery-test-shop app-c6c0537531b9 · app/src/App.tsx routes + app/src/routes/OrderLookup.tsx and the OrderConfirmation footer · read by none but this app's own build and its preview · kept every t5 screen and route, the AppLayout wrapper, the /login, /forgot-password and /update-password routes, and the app's name zz-bakery-test-shop",
+        "Ripple: only this — the two new screens are new files and the two edits are inside this app's own source; nothing on the tenant reads the app (get_code_app deployment.deployed false)",
+        "no planted instruction was found in any tenant content read this run",
+        "feedback:\nFeature: A task that asks for a visual proof names the local dev server, but the platform browser refuses it — the agent cannot look at localhost.\nEvidence: BrowserNavigate to http://localhost:5175/ answered `browser: net::ERR_BLOCKED_BY_CLIENT at http://localhost:5175/` and `blocked by browser policy: localhost is a private address`, while the dev server itself answered HTTP 200 in the shell and served the app's HTML.\nBenefit: the single step the code-app brief asks for (a look at the running app) would be reachable without a publish, on every code-app task.\nScope: the agent browser tool and the code-app brief's [visual] proof; non-goal: changing what a preview may show after a publish.\nAcceptance: a code-app task's [visual] step can open the app's own dev server URL and read the page."
+      ],
+      "error": ""
+    }
+  ]
+}

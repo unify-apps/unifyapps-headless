@@ -1,0 +1,19 @@
+{
+  "createdTime": 1796225645109,
+  "deleted": false,
+  "entityType": "solution_linked_assets",
+  "id": "e_6b103a6d6169ec1174693127",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796225645109,
+  "modifiedTime": 1796225645109,
+  "ownerUserId": 509520,
+  "properties": {
+    "asset_class": "ENTITY_TYPE",
+    "asset_id": "obj_sbl70",
+    "state": "COMPLETED",
+    "solution_id": "e_6b103609331ccc395af067b0"
+  },
+  "standard": false,
+  "version": 0
+}

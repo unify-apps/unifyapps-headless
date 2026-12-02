@@ -1,0 +1,26 @@
+{
+  "version": 5,
+  "lastTenant": "ai-factory.engineering.unifyapps.com",
+  "tenantMcpUrls": {},
+  "tenantStorage": {
+    "ai-factory.engineering.unifyapps.com": {
+      "storage": "platform",
+      "missing": [],
+      "checkedAt": "2026-12-02T15:15:03.693Z"
+    }
+  },
+  "tenantBindings": {},
+  "sessions": {
+    "zzbakery": {
+      "path": "/sandbox/workspace/zz-bakery-test",
+      "cwd": "/sandbox/workspace/zz-bakery-test",
+      "tenant": "ai-factory.engineering.unifyapps.com",
+      "solutionId": "e_6b103609331ccc395af067b0",
+      "solutionName": "zz-bakery-test",
+      "lastUsedAt": "2026-12-02T15:15:23.907Z",
+      "storage": "platform"
+    }
+  },
+  "signIns": {},
+  "workspaces": {}
+}

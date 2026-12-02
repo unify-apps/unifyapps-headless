@@ -1,0 +1,119 @@
+{
+  "host": "https://ai-factory.engineering.unifyapps.com",
+  "steps": [
+    {
+      "tool": "create_object",
+      "args": {
+        "name": "zz-bakery-test-product",
+        "pluralName": "zz-bakery-test-products",
+        "description": "The bakery catalog: one record per product sold in the zz-bakery-test shop.",
+        "fields": {
+          "sku": { "type": "string", "title": "SKU", "primaryKey": true, "searchable": true },
+          "name": { "type": "string", "title": "Name", "nameField": true, "searchable": true, "sortable": true },
+          "category": {
+            "type": "string",
+            "title": "Category",
+            "format": "single-select",
+            "oneOf": [
+              { "const": "bread", "title": "Bread" },
+              { "const": "cake", "title": "Cake" },
+              { "const": "pastry", "title": "Pastry" },
+              { "const": "cookie", "title": "Cookie" },
+              { "const": "beverage", "title": "Beverage" }
+            ]
+          },
+          "description": { "type": "string", "title": "Description", "format": "textarea" },
+          "imageUrl": { "type": "string", "title": "Image URL" },
+          "price": { "type": "number", "title": "Price" },
+          "available": { "type": "boolean", "title": "Available" }
+        },
+        "required": ["sku", "name", "category", "price"],
+        "indexes": [
+          {
+            "name": "catalog_available_category_name",
+            "fields": [
+              { "field": "available", "direction": "asc" },
+              { "field": "category", "direction": "asc" },
+              { "field": "name", "direction": "asc" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tool": "create_object",
+      "args": {
+        "name": "zz-bakery-test-order",
+        "pluralName": "zz-bakery-test-orders",
+        "description": "One placed delivery order of the zz-bakery-test shop.",
+        "fields": {
+          "orderRef": { "type": "string", "title": "Order reference", "primaryKey": true, "searchable": true, "nameField": true },
+          "customerName": { "type": "string", "title": "Customer name" },
+          "phone": { "type": "string", "title": "Phone" },
+          "address": { "type": "string", "title": "Delivery address" },
+          "deliverySlot": {
+            "type": "string",
+            "title": "Delivery slot",
+            "format": "single-select",
+            "oneOf": [
+              { "const": "asap", "title": "As soon as possible" },
+              { "const": "morning", "title": "Morning" },
+              { "const": "afternoon", "title": "Afternoon" },
+              { "const": "evening", "title": "Evening" }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "format": "single-select",
+            "oneOf": [
+              { "const": "placed", "title": "Placed" },
+              { "const": "preparing", "title": "Preparing" },
+              { "const": "out_for_delivery", "title": "Out for delivery" },
+              { "const": "delivered", "title": "Delivered" },
+              { "const": "cancelled", "title": "Cancelled" }
+            ]
+          },
+          "subtotal": { "type": "number", "title": "Subtotal" },
+          "deliveryFee": { "type": "number", "title": "Delivery fee" },
+          "total": { "type": "number", "title": "Total" },
+          "notes": { "type": "string", "title": "Notes", "format": "textarea" },
+          "placedAt": { "type": "integer", "title": "Placed at", "format": "date", "dateFormat": "epoch", "sortable": true }
+        },
+        "required": ["orderRef", "customerName", "phone", "address", "deliverySlot", "status"],
+        "indexes": [
+          {
+            "name": "status_recent",
+            "fields": [
+              { "field": "status", "direction": "asc" },
+              { "field": "placedAt", "direction": "desc" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tool": "create_object",
+      "args": {
+        "name": "zz-bakery-test-order-item",
+        "pluralName": "zz-bakery-test-order-items",
+        "description": "One line of a zz-bakery-test order; carries the order's orderRef as plain text so an order and its lines can be written in one checkout.",
+        "fields": {
+          "orderRef": { "type": "string", "title": "Order reference", "searchable": true },
+          "sku": { "type": "string", "title": "SKU" },
+          "productName": { "type": "string", "title": "Product name", "nameField": true },
+          "unitPrice": { "type": "number", "title": "Unit price" },
+          "quantity": { "type": "number", "title": "Quantity" },
+          "lineTotal": { "type": "number", "title": "Line total" }
+        },
+        "required": ["orderRef", "sku"],
+        "indexes": [
+          {
+            "name": "lines_by_order",
+            "fields": [{ "field": "orderRef", "direction": "asc" }]
+          }
+        ]
+      }
+    }
+  ]
+}

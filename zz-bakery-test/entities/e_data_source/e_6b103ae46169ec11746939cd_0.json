@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "key": "e_data_source:e_6b103ae46169ec11746939cd",
+  "entityType": "e_data_source",
+  "id": "e_6b103ae46169ec11746939cd",
+  "version": 0,
+  "cachedAt": "2026-12-02T15:53:24.435Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796225764822,
+    "deleted": false,
+    "deploymentState": {
+      "deployedAt": 1796225764853,
+      "deployedBy": 509520,
+      "entityVersion": 0,
+      "version": 1
+    },
+    "entityType": "e_data_source",
+    "id": "e_6b103ae46169ec11746939cd",
+    "lastModifiedBy": 509520,
+    "lastPlatformUpdateBy": 509520,
+    "lastPlatformUpdateOn": 1796225764858,
+    "modifiedTime": 1796225764858,
+    "ownerUserId": 509520,
+    "properties": {
+      "metadata": {
+        "isManuallyRenamed": false
+      },
+      "dpOn": [],
+      "inputs": {
+        "triggerInputCondition": "{{triggerInputCondition}}",
+        "shouldSearchInAnalyticsStore": false,
+        "searchField": "{{searchField}}",
+        "object_type": "{{object_type}}",
+        "includeRoleMappings": false,
+        "includeCurrentUserPermissions": false,
+        "translationsOption": "DEFAULT",
+        "sortBy": "{{sortBy}}",
+        "page": "{{page}}",
+        "numberOfRecordsToFetch": "MULTIPLE",
+        "readThroughSessionVariables": false,
+        "includeTotalCount": true
+      },
+      "advancedOptions": {
+        "refetchOnWindowFocus": true,
+        "timing": {
+          "runQueryOnPageLoad": false,
+          "runQueryPeriodically": false
+        },
+        "runBehaviour": "automatic"
+      },
+      "name": "data_fetch_app-c6c0537531b9",
+      "context": {
+        "appName": "storage_by_unifyapps",
+        "resourceName": "storage_by_unifyapps_fetch_records"
+      },
+      "interfaceId": "app-c6c0537531b9",
+      "type": "APPLICATION",
+      "dP": [
+        {
+          "p": "inputs.object_type"
+        },
+        {
+          "p": "inputs.triggerInputCondition"
+        },
+        {
+          "p": "inputs.page"
+        },
+        {
+          "p": "inputs.sortBy"
+        },
+        {
+          "p": "inputs.searchField"
+        }
+      ],
+      "interfacePageId": "e_global_app-c6c0537531b9"
+    },
+    "standard": false,
+    "version": 0
+  }
+}

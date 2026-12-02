@@ -1,0 +1,25 @@
+{
+  "claudeSessionId": "zzbakery",
+  "tenant": "ai-factory.engineering.unifyapps.com",
+  "solutionId": "e_6b103609331ccc395af067b0",
+  "solutionName": "zz-bakery-test",
+  "key": "zz-bakery-test--ai-factory.engineering.unifyapps.com--e_6b103609331ccc395af067b0",
+  "mode": "sonic",
+  "storage": "platform",
+  "openingRequest": null,
+  "userEmail": "shailendra.singh@unifyapps.com",
+  "userId": "509520",
+  "environment": "uat",
+  "startedAt": "2026-12-02T15:15:23.898Z",
+  "planIds": [
+    "e_6b103a196169ec1174692b70"
+  ],
+  "pendingSave": null,
+  "planCreates": {},
+  "noResume": true,
+  "agentNames": [
+    "692b70-fde-agent-1",
+    "692b70-fde-agent-2",
+    "692b70-code-app-agent-1"
+  ]
+}

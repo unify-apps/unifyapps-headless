@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "key": "e_data_source:e_6b103ae46e722b2130299e32",
+  "entityType": "e_data_source",
+  "id": "e_6b103ae46e722b2130299e32",
+  "version": 0,
+  "cachedAt": "2026-12-02T15:53:24.425Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796225764950,
+    "deleted": false,
+    "deploymentState": {
+      "deployedAt": 1796225765030,
+      "deployedBy": 509520,
+      "entityVersion": 0,
+      "version": 1
+    },
+    "entityType": "e_data_source",
+    "id": "e_6b103ae46e722b2130299e32",
+    "lastModifiedBy": 509520,
+    "lastPlatformUpdateBy": 509520,
+    "lastPlatformUpdateOn": 1796225765031,
+    "modifiedTime": 1796225765031,
+    "ownerUserId": 509520,
+    "properties": {
+      "metadata": {
+        "isManuallyRenamed": false
+      },
+      "dpOn": [],
+      "inputs": {
+        "useRawPayload": true,
+        "writeThroughSessionVariables": false,
+        "rawPayload": "{{rawPayload}}",
+        "object_type": "{{object_type}}"
+      },
+      "advancedOptions": {
+        "refetchOnWindowFocus": true,
+        "timing": {
+          "runQueryOnPageLoad": false,
+          "runQueryPeriodically": false
+        },
+        "runBehaviour": "automatic"
+      },
+      "name": "data_create_app-c6c0537531b9",
+      "context": {
+        "appName": "storage_by_unifyapps",
+        "resourceName": "storage_by_unifyapps_create_record"
+      },
+      "interfaceId": "app-c6c0537531b9",
+      "type": "APPLICATION",
+      "dP": [
+        {
+          "p": "inputs.object_type"
+        },
+        {
+          "p": "inputs.rawPayload"
+        }
+      ],
+      "interfacePageId": "e_global_app-c6c0537531b9"
+    },
+    "standard": false,
+    "version": 0
+  }
+}

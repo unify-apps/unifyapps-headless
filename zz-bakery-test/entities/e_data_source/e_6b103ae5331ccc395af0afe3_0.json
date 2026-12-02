@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "key": "e_data_source:e_6b103ae5331ccc395af0afe3",
+  "entityType": "e_data_source",
+  "id": "e_6b103ae5331ccc395af0afe3",
+  "version": 0,
+  "cachedAt": "2026-12-02T15:53:24.420Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796225765111,
+    "deleted": false,
+    "deploymentState": {
+      "deployedAt": 1796225765135,
+      "deployedBy": 509520,
+      "entityVersion": 0,
+      "version": 1
+    },
+    "entityType": "e_data_source",
+    "id": "e_6b103ae5331ccc395af0afe3",
+    "lastModifiedBy": 509520,
+    "lastPlatformUpdateBy": 509520,
+    "lastPlatformUpdateOn": 1796225765136,
+    "modifiedTime": 1796225765136,
+    "ownerUserId": 509520,
+    "properties": {
+      "metadata": {
+        "isManuallyRenamed": false
+      },
+      "dpOn": [],
+      "inputs": {
+        "writeThroughSessionVariables": false,
+        "object_type": "{{object_type}}",
+        "entityId": "{{entityId}}"
+      },
+      "advancedOptions": {
+        "refetchOnWindowFocus": true,
+        "timing": {
+          "runQueryOnPageLoad": false,
+          "runQueryPeriodically": false
+        },
+        "runBehaviour": "automatic"
+      },
+      "name": "data_delete_app-c6c0537531b9",
+      "context": {
+        "appName": "storage_by_unifyapps",
+        "resourceName": "storage_by_unifyapps_delete_record_by_id"
+      },
+      "interfaceId": "app-c6c0537531b9",
+      "type": "APPLICATION",
+      "dP": [
+        {
+          "p": "inputs.object_type"
+        },
+        {
+          "p": "inputs.entityId"
+        }
+      ],
+      "interfacePageId": "e_global_app-c6c0537531b9"
+    },
+    "standard": false,
+    "version": 0
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "createdTime": 1796224521299,
+  "deleted": false,
+  "entityType": "e_solution",
+  "id": "e_6b103609331ccc395af067b0",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796225561530,
+  "modifiedTime": 1796225561530,
+  "ownerUserId": 509520,
+  "properties": {
+    "name": "zz-bakery-test",
+    "description": "A small online bakery shop, built as a UnifyApps code app (a React app Code Builder keeps in git), where a customer browses bakery products, puts them in a cart, gives a delivery address and a delivery slot, and places the order. The shop's catalog and the placed orders live in UnifyApps objects on the tenant, so the person can see the orders after the app is published. The kind is a code app because the person asked for the shop \"using code\" on their UnifyApps tenant.",
+    "planId": "e_6b103a196169ec1174692b70",
+    "status": "planning"
+  },
+  "standard": false,
+  "tags": [
+    "Nebula",
+    "UnifyApps Headless"
+  ],
+  "version": 3
+}

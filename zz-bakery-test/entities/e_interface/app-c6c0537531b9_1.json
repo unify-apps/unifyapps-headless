@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "key": "e_interface:app-c6c0537531b9",
+  "entityType": "e_interface",
+  "id": "app-c6c0537531b9",
+  "version": 1,
+  "cachedAt": "2026-12-02T15:53:24.402Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796225714057,
+    "deleted": false,
+    "entityType": "e_interface",
+    "grants": {
+      "configs": [
+        {
+          "permissions": [
+            "A",
+            "C",
+            "S",
+            "VI",
+            "D",
+            "T",
+            "E",
+            "V",
+            "M_L"
+          ],
+          "principalIds": [
+            "509520"
+          ],
+          "principalType": "USER"
+        }
+      ]
+    },
+    "id": "app-c6c0537531b9",
+    "lastModifiedBy": 509520,
+    "lastPlatformUpdateBy": 509520,
+    "lastPlatformUpdateOn": 1796225718395,
+    "modifiedTime": 1796225718395,
+    "ownerUserId": 509520,
+    "properties": {
+      "standard": false,
+      "deviceDetails": {
+        "base": "desktop"
+      },
+      "metadata": {
+        "logo": {
+          "small": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg",
+          "large": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-lg-4.svg",
+          "favicon": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg"
+        },
+        "_counter": {
+          "_mqttTopicCounter": 0,
+          "_pageCount": 0,
+          "_moduleCount": 0,
+          "_templateComponentCount": 0
+        }
+      },
+      "solutionApp": false,
+      "manifest": {
+        "type": "WEB",
+        "mode": "code"
+      },
+      "flags": {
+        "shouldReEvaluateUsingEntityIds": true,
+        "shouldSkipReEvaluationOnServer": true
+      },
+      "type": "application",
+      "locale": {
+        "defaultLocale": "en-US"
+      },
+      "navigation": {
+        "secondary": [],
+        "defaultPageId": "",
+        "primary": []
+      },
+      "interfacePageIdVsSlugMap": {
+        "e_global_app-c6c0537531b9": "global-page-of-app-c6c0537531b9"
+      },
+      "name": "zz-bakery-test-shop",
+      "theme": {
+        "defaultThemeId": "UNIFYAPPS_DEFAULT_THEME"
+      },
+      "provisionApp": false,
+      "integrations": {
+        "appAnalytics": {
+          "enabled": true
+        }
+      },
+      "entityDetailsMap": {
+        "e_global_app-c6c0537531b9": {
+          "slug": "global-page-of-app-c6c0537531b9",
+          "isPublic": false,
+          "type": "PAGE"
+        }
+      }
+    },
+    "standard": false,
+    "tags": [],
+    "version": 1
+  }
+}

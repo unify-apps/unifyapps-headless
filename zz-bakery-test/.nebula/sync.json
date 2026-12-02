@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "startedAt": "2026-12-02T15:32:40.549Z",
+  "pid": 2384,
+  "solutionId": "e_6b103609331ccc395af067b0",
+  "tenant": "ai-factory.engineering.unifyapps.com",
+  "solutionName": "zz-bakery-test",
+  "endedAt": "2026-12-02T15:32:41.021Z",
+  "changed": 0,
+  "failed": 0,
+  "error": null,
+  "reason": null
+}
