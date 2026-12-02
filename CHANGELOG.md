@@ -2,6 +2,10 @@
 
 Notable changes to UnifyApps Headless.
 
+## 0.0.12
+
+Maintenance release.
+
 ## 0.0.11
 
 - GitHub Copilot: the tenant tools (objects, apps, automations, …) now appear

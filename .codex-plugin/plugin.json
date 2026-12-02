@@ -1,6 +1,6 @@
 {
   "name": "ua",
-  "version": "0.0.11",
+  "version": "0.0.12",
   "description": "Build UnifyApps solutions from chat: apps, pages, objects, automations and AI agents, each one read back from the platform before it is called done.",
   "author": {
     "name": "UnifyApps Frontend"
@@ -19,7 +19,7 @@
       "command": "node",
       "args": [
         "-e",
-        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.11');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.12');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
         "scripts/mcp-bridge.mjs",
         "/mcp/application-builder"
       ],
@@ -31,7 +31,7 @@
       "command": "node",
       "args": [
         "-e",
-        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.11');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.12');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
         "scripts/mcp-bridge.mjs",
         "/mcp/object"
       ],
@@ -43,7 +43,7 @@
       "command": "node",
       "args": [
         "-e",
-        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.11');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.12');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
         "scripts/mcp-bridge.mjs",
         "/mcp/automation-code"
       ],
@@ -55,7 +55,7 @@
       "command": "node",
       "args": [
         "-e",
-        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.11');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.12');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
         "scripts/mcp-bridge.mjs",
         "/mcp/agent-builder"
       ],
@@ -67,7 +67,7 @@
       "command": "node",
       "args": [
         "-e",
-        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.11');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.12');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
         "scripts/mcp-bridge.mjs",
         "/mcp/app-testing"
       ],
@@ -79,7 +79,7 @@
       "command": "node",
       "args": [
         "-e",
-        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.11');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.12');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
         "scripts/mcp-bridge.mjs",
         "/mcp/connection"
       ],
@@ -91,7 +91,7 @@
       "command": "node",
       "args": [
         "-e",
-        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.11');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.12');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
         "scripts/mcp-bridge.mjs",
         "/mcp/solution"
       ],
@@ -103,7 +103,7 @@
       "command": "node",
       "args": [
         "-e",
-        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.11');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.12');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
         "scripts/mcp-bridge.mjs",
         "/mcp/evaluation"
       ],
@@ -115,7 +115,7 @@
       "command": "node",
       "args": [
         "-e",
-        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.11');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.12');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
         "scripts/mcp-bridge.mjs",
         "/mcp/api-gateway"
       ],
@@ -127,7 +127,7 @@
       "command": "node",
       "args": [
         "-e",
-        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.11');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.12');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
         "scripts/mcp-bridge.mjs",
         "/mcp/connectors-sdk"
       ],
@@ -139,7 +139,7 @@
       "command": "node",
       "args": [
         "-e",
-        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.11');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.12');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
         "scripts/mcp-bridge.mjs",
         "/mcp/changeset"
       ],
@@ -151,7 +151,7 @@
       "command": "node",
       "args": [
         "-e",
-        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.11');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.12');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
         "scripts/mcp-bridge.mjs",
         "/mcp/code-builder"
       ],
@@ -163,7 +163,7 @@
       "command": "node",
       "args": [
         "-e",
-        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.11');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.12');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
         "scripts/mcp-bridge.mjs",
         "/mcp/context-graph"
       ],
@@ -175,7 +175,7 @@
       "command": "node",
       "args": [
         "-e",
-        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.11');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
+        "const p=require('path');const r=p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),'plugins','cache','unifyapps-headless','ua','0.0.12');process.env.CLAUDE_PLUGIN_ROOT=r;process.env.UA_AGENT='codex';const f=require('fs').realpathSync(p.join(r,process.argv[1]));process.argv.splice(1,1,f);import(require('url').pathToFileURL(f).href)",
         "scripts/playwright-mcp.mjs"
       ],
       "env_vars": [
