@@ -2,7 +2,7 @@
 // Installs UnifyApps Headless into the coding agents on this machine.
 //
 //   node scripts/install/index.mjs                  detect the agents, ask which ones, install
-//   node scripts/install/index.mjs --agents a,b     install for these, no question (ids: claude, codex, opencode)
+//   node scripts/install/index.mjs --agents a,b     install for these, no question (ids: claude, codex, opencode, gemini, copilot, kiro)
 //   node scripts/install/index.mjs --agents all     every agent found
 //   node scripts/install/index.mjs --yes            every agent found, no question
 //   node scripts/install/index.mjs --list           say which agents are here and stop
@@ -122,6 +122,7 @@ const REGISTRIES = () => [
   ['.claude', 'plugins', 'known_marketplaces.json'], ['.claude', 'plugins', 'installed_plugins.json'],
   ['.copilot', 'config.json'], ['.copilot', 'settings.json'], ['.codex', 'config.toml'],
   ['.config', 'opencode', 'opencode.json'], ['.config', 'opencode', 'opencode.jsonc'],
+  ['.kiro', 'settings', 'mcp.json'],
 ].map((parts) => path.join(os.homedir(), ...parts));
 
 /** Removes staged versions no agent names any more, so they do not pile up.

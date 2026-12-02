@@ -43,7 +43,7 @@ const scriptsFolder = path.dirname(fileURLToPath(import.meta.url));
 const MAX_INPUT = 1_048_576;
 
 /** Reads the hook payload from stdin, or null when there is nothing readable. */
-function readInput() {
+export function readInput() {
   try {
     const text = fs.readFileSync(0, 'utf8');
     if (Buffer.byteLength(text) > MAX_INPUT) return null;
@@ -165,8 +165,10 @@ function permissionRequest(event) {
   return null;
 }
 
-export async function handle(input) {
-  const events = claudeEvents(input);
+export const handle = (input) => handleEvents(claudeEvents(input));
+
+/** The same, for events already in Claude's shape: `kiro-hooks.mjs` translates its own. */
+export async function handleEvents(events) {
   if (!events.length) return null;
   const event = events[0];
   const name = String(event.hook_event_name ?? '');
