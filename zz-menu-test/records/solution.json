@@ -1,0 +1,23 @@
+{
+  "createdTime": 1796222989439,
+  "deleted": false,
+  "entityType": "e_solution",
+  "id": "e_6b10300d6e722b2130290756",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796223208655,
+  "modifiedTime": 1796223208655,
+  "ownerUserId": 509520,
+  "properties": {
+    "name": "zz-menu-test",
+    "description": "Build a small ordering app named zz-menu-test on ai-factory.engineering.unifyapps.com, with one\nno-code app and one Menu page for a coffee shop. A customer at the counter sees category tabs, a\nlist of drinks each with name, price and a short description, a quantity stepper and an Add button\non each drink, and a cart bar at the bottom showing the item count and the total. The drinks are\nsample data held inside the page only. Nothing is published, nothing is deleted, and no objects,\nautomations or other tenant entities are created.",
+    "planId": "e_6b1030e889670720811ba25b",
+    "status": "planning"
+  },
+  "standard": false,
+  "tags": [
+    "Nebula",
+    "UnifyApps Headless"
+  ],
+  "version": 3
+}

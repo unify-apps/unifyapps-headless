@@ -1,0 +1,19 @@
+{
+  "createdTime": 1796223263683,
+  "deleted": false,
+  "entityType": "solution_linked_assets",
+  "id": "e_6b10311f89670720811ba46a",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796223263683,
+  "modifiedTime": 1796223263683,
+  "ownerUserId": 509520,
+  "properties": {
+    "asset_class": "e_interface",
+    "asset_id": "zz-menu-test",
+    "state": "COMPLETED",
+    "solution_id": "e_6b10300d6e722b2130290756"
+  },
+  "standard": false,
+  "version": 0
+}

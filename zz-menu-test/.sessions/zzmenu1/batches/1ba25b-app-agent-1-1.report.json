@@ -1,0 +1,31 @@
+{
+  "tasks": [
+    {
+      "id": "t1",
+      "status": "ok",
+      "change": "created",
+      "ids": {
+        "entity": "zz-menu-test",
+        "app": "zz-menu-test",
+        "theme": "e_6b10312b6e722b2130291373"
+      },
+      "readBack": [
+        "zz-menu-test: get_app_overview returned ok:true, interfaceId \"zz-menu-test\", name \"zz-menu-test\", appType \"WEB\", mode \"config\" (no-code, edited page by page in the application builder), baseDeviceVariant \"desktop\", access \"PRIVATE\", version 2, components only the app's own global page e_global_zz-menu-test, pageCount 0 — no page created.",
+        "zz-menu-test: get_app_settings returned appId \"zz-menu-test\", version 2, panel general name \"zz-menu-test\", id \"zz-menu-test\".",
+        "zz-menu-test: get_app_theme {appId: zz-menu-test, includeCssVars: true} returned themeId \"e_6b10312b6e722b2130291373\", name \"zz-menu-test theme\", ownedByApp true, defaultScheme \"light\", radius \"Rounded\", colors primary #6F4E37, secondary #6F4E37, gray #6E5F53, text #2B211A, background #FFFFFF, workspace #FAF6F1, navigation #FFFFFF, success #2E7D4F, warning #8A5A12, error #C0392B; typography textFont \"var(--font-nunito)\", baseFontSizePx 14.",
+        "zz-menu-test: theme effectiveCssVars show the look's raw tokens stored — --ds-page-bg var(--bg-workspace), --ds-gap-between 24px, --ds-gap-inside, --ds-radius-medium var(--radius-md), --ds-text-size-1 12px … --ds-text-size-5 48px, --ds-weight-regular 400, --bg-secondary #F3EDE6, --bg-tertiary #EFE8E0, --border-primary #E3D9CE, --border-secondary #EFE8E0, --text-secondary #6E5F53."
+      ],
+      "unverified": [],
+      "notes": [
+        "App look stored on the theme path: set_app_theme created theme e_6b10312b6e722b2130291373 (version 0) and set_theme_typography set textFont var(--font-nunito) (version 1); get_app_theme read it back with ownedByApp true.",
+        "App look line (verbatim from the task): app look · zz-menu-test: warm cafe, calm and quiet · light because a customer reads it standing at a counter in daylight · use demo because the sample drinks are only for a quick look · primary #6F4E37 / #8A6A50 / #46301F · page #FAF6F1 · surface #FFFFFF / #F3EDE6 · text #2B211A / #6E5F53 · borders #E3D9CE / #EFE8E0 · status #2E7D4F / #8A5A12 / #C0392B · font Nunito (friendly rounded) · type 12 / 14 / 18 / 30 / 48 · weights 400 / 600 · radius 4px / 8px / 12px · compact · gaps 8 inside / 24 between · groups each drink on one bordered row, tabs in one row · depth borders · icons Lucide outline · bold the cart bar total · motion none because a menu should not move while ordering · brand none named · not a dark nightclub menu because dark is the default for coffee apps and hides the prices · leads the drink names, then the cart bar",
+        "Contrast numbers printed by app-look-args.mjs when the theme args were built: text-primary on surface 15.73:1, text-primary on page-bg 14.62:1, text-secondary on surface 6.13:1, primary on surface 7.44:1, #ffffff on primary 7.44:1, success on surface 5.05:1, warning on surface 5.91:1, error on surface 5.44:1 — all above their minimums.",
+        "Builder URL: https://ai-factory.engineering.unifyapps.com/p/0/interfaces/zz-menu-test/builder",
+        "handover: app zz-menu-test exists as a no-code WEB app (appType WEB, mode config), app id zz-menu-test; its look is the app-owned theme e_6b10312b6e722b2130291373 (font var(--font-nunito)) — page builders apply it and choose no colour of their own.",
+        "No page, object, record, automation, connector, data source or other tenant entity was created; nothing published, nothing deployed, nothing deleted.",
+        "speed: about 3 minutes, 8 tool calls (get_app_overview miss, create_app, app-look-args script, set_app_theme, set_theme_typography, get_app_theme, get_app_settings, get_app_overview)."
+      ],
+      "error": ""
+    }
+  ]
+}

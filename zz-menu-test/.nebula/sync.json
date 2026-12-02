@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "startedAt": "2026-12-02T14:53:27.689Z",
+  "pid": 1243,
+  "solutionId": "e_6b10300d6e722b2130290756",
+  "tenant": "ai-factory.engineering.unifyapps.com",
+  "solutionName": "zz-menu-test",
+  "endedAt": "2026-12-02T14:53:28.140Z",
+  "changed": 0,
+  "failed": 0,
+  "error": null,
+  "reason": null
+}

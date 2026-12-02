@@ -1,0 +1,24 @@
+{
+  "claudeSessionId": "zzmenu1",
+  "tenant": "ai-factory.engineering.unifyapps.com",
+  "solutionId": "e_6b10300d6e722b2130290756",
+  "solutionName": "zz-menu-test",
+  "key": "zz-menu-test--ai-factory.engineering.unifyapps.com--e_6b10300d6e722b2130290756",
+  "mode": "sonic",
+  "storage": "platform",
+  "openingRequest": null,
+  "userEmail": "shailendra.singh@unifyapps.com",
+  "userId": "509520",
+  "environment": "uat",
+  "startedAt": "2026-12-02T14:49:52.043Z",
+  "planIds": [
+    "e_6b1030e889670720811ba25b"
+  ],
+  "pendingSave": null,
+  "planCreates": {},
+  "noResume": true,
+  "agentNames": [
+    "1ba25b-app-agent-1",
+    "1ba25b-app-agent-2"
+  ]
+}

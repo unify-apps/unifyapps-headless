@@ -1,0 +1,170 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "query": "minus",
+      "total": 6,
+      "icons": [
+        {
+          "id": "Minus",
+          "label": "Minus",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgMinusCircleSolidGray",
+          "label": "Minus Circle Solid Gray",
+          "category": "GENERAL",
+          "colored": true
+        },
+        {
+          "id": "SvgCalendarMinus01",
+          "label": "SvgCalendarMinus01",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgCreditCardMinus",
+          "label": "Credit Card Minus",
+          "category": "FINANCE"
+        },
+        {
+          "id": "SvgFolderMinus",
+          "label": "Folder Minus",
+          "category": "FILES"
+        },
+        {
+          "id": "SvgVolumeMinus",
+          "label": "Volume Minus",
+          "category": "MEDIA_AND_DEVICES"
+        }
+      ],
+      "exactMatch": "Minus"
+    },
+    {
+      "query": "plus",
+      "total": 20,
+      "icons": [
+        {
+          "id": "Plus",
+          "label": "Plus",
+          "category": "GENERAL"
+        },
+        {
+          "id": "Plus01",
+          "label": "Plus 01",
+          "category": "GENERAL"
+        },
+        {
+          "id": "Plus02",
+          "label": "Plus 02",
+          "category": "GENERAL"
+        },
+        {
+          "id": "PlusEb",
+          "label": "Plus Eb",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgPlusMd",
+          "label": "Plus md",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgPlusSolid",
+          "label": "Plus",
+          "category": "GENERAL"
+        },
+        {
+          "id": "FilePlus02",
+          "label": "File Plus 2",
+          "category": "FILES"
+        },
+        {
+          "id": "MessagePlusSquare",
+          "label": "Message Plus Square",
+          "category": "COMMUNICATION"
+        }
+      ],
+      "exactMatch": "Plus",
+      "truncated": true
+    },
+    {
+      "query": "add",
+      "total": 3,
+      "icons": [
+        {
+          "id": "AddTable",
+          "label": "AddTable",
+          "category": "LAYOUT"
+        },
+        {
+          "id": "SvgGridAdd",
+          "label": "Grid Add",
+          "category": "LAYOUT"
+        },
+        {
+          "id": "SvgWidgetAdd",
+          "label": "Widget Add",
+          "category": "LAYOUT"
+        }
+      ]
+    },
+    {
+      "query": "check",
+      "total": 29,
+      "icons": [
+        {
+          "id": "CheckCircleBroken",
+          "label": "Check Circle Broken",
+          "category": "GENERAL"
+        },
+        {
+          "id": "CheckHeart",
+          "label": "Check Heart",
+          "category": "GENERAL"
+        },
+        {
+          "id": "CheckSquare",
+          "label": "Check Square",
+          "category": "GENERAL"
+        },
+        {
+          "id": "NoCodeCheckBox",
+          "label": "Checkbox",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgCheck",
+          "label": "Check",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgCheckboxGroup",
+          "label": "Checkbox Group",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgCheckCircle",
+          "label": "Check Circle",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgCheckCircleSolidSuccess",
+          "label": "Check Circle Solid Success",
+          "category": "GENERAL",
+          "colored": true
+        }
+      ],
+      "truncated": true
+    }
+  ],
+  "notFound": [
+    {
+      "query": "coffee",
+      "hint": "no icon name or label contains 'coffee' — try the concrete object the glyph depicts rather than the action it performs (a bin is 'trash', not 'delete'), or pass a category on its own to browse it: GENERAL, ALERTS_AND_FEEDBACK, ARROWS, CHARTS, COMMUNICATION, DEVELOPMENT, EDUCATION, EDITOR, FILES, FINANCE, IMAGES, LAYOUT, MEDIA_AND_DEVICES, SECURITY, TIME, TRAVEL, USERS, COMPONENTS, LOGOS, AI, CUSTOM, UNCATEGORIZED"
+    },
+    {
+      "query": "cup",
+      "hint": "no icon name or label contains 'cup' — try the concrete object the glyph depicts rather than the action it performs (a bin is 'trash', not 'delete'), or pass a category on its own to browse it: GENERAL, ALERTS_AND_FEEDBACK, ARROWS, CHARTS, COMMUNICATION, DEVELOPMENT, EDUCATION, EDITOR, FILES, FINANCE, IMAGES, LAYOUT, MEDIA_AND_DEVICES, SECURITY, TIME, TRAVEL, USERS, COMPONENTS, LOGOS, AI, CUSTOM, UNCATEGORIZED"
+    }
+  ]
+}
