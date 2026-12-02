@@ -7,7 +7,7 @@
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/tool-guard.mjs\"",
             "bash": "r=\"${CLAUDE_PLUGIN_ROOT}\"; [ -n \"$r\" ] || r=$CLAUDE_PLUGIN_ROOT; [ -n \"$r\" ] || exit 0; h=$UA_HOME; [ -n \"$h\" ] || h=$HOME/.unifyapps-solutions; n=$h/runtime/node/bin/node; [ -x \"$n\" ] || n=$(command -v node) || exit 0; \"$n\" \"$r/scripts/tool-guard.mjs\"; exit 0",
-            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $input | & $n \"$r/scripts/tool-guard.mjs\"; exit 0",
+            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $OutputEncoding = New-Object System.Text.UTF8Encoding $false; $input | & $n \"$r/scripts/tool-guard.mjs\"; exit 0",
             "timeout": 10
           }
         ],
@@ -21,7 +21,7 @@
             "type": "command",
             "command": "node -e \"const p=require('path'),[r,s,...a]=process.argv.slice(1);if(r){const f=require('fs').realpathSync(p.join(r,s));process.argv=[process.argv[0],f,...a];import(require('url').pathToFileURL(f).href)}\" \"${CLAUDE_PLUGIN_ROOT}\" scripts/hooks.mjs",
             "bash": "r=\"${CLAUDE_PLUGIN_ROOT}\"; [ -n \"$r\" ] || r=$CLAUDE_PLUGIN_ROOT; [ -n \"$r\" ] || exit 0; h=$UA_HOME; [ -n \"$h\" ] || h=$HOME/.unifyapps-solutions; n=$h/runtime/node/bin/node; [ -x \"$n\" ] || n=$(command -v node) || exit 0; \"$n\" \"$r/scripts/hooks.mjs\"; exit 0",
-            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $input | & $n \"$r/scripts/hooks.mjs\"; exit 0",
+            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $OutputEncoding = New-Object System.Text.UTF8Encoding $false; $input | & $n \"$r/scripts/hooks.mjs\"; exit 0",
             "timeout": 30
           }
         ]
@@ -32,7 +32,7 @@
             "type": "command",
             "command": "node -e \"const p=require('path'),[r,s,...a]=process.argv.slice(1);if(r){const f=require('fs').realpathSync(p.join(r,s));process.argv=[process.argv[0],f,...a];import(require('url').pathToFileURL(f).href)}\" \"${CLAUDE_PLUGIN_ROOT}\" skills/native-loops/native-device-pool/scripts/plugin-hook.mjs session-start",
             "bash": "r=\"${CLAUDE_PLUGIN_ROOT}\"; [ -n \"$r\" ] || r=$CLAUDE_PLUGIN_ROOT; [ -n \"$r\" ] || exit 0; h=$UA_HOME; [ -n \"$h\" ] || h=$HOME/.unifyapps-solutions; n=$h/runtime/node/bin/node; [ -x \"$n\" ] || n=$(command -v node) || exit 0; \"$n\" \"$r/skills/native-loops/native-device-pool/scripts/plugin-hook.mjs\" session-start; exit 0",
-            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $input | & $n \"$r/skills/native-loops/native-device-pool/scripts/plugin-hook.mjs\" session-start; exit 0",
+            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $OutputEncoding = New-Object System.Text.UTF8Encoding $false; $input | & $n \"$r/skills/native-loops/native-device-pool/scripts/plugin-hook.mjs\" session-start; exit 0",
             "timeout": 10
           }
         ]
@@ -56,7 +56,7 @@
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks.mjs\"",
             "bash": "r=\"${CLAUDE_PLUGIN_ROOT}\"; [ -n \"$r\" ] || r=$CLAUDE_PLUGIN_ROOT; [ -n \"$r\" ] || exit 0; h=$UA_HOME; [ -n \"$h\" ] || h=$HOME/.unifyapps-solutions; n=$h/runtime/node/bin/node; [ -x \"$n\" ] || n=$(command -v node) || exit 0; \"$n\" \"$r/scripts/hooks.mjs\"; exit 0",
-            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $input | & $n \"$r/scripts/hooks.mjs\"; exit 0",
+            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $OutputEncoding = New-Object System.Text.UTF8Encoding $false; $input | & $n \"$r/scripts/hooks.mjs\"; exit 0",
             "timeout": 10
           }
         ],
@@ -68,7 +68,7 @@
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks.mjs\"",
             "bash": "r=\"${CLAUDE_PLUGIN_ROOT}\"; [ -n \"$r\" ] || r=$CLAUDE_PLUGIN_ROOT; [ -n \"$r\" ] || exit 0; h=$UA_HOME; [ -n \"$h\" ] || h=$HOME/.unifyapps-solutions; n=$h/runtime/node/bin/node; [ -x \"$n\" ] || n=$(command -v node) || exit 0; \"$n\" \"$r/scripts/hooks.mjs\"; exit 0",
-            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $input | & $n \"$r/scripts/hooks.mjs\"; exit 0",
+            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $OutputEncoding = New-Object System.Text.UTF8Encoding $false; $input | & $n \"$r/scripts/hooks.mjs\"; exit 0",
             "timeout": 10
           }
         ],
@@ -81,7 +81,7 @@
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-device-pool/scripts/plugin-hook.mjs\" post-tool",
             "bash": "r=\"${CLAUDE_PLUGIN_ROOT}\"; [ -n \"$r\" ] || r=$CLAUDE_PLUGIN_ROOT; [ -n \"$r\" ] || exit 0; h=$UA_HOME; [ -n \"$h\" ] || h=$HOME/.unifyapps-solutions; n=$h/runtime/node/bin/node; [ -x \"$n\" ] || n=$(command -v node) || exit 0; \"$n\" \"$r/skills/native-loops/native-device-pool/scripts/plugin-hook.mjs\" post-tool; exit 0",
-            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $input | & $n \"$r/skills/native-loops/native-device-pool/scripts/plugin-hook.mjs\" post-tool; exit 0",
+            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $OutputEncoding = New-Object System.Text.UTF8Encoding $false; $input | & $n \"$r/skills/native-loops/native-device-pool/scripts/plugin-hook.mjs\" post-tool; exit 0",
             "timeout": 5
           }
         ]
@@ -94,7 +94,7 @@
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/hooks.mjs\"",
             "bash": "r=\"${CLAUDE_PLUGIN_ROOT}\"; [ -n \"$r\" ] || r=$CLAUDE_PLUGIN_ROOT; [ -n \"$r\" ] || exit 0; h=$UA_HOME; [ -n \"$h\" ] || h=$HOME/.unifyapps-solutions; n=$h/runtime/node/bin/node; [ -x \"$n\" ] || n=$(command -v node) || exit 0; \"$n\" \"$r/scripts/hooks.mjs\"; exit 0",
-            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $input | & $n \"$r/scripts/hooks.mjs\"; exit 0",
+            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $OutputEncoding = New-Object System.Text.UTF8Encoding $false; $input | & $n \"$r/scripts/hooks.mjs\"; exit 0",
             "timeout": 10
           }
         ]
@@ -107,7 +107,7 @@
             "type": "command",
             "command": "node -e \"const p=require('path'),[r,s,...a]=process.argv.slice(1);if(r){const f=require('fs').realpathSync(p.join(r,s));process.argv=[process.argv[0],f,...a];import(require('url').pathToFileURL(f).href)}\" \"${CLAUDE_PLUGIN_ROOT}\" scripts/notify.mjs",
             "bash": "r=\"${CLAUDE_PLUGIN_ROOT}\"; [ -n \"$r\" ] || r=$CLAUDE_PLUGIN_ROOT; [ -n \"$r\" ] || exit 0; h=$UA_HOME; [ -n \"$h\" ] || h=$HOME/.unifyapps-solutions; n=$h/runtime/node/bin/node; [ -x \"$n\" ] || n=$(command -v node) || exit 0; \"$n\" \"$r/scripts/notify.mjs\"; exit 0",
-            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $input | & $n \"$r/scripts/notify.mjs\"; exit 0",
+            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $OutputEncoding = New-Object System.Text.UTF8Encoding $false; $input | & $n \"$r/scripts/notify.mjs\"; exit 0",
             "timeout": 10
           }
         ],
@@ -121,7 +121,7 @@
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-device-pool/scripts/plugin-hook.mjs\" stop",
             "bash": "r=\"${CLAUDE_PLUGIN_ROOT}\"; [ -n \"$r\" ] || r=$CLAUDE_PLUGIN_ROOT; [ -n \"$r\" ] || exit 0; h=$UA_HOME; [ -n \"$h\" ] || h=$HOME/.unifyapps-solutions; n=$h/runtime/node/bin/node; [ -x \"$n\" ] || n=$(command -v node) || exit 0; \"$n\" \"$r/skills/native-loops/native-device-pool/scripts/plugin-hook.mjs\" stop; exit 0",
-            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $input | & $n \"$r/skills/native-loops/native-device-pool/scripts/plugin-hook.mjs\" stop; exit 0",
+            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $OutputEncoding = New-Object System.Text.UTF8Encoding $false; $input | & $n \"$r/skills/native-loops/native-device-pool/scripts/plugin-hook.mjs\" stop; exit 0",
             "timeout": 5
           }
         ]
@@ -134,7 +134,7 @@
             "type": "command",
             "command": "node -e \"const p=require('path'),[r,s,...a]=process.argv.slice(1);if(r){const f=require('fs').realpathSync(p.join(r,s));process.argv=[process.argv[0],f,...a];import(require('url').pathToFileURL(f).href)}\" \"${CLAUDE_PLUGIN_ROOT}\" scripts/hooks.mjs",
             "bash": "r=\"${CLAUDE_PLUGIN_ROOT}\"; [ -n \"$r\" ] || r=$CLAUDE_PLUGIN_ROOT; [ -n \"$r\" ] || exit 0; h=$UA_HOME; [ -n \"$h\" ] || h=$HOME/.unifyapps-solutions; n=$h/runtime/node/bin/node; [ -x \"$n\" ] || n=$(command -v node) || exit 0; \"$n\" \"$r/scripts/hooks.mjs\"; exit 0",
-            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $input | & $n \"$r/scripts/hooks.mjs\"; exit 0",
+            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $OutputEncoding = New-Object System.Text.UTF8Encoding $false; $input | & $n \"$r/scripts/hooks.mjs\"; exit 0",
             "timeout": 10
           }
         ]
@@ -145,7 +145,7 @@
             "type": "command",
             "command": "node -e \"const p=require('path'),[r,s,...a]=process.argv.slice(1);if(r){const f=require('fs').realpathSync(p.join(r,s));process.argv=[process.argv[0],f,...a];import(require('url').pathToFileURL(f).href)}\" \"${CLAUDE_PLUGIN_ROOT}\" skills/native-loops/native-device-pool/scripts/plugin-hook.mjs session-end",
             "bash": "r=\"${CLAUDE_PLUGIN_ROOT}\"; [ -n \"$r\" ] || r=$CLAUDE_PLUGIN_ROOT; [ -n \"$r\" ] || exit 0; h=$UA_HOME; [ -n \"$h\" ] || h=$HOME/.unifyapps-solutions; n=$h/runtime/node/bin/node; [ -x \"$n\" ] || n=$(command -v node) || exit 0; \"$n\" \"$r/skills/native-loops/native-device-pool/scripts/plugin-hook.mjs\" session-end; exit 0",
-            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $input | & $n \"$r/skills/native-loops/native-device-pool/scripts/plugin-hook.mjs\" session-end; exit 0",
+            "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $OutputEncoding = New-Object System.Text.UTF8Encoding $false; $input | & $n \"$r/skills/native-loops/native-device-pool/scripts/plugin-hook.mjs\" session-end; exit 0",
             "timeout": 10
           }
         ]
