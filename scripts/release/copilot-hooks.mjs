@@ -163,6 +163,17 @@ export function selfTest(root = ROOT) {
         env: hookEnv({ PATH: bare, HOME: probe, USERPROFILE: probe, UA_HOME: uaHome }),
       });
       const out = String(result.stdout ?? '').trim();
+      if ((result.status !== 0 || !ok(out)) && name.startsWith('runs the real guard')) {
+        fs.writeFileSync(path.join(plugin, 'scripts', 'diag-w.mjs'), "import fs from 'node:fs'; let t='';for await (const c of process.stdin) t+=c; fs.writeSync(1, 'W:' + JSON.stringify(t));\n");
+        for (const variant of ['diag-w.mjs']) {
+          const f = copilotHookForms(`node "\${CLAUDE_PLUGIN_ROOT}/scripts/${variant}"`);
+          const [e2, a2] = run({ bash: f.bash.replaceAll('${CLAUDE_PLUGIN_ROOT}', plugin), powershell: f.powershell.replaceAll('${CLAUDE_PLUGIN_ROOT}', plugin) });
+          const v = spawnSync(e2, a2, { input, encoding: 'utf8', timeout: 20_000, env: hookEnv({ PATH: bare, HOME: probe, USERPROFILE: probe, UA_HOME: uaHome }) });
+          problems.push(`  diag ${label} ${variant}: ${v.error?.code ?? `exit ${v.status}`}, out ${JSON.stringify(String(v.stdout ?? '').slice(0, 400))} err ${JSON.stringify(String(v.stderr ?? '').slice(0, 300))}`);
+        }
+        const g = spawnSync(exe, args.map((arg) => arg.replaceAll(plugin, pluginRoot)), { input, encoding: 'utf8', timeout: 20_000, env: hookEnv({ PATH: bare, HOME: probe, USERPROFILE: probe, UA_HOME: uaHome, NODE_DEBUG: '' }) });
+        problems.push(`  diag ${label} guard again: ${g.error?.code ?? `exit ${g.status}`}, out ${JSON.stringify(String(g.stdout ?? '').slice(0, 300))} err ${JSON.stringify(String(g.stderr ?? '').slice(0, 300))} cmd ${JSON.stringify(args.at(-1).slice(-160))}`);
+      }
       if (result.status !== 0 || !ok(out)) problems.push(`${label}: ${name}: ${result.error?.code === 'ETIMEDOUT' ? 'timed out after 60s' : `exit ${result.status}`}, printed "${out.slice(0, 160)}" ${String(result.stderr ?? '').trim().replace(/\s+/gu, ' ').slice(0, 600)}`);
     }
   }
