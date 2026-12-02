@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "created": [
+    {
+      "id": "e_6b10367d6169ec117468ee43",
+      "entityType": "e_component",
+      "name": "Hello"
+    }
+  ],
+  "updated": [
+    {
+      "id": "zz-rules-test-4",
+      "entityType": "e_interface",
+      "name": "zz-rules-test-4"
+    }
+  ],
+  "deleted": [],
+  "warnings": [
+    "'Hello' (e_6b10367d6169ec117468ee43) is at /hello"
+  ],
+  "versions": {
+    "e_6b10367d6169ec117468ee43": 0,
+    "zz-rules-test-4": 3
+  }
+}

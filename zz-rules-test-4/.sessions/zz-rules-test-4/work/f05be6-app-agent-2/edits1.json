@@ -1,0 +1,65 @@
+{
+  "pageId": "e_6b10367d6169ec117468ee43",
+  "knowledgeTokens": [
+    "blocks/stack@af6398",
+    "blocks/typography@8ff481",
+    "ai-editing/batch-edits@c9442b",
+    "ai-editing/creating-blocks@6b14eb",
+    "concepts/blocks@b85fa5",
+    "concepts/add-on-slots@1036e2",
+    "concepts/pages/creating-a-page@7398c8",
+    "concepts/pages/page-layout@860ce5",
+    "concepts/appearance-styles@ce7640"
+  ],
+  "steps": [
+    {
+      "tool": "update_blocks",
+      "args": {
+        "edits": [
+          {
+            "blockId": "root_id",
+            "ops": [
+              { "op": "set", "path": "appearance.direction", "value": "column" },
+              { "op": "set", "path": "appearance.alignItems", "value": "flex-start" },
+              { "op": "set", "path": "appearance.justifyContent", "value": "flex-start" },
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-md" } },
+              { "op": "set", "path": "appearance.styles.padding", "value": { "all": "p-4xl" } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Typography",
+        "name": "helloHeading",
+        "tempId": "t_heading",
+        "placement": { "parentBlockId": "root_id", "insertPos": "0" },
+        "props": [
+          { "path": "content.type", "value": "PLAIN_TEXT" },
+          { "path": "content.value", "value": "Rules test" },
+          { "path": "appearance.variant", "value": "display-xs" },
+          { "path": "appearance.weight", "value": "semi-bold" },
+          { "path": "appearance.color", "value": "text-primary" }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Typography",
+        "name": "helloLine",
+        "tempId": "t_line",
+        "placement": { "parentBlockId": "root_id", "insertPos": "1" },
+        "props": [
+          { "path": "content.type", "value": "PLAIN_TEXT" },
+          { "path": "content.value", "value": "The app is stored; this page is a read-only check." },
+          { "path": "appearance.variant", "value": "text-sm" },
+          { "path": "appearance.weight", "value": "regular" },
+          { "path": "appearance.color", "value": "text-secondary" }
+        ]
+      }
+    }
+  ]
+}

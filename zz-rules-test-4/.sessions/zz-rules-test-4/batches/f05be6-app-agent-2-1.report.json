@@ -1,0 +1,73 @@
+{
+  "tasks": [
+    {
+      "id": "t2",
+      "status": "ok",
+      "change": "created",
+      "ids": {
+        "entity": "e_6b10367d6169ec117468ee43",
+        "app": "zz-rules-test-4",
+        "block.heading": "b_TjhWN",
+        "block.text": "b_Vd9Yo",
+        "page.root": "root_id"
+      },
+      "readBack": [
+        "Hello e_6b10367d6169ec117468ee43: create_pages returned ok:true, created id e_6b10367d6169ec117468ee43 entityType e_component name Hello, updated zz-rules-test-4 (e_interface), warnings \"'Hello' (e_6b10367d6169ec117468ee43) is at /hello\", versions {e_6b10367d6169ec117468ee43: 0} — exactly one page named Hello, no second one",
+        "Hello e_6b10367d6169ec117468ee43: get_page_outlines {view:\"tree\"} returned ok:true, pageName Hello, version 3, blockCount 5, root_id (Stack body) children [b_TjhWN name helloHeading type Typography text \"Rules test\", b_Vd9Yo name helloLine type Typography text \"The app is stored; this page is a read-only check.\", __PLACEHOLDER__] — heading above text, both under root_id, no other block on the page",
+        "Hello b_TjhWN: get_blocks returned ok:true version 3, values component.content.value \"Rules test\", component.content.type PLAIN_TEXT, component.appearance.variant display-xs, component.appearance.weight semi-bold, component.appearance.color text-primary, additional.customCSS \"[data-block-id='b_TjhWN'] {\\n  font-size: var(--ds-text-size-3) !important;\\n  line-height: 1.25 !important;\\n}\", additional.isCustomCSSValid true, notSet []",
+        "Hello b_Vd9Yo: get_blocks returned ok:true version 3, values component.content.value \"The app is stored; this page is a read-only check.\", component.content.type PLAIN_TEXT, component.appearance.variant text-sm, component.appearance.weight regular, component.appearance.color text-secondary, notSet []",
+        "Hello root_id: get_blocks returned ok:true version 3, appearance.direction column, appearance.alignItems flex-start, appearance.justifyContent flex-start, appearance.styles.gap {all: gap-md}, appearance.styles.padding {all: p-4xl}, appearance.styles.backgroundColor bg-workspace, content.blockIds [b_TjhWN, b_Vd9Yo, __PLACEHOLDER__] — the two blocks stack top to bottom on the app page colour, gap-md inside the one group",
+        "Hello e_6b10367d6169ec117468ee43: page has 0 data sources, 0 page variables and 0 functions (get_page_outlines blockCount 5 = header_id + root_id + footer_id + the two Typography blocks); header_id and footer_id left at their create defaults visibility false with no children, so no band renders — no buttons, no tables, no forms, no variables, nothing extra",
+        "Hello e_6b10367d6169ec117468ee43: no publish happened — publish_app was never called; the page and the app stay a draft",
+        "Hello e_6b10367d6169ec117468ee43: get_best_practice_report returned ok:true, score 98 (156 of 157 checks), categories performance 98 / usability 100 / security 100 / issues 100; the one failing row is CHECK_88 'All pages should have a document title set.' on page Hello",
+        "Hello e_6b10367d6169ec117468ee43: rule-check gate (app-best-practices/scripts/rule-check.mjs --app-id zz-rules-test-4 --pages e_6b10367d6169ec117468ee43 --touched b_TjhWN,b_Vd9Yo,root_id) exited 0 with findings [] and errors [] — no new P0 or P1 on anything this task wrote",
+        "Hello e_6b10367d6169ec117468ee43: preview walked at https://platform.engineering.unifyapps.com/p/0/interfaces/zz-rules-test-4/preview/page/e_6b10367d6169ec117468ee43 — both runs outcome passed, finalUrl /p/0/interfaces/zz-rules-test-4/preview/hello, status 200, title \"Hello | zz-rules-test-4 | Application\"; shots page-1680.png (1680x945) and page-1440.png (1440x834)"
+      ],
+      "unverified": [],
+      "notes": [
+        "look: the app look line 'printer's proof sheet, ink on paper · light because a build check is read on a bright desk · use demo…' is stored on the app theme e_6b1035a2331ccc395af062de (set by t1), not in the app header; the page reads Figtree, the page colour #F7F6F2 and flat-with-borders from it and sets no colour of its own — every colour used is a theme token (bg-workspace, text-primary, text-secondary) and the heading size comes from the look's largest type step via var(--ds-text-size-3).",
+        "look: the look's 'type 14 / 18 / 30' is published by the theme as --ds-text-size-1/2/3 (14px/18px/30px) and by get_typography_size_options as a different id vocabulary (display-*/text-*/para-* in rem); the two do not line up one-to-one, so the heading uses the block's largest listed id display-xs plus a block-scoped custom CSS rule that pins the rendered size to var(--ds-text-size-3), and the line under it uses text-sm, the platform's body size. Store `--ds-*` only for custom CSS and a listed id for appearance.variant, as the sheets say.",
+        "look: the heading is the look's one bold thing ('bold the heading Rules test, one large line at the top of the page'), so it is the only large element and the text line steps back — its colour is text-secondary and its weight regular.",
+        "groups: the look says 'open sections on the page colour, nothing boxed' and depth 'flat, borders only', so no Card, no border and no shadow is around the two blocks; the page colour is the body root's own backgroundColor (bg-workspace = #F7F6F2), which is the design's quiet region.",
+        "five blocks is the floor for a page: header_id, root_id, footer_id are the protected sockets create_pages writes, and this page's own content is exactly two Typography blocks. Nothing else was added.",
+        "Handover: page id is e_6b10367d6169ec117468ee43 (entity {kind: page, name: Hello, app: zz-rules-test-4, appId: zz-rules-test-4}), page version 3, address /hello. Block ids by role: block.heading = b_TjhWN (Typography, display-xs semi-bold text-primary, name helloHeading), block.text = b_Vd9Yo (Typography, text-sm regular text-secondary, name helloLine). The page has no data source, no page variable and no page function, and no event is wired on either block. A later bind task that needed to fill this page would find content.value holding literals and dataSourceIds [] on both.",
+        "Handover: the page's custom CSS lives in the heading block's additional.customCSS, scoped to [data-block-id='b_TjhWN'] as app-design § Five habits requires; it sets no font (the theme sets Figtree for every block) and uses only var(--ds-text-size-3).",
+        "platform note: the preview logged two console lines in both runs — 'Failed to load resource: the server responded with a status of 500 ()' and 'UAFetchError: [UAFetchError] PLATFORM with id MQTT:PLATFORM:0 not found .../api/mqtt/connectionDetails?resourceTypes=PLATFORM'. Both come from the preview shell (an MQTT connection lookup), not from any config on this page, and pageErrors is empty; the page renders correctly in both shots.",
+        "tooling note: rule-check.mjs first refused with exit 2 and 'The app zz-rules-test-4 is not cached (stale: interface-edit). Run `solution refresh --json` and run again', because create_pages updates the interface record; after `ua.mjs solution refresh --json` the same command exited 0. The cache staleness is not mentioned where app-verify § The config self-check tells the builder to run the gate.",
+        "No delete, no publish and no deploy ran in this task; the app is still a draft.",
+        "best practice exception: CHECK_88 All pages should have a document title set · Hello e_6b10367d6169ec117468ee43 · still failing after two rounds: no page-config key for a document title is confirmable — the page settings view and the page-settings writes expose none, so the score stops at 98 of 157 checks.",
+        "feedback:\nBug: The config self-check gate cannot run right after create_pages, because create_pages writes the interface record and rule-check.mjs then refuses the app as uncached.\nContext: page-layout task t2, after create_pages created the page e_6b10367d6169ec117468ee43 and apply_page_edits wrote the blocks; command run from the solution folder exactly as app-verify § The config self-check writes it.\nWhere: UnifyApps Headless\nEvidence: exit 2 with 'The app zz-rules-test-4 is not cached (stale: interface-edit). Run `solution refresh --json` and run again.' The same command exited 0 with findings [] and errors [] after `ua.mjs solution refresh --json`; `ua.mjs entity context page ... --save` answered cache status miss, reason page-not-cached, with the same instruction.\nCause: Confirmed: create_pages updates the interface record, which marks the app's cache entry stale, and the gate reads the cache without refreshing it first, while the skill's steps name no refresh between the page write and the gate.\nRegression: A page created by create_pages in a fresh session, then the gate command run with no other step between — exits 2 before the refresh and 0 after."
+      ],
+      "error": "",
+      "design": {
+        "regions": [
+          {
+            "region": "heading",
+            "seen": "One heading block 'Rules test' at the top-left of the page body, in the bold, largest type on the screen (Figtree semi-bold, rendered at var(--ds-text-size-3) = 30px), in the app's primary text ink #1C2226, on the page colour. It is the only large element in both shots and the eye lands on it first, which answers the job's first question — that the app exists and this page is its check."
+          },
+          {
+            "region": "text line",
+            "seen": "One short line of text directly under the heading, 'The app is stored; this page is a read-only check.', left-aligned to the same edge as the heading, at the platform's body size (text-sm) in the app's secondary ink #5C666C. It sits close under the heading (gap-md = 8px, the look's 'inside a group' gap) and clearly steps back from it, answering the job's second question — what the page says."
+          },
+          {
+            "region": "page frame",
+            "seen": "The two blocks sit on the app look's page colour #F7F6F2 (bg-workspace) filling the whole viewport below the preview's own dark app bar, with no border, no card, no shadow and no other block anywhere on the page. The only horizontal page padding is one value on the outermost body stack (p-4xl = 32px), so the heading's and the line's left edges align down the page and both blocks read as one thing."
+          }
+        ],
+        "shots": [
+          {
+            "width": 1680,
+            "file": "/sandbox/workspace/zz-rules-test-4/.sessions/zz-rules-test-4/work/f05be6-app-agent-2/shots-t2/page-1680.png"
+          },
+          {
+            "width": 1440,
+            "file": "/sandbox/workspace/zz-rules-test-4/.sessions/zz-rules-test-4/work/f05be6-app-agent-2/shots-t2/page-1440.png"
+          }
+        ],
+        "firstSeen": "The eye lands on 'Rules test' — the lead region's heading, Figtree semi-bold, the only large type on the screen — which serves the job's first question, whether the app exists. The one line of text under it is the second stop, and the empty page colour around them is the third.",
+        "signals": "The job names no signals ('signals none'), and the page is a single static read-only state: no data source, no variable, no condition object and no event on either block, so there is nothing on the page that shows a state. Both shots show the same two blocks and nothing else.",
+        "dataOrder": "The page shows no rows and no numbers — the job's states line says 'static, one state with no data' — so there is nothing to order. What is on the page reads in the order the design asks for: the heading first, the text line directly under it, and no third element."
+      }
+    }
+  ]
+}

@@ -1,0 +1,2129 @@
+{"ok":true,"tokens":["blocks/typography@8ff481","ai-editing/batch-edits@c9442b","concepts/add-on-slots@1036e2","ai-editing/creating-blocks@6b14eb","concepts/pages/creating-a-page@7398c8","concepts/pages/page-layout@860ce5","concepts/blocks@b85fa5","concepts/appearance-styles@ce7640"],"alreadyHeld":[],"docs":[{"id":"blocks/typography","surface":"block","reason":"requested","requiredBy":[],"bodyBlock":1},{"id":"ai-editing/batch-edits","surface":"builder-operation","reason":"requested","requiredBy":[],"bodyBlock":2},{"id":"concepts/add-on-slots","surface":"concept","reason":"defines","requiredBy":["blocks/typography"],"bodyBlock":3},{"id":"ai-editing/creating-blocks","surface":"builder-operation","reason":"requested","requiredBy":[],"bodyBlock":4},{"id":"concepts/pages/creating-a-page","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":5},{"id":"concepts/pages/page-layout","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":6},{"id":"concepts/blocks","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":7},{"id":"concepts/appearance-styles","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":8}],"omitted":{},"notFound":[]}=== blocks/typography ===
+---
+title: 'Typography — render text in one of four modes'
+type: reference
+surface: block
+generatedFrom: packages/blocks/src/Typography/ai/validate.ts
+verified: 2026-08-09
+defines: concepts/appearance-styles.md, concepts/add-on-slots.md
+instead: TextInput, TextArea, RichText, CopilotTypography
+---
+
+# Typography — render text in one of four modes
+
+## Identity
+
+<!-- gen:identity source=BlockEditorDefinition -->
+- **componentType:** `Typography` — builder label "Text", category Basic.
+- **Kind:** parent.
+- **Not to be confused with:**
+  - `TextInput` — a single-line form input the user types into.
+  - `TextArea` — a multi-line form input the user types into.
+  - `RichText` — a separate rich-text display block. For rich markup on a new page set Typography's content.type instead — "HTML" for the restyling path, "PLAIN_HTML" for raw markup.
+  - `CopilotTypography` — renders copilot-authored content with citation parsing. Not a general text block.
+<!-- /gen -->
+
+## Building this
+
+<!-- gen:authored-building-this source=knowledge.prose.ts -->
+**Leaf.** `create_block` with `componentType: "Typography"` seeds a sample
+greeting, not a blank: `content.value` comes out as
+`"Hello  {{ userContext.name || 'world' }}!"`. Replace it. Set the text with
+`update_blocks` on `content.value`, and the render mode on `content.type`.
+
+`add_blocks` seeds nothing at all, so set `content.type`, `content.value` and
+whichever of `variant` / `weight` / `color` you actually want.
+
+No events and no methods of its own. It declares no state schema either, but its runtime
+state mirrors its config, so its text IS readable from elsewhere — see Exposed
+state. It has three slots, none of them in the slot menu: one appears on its own
+when you set a config value and two you have to plant. The Notes say which.
+<!-- /gen -->
+
+## Config rules
+
+<!-- gen:contract source=packages/blocks/src/Typography/ai/validate.ts -->
+Every option this block supports under `content` and `appearance`. Generated
+from the validator, so a create or update that breaks any rule below is
+**refused whole** — nothing lands, and the fix is one corrected write of the
+same payload rather than a patch.
+
+A key this block stores but nothing reads is left out: writing one is accepted
+and changes nothing. Grammar labels → `concepts/config-key-grammar.md`.
+
+A `{{ }}` binding is read at every key except where `Binding` says `no`, and it SATISFIES that key's grammar. A binding at a `boolean` key is legal: what is stored is an expression, and the grammar describes what it resolves to.
+
+**What the block holds.**
+
+| Path | Grammar | Binding | Required | Notes |
+|---|---|---|---|---|
+| `content` | object — only: addOns, permissions, type, value |  | yes | Typography stores its text in content.value and its mode in content.type. |
+| `content.addOns` | object |  |  | Holds `truncation` and `tooltip`. Truncation only does anything while content.type is PLAIN_TEXT or MARKDOWN. |
+| `content.addOns.tooltip` | any |  |  | Shape defined in `concepts/add-on-slots.md` — the shared block tooltip add-on; setting its `type` is what mints the `tooltip` slot. |
+| `content.addOns.truncation` | inert-if when `content.type` is `HTML` or `PLAIN_HTML` |  |  | Stored but ignored: nothing under truncation applies when content.type is HTML or PLAIN_HTML. It works on PLAIN_TEXT and MARKDOWN. |
+| `content.addOns.truncation.enableTruncation` | boolean |  |  | The switch. With it false or absent, every other truncation key is dead config. |
+| `content.addOns.truncation.maxNumberOfLines` | number |  |  | Lines before truncation, 1 or more. Truncation does nothing without it. Exactly 1 is the one case that also turns newline preservation off. |
+| `content.addOns.truncation.showTooltipOnTextOverflow` | boolean |  |  | Read only on the ellipsis path; label truncation has its own affordance. |
+| `content.addOns.truncation.tooltipPlacement` | enum-closed: top, top-start, top-end, bottom, bottom-start, bottom-end, left, left-start, left-end, right, right-start, right-end |  |  | Defaults to top. Placement of the overflow tooltip above. |
+| `content.addOns.truncation.truncateWith` | enum-closed: ellipsis, label |  |  | Defaults to ellipsis. "label" renders the expand/collapse links out of the collapsedTypography and expandedTypography slots, which you have to plant yourself and which nothing lists — with them empty the text is clipped and there is no link at all, so read the Notes before choosing this. It is also WEB-ONLY: native ignores it and simply clips. |
+| `content.permissions` | any |  |  | Accepted here, read by nothing: DO NOT SET IT. The Permissions control the builder shows in this block's Content section writes `block.permissions` at the block ROOT, and that is the only address the access check looks at — a map written here gates nobody and nothing refuses it. `concepts/permissions.md` has the real key, its shape, and the tool that resolves the group ids. The key is tolerated in this position only so config that already carries it is not refused. |
+| `content.type` | enum-closed: PLAIN_TEXT, MARKDOWN, HTML, PLAIN_HTML |  | yes | the render mode; it decides how content.value is interpreted. |
+| `content.value` | text |  |  | THE text, and it is translatable. Binding a non-string does not error: an object or array is pretty-printed as JSON and rendered, on every mode. Absent is not the same as empty — null or undefined is substituted with a non-breaking space and renders one blank line, while an empty string renders nothing at all. |
+
+**How it looks.**
+
+| Path | Grammar | Binding | Required | Notes |
+|---|---|---|---|---|
+| `appearance.align` | enum-closed: left, center, right, justify |  |  |  |
+| `appearance.color` | any +conditional |  |  | An unknown token is refused, and the refusal names the correction. A `text-*` design token, or `{ "custom": "<colour>" }` — Typography is one of the few blocks that takes a custom colour. The colour is a hex (#RGB, #RRGGBB or #RRGGBBAA) or a theme variable, `var(--name)` with or without a fallback. A theme variable here paints only on a WEB app: a MOBILE app draws the text in its default colour. For a colour that follows the theme, use a `text-*` token, which does on both; for a theme variable no token covers, put `color: var(--name)` in the block's custom CSS (`additional.customCSS`; on a MOBILE app it is JSON, see `ai-editing/native-custom-styles.md`), where both resolve it. Search the vocabulary with `get_color_tokens` rather than guessing. The everyday ones are text-primary, text-secondary, text-tertiary, text-white, and for status text-error-primary, text-success-primary and text-warning-primary. The brand family is NAMED, not numbered: text-brand-primary exists and text-brand-600 does not. |
+| `appearance.customStyles` | any |  |  | A flat object of camelCase CSS properties, read on every render mode and merged into the text element's inline style, over `appearance.styles` and the colour. What to do with it depends on the app type. On a WEB app nothing fills it in for a Typography a maker placed on the page, so a value written here survives — though ordinary custom CSS still belongs at `additional.customCSS`, which a web page emits as a real stylesheet. On a MOBILE app do NOT write it: every builder save regenerates it from `additional.customCSS`, and a save without that string deletes it, so put the CSS there instead. Finding the key already present does not mean the text was styled: a Kanban seeds its card-title Typography with an empty `{}`. Properties here beat `fontFamily`, `fontStyle`, `textDecoration` and `textTransform` set at the appearance root, and lose to `lineHeight` and `letterSpacing`. |
+| `appearance.fontFamily` | enum-closed: font-[family-name:var(--font-inter)], font-mono, font-[family-name:var(--font-source-serif-4)], font-[family-name:var(--font-spectral)] |  |  | The font, as one of the ids the font picker writes: `font-[family-name:var(--font-inter)]` (Inter), `font-mono` (Mono), `font-[family-name:var(--font-source-serif-4)]` (Source Serif 4), `font-[family-name:var(--font-spectral)]` (Spectral). Each id is a class name, not a font name, so a CSS font stack written here — `"Newsreader, Georgia, serif"` — sets no font and is refused. For any other font on a web app, put the stack in `appearance.customStyles.fontFamily`, which lands as an inline style and wins over this key, or change the font of the whole app (`concepts/interface-record/custom-code.md`). Set a picker font HERE, at the appearance root: one written at appearance.styles.fontFamily is discarded, so it renders until someone next edits the block and then disappears. |
+| `appearance.fontStyle` | text |  |  | A CSS font-style, e.g. italic or normal. |
+| `appearance.letterSpacing` | any |  |  | Letter spacing, always as `{ "custom": "0.5px" }` — px, rem or em, and a negative length is legal for tightening. Same UNIT escape as `lineHeight`, not a conditional value, and a bare string does nothing here either. |
+| `appearance.lineHeight` | any |  |  | Line height, always as `{ "custom": "24px" }` — px, rem or em. There is no token form: a bare string is emitted as a CSS class name, matches nothing, and the line height silently stays at whatever `appearance.variant` gives. That `custom` object is a UNIT escape, not the conditional-value shape — only `color` takes a conditional here. It reaches every render mode, including markdown. |
+| `appearance.styles` | any |  |  | Shape defined in `concepts/appearance-styles.md` — the shared style object; Typography's own style panel offers width, minWidth, maxWidth, height, minHeight, maxHeight, padding, margin, layout, overflow, backgroundColor, borderRadius, rotation and visibility. The keys named here describe this block; the full set of style keys, each key’s legal values and its stored shape come from `get_style_options`. |
+| `appearance.textDecoration` | text |  |  | A CSS text-decoration, e.g. underline, line-through or none. |
+| `appearance.textTransform` | text |  |  | uppercase, lowercase, capitalize, or normal-case for "none". The reader maps normal-case to CSS text-transform: none so it can reset a transform inherited from a template. |
+| `appearance.theme` | enum-closed: light, dark, inherit | no |  | A binding here is dead config — only the stored text is read, so a binding pins nothing. `light` or `dark` pins the palette of this block and everything inside it, whatever the page uses; `inherit` or no value follows the palette around it. |
+| `appearance.variant` | text |  |  | The text SIZE, despite the key being called variant. Resolve one with `get_typography_size_options`, which serves this same vocabulary for every typography-size key on the platform and returns the rung a maker reads ("Body 3") beside each id. The built-in ids are display-2xl, display-xl, display-lg, display-md, display-sm, display-xs, text-xl, text-lg, text-md, text-sm, text-xsm, text-xs, text-xxs, text-xxxs, text-code-xs, text-code-xxs, text-code-xxxs, para-md, para-xmd, para-sm, para-xs — the three `text-code-*` ones render inside a `<code>` element. A theme can add its own ids on top, so one outside this list may be real on a themed app. An id nothing recognises is not refused and does not fall back to a default: it emits no size class, so the text silently keeps whatever size it inherited. Markdown honours it only for text-md, text-xs and the four para-* sizes; every other id leaves the paragraph text at small, while headings inside the markdown keep their own scale. Five sizes — text-xl, text-lg, text-sm, text-xsm and text-xs — set `font-size` and `line-height` with `!important` in the platform stylesheet, so on those five a `font-size` or `line-height` in `additional.customCSS` stores cleanly and changes nothing unless it carries `!important` too, and an inline style loses the same way. For a size no id gives, write it as `[data-block-id='<id>'] { font-size: 15px !important; }`. |
+| `appearance.weight` | text |  |  | How heavy the text is. The picker offers light, regular, medium, semi-bold, bold, and the text element also paints thin, extra-light, extra-bold, black. Anything outside those nine is not refused: it emits no weight class, so the text keeps whatever weight it inherited. `font-normal` sits in a few stored blocks and is one of those — it is a raw CSS class name that leaked into storage and does nothing, so replace it with `regular`, which is the id that paints the same thing. |
+
+**Also enforced, and not visible in the table above.**
+
+- Visibility lives at the BLOCK root as `block.visibility`, and takes a condition object — see `ai-editing/condition-objects.md`. The runtime reads only `block.visibility?.value`, so the `component.*` addresses the appearance panel suggests are silently ignored; `concepts/blocks.md` lists them.
+- Unknown keys are refused on content but NOT on appearance. A theme that declares custom variant dimensions stores them as extra string keys at the appearance root, and the reader turns every unrecognised string key there into a `data-<key>` attribute — an appearance key-set check would refuse them.
+<!-- /gen -->
+
+## Children
+
+<!-- gen:children source=BlockEditorDefinition + sheet input -->
+- **Mechanism:** named slots. Children live at `component.slots.<name>`.
+
+| Slot | Mints | Notes |
+|---|---|---|
+| `component.slots.collapsedTypography` | — | The "...more" link, and you plant it: write the truncation config first, then create a small Typography here. `get_slot_options` does not list this slot. Leave it empty and the text is clipped with no way to expand it. |
+| `component.slots.expandedTypography` | — | The "...less" link, planted and lost under the same rule. |
+| `component.slots.tooltip` | — | The shared tooltip add-on slot, switched on by `content.addOns.tooltip.type`. See `concepts/add-on-slots.md`. |
+<!-- /gen -->
+
+## Events
+
+<!-- gen:events source=BlockEditorDefinition -->
+— none
+<!-- /gen -->
+
+## Methods
+
+<!-- gen:methods source=defs methodSchema -->
+This block declares no methods of its own.
+
+Every block also answers `exportBlock`, `scrollIntoView`, `copyBlock` — appended by the platform, so ANY block can be the target of a `controlBlockMethod`. A MOBILE app offers none of the three. See `actions/control-block-method.md`.
+<!-- /gen -->
+
+## Exposed state
+
+<!-- gen:state source=defs stateSchema -->
+— none declared; runtime state mirrors stored config, see below
+<!-- /gen -->
+
+> This is the DECLARED state surface, from the block's state schema. A block
+> writes more into its runtime state than it declares, so a key's absence here
+> is not proof the block does not hold it.
+
+<!-- gen:state-note source=knowledge.prose.ts -->
+Typography writes nothing into its own state, ever, so every path on it is a
+CONFIG path and they all behave the same way.
+
+A config path — anything under `content` or `appearance` — hands back what is
+STORED, as written rather than as rendered. `{{ <id>.content.type }}` and
+`{{ <id>.appearance.variant }}` read back the words you set.
+
+`content.value` is the key this bites on, because a Typography's text is so often
+an expression. Read it back and you get the expression's TEXT,
+`"Hello {{ userContext.name }}!"`, not the greeting on screen. To get the rendered
+words, read the thing the expression itself reads. So reading another block's
+Typography text is a normal thing to do, but only when that text is a literal.
+<!-- /gen -->
+
+## Defaults for a new block
+
+<!-- gen:defaults source=getInitialFormData -->
+```json
+{
+  "componentType": "Typography",
+  "content": {
+    "type": "PLAIN_TEXT",
+    "value": "Hello  {{ userContext.name || 'world' }}!"
+  },
+  "appearance": {
+    "weight": "regular",
+    "variant": "text-md",
+    "color": "text-primary",
+    "align": "left"
+  },
+  "slots": {}
+}
+```
+<!-- /gen -->
+
+## Notes
+
+<!-- gen:authored-notes source=knowledge.prose.ts -->
+**Appearance keys are stored FLAT.** `weight`, `variant`, `color` and
+`align` sit directly on `appearance`. There is no `appearance.typography`
+object to nest them in.
+
+**Unknown keys are refused under `content` but allowed under `appearance`.**
+A theme may add its own variant dimensions as extra string keys at the appearance
+root, and each becomes a `data-<key>` attribute on the rendered element. So
+carry an unfamiliar appearance key forward rather than stripping it.
+
+**`component.slots.tooltip` is driven by config, not created by you.** It comes
+into existence when `content.addOns.tooltip.type` is set to `slot` and goes
+away with it. Set the VALUE and read the slot back with `get_slot_options`,
+which marks it `autoManaged` and names the value that drives it in
+`drivenBy`.
+
+**The other two are NOT.** `component.slots.collapsedTypography` and
+`.expandedTypography` behave differently and the difference costs you the
+feature: `get_slot_options` does not list them, nothing reports them as
+`autoManaged`, and writing the truncation config does not bring them into
+existence. Left empty they are not a missing decoration — label truncation with
+nothing in them clips the text and draws no "...more", no "...less" and not even
+an ellipsis, so there is no way to expand it and nothing says why.
+
+So plant them yourself, in this order. Write all four of
+`content.addOns.truncation.enableTruncation` true, `truncateWith: "label"`,
+a `maxNumberOfLines`, and `content.type` of `PLAIN_TEXT` or `MARKDOWN`
+FIRST. Then create a small Typography inside each, at the slot names
+`collapsedTypography` and `expandedTypography` — conventionally reading
+`"...more"` and `"...less"`. Written the other way round they do not survive:
+whenever those four are not ALL true, the next person to open this block in the
+builder deletes both, and whatever is inside them. The whole label path is
+WEB-ONLY; native ignores it and clips the text instead.
+
+**Prefer ellipsis.** Asked for "show more", set `truncateWith: "ellipsis"` with
+a `maxNumberOfLines`. It needs no slots at all, nothing can delete it, and it
+works on web and native.
+<!-- /gen -->
+
+## Common mistakes
+
+<!-- gen:mistakes source=contract traps -->
+- `content.type` — Asked to render raw HTML, use PLAIN_HTML. "HTML" runs your markup through a rich-text pipeline that restyles it; "PLAIN_HTML" renders it as written.
+- `content.type` — Omitting it and expecting markdown to render. With no type the block renders PLAIN TEXT, and the contract refuses the write without it.
+- `content.value` — Binding an object and expecting one of its fields. The whole object is pretty-printed as JSON and rendered — bind the exact string path.
+- `content.value` — Clearing it to hide the block. Removing the key renders one blank line rather than nothing, because the reader substitutes a non-breaking space. Use `block.visibility`.
+- `content.value` — Shipping the seeded "Hello  {{ userContext.name || 'world' }}!" because it looked like a placeholder for empty text. It renders.
+- `appearance.fontFamily` — Writing a font name or a CSS font stack here. It is emitted as class names and the text keeps the theme font — use `appearance.customStyles.fontFamily` for a font the picker does not offer.
+- `appearance.lineHeight` — Writing a bare length like `"1.5rem"` and expecting it to apply. Only `{ "custom": "1.5rem" }` is read.
+<!-- /gen -->
+
+## Beyond the keys
+
+<!-- gen:facts source=knowledge.prose.ts -->
+**Truncating long text.** Each step needs the one above it.
+
+1. `content.addOns.truncation.enableTruncation: true`
+2. `maxNumberOfLines: <n>` — nothing truncates without it
+3. `truncateWith: "ellipsis"` (the default) or `"label"`
+4. ellipsis only: `showTooltipOnTextOverflow: true`, then `tooltipPlacement`
+
+Write `"ellipsis"` unless the expand/collapse links are the point: `"label"`
+needs two slot blocks you have to plant yourself, in the order the Notes give.
+Nothing under `addOns` does anything unless `content.type` is
+`PLAIN_TEXT` or `MARKDOWN`.
+
+**Block-root escape hatches.** `additional.customCSS` and `additional.htmlAttributes` both sit at the
+block root, outside `component`. Their shapes are in `concepts/blocks.md`.
+
+**No events of its own.** There is no `onClick` to wire. For clickable text use a `Link` — clickable text
+that goes to `content.url` and also fires an `onClick` — or a ghost Button, or wrap
+the block in a pressable container.
+
+**Text that ends in a link.** Pick the shape by what the link does.
+
+- **It only opens a web address.** Keep one block: `content.type: "MARKDOWN"` with the
+  link written into the sentence, `"Read the [terms](https://example.com/terms) first."`
+  It flows and wraps with the words around it. A markdown link always opens in a NEW
+  tab.
+- **It runs an action, or must stay in this tab.** A `row` Stack holding this
+  Typography and then a `Link` — its `content.label` the link words, its `onClick` or
+  `content.url` the action — with `appearance.alignItems: "baseline"` and
+  `appearance.wrapContent: true` on the Stack. Give the Link the same
+  `appearance.variant` as the text so the two match.
+
+A Stack sets blocks side by side; it never puts one inside another's line of text. So
+the Link follows the last word only while the sentence and the Link fit on one line.
+A longer sentence moves the Link onto its own line below the text with
+`wrapContent: true`, or squeezes the text into a narrower column with the Link level
+with its first line without it. Keep that sentence short, or use the markdown form.
+
+**Native reads a smaller surface.** `fontFamily`, `fontStyle`, `textDecoration`, `textTransform`, `lineHeight` and
+`letterSpacing` are web-only and do nothing on native. Markdown label truncation is web-only too. Plain-text label
+truncation works on both.
+
+**Markdown does not honour every size.** With `content.type: "MARKDOWN"`, `appearance.variant` reaches the paragraph text
+only for `text-md`, `text-xs`, `para-md`, `para-xmd`, `para-sm` and `para-xs`.
+Every other variant leaves the paragraph text at small. Headings written inside the
+markdown keep their own scale either way.
+<!-- /gen -->
+
+## See also
+
+<!-- gen:see-also source=definedIn rules + sheet input + cited paths -->
+- `actions/control-block-method.md`
+- `ai-editing/condition-objects.md`
+- `ai-editing/native-custom-styles.md`
+- `blocks/link.md`
+- `blocks/stack.md`
+- `concepts/add-on-slots.md`
+- `concepts/appearance-styles.md`
+- `concepts/blocks.md`
+- `concepts/config-key-grammar.md`
+- `concepts/data-binding.md`
+- `concepts/interface-record/custom-code.md`
+- `concepts/permissions.md`
+<!-- /gen -->
+=== ai-editing/batch-edits ===
+---
+title: "Batch edits — build a page in one apply_page_edits call (for the JSON-writing agent)"
+type: reference
+surface: builder-operation
+---
+
+# Batch edits — build a page in one apply_page_edits call (for the JSON-writing agent)
+
+`apply_page_edits` runs many page-scoped write verbs against ONE page as a
+single atomic write. Each step is one of the page's own verbs (`create_block`,
+`update_blocks`, `create_page_variables`, `create_page_functions`,
+`set_form_fields`, `update_event_actions`, …) written as `{tool, args}`, where
+`args` is exactly that verb's normal input minus `host`/`interfaceId`/`pageId`.
+The steps apply in order to one in-memory page and the page is saved ONCE.
+
+Why it exists: a page is one entity with a version stamp, saved one write at a
+time. Making a page with N separate calls costs N saves (N round-trips, and N
+chances for two writes to collide on the version). One `apply_page_edits` call
+collapses a whole build LAYER into one save.
+
+**`apply_page_edits` is the ONLY way to run 14 of its 15 step verbs — there is
+no separate `create_block`/`update_blocks`/`rename_blocks`/`delete_blocks`/
+`move_blocks`/`duplicate_blocks`/`create_page_variables`/`update_page_variables`/
+`delete_page_variables`/`create_page_functions`/`update_page_functions`/
+`delete_page_functions`/`set_form_fields`/`update_form_fields` tool to fall back
+to.** A single change is a one-step call — that IS the direct way to make one
+edit, not a reason to look for a standalone tool that no longer exists.
+`update_event_actions` is the one exception: it is ALSO its own standalone
+tool, kept for the one case a step can't cover — see below.
+
+## A later step names a new block by its tempId
+
+A block's id is made when it is created, so you cannot know it ahead. Give
+each `create_block` a `tempId` (and each child in its `children[]` one too),
+and a LATER step in the same call names that block by its tempId:
+
+- in any block-id field: `blockId`, `blockIds`, `placement.parentBlockId`, an
+  event target's `id`;
+- inside a `{{ }}` binding: `{{ list['context']['item'] }}`.
+
+The batch swaps each tempId for the real id before the step runs. Plain text is
+never touched: a label "list" stays "list". The reply's `idByTempId` maps every
+tempId to its real id, so you never read back just to learn ids.
+
+- A tempId must be unique in the call and must not be an existing block id;
+  otherwise the call is refused before anything runs.
+- A step naming a tempId whose create failed is refused as "depends on step N,
+  which failed". Fix step N and the rest runs as written.
+- A composite's scaffold child is `<tempId>.<childKey>`, like
+  `t_form.submitButton` or `t_drawer.bodyStack`. Block-id fields only: inside
+  `{{ }}` a dot reads a property, so it never names a child there. The child
+  keys are the ones the block's sheet lists under "Scaffolds at create", the
+  same keys as `childBlocks` and the reply's `blockIdsByKey`. If the composite's
+  create failed, a step naming its child is refused as "depends on step N".
+- **Blocks only.** Page variables, functions and folders get ids you cannot
+  name ahead. A binding or event that points at a variable or function created
+  in this call goes in a follow-up call, using the id from the reply.
+
+So one call usually builds a whole page: create the blocks with tempIds, fill a
+composite through the Stack its scaffold planted (`placement: { parentBlockId:
+"<tempId>.<childKey>" }`), set bindings between them, and wire their events with
+`update_event_actions`.
+Only something that points at a NEW variable or function needs a second call.
+
+### Filling a composite: into the scaffold's block, not into a full slot
+
+A composite's scaffold usually fills its slots at create: a new Card's `header`
+and `body` each already hold a Stack. A slot holds one block, so a placement
+that names a filled slot (`insertPos: "body"`) is refused. Put the content
+INSIDE the scaffold's block instead — `placement: { parentBlockId:
+"t_card.cardBody" }` in the same call, or that Stack's real id from the reply's
+`blockIdsByKey` once the card exists. A slot the scaffold left empty, like a
+Card's `footer`, takes one new block by name: `placement: { parentBlockId:
+"t_card", insertPos: "footer" }`. Each block sheet's Children section lists
+which slots its scaffold fills and the key of the block in each. See
+`creating-blocks.md` for the composite scaffold shapes.
+
+## What a step may and may not be
+
+- **Allowed step verbs** (page-scoped writes): `create_block`, `update_blocks`,
+  `rename_blocks`, `delete_blocks`, `move_blocks`, `duplicate_blocks`,
+  `create_page_variables`, `update_page_variables`, `delete_page_variables`,
+  `create_page_functions`, `update_page_functions`, `delete_page_functions`,
+  `create_folders`, `update_folders`, `delete_folders`,
+  `set_form_fields`, `update_form_fields`, `update_event_actions`,
+  `update_data_sources`.
+- **Each verb's `args`.** A key the verb does not take is refused, so write
+  exactly these (`?` marks an optional key). Note which entries are keyed
+  `blockId` and which `id`:
+
+  | Step verb | `args` |
+  |---|---|
+  | `update_blocks` | `{ edits: [{ blockId, ops: [{ op?, path, value? }], device? }] }` — 1 to 20 edits |
+  | `rename_blocks` | `{ edits: [{ blockId, name }] }` |
+  | `delete_blocks` | `{ blockIds: [string] }` |
+  | `move_blocks` | `{ moves: [{ blockId, placement: { parentBlockId, insertPos? } }] }` |
+  | `duplicate_blocks` | `{ items: [{ blockId, placement? }] }` |
+  | `create_page_variables` | `{ variables: [{ name?, type, initialValue?, parentId? }] }` |
+  | `update_page_variables` | `{ edits: [{ id, set: { name?, type?, initialValue?, parentId? } }] }` |
+  | `create_page_functions` | `{ functions: [{ name?, functionBody, runBehaviour, parentId? }] }` |
+  | `update_page_functions` | `{ edits: [{ id, set: { name?, functionBody?, runBehaviour?, parentId? } }] }` |
+  | `create_folders` | `{ folders: [{ name, parentId? }] }` |
+  | `update_folders` | `{ edits: [{ id, set: { name?, parentId? } }] }` |
+  | `delete_page_variables`, `delete_page_functions`, `delete_folders` | `{ ids: [string] }` |
+  | `update_event_actions` | `{ edits: [...] }` — 1 to 20 edits; the entry shape is in `action-nodes.md` |
+  | `update_data_sources` | `{ edits: [{ id, set, pageIds }] }` |
+
+  An `update_blocks` op is `{ "op": "set", "path": "content.value", "value": … }`
+  or `{ "op": "unset", "path": "appearance.styles.height" }`; an op with a
+  `value` and no `op` is a set. To add ONE entry to a list without sending
+  the list again, use `{ "op": "insert", "path": "content.columns", "value":
+  { … }, "index": 0 }` — `index` is where it goes, counted from 0, and left
+  out it goes at the end; the entries already there keep their ids, and only
+  the new entry's type asks for a sheet. The `path` starts at `content.` or
+  `appearance.`, or is exactly `visibility`, `permissions`,
+  `additional.customCSS` or `additional.htmlAttributes`. It never starts with
+  `component.` (see `concepts/blocks.md`). `create_block`'s `props` are the
+  same `{ path, value }` entries, and a `functionBody` dependency list
+  (`dataSourceIds`) is worked out by the tool, never sent.
+- **List steps take a list and run it in order.** Each entry runs on the page
+  the one before it left — so an index in a later move counts the list as the
+  earlier moves changed it. Every bad entry is named in one refusal by its
+  place in the list (`moves[2]`), and a step with any bad entry fails the whole
+  call. More than 20 edits in one `update_blocks` or `update_event_actions`
+  step is refused: split them into two steps of the same call.
+  `duplicate_blocks` returns `copyIdBySourceId`.
+- **`update_event_actions` steps must stay on THIS page** — a block/page
+  target whose id is on another page is refused, and so is a `data_source`
+  target this page does not own. A data source this page owns (its
+  `interfacePageId` is this page) is fine: its callbacks save with the page.
+  Wire the others with the standalone verb.
+- **`update_data_sources` is a step only for data sources this page owns** —
+  `{edits: [{id, set, pageIds}]}`. It
+  is saved as its own write right after the page. A later step sees the update,
+  and a failed step saves neither; if the platform fails part-way, the error
+  names what was saved and what was not. An app-level source is owned by the
+  global page (`e_global_<appId>`), so it is a step of a call whose `pageId` is
+  that global page, and is refused on any other page. Another page's source is
+  refused too. Update either with the standalone `update_data_sources`, or from
+  the page that owns it.
+- **Creating or deleting a data source is NOT a step** — the platform cannot
+  add or remove one beside the page in its single write.
+  `create_data_sources`/`delete_data_sources` stay as their own calls. Naming any
+  non-step verb refuses that step.
+- **Cap: 40 steps per call.** More than 40 refuses the whole call — split it
+  across calls.
+
+## Errors come back per step, by index — and nothing is written unless all pass
+
+The whole list is validated first. If any step fails, the call refuses and
+returns `{ ok: false, error: "<N of M steps failed…>", errors: [ {step, tool,
+error}, … ] }` — EVERY failing step, tagged with its 0-based index, in one
+response. Nothing is written: the page is exactly as it was (refuse-before-mutate
+at batch scope). Fix all the listed steps and resend.
+
+On success it returns the normal envelope — `created` / `updated` / `deleted`
+plus any `warnings`, aggregated across the steps in order. Each entity is named
+by its real id, type, name and (for a created block) parent, NOT by its config:
+read what is stored — including values the server rewrote on save, like
+pretty-printed custom CSS, 8-digit colours and closed `{{ }}` braces — with
+`get_blocks` or `get_page_outlines`.
+
+## Worked example — a plan picker that greets by the chosen plan
+
+Two writes, not six.
+
+- **Layer 1** — one `apply_page_edits` on the page:
+  - step `create_page_variables` `{ variables: [{ name: "selectedPlan", type: "string" }] }`
+  - step `create_block` a `SingleSelect` into the body Stack `{ componentType:
+    "SingleSelect", placement: { parentBlockId: "b_body" } }`
+  - the result returns e.g. `var_X` for the variable and `b_sel` for the select.
+- **Layer 2** — one `apply_page_edits` using those real ids:
+  - step `update_blocks` sets the select's value binding to `var_X`
+  - step `update_event_actions` wires the select's `onChange` to a set-variable
+    action writing `var_X` (target `{ kind: "block", id: "b_sel", pageId }`)
+
+Take the exact SingleSelect prop paths, the set-variable payload shape, and the
+binding grammar from the knowledge before writing them — `apply_page_edits` does
+not change the shapes each verb expects, only how many land in one save. See
+`concepts/data-binding.md`, `ai-editing/action-nodes.md`, and the block's own sheet.
+
+Related: `creating-blocks.md` (the create → scaffold → update rhythm inside a
+single `create_block`), `concepts/dependency-bookkeeping.md`.
+=== concepts/add-on-slots ===
+---
+title: 'Add-on slots — slots a config value calls into existence, and the tooltip add-on that uses them'
+type: reference
+surface: concept
+---
+
+# Add-on slots — slots a config value calls into existence, and the tooltip add-on that uses them
+
+Most slots are declared by a block's schema and offered in its slot menu
+(`concepts/slots.md`). An **add-on slot** is different: no schema declares it,
+and a CONFIG VALUE on the block calls it into existence. Set the value one way
+and the slot exists; set it back and the slot is gone.
+
+The tooltip add-on is the case that exists.
+
+## The driving value
+
+`component.content.addOns.tooltip.type` is either `'text'` or `'slot'`.
+
+- **`'text'`** — the tooltip is the plain string at
+  `content.addOns.tooltip.content`.
+- **`'slot'`** — the tooltip is a real block subtree, reached through a slot on
+  the block.
+
+A stored tooltip with no `type` key at all is read as a plain text tooltip.
+A Button can also
+carry a tooltip at `content.addOns.buttonTooltip`.
+
+## The remaining tooltip keys
+
+All siblings of `type` under `content.addOns.tooltip`.
+Grammar labels come from
+`concepts/config-key-grammar.md`; `type` itself is `enum-closed`.
+
+| Key                     | Grammar       | Values                                                                                                                                                                                                                                                                                           |
+| ----------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `content`               | `text`        | The tooltip string, used in `'text'` mode. Rendered as MARKDOWN. An empty `content` renders no tooltip at all.                                                                                                                                                                                   |
+| `placementBehavior`     | `enum-closed` | `'auto'` or `'manual'`.                                                                                                                                                                                                                                                                          |
+| `placementPosition`     | `enum-closed` | `top` · `top-start` · `top-end` · `bottom` · `bottom-start` · `bottom-end` · `left` · `left-start` · `left-end` · `right` · `right-start` · `right-end`. Read ONLY while `placementBehavior` is `'manual'`; under `'auto'` the position is computed and a stored `placementPosition` is ignored. |
+| `appearance.offset`     | `number`      | Gap in px between the block and the tooltip popup. Read only in `'slot'` mode.                                                                                                                                                                                                                   |
+| `appearance.visibility` | `object`      | A condition object gating the TOOLTIP, not the block. TRUE → tooltip SHOWS. Operators in `ai-editing/condition-objects.md`.                                                                                                                                                                      |
+
+Switching the add-on on seeds
+`{ type: 'text', content: '', placementBehavior: 'auto',
+appearance: { visibility: { value: true } } }`.
+
+The builder exposes `placementBehavior`, `placementPosition` and
+`appearance.offset` only on the `'slot'` branch — all three sit behind
+`if: { type: { const: 'slot' } }`. The
+RUNTIME is wider: it passes the resolved placement to the text tooltip as
+well. So a manual placement on a text
+tooltip takes effect, while the property panel offers no control for it
+and a maker editing that block sees nothing to change.
+
+The add-on schema also emits `slotInfo` on the `'slot'` branch. It is
+inspector scaffolding — a `TooltipSlotInfoField` that reads the slot's
+occupant and offers a reset — and is NEVER stored, so do not emit it.
+
+The stored `component.slots` entry itself — `blockId`, `wrappedInLayout`,
+`targetId` — is in `concepts/slots.md`.
+
+## The slot key
+
+The block-level tooltip slot is keyed `tooltip` (`TOOLTIP_SLOT_ID`).
+
+A ButtonGroup carries one tooltip per option instead, each at
+`content.options.data[i].addOns.tooltip`, with its slot keyed
+`<__id>_tooltip`. The prefix is
+the option's `__id`, its stable identity, not the editable `id` a maker can
+rename. An option that predates identity backfill has no `__id` and falls back
+to `id`.
+
+Both keys live in the ordinary block-level `component.slots` map, in the
+ordinary stored shape — `concepts/slots.md` covers that map and how a slot is
+filled.
+
+## Blocks that carry a tooltip add-on
+
+Block-level, at `content.addOns.tooltip`: **Button**, **Typography**,
+**IconButton**, **Icon**, **Card**
+— each passes `content.addOns?.tooltip?.type` and `TOOLTIP_SLOT_ID` to
+`useTooltipSlotSync`.
+
+Per option, at `content.options.data[i].addOns.tooltip`: **ButtonGroup**.
+
+`get_slot_options` reports an add-on slot alongside the schema-declared ones for
+any block, flagged `autoManaged: true` with a `drivenBy` naming the exact config
+path that governs it.
+
+## The subtree the slot is born with
+
+Switching a tooltip to `'slot'` mints a Stack holding two Typography children:
+
+```
+Stack direction 'column', alignItems 'flex-start', justifyContent 'flex-start'
+        styles: padding p-md · gap gap-xs · backgroundColor 'bg-solid-secondary' · borderRadius 8px
+  Typography "Custom tooltip" text-sm · semi-bold · text-white
+  Typography "Add blocks to customize accordingly" text-xs · regular · text-gray-mild
+```
+
+The two strings come from the English interfaces bundle.
+The Stack's display name is `tooltip`.
+
+## The value and the subtree move together
+
+The two are kept in step in both directions:
+
+- Setting `type` to `'slot'` creates the subtree.
+- Setting `type` back to `'text'` deletes the subtree.
+- Deleting the subtree resets `type` to `'text'`.
+
+So the VALUE is the control surface. Write
+`content.addOns.tooltip.type`, then read the slot back with `get_slot_options`
+to learn the key and what now occupies it. Build inside the subtree the same way
+as any other slot's content.
+
+A tooltip left in `'slot'` mode with no block in its slot renders nothing at
+all, which is why the two are bound together rather than tracked separately.
+
+## See also
+
+- `concepts/slots.md` — the `component.slots` map, the fill grammar, and the
+  schema-declared menu these slots sit beside.
+- `ai-editing/condition-objects.md` — the operator tree
+  `appearance.visibility` stores.
+=== ai-editing/creating-blocks ===
+---
+title: "Creating blocks — the create → scaffold → update rhythm (for the JSON-writing agent)"
+type: reference
+surface: builder-operation
+requires: ai-editing/batch-edits.md
+---
+
+# Creating blocks — the create → scaffold → update rhythm (for the JSON-writing agent)
+
+`create_block` is the only verb that adds a block. It is a pure insert gesture:
+name → counter → id → birth stamps → registry defaults → (composite scaffold)
+→ parent stitch → dependency bookkeeping → the wall. One call = one subtree.
+Every refusal is thrown BEFORE anything is written, so a refused call leaves the
+page untouched (no half-created blocks, no bumped counters).
+
+**`create_block` is not its own tool — run it as a step inside
+`apply_page_edits`, even for a single block.** Same for every verb this sheet
+mentions (`update_blocks`, `move_blocks`, …). See `ai-editing/batch-edits`
+for the step grammar and layering rules.
+
+## The three block categories (this decides what a create call may carry)
+
+A type's category is read from the platform registry, not guessed: a type is a
+COMPOSITE iff its editor definition exposes `getCompositionData`; otherwise it is
+a free container (if it holds ordered children) or a leaf.
+
+1. **Composite** — scaffolds its own fixed child tree. Create it NAME ONLY.
+   Passing `props` or `children[]` is refused (see refusal sentences below);
+   set props afterward with `update_blocks`, add extra children with their own
+   `create_block` placed INSIDE the blocks the scaffold planted — a slot the
+   scaffold filled holds one block and refuses a second.
+   Escape hatch: `compose: false` skips the scaffold and gives you a bare block
+   — then it behaves like a container/leaf.
+   Composite types include **Card, Form, Repeatable, StepperV2** (StepperV2's scaffold: 12 track-visual child blocks across 4 slots; seeded VERTICAL on web and HORIZONTAL on mobile — set orientation explicitly).
+
+2. **Free container** — nests ordered children in `content.blockIds`, no named
+   slots. `props` allowed at create. **Stack, Scrollable and Pressable** can also
+   nest MANY children in one call via `children[]`, wired into `content.blockIds`
+   in order.
+
+3. **Leaf** — no child blocks of its own. `props` allowed at create. Some leaves
+   expose named slots for special sub-content (see the slot table).
+   Leaf types include **Button, Typography, SingleSelect**
+   (SingleSelect seeds sample options — replace `content.options` whole).
+
+## How props are passed at create
+
+`props` is a LIST of `{path, value}` writes, never a keyed object. Each
+`path` is a literal dotted prop path (`appearance.variant`,
+`appearance.styles.gap`) — the dot lives inside the `path` VALUE, never as a
+JSON key (the agent platform cannot put a `.` in a key; a dotted key is
+mangled before the call arrives). Same grammar as `update_blocks`' ops, minus
+the op (create always sets):
+`props: [{ path: "appearance.variant", value: "text-lg" }, { path: "appearance.align", value: "center" }]`.
+
+**Content paths differ per block type — read the block's own sheet for its
+content key before you write one.** There is no shared `content.text` or
+`content.label`. Typography's text is `content.value`.
+A Button's label is also `content.value`.
+A SingleSelect's choices are `content.options` (above). A path
+that does not exist on the type is written into storage unread — the block
+keeps rendering its seeded default and nothing errors.
+The
+create envelope returns the complete stored component — if the key you meant
+to set still holds the seeded default, you wrote the wrong path.
+
+## The type wall
+
+`create_block` validates every `componentType` before writing anything. An
+unknown string gets a nearest-match hint. A real platform type the tool
+will not create is refused with a message naming why and what to use
+instead — that refusal is the live answer, so make the call rather than
+working from a list.
+
+SingleSelect creates as a leaf with the builder's sample options seeded —
+replace `content.options` whole as the first update (arrays replace whole).
+
+**Plain `Stepper` cannot be created — create refused with a redirect:**
+`'Stepper' cannot be created — create 'StepperV2' instead
+(existing Stepper blocks stay editable)`. StepperV2 is a COMPOSITE
+(create name-only); the plain Stepper sheet remains for edits.
+
+## Exact refusal sentences the tools return (recognize these — they are recoverable)
+
+Composite guards:
+- children on a composite → `'<Type>' is a composite block — it scaffolds its own children; drop the children[] you passed`
+- props on a composite → `'<Type>' is a composite block — create it first (name only), then set its props with update_blocks`
+
+Type wall:
+- unknown string → `unknown componentType '<x>' — did you mean <hint>?`
+
+Subtree/children shape:
+- non-container with children → `'<Type>' can't nest children in one call — create it, then add children with their own placement (Stack, Scrollable, Pressable and Repeatable nest children in one call)`
+- Repeatable with >1 child → `a Repeatable holds exactly one item-template child — wrap several blocks in one Stack and make that the single child`
+- child missing tempId → `every child block needs a tempId (your temporary handle for this call)`
+- duplicate tempId → `duplicate tempId '<x>' — tempIds must be unique within the call`
+
+Prop namespace:
+- `events`/`events.*` as a prop → `…: events are wired with update_event_actions after the block exists, not as a prop`
+- `slots.*` / `content.blockIds` / `content.blockId` as a prop → `…: '<key>' is parent-child wiring — express it with children/placement, not props`
+- `additional.customCSS` / `additional.htmlAttributes` as a prop → ACCEPTED, same as on `update_blocks` (since 25 Aug)
+- any other `additional.*` path → `…: '<key>' isn't writable — only 'additional.customCSS' and 'additional.htmlAttributes' are (other additional.* fields are platform-managed)`
+- any other path → `…: prop path '<key>' must start with 'content.', 'appearance.' or 'visibility'`
+
+Placement/capacity:
+- unknown parent → `parent block '<id>' not found — did you mean <hint>?`
+- Repeatable with a stray token → `'<id>' (Repeatable) takes its item template with no insertPos, or a slot name (header) — not '<x>'`
+- Stack index out of range → `'<id>' (<Type>) holds N children — insertPos must be an index from 0 to N, or omitted to append`
+- wrong slot name → `'<Type>' has no slot '<slot>' — did you mean '<hint>'? (slots: …)`
+- slotted parent without a token → `'<id>' (<Type>) holds children in named slots — set insertPos to one of: …`
+- items parent without/with a bogus token → `'<id>' (<Type>) holds children on its items — set insertPos to an item value (…)` / `'<id>' (<Type>) has no item '<x>' — did you mean '<hint>'? (item values: …)`
+- socket-list index out of range → `'<id>' (<Type>) has N child sockets — insertPos must be an index from 0 to N-1, or omitted to append`
+- leaf → `can't place a block inside '<id>' (<Type>) with <token> — it takes no child blocks`
+- occupied template → `Repeatable '<id>' already holds a template block ('<id>') — a Repeatable holds exactly one item template`
+- occupied slot → `slot '<name>' on '<id>' already holds '<id>' — a slot holds exactly one block`
+- occupied item → `item '<value>' on '<id>' already holds '<id>' — delete or move it first`
+- occupied socket → `socket <n> on '<id>' already holds '<id>' — insertPos replaces that socket; delete or move it first`
+
+## Per-type table (category · scaffold · slots · props-at-create)
+
+| Type | Category | Scaffold on create | Placement slots | Props at create |
+|---|---|---|---|---|
+| Button | leaf | — | `content` (custom contentMode only) | yes |
+| Typography | leaf | — | `collapsedTypography`, `expandedTypography`, `tooltip` | yes |
+| Stepper (plain) | leaf | — | none | n/a — cannot be created, create `StepperV2` |
+| StepperV2 | composite | 12 track-visual children across 4 slots. WEB: 4 sample steps, VERTICAL seed. MOBILE: 3 sample steps, HORIZONTAL seed, descriptions hidden | `stepTrack`, `stepBody`, `subStepTrack`, `subStepBody` | NO — name only |
+| Stack | free container | — | none (ordered `content.blockIds`) | yes; nests many `children[]` |
+| Card | composite | `slots.header` → Stack (holds a "Card Title" Typography), `slots.body` → Stack | `header`, `body`, `footer` | NO — name only |
+| Form | composite | `slots.header` → Stack (holds a "Form" title Typography), `slots.footer` → Stack (holds Reset + Submit Buttons wired to the form's `resetForm`/`submitForm` methods) | `header`, `footer` | NO — name only |
+| Repeatable | composite | WEB: `content.blockId` → a Card template → `slots.body` → Stack → one description Typography. MOBILE: `content.blockId` → one Tag keyed `tag`, bound to the row's `label` and `icon` | `header` | NO — name only |
+| SingleSelect | leaf | — (sample STATIC options seeded) | none | yes |
+| Scrollable | free container | — | none (ordered `content.blockIds`) | yes; nests many `children[]` |
+| Pressable | free container | — | none (ordered `content.blockIds`) | yes; nests many `children[]` |
+
+A block sheet's `Kind:` line is the builder's composite flag, not what `create_block` does: `create_block` treats a type as composite only when it scaffolds children, as this table shows. Button is flagged composite but scaffolds nothing, so its props are written at create.
+
+The table above is the SEED view: what a freshly created block of each type
+declares. A block's live slot menu belongs to the block INSTANCE, because the
+registry answers against that block's current config — a Button declares a
+`content` slot only while its `contentMode` is `custom`, a Form declares a pair
+per field that supports one. There is no flat slot allowlist and no per-type
+table to read it off. `get_slot_options` returns the menu for a block in hand;
+`concepts/slots.md` covers the stored shape, per-target keys, and deletion.
+
+## Placement grammar (the builder's own addressing)
+
+`placement = { parentBlockId, insertPos? }` — exactly the builder's
+`InsertBlockContext`. `insertPos` is a positional TOKEN whose meaning depends
+on the parent's kind, resolved in the builder's own branch order:
+
+| Parent kind | insertPos token | What happens |
+|---|---|---|
+| Repeatable | OMITTED | becomes the single `content.blockId` item template |
+| Repeatable | `'header'` | lands in the header slot |
+| Stack / Scrollable / Pressable | index string `'0'`…`'N'`, or omitted | spliced into `content.blockIds` at that index; omitted = append just before the trailing `'__PLACEHOLDER__'` |
+| slotted type (Card, Form, Button, Typography, …) | the SLOT NAME | `slots[name] = { blockId, wrappedInLayout: true }` (the builder lazy-creates the slots map on Table/SingleSelect/Repeatable/TemplateComponent/Button/Typography/Card) |
+| items type (Tabs-style `content.items`) | the ITEM VALUE | that item's `blockId` pointer is set to the new block |
+| socket list (fixed-size `content.blockIds`, e.g. Container) | index string | REPLACES the `'__PLACEHOLDER__'` socket at that index; omitted = push |
+
+- There are no before/after verbs: to place a sibling, read the outline (it
+  shows children in order) and pass the target index on the parent.
+- Empty-string insertPos = omitted = append.
+- DELETION resets the socket: a deleted block's item or template pointer
+  becomes `'__PLACEHOLDER__'` and the entry stays; a Stack child is spliced out
+  (the last one leaves `['__PLACEHOLDER__']`); a parentless layout root resets
+  `layout[key]`. Re-creating into the freed socket is the normal round trip.
+- A SLOT goes further: deleting the block in a slot empties the pointer AND
+  drops the slot entry, so the slot returns to the block's addable menu.
+- each move_blocks entry uses the same `{blockId, placement}` addressing: detach (socket
+  reset) first, then attach — a same-parent Stack index refers to the
+  POST-detach list. A move is detach-only, so a slot it empties KEEPS its entry.
+
+## tempId rules (subtree creates only)
+
+`tempId` is your temporary handle for a block within ONE create call, used so
+sibling blocks can reference each other before real ids exist.
+
+- The root block's `tempId` is optional. EVERY block in `children[]` needs a
+  unique `tempId` (refused otherwise).
+- Inside binding strings (`{{ … }}`, event payloads), write the child's `tempId`;
+  the tool rewrites it to the minted id, whole-token, longest-first.
+- Subtree children are built from REGISTRY DEFAULTS only — a composite type
+  placed as a `children[]` node does NOT get its scaffold. To get a scaffold,
+  create the composite with its own name-only call, then place into the blocks
+  its scaffold planted.
+- Every subtree node is born with `visibility: { value: true }` (always visible)
+  unless a `visibility` prop overrides it.
+
+## Condition-object capsule (visibility / runCondition / appearance.disabled|loading)
+
+**Condition objects** — visibility, action `runCondition`, and `appearance.disabled`/`loading` store a fixed operator tree, never a raw `{{ a && b }}`. Block-visibility root shape:
+`"visibility": { "value": "conditions", "conditions": { "type": "filter", "payload": <group> } }` · always-visible is just `{ "value": true }`.
+Group line: `{ "operator": "AND", "filters": [ <group or leaf>, … ] }` — operator is `AND`/`OR`, groups nest recursively; wrap even a single leaf in one group.
+Leaf line: `{ "property": "{{ … }}", "filter": { "operator": "MISSING" } }`.
+The compared value goes INSIDE `filter` (`"filter": { "operator": "EQUAL", "value": 0 }`); presence operators (`MISSING`, `EXISTS`) take no value.
+Full operator menu + edge-case traps (empty array ≠ MISSING; MIN/MAX_LENGTH are string-only; the empty-data recipe) → `ai-editing/condition-objects`.
+
+## See also
+
+- `ai-editing/batch-edits` — `apply_page_edits`, which runs many of
+  these create calls (plus the `update_blocks` and `update_event_actions`
+  that follow them) against one page as a single save. It also covers how a
+  later step in the same call names a block an earlier step created: by its
+  `tempId`, or `<tempId>.<childKey>` for a scaffold child.
+=== concepts/pages/creating-a-page ===
+---
+title: 'Creating a page — making a new page, what one call settles, and which of those choices are permanent'
+type: reference
+surface: concept
+generatedFrom: packages/carbon/src/no-code/concepts/pageCreation/ai/validate.ts
+instead: concepts/pages/page-templates.md, concepts/pages/page-folders.md, concepts/pages/page-settings.md
+---
+
+# Creating a page — making a new page, what one call settles, and which of those choices are permanent
+
+## Identity
+
+<!-- gen:identity source=sheet input -->
+- **Feature:** Creating a page.
+- **What it is:** making a new page, what one call settles, and which of those choices are permanent.
+- **Shape:** It stores no config of its own. What matters is the sequence of calls, and the order they have to happen in.
+- **Not to be confused with:** `concepts/pages/page-templates.md`, `concepts/pages/page-folders.md`, `concepts/pages/page-settings.md`.
+<!-- /gen -->
+
+## How it is stored
+
+<!-- gen:authored-storage source=knowledge.ts -->
+**A page is stored in two places at once, and only one of them is the page.**
+
+The page itself is its own entity — `entityType: 'e_component'` — and everything under
+`properties` on it is what the page IS: its `name`, its `componentType`, its `blocks`, its
+`layout`, later its `pageVariables` and `dataSources`. There is no flat root anywhere that these
+appear at; every one of them hangs off `properties`.
+
+**Where the page LIVES is stored on the app, not on the page.** The app's interface record carries
+both halves of the address:
+
+| what | where on the interface record |
+|---|---|
+| the folder chain an address is built from | `properties.paths` — a flat map of nodes keyed by node id, rooted at one node, each node holding `children` |
+| the page's own last segment | `properties.entityDetailsMap[pageId]` = `{ slug, type, isPublic }` |
+| a second copy of the slug | `properties.interfacePageIdVsSlugMap` — written only on a record that already keeps one, and read only as a fallback |
+
+Two consequences a reader hits immediately. **A page's slug is not in the path tree** — the tree
+holds folders, and a node's `children` list mixes folder ids and page ids together. And **the page
+entity holds a `slug` of its own as well**, which the address is NOT resolved from; the record's
+`entityDetailsMap` is what the runtime reads.
+
+That split is why `create_pages` writes the page and the app in one call rather than two, and why
+there is nothing to place afterwards.
+<!-- /gen -->
+
+## Working with it
+
+<!-- gen:authored-working source=knowledge.ts -->
+**One call makes a page.** `create_pages` takes `pages`, a list of 1-20 entries, and each entry is
+the whole thing:
+
+| argument | required | what it settles |
+|---|---|---|
+| `name` | yes | what the builder calls the page. App-wide unique — see the adjustment below |
+| `path` | one of `path`/`slug` | the WHOLE address, e.g. `/orders/:orderId/details`. Everything before the last segment is a folder; the last segment is the page's slug |
+| `slug` | one of `path`/`slug` | the last segment alone, for a page at the top level. Ignored entirely when `path` is given |
+| `isPublic` | no, defaults `false` | whether the page is reachable without signing in. Changeable later with `update_pages` |
+| `componentType` | no, defaults `PAGE` | exactly one of `PAGE`, `WALKTHROUGH`, `FORM`, `FIELD`. `MODULE` and `TEMPLATE_COMPONENT` are not offered here — both are embedded, never visited, so they have no address: a module is made with `create_modules`, and a template component with `create_template_component`, which makes the template's own app. **Permanent: no call changes a page's kind afterwards** |
+| `templateId` | no, blank page | a page template of the app's gallery, from `get_page_template_options`. The page is then the platform's own COPY of that template — its blocks, layout, page variables, functions and its own data sources — instead of an empty one. The id is resolved against the gallery before anything is written, so an id it does not offer refuses the whole call with nothing created |
+
+Nothing else is an argument — no navigation argument and no folder-id argument; folders come from the
+`path`, and the rest is below.
+
+**The sequence, and what each step settles.**
+
+1. **Look at the app's addresses first — `get_page_paths`.** It gives every existing page's resolved
+   address, the folder tree with its node ids, and `legacyFlatMode`, which tells you whether the app
+   has a tree at all yet. Two things you are about to be refused for are visible here: a slug already
+   taken at the address you want, and a folder segment already spelled the way you were going to
+   spell it.
+2. **Call `create_pages`.** Give the whole address in `path`. **Missing folder segments are created
+   for you and existing ones are reused**, so placing `/orders/:orderId/details` and then
+   `/orders/:orderId/edit` builds one `orders` and one `:orderId` shared by both. You never create
+   folders first, read their ids back and pass them in.
+3. **Read the answer.** `created` holds the new page entities with their REAL ids, and the warnings
+   name each page's resolved address as the tree now serves it — which is not always the address you
+   asked for, and that is exactly why it is reported. **The id is minted by the platform, not by
+   you**, so it does not exist until the call returns and nothing in the same call can reference it.
+4. **Put something in it, in a SECOND call — unless it came from a template.** A page created
+   without `templateId` arrives with an empty body, and blocks go in with `apply_page_edits`,
+   aimed at the parent block id `root_id`. One created FROM a template already holds the
+   template's blocks, its page variables and functions and its own data sources, so read it first
+   (`get_page_outlines`) and edit it rather than building over it. The copy carries no link back:
+   editing the template afterwards changes nothing here.
+5. **Everything else is its own call afterwards** — variables, parameters, a data source, the page's
+   settings. None of them can ride on the create.
+
+**What each entry cannot be, and what happens instead.**
+
+| you wrote | what happens |
+|---|---|
+| a name another page already uses | **adjusted, not refused.** It becomes `Orders 2`, `Orders 3`, … and a warning says so. Only the SLUG is refused on a clash |
+| a slug a sibling page already holds | refused, naming the page that has it. A second page at one address is simply never reached |
+| two entries in the same batch at one address | refused. The batch is planned in full before the first write, so nothing is created |
+| a dynamic last segment, `/orders/:orderId` as the page's own slug | refused. A page is never a param: `:orderId` there is a FOLDER holding a page. Inside the page the value arrives as `pageParams['orderId']`, always as text |
+| a segment with a space, `/`, `?` or `#` in it | refused. Use a hyphenated form — the value would store intact and then never match |
+| `':'` on its own | refused. Write `':orderId'`; that name is how the page reads the value |
+| `componentType: 'MODULE'` or `'TEMPLATE_COMPONENT'` | refused, pointing at `create_modules` |
+| a slug equal to a sibling FOLDER's segment | allowed. They are matched in different positions and never compete |
+| a static segment beside an existing dynamic one, `/orders/new` next to `/orders/:orderId` | allowed, and **warned**: the static branch always wins, so `new` is taken away from the param forever |
+| more than 20 entries, or none | refused |
+
+Two whole-app refusals, before any entry is looked at: an app with no interface record (a page keeps
+its address there, so there is nowhere to put it), and a **copilot app**, whose new pages are built
+from a chat layout this tooling does not carry — make that one in the builder and edit it here.
+
+**Creating from a template is a different route and this verb is not it.** `create_pages` always
+writes the blank page. Copying a saved template — with its blocks and its data sources — is a
+builder flow, and `concepts/pages/page-templates.md` owns it.
+<!-- /gen -->
+
+## Config rules
+
+<!-- gen:contract source=packages/carbon/src/no-code/concepts/pageCreation/ai/validate.ts -->
+— none
+<!-- /gen -->
+
+## What the values become
+
+<!-- gen:authored-conversion source=knowledge.ts -->
+Two arguments are transformed on the way in; the rest are stored as given.
+
+**`path` is split, not stored.** `/orders/:orderId/details` becomes a folder chain
+`['orders', ':orderId']` plus the slug `details`, and the two halves land in different places —
+the chain as nodes on the app's `properties.paths`, the slug in
+`entityDetailsMap[pageId].slug`. Nothing stores the joined string you passed; the address you read
+back is reassembled from the tree by the same code the runtime uses. Leading and trailing slashes
+are dropped, and a `path` that names no segment at all is refused rather than treated as the root.
+The root serves the app's default page, which is no page's address: give a home page a slug such as
+`/home` and make it the default with `apply_navigation_edits` `{op:'setDefaultPage', pageId}`
+(`concepts/interface-record/app-navigation`). A path never ends in a `:param` either — end a detail
+page with a name, as `/cases/:caseId/detail`.
+
+**`slug` is compared case-insensitively and stored as typed.** `Orders` and `orders` collide with
+each other, and whichever you wrote is what is kept.
+
+**`name` is trimmed, and then possibly renamed** — `Orders` becomes `Orders 2` if the app already
+has an `Orders`. The suffix is ` 2`, with a space.
+
+**`isPublic` is stored on the app, not the page**, as `entityDetailsMap[pageId].isPublic`, and
+omitting it stores `false` rather than leaving it absent.
+
+**`componentType` is stored twice on purpose** — as `properties.componentType` on the page and as
+`type` in the page's `entityDetailsMap` row. Both are written by the one call; they are never
+written separately.
+<!-- /gen -->
+
+## What it changes
+
+<!-- gen:authored-changes source=knowledge.ts -->
+**The new page arrives already holding three blocks, not none.** Its `layout` names them —
+`{ header, body, footer }` — and each is a Stack flagged as a root block:
+
+| region | block id | starts | lays its children out | what it is for |
+|---|---|---|---|---|
+| header | `header_id` | **hidden**; **visible** on a MOBILE page | in a **row** | page chrome above the body; switch it on later |
+| body | `root_id` | **visible** | in a column | the only place blocks go. Every `create_block` aims at this parent |
+| footer | `footer_id` | **hidden** | in a **row** | page chrome below the body |
+
+So a brand-new page renders as an empty body, and the header and footer exist but show nothing.
+Hidden is not the same as absent, and this is the practical difference: you do not create the
+header, you make the existing `header_id` visible and put blocks inside it. All three carry the
+single stored placeholder `'__PLACEHOLDER__'` in their child list — that is the empty drop target,
+not a gap.
+
+**A MOBILE page is the exception for the header.** Its `header_id` starts visible and holds a
+`PageHeader` Stack: a row of three Stacks, `Leading` (a `BackButton` Pressable whose `onPress`
+runs `navigateBack`), `Center` (a `PageTitle` Typography holding the fixed text `"Page title"`,
+grown to fill the row by `customCSS` `{ "flex": 1, "minWidth": 0 }`) and `Trailing` (empty). Each of
+the four Stacks and the `BackButton` end with the `'__PLACEHOLDER__'` drop target, like a new block. Set the title's
+`content.value` and edit those blocks rather than building a second header. The header takes the top safe area, so `root_id` is padded
+only on the other three sides. A mobile MODULE or template component keeps the hidden, empty header.
+
+The header and footer are stored with `appearance.direction: 'row'` and no wrapping, so two blocks
+placed in `header_id` sit side by side. To stack them — an accent strip above a top bar — set
+`appearance.direction` to `'column'` on `header_id` (or `footer_id`) in the same edit that
+makes it visible.
+
+**The page's chrome is shaped by the app, not by your call.** A mobile app's page keeps clear of the
+notch and the home indicator, and its header starts at the platform's own height; a module has no
+padding of its own because it sits inside a host that already has some. There is no argument for any
+of it.
+
+**The page starts empty of everything else.** No variables, no parameters, no events, no data
+sources, no custom code. Every one of those is a later call.
+
+**The app's address tree grows.** Any folder segment in the `path` that did not exist now does, and
+existing ones are shared rather than duplicated — so a second page under `/orders/:orderId` reuses
+that exact param folder, and renaming it later moves both pages at once.
+
+**The FIRST create on a flat app flips the whole app into tree mode, and nothing says so.** An app
+whose pages are all single slugs has no path tree at all, and every URL is matched straight off the
+slug list. The moment a tree exists, matching goes through the tree ONLY. Any `create_pages` builds
+that tree — a nested `path` obviously, but a top-level `slug` too, so there is no way to add a page
+and stay in flat mode. The switch adopts every page the app already has as a child of the root, so
+nothing breaks and no address changes. What changes is afterwards: the app's addresses are now a
+structure you maintain, and `update_page_paths` is what shapes it. `get_page_paths` tells you which
+mode you are in, as `legacyFlatMode` — check it BEFORE the create if you want to know, because
+neither the transition nor the fact it happened appears in the warnings.
+
+**What creating a page does NOT do**, each of which people expect it to:
+
+- **No menu entry.** The page is reachable at its address and appears in no navigation. Nothing here
+  adds one — that is a human in the app's navigation settings.
+- **No per-page permission entry.** The app records exactly three things about the new page —
+  `slug`, kind and `isPublic` — and nothing else. Restricting a page to a permission group is a
+  separate job.
+- **Nothing is published.** The page exists on your working copy of the app. Visitors see it when
+  the app is published.
+- **Nothing is opened.** There is no "current page" to inherit; the next call names the page by the
+  id that came back.
+<!-- /gen -->
+
+## Tools that serve it
+
+<!-- gen:tools source=entityRef rules -->
+This is a sequence, not a set of keys. The verbs are in *Working with it*; nothing has to be resolved before you start.
+<!-- /gen -->
+
+## Examples
+
+<!-- gen:examples source=knowledge.ts -->
+**One page at the top level**
+
+```
+{
+  "tool": "create_pages",
+  "pages": [ { "name": "Orders", "slug": "orders" } ]
+}
+```
+
+**A page under folders that do not exist yet — the folders are created for you**
+
+```
+{
+  "tool": "create_pages",
+  "pages": [ { "name": "Order details", "path": "/orders/:orderId/details" } ]
+}
+```
+
+**Several at once — one call, and one bad entry creates none of them**
+
+```
+{
+  "tool": "create_pages",
+  "pages": [
+    { "name": "Orders",       "path": "/orders" },
+    { "name": "Order detail", "path": "/orders/:orderId/details" },
+    { "name": "New order",    "path": "/orders/new", "isPublic": false }
+  ]
+}
+```
+
+**What comes back — the id is minted by the platform, so read it from the answer**
+
+```
+{
+  "created": [ { "id": "e_page_7Kq2", "entityType": "e_component", "properties": { … } } ],
+  "warnings": [
+    "'Order details' (e_page_7Kq2) is at /orders/:orderId/details",
+    "folder ':orderId' was created at '/orders/:orderId' — nothing reads it yet; a page under it takes the value as pageParams['orderId']"
+  ]
+}
+```
+
+**The body every later block goes into — a first block, in the call after the create**
+
+```
+{
+  "tool": "apply_page_edits",
+  "pageId": "e_page_7Kq2",
+  "steps": [
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Typography",
+        "placement": { "parentBlockId": "root_id" }
+      }
+    }
+  ]
+}
+```
+<!-- /gen -->
+
+## Notes
+
+<!-- gen:authored-notes source=knowledge.ts -->
+**The page's kind is permanent.** `componentType` is written once and nothing changes it —
+not `update_pages`, not `update_page_paths`, and no control in the builder either. A module you
+wish were a page has to be built again as a page. It defaults to `PAGE`, which is almost always
+what you want; the other four you can pass (`TEMPLATE_COMPONENT`, `WALKTHROUGH`, `FORM`, `FIELD`)
+each have their own screen in the builder, and all this call gives any of them is the same blank
+header/body/footer page wearing that label.
+
+**Of the four things this call settles, `update_pages` can revisit three** — it takes
+`{ name, slug, path, isPublic }` on 1-20 pages at a time, and the kind is the one it cannot touch.
+(Other page settings — the browser-tab title, custom code, permissions — are their own subject; see
+`concepts/pages/page-settings.md`.) Moving a page with `path` or `slug`
+changes a live URL and anything linking to the old one stops resolving; that is warned about, not
+refused. A folder left empty by the move is named and **left in place**, because moving out is not
+consent to delete it.
+
+One thing to know if you move a page later: the address the app serves comes from the app record,
+and the page's own stored copy of its slug is not resynced by that call, so read a page's real
+address from `get_page_paths` rather than from its settings. `concepts/pages/routing-and-urls.md`
+covers that.
+
+**A slug clash is refused and a name clash is not.** They look like the same kind of mistake and
+behave oppositely — the slug is an address and two pages at one address means one is never reached,
+while a name is a label, so a repeat is silently renamed with a warning. Read the warnings: the page
+you get back may not be called what you asked for.
+
+**A page created at `login` is not a login page.** The builder's six auth and system templates pin
+their own name, slug and internal identity so the platform can find them. Creating a page here at
+one of those addresses writes an ordinary page wearing the address, which is not the same thing.
+Make a sign-in page with `create_auth_pages` instead: it copies the platform's template under the
+identity the sign-in service looks for, at the fixed address.
+
+**Deleting is reversible.** `delete_pages` exists, and `restore_interface_version` puts one
+page back with the SAME id, so links and references into it work again; the app's version history
+also rolls the WHOLE app back, which overwrites any edit made since. And the folders a create
+brought into being are left behind when the page goes; removing an empty folder is a deliberate
+`update_page_paths` call.
+<!-- /gen -->
+
+## Common mistakes
+
+<!-- gen:mistakes source=validate.ts -->
+- `Creating a page` — Assuming the new page is blank. It already holds three root blocks — `header_id`, `root_id`, `footer_id` — and blocks go INSIDE `root_id`. Creating your own root Stack leaves a second body nothing renders.
+- `Creating a page` — Trying to build a header by creating one. The header block already exists and is stored hidden; make `header_id` visible and add blocks inside it instead. On a MOBILE page it is already visible and holds a `PageHeader` Stack: edit that.
+- `Creating a page` — Referencing the new page id inside the same call. The platform mints it during the write, so it does not exist until the call returns — create first, read the id out of `created`, then use it.
+- `Creating a page` — Passing `slug` alongside `path`. `slug` is ignored whenever `path` is given, so a page you expected at `/orders/summary` silently lands at whatever `path` said.
+- `Creating a page` — Writing the address as the page's own dynamic segment — `path: "/orders/:orderId"` for a detail page. That creates a FOLDER `:orderId` with your page inside it, which is what you wanted; asking for a page whose own slug is `:orderId` is refused outright.
+- `Creating a page` — Picking a `componentType` other than `PAGE` to "make a form" or "make a walkthrough". All you get is the same blank page wearing that label, and the label is the one thing no later call can change.
+- `Creating a page` — Expecting a page created at slug `login` to be the app's sign-in page. The six auth and system pages are pinned by the builder's own templates; a page made here just happens to sit at that address. Make login, signup, mfa-verification, forgot-password and update-password with `create_auth_pages`.
+<!-- /gen -->
+
+## Beyond the keys
+
+<!-- gen:authored-beyond source=knowledge.ts -->
+**A batch is one plan and many writes.** Every entry is validated before the first byte is
+written, so a bad fifth entry creates nothing. The writes themselves happen one at a time and in
+order, because the platform mints each page's id and substitutes it across the app record — so page
+two is placed on the record page one came back with. What that means for you: if a batch fails
+part-way you can be left with pages the app record does not point at. Those are invisible and
+harmless, and `get_page_paths` will not list them; re-running the create for the missing addresses
+is the fix, not a cleanup call.
+
+**Placing several related pages in one call is worth it** for exactly the folder-sharing reason:
+`/orders`, `/orders/new` and `/orders/:orderId/details` in one batch build the tree once, and the
+static-beats-dynamic warning arrives while you can still act on it.
+
+**A module is created differently, not just refused differently.** `create_modules` takes no address
+at all — it takes a CONTRACT, the `inputs`, `outputs`, `events` and `inboundEvents` an embedding
+Module block keys against. Declaring nothing is legal and leaves nothing to bind to, so declare it
+at creation rather than discovering later that the block has no keys.
+
+**Copying an existing page is a builder gesture**, not a verb here: the page's own ⋮ menu has
+**Clone**. To reuse a page in a different app, it has to become a template first — see
+`concepts/pages/page-templates.md`.
+<!-- /gen -->
+
+## See also
+
+<!-- gen:see-also source=knowledge.ts -->
+- `concepts/pages/block-hierarchy.md`
+- `concepts/pages/page-folders.md`
+- `concepts/pages/page-layout.md`
+- `concepts/pages/page-lifecycle.md`
+- `concepts/pages/page-parameters.md`
+- `concepts/pages/page-settings.md`
+- `concepts/pages/page-templates.md`
+- `concepts/pages/routing-and-urls.md`
+<!-- /gen -->
+=== concepts/pages/page-layout ===
+---
+title: 'Page layout — the three regions a page''s own content is laid out in'
+type: reference
+surface: concept
+generatedFrom: packages/carbon/src/no-code/concepts/pageLayout/ai/validate.ts
+instead: concepts/pages/export-layout.md, concepts/pages/custom-code.md, concepts/pages/mobile-appearance.md, concepts/pages/loading-states.md
+---
+
+# Page layout — the three regions a page's own content is laid out in
+
+## Identity
+
+<!-- gen:identity source=sheet input -->
+- **Feature:** Page layout.
+- **What it is:** the three regions a page's own content is laid out in.
+- **Shape:** Configured by writing the keys below.
+- **Not to be confused with:** `concepts/pages/export-layout.md`, `concepts/pages/custom-code.md`, `concepts/pages/mobile-appearance.md`, `concepts/pages/loading-states.md`.
+<!-- /gen -->
+
+## How it is stored
+
+<!-- gen:authored-storage source=knowledge.ts -->
+The three sockets live at `properties.layout` on the page, as one flat object with at
+most three keys — `header`, `body`, `footer` — each holding a single block id string.
+
+```
+properties.layout = { header: "header_id", body: "root_id", footer: "footer_id" }
+```
+
+**The blocks themselves are not stored here.** A socket holds only an id; the block it names sits in
+the page's one `properties.blocks` map beside every other block on the page. So there is no second
+store and no special placement step — putting a block in the header is an ordinary `create_block`
+with `parentBlockId: "header_id"`.
+
+**There is exactly one layout per page.** It cannot vary by device: a page's device overrides carry
+block changes only, so the regions are the same on every screen size.
+
+**Reading it back gives you a different address from the one you write.** You write
+`properties.layout`; `get_page_outlines` with `view: "settings"` hands it back under `settings`,
+as `settings.layout`. The `tree` view does not show the sockets at all — it uses them to work out
+which blocks are roots and then prints the tree — so a reader that looked at the tree has not seen
+this config.
+
+`exportLayout` stores the *same three keys*, in the same shape, one level up at
+`properties.exportLayout`. They are two entirely separate pairs of subtrees and neither reads the
+other. See `concepts/pages/export-layout.md`.
+<!-- /gen -->
+
+## Working with it
+
+<!-- gen:authored-working source=knowledge.ts -->
+**You do not write this config. `create_pages` writes it, and it is the only thing
+that does.**
+
+Creating a page stamps all three sockets with their fixed ids and creates the three `Stack` blocks
+they name, in one call. From then on there is no verb that edits `properties.layout`: `update_pages`
+changes a page's name, slug and address and nothing else, and no `apply_page_edits` step targets
+the sockets. So the sequence for laying out a page is not "write the layout" — it is:
+
+1. **`create_pages`** — the three regions come into existence, wired and ready.
+2. **`create_block` with `parentBlockId`** — `"root_id"` for main content, `"header_id"` or
+   `"footer_id"` for the bands. This is the whole job; how the tree beneath a root is built is
+   `concepts/pages/block-hierarchy.md`.
+3. **turn the band on.** The header and footer roots are created with their visibility set to
+   `false`, so filling one is not enough to make it show. Set the header or footer BLOCK's
+   visibility to true — that is a change to the block, not to the socket, which is already correct.
+   Both bands also start as a ROW (`appearance.direction: 'row'`), so blocks in one sit side by
+   side; set `direction: 'column'` on the band in the same edit when they should stack.
+
+**The three roots are protected.** `delete_blocks`, `move_blocks`, `rename_blocks` and
+`duplicate_blocks` all refuse `header_id`, `root_id` and `footer_id` by name. You can fill them,
+style them and change their visibility; you cannot restructure them away. That refusal is the
+tooling keeping the page renderable, and there is no flag that overrides it.
+<!-- /gen -->
+
+## Config rules
+
+<!-- gen:contract source=packages/carbon/src/no-code/concepts/pageLayout/ai/validate.ts -->
+A `{{ }}` binding is read at every key except where `Binding` says `no`, and it SATISFIES that key's grammar. A binding at a `boolean` key is legal: what is stored is an expression, and the grammar describes what it resolves to.
+
+| Path | Grammar | Binding | Required | Notes |
+|---|---|---|---|---|
+| `layout.body` | text | no | yes | a page with no body renders no content region at all — only the header and footer bands, which collapse too when their own roots are empty. A binding here is dead config — the id is handed straight to the renderer with no expression pass, so a `{{ … }}` here is looked up as a block id spelled `{{ … }}` and finds nothing. The root block id of the page's main content — the socket that matters. In practice it is always the fixed string `root_id`, a Stack that `create_pages` writes for you along with the socket, and everything a maker builds hangs beneath it. Unlike the header and footer this one has no emptiness check and no hidden default: a body root with no children renders as an empty content area rather than disappearing, and it ships visible. Leave the socket empty and the page has no content region whatsoever, published and in the builder alike, with no message anywhere. |
+| `layout.footer` | text | no |  | A binding here is dead config — the id is handed straight to the renderer with no expression pass, so a `{{ … }}` here is looked up as a block id spelled `{{ … }}` and finds nothing. The root block id of the band BELOW the body. In practice it is always the fixed string `footer_id`. It behaves exactly like `header` in every respect — same empty forms, same starts-hidden-and-empty default on a new page, same collapse-when-childless rule that the builder does not apply, same ordinary place in the block map — and it is likewise independent of the export layout's footer. |
+| `layout.header` | text | no |  | A binding here is dead config — the id is handed straight to the renderer with no expression pass, so a `{{ … }}` here is looked up as a block id spelled `{{ … }}` and finds nothing. The root block id of the band ABOVE the body. In practice it is always the fixed string `header_id` — the platform mints no id for it, and the block it names is an ordinary Stack sitting in the page's normal block map, so you fill it with `create_block` using `parentBlockId: "header_id"`. **Wiring it is not the same as having a header.** A page made by `create_pages` already has this socket set, and still shows no header, because the block it points at starts hidden (`visibility.value` is `false`) and starts empty. A MOBILE page is the exception: its header starts visible, holding a `PageHeader` Stack. Leave the socket out, or set it to `null`, the string `"null"`, or the new-block placeholder, and there is no header band at all. It is entirely separate from the export layout's header: editing one never touches the other. |
+<!-- /gen -->
+
+## What the values become
+
+<!-- gen:authored-conversion source=knowledge.ts -->
+Each of the three ids goes through one emptiness test before anything is
+rendered, and it treats **four** written forms as "no region here":
+
+| what you wrote | what it becomes |
+|---|---|
+| the key omitted entirely | no region |
+| `null` | no region |
+| the STRING `"null"` | no region — this is the one that surprises people, because it looks like a value |
+| the placeholder string `"__PLACEHOLDER__"` | no region. This is the value the platform parks in a socket whose block went away, so you will meet it on real pages |
+| any other non-empty string | used as-is, handed to the renderer as a top-level block with no parent |
+
+Those are the complete set that the emptiness test itself catches. The empty string `""` is not one
+of them, and still produces no region — it is simply falsy where the renderer branches, so it drops
+out one step later with the same outcome.
+
+Nothing else is converted, and nothing here is resolved as an expression: a `{{ … }}` written at a
+socket is looked up as a block id spelled `{{ … }}` and matches nothing.
+
+**"Used as-is" is not the same as "works", and the three sockets fail differently.** An id that
+survives this test but names no block in the page's block map takes the third gate below at the
+header and footer — the band collapses on the published page exactly as an unfilled one would, so
+the symptom does not point at the id. At the `body` there is no such gate, so the content region is
+built and renders blank instead. Neither produces an error, a warning or a console line.
+<!-- /gen -->
+
+## What it changes
+
+<!-- gen:authored-changes source=knowledge.ts -->
+**A wired socket is only the first of three gates between the config and a visible
+region, and the other two are not in this config at all.**
+
+| gate | where it lives | what fails it |
+|---|---|---|
+| the socket holds a usable id | here | omitted, `null`, `"null"`, `"__PLACEHOLDER__"`, or `""` |
+| the root block is visible | on the BLOCK, not the layout | a new page ships `header_id` and `footer_id` hidden, and only `root_id` visible; a new MOBILE page also ships `header_id` visible, holding a `PageHeader` Stack |
+| the root block has children | on the BLOCK, header and footer only | an empty header or footer band is dropped from the published page — **and so is one whose id names no block at all**, because a block that does not exist has no children |
+
+The third gate is a **builder-versus-published split, and the stored JSON looks identical either
+way.** The childless check is skipped entirely while a page is being built, so an empty header band
+shows on the canvas and is absent for every visitor of the published page. Nothing in the config
+records the difference. There is no equivalent check for the body: an empty body root renders as an
+empty content area rather than disappearing.
+
+**Deleting a block that a socket points at does not clear the socket — it parks it.** Where
+`delete_blocks` removes a parentless block that the layout names, it sets that socket to the
+new-block placeholder rather than dropping the key, and the placeholder is one of the values that
+reads as empty. So the region quietly stops rendering while `properties.layout` still has three
+keys. (This can only happen to a socket pointing somewhere unusual; the three standard roots are
+refused for deletion outright.)
+
+**Nothing here is what makes a page mobile-friendly, printable, or slow-loading.** The mobile system
+bars, the printed header and footer, and the loading skeleton are three separate page keys with
+their own sheets, all linked below.
+<!-- /gen -->
+
+## Tools that serve it
+
+<!-- gen:tools source=entityRef rules -->
+No key here points at another entity, so there is no id to fetch first.
+<!-- /gen -->
+
+## Examples
+
+<!-- gen:examples source=knowledge.ts -->
+**A page layout, exactly as every page the platform makes stores it**
+
+```
+"layout": {
+  "header": "header_id",
+  "body": "root_id",
+  "footer": "footer_id"
+}
+```
+
+**The three roots it names, in the page's ordinary block map**
+
+```
+"blocks": {
+  "header_id": {
+    "id": "header_id",
+    "displayName": "header",
+    "additional": { "isRootBlock": true },
+    "component": { "componentType": "Stack", "content": { "blockIds": ["__PLACEHOLDER__"] } },
+    "visibility": { "value": false }
+  },
+  "root_id": {
+    "id": "root_id",
+    "displayName": "body",
+    "additional": { "isRootBlock": true },
+    "component": { "componentType": "Stack", "content": { "blockIds": ["__PLACEHOLDER__"] } },
+    "visibility": { "value": true }
+  },
+  "footer_id": { "id": "footer_id", "displayName": "footer", "visibility": { "value": false } }
+}
+```
+
+**Putting something in the header — an ordinary placement, no special step**
+
+```
+create_block { "pageId": "<page>", "parentBlockId": "header_id", "componentType": "Text" }
+```
+<!-- /gen -->
+
+## Notes
+
+<!-- gen:authored-notes source=knowledge.ts -->
+**A block with no parent is not a root — the socket is what makes it one.** This is the
+failure worth guarding against, because it produces a page that reads as complete in storage and
+renders nothing. Building content as top-level blocks and never pointing `body` at one of them
+leaves every block unreachable; the renderer has no route to them and reports nothing.
+
+**`header`, `body` and `footer` are the whole vocabulary.** There is no fourth region, no sidebar
+socket, and no way to add one — the type has exactly three optional keys and the renderer emits
+exactly three areas, in that order, top to bottom.
+
+**The three ids are literals, not a naming convention you follow.** `header_id`, `root_id` and
+`footer_id` are fixed strings that every page in the platform carries. Nothing mints a variant of
+them, and there is no reason to write a different id into a socket.
+
+**The body root is one screen tall.** `root_id` is born a column Stack with `height: h-full` and
+`flexWrap: flex-nowrap`. Two things follow when its content is taller than the screen. A background
+colour on it ends one screen down: to cover the whole scroll, write `minHeight: min-h-full` and
+`layout: flex-shrink-0` on it and unset `height`. And its children shrink: a child's fixed
+`height` is only a starting size, so give a child that must keep its height a `minHeight` of the
+same value, or `layout: flex-shrink-0`, as the platform's own loader blocks do.
+
+**A page's own layout is not the app's chrome.** These three regions belong to one page. Navigation
+and furniture shared across pages are a different feature and do not appear in this config.
+<!-- /gen -->
+
+## Common mistakes
+
+<!-- gen:mistakes source=validate.ts -->
+- `layout.body` — Building a page's content as top-level blocks and never wiring this socket. Blocks with no parent are not roots — the socket is what makes a block a root. Nothing renders, nothing is reported, and the page reads as a working tree in storage. Point `body` at the block you meant, or let `create_pages` set it up.
+- `layout.body` — Pointing it at a block id that is not in the page's block map. Unlike the header and footer, the body has no emptiness check to fall back on, so the content region is built and renders BLANK rather than collapsing — a full-height empty page, in the builder and published alike, with nothing naming the id as the cause. Point it at `root_id`, or read the page back and confirm the block exists.
+- `layout.footer` — Pointing it at a block id that is not in the page's block map. Same two-faced outcome as the header: no footer at all on the published page, an empty band on the builder canvas, and nothing naming the id as the cause.
+- `layout.header` — Reading the builder canvas as proof the published page has a header. An empty header root collapses the whole band when the page is published, and does NOT collapse in the builder — the canvas shows the band unconditionally. So a header holding no children looks present while you are building and is absent for every visitor. Put a real block inside it, and turn the header root's visibility on, before believing it.
+- `layout.header` — Pointing it at a block id that is not in the page's block map. It fails as "empty band" rather than as a broken reference, so the published page shows no header at all while the builder canvas shows an empty one — the same two-faced symptom as a header you simply never filled, and no message telling you the id was the problem. Point it at `header_id`, or read the page back and confirm the block exists.
+- `Page layout` — Writing `head` on the page — `metaTags`, `stylesheets`, `scripts` — to add meta tags or load a stylesheet. **The page entity has no `head` key and nothing reads one.** Those names appear in exactly one stale JSON Schema file in our codebase that no code imports, and whose own idea of a page body contradicts the live one. Anything written there is inert config that will never load anything. For code that must ship with the page, use the page's custom-code slots instead — `concepts/pages/custom-code.md`.
+- `Page layout` — Writing a `layouts.drawer` variant, expecting a separate arrangement for when the page is shown as a drawer. **There is no `layouts` key on the page either** — same stale schema, same result. A page has exactly one layout. For a drawer inside a page, place a Drawer block on the canvas; that is an ordinary block and an overlay on the same page, which leaves the page underneath mounted and its variables untouched.
+- `Page layout` — Treating `layout` and `exportLayout` as one setting because they store the same three keys. They are separate pairs of subtrees: editing the on-screen header never changes what prints, and the printed header is not shown on screen at all.
+<!-- /gen -->
+
+## Beyond the keys
+
+<!-- gen:authored-beyond source=knowledge.ts -->
+**Checking your work.** Read the sockets back with `get_page_outlines` at
+`view: "settings"` and look at `settings.layout`. Then read the `tree` view: the blocks it prints
+as roots are the ones the sockets resolved to, so a root you expected and cannot find means the
+socket is empty or names nothing. A block that shows up under `unreferenced` is one nothing can
+reach — for a block you meant to be the page's content, that is the missing-socket failure above.
+
+**Debugging "my header does not show".** Walk the three gates in order and stop at the first that
+fails: is `settings.layout.header` a real id; is that block's visibility true; does it have
+children. Three different causes, one identical symptom, and only the first is visible in this
+config.
+
+**A module and a template component use the same three sockets.** They are pages too, created the
+same way with the same triple. What differs is the chrome the roots ship with — a module's roots
+carry no padding of their own, because a module renders inside whatever page embeds it — and none of
+that is stored in the layout.
+<!-- /gen -->
+
+## See also
+
+<!-- gen:see-also source=knowledge.ts -->
+- `concepts/pages/block-hierarchy.md`
+- `concepts/pages/custom-code.md`
+- `concepts/pages/export-layout.md`
+- `concepts/pages/loading-states.md`
+- `concepts/pages/mobile-appearance.md`
+- `concepts/pages/page-parameters.md`
+- `concepts/pages/page-variables.md`
+<!-- /gen -->
+=== concepts/blocks ===
+---
+title: 'Blocks — the shape every block shares'
+type: reference
+surface: concept
+---
+
+# Blocks — the shape every block shares
+
+Read this before configuring any block. A per-block sheet documents what is
+special about that block. This documents what is true of all of them, so the
+per-block sheets do not repeat it and cannot disagree about it.
+
+## Where config lives
+
+```
+block
+├── component
+│   ├── componentType     the exact id, PascalCase, e.g. "SingleSelect"
+│   ├── content           what the block holds or shows
+│   ├── appearance        how it looks
+│   └── slots             named positions holding other blocks
+├── visibility            whether it renders at all
+├── permissions           who can see it in the running app
+├── additional            customCSS, htmlAttributes
+├── events                what it does when something happens
+└── computed bookkeeping  written for you, never by you
+```
+
+A per-block sheet writes paths from `content` and `appearance` down, because that
+is where nearly every setting lives. **Those paths sit under `component`.**
+`content.label` in a table is `component.content.label` in the block JSON that
+`get_blocks` reads back.
+
+**A write path never starts with `component.`** An `update_blocks` op path and a
+`create_block` prop path begin inside `component`, so they take the sheet's path
+as it is: `content.label`, never `component.content.label`, which is refused. The
+only block-root keys a write names are `visibility` and `permissions`, each
+written whole by `update_blocks`, and `additional.customCSS` and
+`additional.htmlAttributes`.
+
+Anything at the block root is written as `block.x` or named as a root key, so the
+two levels stay distinguishable.
+
+**`content` versus `appearance` is not a judgement call.** A block's sheet lists
+every key it accepts in one half or the other. If a key is not where you expect,
+read the sheet rather than guessing, because a key written into the wrong half is
+stored and ignored, silently.
+
+## Whether a block renders
+
+`visibility` is at the **block root**, a sibling of `component`.
+
+```json
+{ "visibility": { "value": true } }
+```
+
+Absent means visible. `{"value": false}` hides it. `{"value": "conditions"}`
+defers to a `conditions` object beside it, whose shape is in
+`ai-editing/condition-objects.md`. The direction is that a condition evaluating
+TRUE **shows** the block.
+
+**The trap.** The runtime reads exactly one path. A condition written at
+`component.visibility`, `component.appearance.visibility` or
+`component.appearance.styles.visibility` is **silently ignored**, and the block
+renders unconditionally. There is no error. The page simply shows something that
+was supposed to be hidden.
+
+**Hidden means not mounted.** A block whose visibility is false is not rendered
+at all: it and everything under it leave the page, so page or app custom code
+that queries the DOM (a `[data-block-id]` selector, a `data-*` attribute, a
+click relayed to it) finds nothing, and a Repeatable that is hidden renders no
+rows.
+
+## Who can see it
+
+`permissions` is at the **block root** too, a sibling of `component` and
+`visibility`. It is a permission-group map, not a role name and not a condition.
+
+It only HIDES the block in the running app — it does not stop the block's data
+source from loading, and it does nothing in the builder preview, so a maker
+always sees the block while editing.
+
+**No `permissions` key means everyone sees the block.** That is the default, and
+writing `{}` is the way back to it. A group listed with an EMPTY name list
+requires nothing from that group.
+
+**A wrong id does the opposite of nothing.** A map naming a group id or a
+permission name that does not exist is accepted with nothing reported, and it
+hides the block from EVERYONE. The check asks whether the signed-in user holds
+that group and every name listed under it, and nobody holds one that is not
+real. The builder and the preview always show the block, so this only appears in
+the running app. Resolve real ids and names first.
+
+The map shape, the AND rule that makes every listed group required, and the tool
+that returns the real ids are all in `concepts/permissions.md`. Read it before
+writing one.
+
+## Bindings
+
+A `{{ }}` expression is read at nearly every key. Where it is not, that key's row
+says so.
+
+**A binding satisfies the grammar of the key it sits on.** A `{{ }}` string at a
+key whose grammar says `boolean` is legal: what is stored is an expression, and
+the grammar describes what it resolves to. So "disable this until a region is
+picked" is a binding at a boolean key, not a shape you have to invent.
+
+Grammar for the expressions themselves is in `concepts/data-binding.md`.
+
+## Reading a block's own value
+
+Inside an event handler on the block, read its value by the block's **id**:
+
+```
+{{ b_<id>['value'] }}
+```
+
+Inside the actions of an event that sends the value (most input blocks send
+`{ value }` with their change event), bare `{{ value }}` reads it too. The
+block's sheet lists what each event sends.
+
+Not `{{ self['value'] }}`. Not `{{ this.value }}`. Not
+`{{ actionContext.value }}`.
+
+None of those is in scope. Each resolves to `undefined`, and each
+**silently clears** whatever you were writing. There is no error to tell you.
+
+**A control's click does not reach its parent's `onClick`.** A Button,
+IconButton, Link, Checkbox, RadioButton or Toggle marks its own click as
+handled, and a parent Stack's or Card header's `onClick` skips a marked click.
+A nested Stack with its own `onClick` does not mark it, so both fire. A
+Repeatable row's `onSelectItem` ignores the mark: when a row holds controls,
+put the row's click on its template block's `onClick`.
+
+## Two kinds of state, and the difference matters
+
+**Declared state** is what a block's sheet lists under Exposed state. It comes
+from the block's own state schema and is the surface its author committed to.
+
+**Runtime state** mirrors the block's resolved config, with bindings already
+evaluated. It exists whether or not anything was declared, which is why a block
+whose Exposed state reads `— none` can still be read from elsewhere.
+
+So `— none` under Exposed state means "its author declared nothing", not "nothing
+here is readable". When a per-block sheet knows what its runtime state holds, it
+says so beneath that table.
+
+## `appearance.theme`: the palette a block pins
+
+`appearance.theme` sets which palette a block and everything inside it resolve
+their colour tokens against. `light` or `dark` pins that palette whatever the page
+uses, so a dark panel keeps its own colours on a light page. `inherit` (what a new
+Stack, Card or Container is seeded with) or no value takes the palette around the
+block. Blocks inside follow it unless they pin their own.
+
+The shared block renderer reads it, not the block. But it only paints where the
+block draws itself inside the element the renderer marks, and a few blocks — the
+dialogs that build their own frame — do not. So on a WEB app the block's own sheet
+decides:
+
+- **Its Appearance table lists `appearance.theme`:** the key works on that block.
+  Where it covers only part of the block, that row says which part.
+- **Its sheet does not list it:** the key does nothing on that block, and the write
+  is refused. Leave it out.
+
+It is read from the block's RAW stored `appearance`, not from evaluated state, so a
+`{{ }}` expression written there pins nothing — write a literal `light`, `dark` or
+`inherit`. Dropdown lists, menus and pop-overs a block opens are drawn in a
+floating layer outside the block, so they do not take its palette.
+
+On a MOBILE app nothing reads it: every block is drawn in the app's current light
+or dark palette. Where a phone sheet lists `appearance.theme`, it is only accepted
+and stored.
+
+## Keys you never write
+
+Some keys on a block are computed. Writing them by hand produces config that is
+either overwritten or wrong.
+
+- `dP`, `cP`, `dpOn` and `dataSourceIds` are dependency bookkeeping. The tools
+  maintain them. See `concepts/dependency-bookkeeping.md`, which is the one place
+  their shapes are described.
+- A key a block's sheet leaves out entirely is a key that block stores and reads
+  with nothing. Writing one is accepted and changes nothing.
+
+## The escape hatches
+
+`additional.customCSS` takes a raw CSS string on a WEB app; on a MOBILE app it
+takes strict JSON of phone style keys instead, parsed into
+`appearance.customStyles` (see `ai-editing/native-custom-styles.md`).
+`additional.htmlAttributes` takes
+an ARRAY of `{ key, value }` pairs, not an object — each pair is emitted onto the
+rendered element as an attribute, and the `value` may be a `{{ }}` binding.
+
+```json
+{ "additional": { "htmlAttributes": [{ "key": "data-role", "value": "primary" }] } }
+```
+
+Both live at the **block root**, not under `appearance`, and both are rarely the
+right answer. Reach for a block's own appearance keys first. Carry them forward
+where a block already has them; do not invent them.
+
+## See also
+
+- `concepts/data-binding.md`
+- `ai-editing/condition-objects.md`
+- `concepts/permissions.md`
+- `concepts/dependency-bookkeeping.md`
+- `concepts/slots.md`
+- `concepts/config-key-grammar.md`
+=== concepts/appearance-styles ===
+---
+title: "Appearance styles — the style-key universe and how it stores"
+type: reference
+surface: concept
+---
+
+# Appearance styles — the style-key universe and how it stores
+
+Code paths below are relative to
+ unless
+noted otherwise.
+
+## What `appearance.styles` is, and how to use this sheet
+
+A block's visual styling lives at `appearance.styles`: a flat map of
+style KEY → value (`{ "padding": {...}, "backgroundColor": "bg-workspace",...
+}`).
+
+You are blind to the valid VALUES. This sheet gives you two things: the
+KEY UNIVERSE (which keys exist, and what KIND of value each one takes)
+and the CAVEATS (the shapes and traps). It does NOT list the valid
+values themselves.
+
+- Pick the KEY(S) you need from this sheet.
+- Call `get_style_options(keys[], applicationType?)` for the actual valid
+  values of those keys.
+- A value that is on the key's option list is applied as that Tailwind
+  class. Any other value is written straight into CSS as that property's
+  value. So a real CSS value such as `"18px"` lands exactly as typed,
+  while a class id that is not on the list becomes an invalid declaration
+  and the browser drops it — silently, with no error.
+- The preset list is therefore a shortlist, not the whole grammar. When
+  the size you need is not on it, reach for the CSS value, never for a
+  class id of your own construction. `get_style_options` returns
+  `acceptsCustomValue` per key, which says whether the panel offers that
+  free-text value beside its presets.
+
+The key list and value-KINDS are in this sheet. The value LIST comes from
+the tool. See the Fetch map at the bottom.
+
+## The KEY UNIVERSE
+
+Every key below comes from `getStyleItemConfig` (the authoritative panel
+map). Each key is tagged with its
+value-KIND (defined in the next section). Fixture column is what real
+stored values look like.
+
+**Spacing**
+- `padding` — directional (all, x, y, t, r, b, l)
+- `margin` — directional (all, x, y, t, r, b, l)
+- `gap` — directional (all, x, y)
+- `gapSecondary` — directional (all, x, y). Marked "TODO: Remove" in
+  code; prefer `gap`.
+- `legendsPadding` — directional (Chart-specific; uses the padding config)
+- `tableCellPadding` — directional (all, t, r, b, l); its preset ids are
+  themselves raw px strings (Table-specific)
+
+**Border** — `borderWidth`, `borderStyle` and `borderColor` are edited
+through one `borderStroke` control, which wraps each in a direction (see
+Caveats). `borderRadius` has its own control.
+- `borderWidth` — directional (all, t, r, b, l); values are CSS lengths
+- `borderStyle` — static-enum (per-side custom also allowed)
+- `borderColor` — color-token (per-side custom t, r, b, l also allowed)
+- `borderRadius` — directional (all, tl, tr, bl, br)
+- `borderStroke` — SPLITTER, never stored as-is (see Caveats)
+
+**Outline**
+- `outlineWidth` — enum+custom-unit (px)
+- `outlineStyle` — static-enum
+- `outlineColor` — color-token
+- `outlineOffset` — enum+custom-unit (px)
+
+**Sizing**
+- `width`, `height` — enum+custom-unit (px, %)
+- `minWidth`, `minHeight`, `maxWidth`, `maxHeight` — enum+custom-unit (px, %)
+- `dividerWidth`, `dividerHeight` — enum+custom-unit (px, %) (Divider-specific)
+
+**Color**
+- `backgroundColor` — color-token
+- `color` — color-token (CSS `color`; e.g. icon/text foreground)
+- `chartHoverColor`, `chartActiveColor` — color-token (Chart-specific)
+
+**Layout / flex**
+- `layout` — static-enum
+- `flexWrap`, `flexDirection`, `justifyContent`, `alignItems` — static-enum
+- `display` — static-enum
+- `overflow` — directional (`all`, `x`, `y`; no per-side custom)
+- `breakAfter` — static-enum
+
+**Background**
+- `backgroundImage` — image URL (custom object; see Caveats)
+- `backgroundSize`, `backgroundRepeat` — static-enum
+- `boxShadow` — static-enum (distinct from `effects`, see Caveats)
+
+**Position**
+- `position` — static-enum
+- `top`, `left` — enum+custom-unit (px, %)
+- `offsetX`, `offsetY` — enum+custom-unit (px, %)
+
+**Typography-ish**
+- `fontFamily` — static-enum
+- `textDecoration` — static-enum
+- `lineHeight`, `letterSpacing` — enum+custom-unit (rem, px, em)
+
+**Misc**
+- `visibility` — static-enum (`visible` / `invisible`)
+- `rotation` — input string, stored `{custom: "0deg"}`
+- `opacity` — input number 0–100 (stored as the number string; renderer
+  divides by 100)
+
+## WHERE a value sits vs WHAT a value is — two separate questions
+
+Every key answers both, and the answers are independent. Read WHERE off
+`isDirectional`, which `get_style_options` returns for every key.
+
+- **Directional** (`padding`, `margin`, `gap`, `gapSecondary`,
+  `borderWidth`, `borderRadius`, `overflow`, `legendsPadding`,
+  `tableCellPadding`) — the value sits under a direction key.
+  `{ all: <value> }` puts one value on every side;
+  `{ custom: { t: <value>, r: <value> } }` sets sides separately, keyed by
+  `customDirectionKeys`. `borderStyle` and `borderColor` join them when
+  written through the stroke control (see Caveats).
+- **Every other key** — the value sits DIRECTLY at
+  `appearance.styles.<key>`, with no wrapper. That is 41 of the 51 keys:
+  every colour key, every sizing key, every flex key.
+
+```
+"padding": { "all": "p-xl" } directional → under a direction
+"backgroundColor": { "custom": "#FF0000FF" } otherwise → at the key
+"backgroundColor": "bg-workspace" a listed token, same place
+```
+
+One style object commonly holds both shapes, because the shape follows the
+key rather than the block. `isDirectional` is the whole rule, and
+`get_style_options` also returns `storedExample` — a copy-ready stored
+value for that key, built from its own option list.
+
+The `all` / `x` / `y` names inside `get_style_options`' `options` group the
+PRESET LIST by which side a preset applies to. They describe that list, not
+the stored value.
+
+**A direction slot resolves as a border colour when it holds an object.**
+The renderer walks a style value's direction keys, and any slot holding an
+object is passed to the border-colour resolver, which emits `borderColor` /
+`border<Side>Color` without reading the style key.
+
+On a colour key that is the intended result, so `borderColor` legitimately
+stores `{ all: { custom: "var(--border-tertiary)" } }` — a colour on every
+side. On every other key it is not: a `{ custom: … }` leaf there belongs at
+the value root (`{ custom: <value> }`) or under a per-side `custom` map
+(`{ custom: { t: <value> } }`). The write tools refuse the shapes this
+misroutes, and the refusal carries the correct one.
+
+## Value-kind contracts (the stored shapes)
+
+**static-enum** — a single Tailwind class id STRING.
+```
+"backgroundSize": "bg-contain"
+"boxShadow": "shadow-none"
+"visibility": "visible"
+```
+The valid id list per key comes from `get_style_options`.
+
+**enum+custom-unit** — a preset id STRING, OR a custom object
+`{ "custom": "150px" }`. The custom string is a number plus one of the
+key's own units: `^\d+(\.\d+)?(px|%)$`, or rem/px/em for lineHeight &
+letterSpacing.
+```
+"height": { "custom": "56px" }
+"minHeight": "min-h-[200px]"
+"maxWidth": { "custom": "440px" }
+```
+Several preset ids are themselves square-bracket Tailwind classes, like
+the `min-h-[200px]` above. They work because they are ON the list; the
+`{ custom }` object is how a size the list does not carry is expressed.
+
+**color-token** — a token id STRING, a hex string, an rgba string, or a
+`{ custom }` object. Color fields are DELIBERATELY unconstrained in the
+schema — any of these shapes validates. All non-directional, so no `all` wrapper.
+
+A CUSTOM colour is always stored 8-digit uppercase — `{ custom:
+"#FF0000FF" }`, the trailing `FF` being full opacity. That is what the
+builder's own picker commits, and the picker's label reads the alpha out
+of digits 7-9, so a 6-digit value shows as `NaN%` in the panel. The write
+tools normalize a 6-digit, lowercase, or named colour to this form for
+you.
+```
+"backgroundColor": "bg-workspace"
+"color": "text-primary"
+"borderColor": "border-tertiary"
+```
+Still fetch the token ids from `get_style_options` — an unknown token id
+resolves to nothing even though the schema won't reject it.
+
+**directional** — a plain STRING (applies to `all`), a per-axis object
+`{ "all"|"x"|"y"|"t"|"r"|"b"|"l": id }`, or a custom object
+`{ "custom": { <axis>: id,... } }`. The axis keys differ per key:
+- `gap`, `gapSecondary` → `x`, `y`
+- `padding`, `margin`, `legendsPadding` → `t`, `r`, `b`, `l` (plus `x`, `y`)
+- `borderWidth`, `borderColor`, `borderStyle` → `t`, `r`, `b`, `l`
+- `borderRadius` → `tl`, `tr`, `bl`, `br`
+- `overflow` → `all`, `x` or `y`, one per value, and no custom object.
+  An axis takes only the ids listed under it: `{ "x": "overflow-x-auto" }`
+  scrolls sideways on web. An id from the `all` list under `x`
+  (`{ "x": "overflow-auto" }`) is written out as CSS and does nothing.
+```
+"borderRadius": { "all": "rounded-none" }
+"borderWidth": { "t": "border-t" }
+"margin": { "custom": { "t": "mt-0", "r": "me-4xl", "b": "mb-0", "l": "ms-0" } }
+```
+
+A directional key also takes a CSS value the preset list does not carry,
+and it holds that value BARE in the same slot an id would occupy — there
+is no `custom` wrapper around it. `{ all: "5px" }` puts a 5px border on
+every side; `{ custom: { t: "5px", b: "2px" } }` sets sides separately.
+The directional keys that accept this are `padding`, `margin`, `gap`,
+`gapSecondary`, `legendsPadding`, `tableCellPadding`, `borderWidth` and
+`borderRadius`; `overflow` takes listed ids only. Two non-directional
+keys accept one too, in their own `{ custom }` wrapper: `borderStyle` and
+`boxShadow`. `get_style_options` answers this per key as
+`acceptsCustomValue`, and hands back a `typed` example beside the listed
+one.
+```
+"borderWidth": { "all": "5px" }
+"padding": { "custom": { "t": "18px", "b": "18px" } }
+```
+
+**input** — `rotation` and `opacity` use a free input, not an id list.
+`rotation` stores `{ "custom": "0deg" }`; `opacity` stores a bare number
+0–100.
+
+## CAVEATS (the traps)
+
+**A fixed `height` inside a column Stack can shrink.** A Stack's children are
+flex items that may shrink, and the page body `root_id` is a column with
+`height: h-full`. Once its children are taller than the screen, a child's
+`height` is only a starting size: a Chart or Loader written at 320px can draw
+at 70px while `get_blocks` still reads 320px. Write `minHeight` with the same
+value beside it, or `layout: "flex-shrink-0"`, whenever the block must keep its
+height.
+
+**`borderStroke` splits into three stored keys.** The panel's combined
+border control is `borderStroke`, but writing it produces `borderWidth` +
+`borderStyle` + `borderColor`. No `borderStroke` key is ever stored. Set
+those three keys directly.
+
+That control is also the ONLY editor those three keys have, and it wraps
+each of them in a direction — including `borderStyle` and `borderColor`,
+whose own entries are not directional. One stroke edit stores:
+```
+"borderWidth": { "all": "1px" }
+"borderStyle": { "all": "border-solid" }
+"borderColor": { "all": { "custom": "var(--border-secondary)" } }
+```
+A plain value is accepted on these keys either flat or wrapped, and the
+wrapped one is what an existing page holds — so match it when you edit a
+border rather than flattening it. A CONDITION goes inside the direction,
+because that is where the value it replaces sits. Width is a CSS length:
+`{ all: "5px" }` is a 5px
+border on every side. A palette colour is stored as its CSS variable, so
+`border-tertiary` becomes `{ custom: "var(--border-tertiary)" }`; call
+`get_style_options(['borderStroke'])` for the token list and the exact
+stored shape of each of the three.
+
+**Device variants — a value may be a device ARRAY.** Instead of a single
+value, a key may hold `[base, tablet, mobile]`, where each slot is the
+SAME value-kind and `0` marks "no override at this breakpoint". Index 0
+is the base (desktop) value. This is extremely common in real pages.
+```
+"minHeight": ["min-h-[200px]", 0, 0]
+"padding": [{ "all": "p-0" }, 0, 0]
+"backgroundColor": ["bg-transparent", "bg-secondary"]
+```
+Read the existing value's shape before writing: if it is an array, keep
+the array form; a scalar write onto an array key drops the breakpoint
+overrides.
+
+**Conditional styles — a condition stands in for a VALUE, so it sits where
+the value sits.** A condition object is
+`{ conditionalValueFilters: [ { propertyValue, conditions }, … ], defaultValue?: <value> }`,
+and it replaces the value in that value's own slot. Which slot that is comes
+from `storedContainer` in `get_style_options`:
+
+- `at-key` — the value sits at the key, so the condition does too.
+  ```json
+  "backgroundColor": {
+    "conditionalValueFilters": [ { "propertyValue": "bg-error-solid", "conditions": { … } } ],
+    "defaultValue": "bg-primary"
+  }
+  ```
+- `direction-map` — the value sits under a direction, so the condition goes
+  inside the direction.
+  ```json
+  "borderColor": {
+    "all": {
+      "conditionalValueFilters": [ { "propertyValue": { "custom": "var(--border-error)" }, "conditions": { … } } ],
+      "defaultValue": { "custom": "var(--border-secondary)" }
+    }
+  }
+  ```
+
+`propertyValue` and `defaultValue` carry the SAME shape as the value they
+stand in for. Under a stroke-written `borderColor` that is
+`{ "custom": "var(--border-…)" }`; on a key that holds a bare token id it is
+that id. Condition bookkeeping paths (`cP` / `dP`) name the slot too, so on a
+`direction-map` key they carry the `.all.` segment.
+
+Whether the property panel can EDIT a condition on a key is a separate fact,
+served as `conditional.editable`. The panel mounts a condition editor on the
+colour keys; on every other key it offers a plain value. A condition written
+where there is no editor resolves and paints correctly, and afterwards no
+control in the builder can open or change it — so it is reachable only from
+here. Prefer a plain value unless the condition is the point.
+
+Do not overwrite a conditional value with a flat value unless you mean to drop
+the conditions.
+
+**`effects` is a SEPARATE array from `boxShadow`.** `appearance.effects`
+sits beside `appearance.styles`, NOT inside it, and is Stack-only.
+ It is
+a Figma-style layer list; each entry is:
+- drop-shadow / inner-shadow → `{ id, type, visible?, x, y, blur, spread, color }`
+- layer-blur / background-blur → `{ id, type, visible?, blur }`
+
+ The four `type`
+values are `drop-shadow`, `inner-shadow`, `layer-blur`, `background-blur`.
+Numeric axes are px numbers. `color` is a hex object `{ custom: "#00000040" }`
+or a BACKGROUND color token id — NOT a Tailwind border id (a bare class id
+poisons the CSS declaration).
+Rendering works on web and native Stack; the builder exposes the effects
+EDITOR on the mobile Stack panel only.
+
+**`applicationType` (web/mobile) changes some option lists — pass it.**
+Mobile drops `position: fixed` and `position: sticky`, and adds
+safe-area inset options (`p-safe`, `px-safe`, …) to padding/margin;
+width/height/overflow lists also differ. So
+pass `applicationType` to `get_style_options` when you know the surface.
+
+**On a mobile interface `overflow` scrolls a Stack and nothing else.** React
+Native has no `overflow: auto` and no `overflow: scroll`, so the phone turns
+the token into scrolling on one block only. A **Stack** whose `overflow` is
+`overflow-y-scroll`, `overflow-y-auto`, `overflow-scroll` or `overflow-auto`
+puts its children in a vertical scroll view, and one whose `overflow` is
+`overflow-x-scroll` or `overflow-x-auto` in a horizontal one. On any other
+block, and with any other token, a box clips what runs past its edge. The page
+body itself is a plain bounded View, so content taller than the screen is CUT
+OFF rather than scrolled unless something inside it scrolls: such a Stack, a
+**Scrollable** block, or a **Repeatable** with `content.scrollable` (a
+Repeatable's own `overflow` never scrolls it). The same `overflow` value
+scrolls ANY block on web, so a page that scrolls fine in the web builder can
+still render a clipped screen on mobile when the block carrying it is not a
+Stack. See `native/blocks/stack` for the scrolling Stack's own rules.
+
+**Panels show a subset; JSON writes are NOT block-gated.** A block's
+appearance panel only surfaces the keys that make sense for it, but the
+JSON accepts ANY style key on ANY block. Some keys are only meaningful on
+one block, though: `dividerWidth`/`dividerHeight` → Divider,
+`chartHoverColor`/`chartActiveColor`/`legendsPadding` → Chart,
+`tableCellPadding` → Table.
+
+**Stored keys outside the panel map.** Real JSONs also carry
+`hoverColor` and `activeColor` (state-variant color, stored as a
+state-prefixed Tailwind class like `"hover:text-brand-secondary"`); these
+are not in `getStyleItemConfig`. The schema also lists a `textColor`
+color-field alongside `color`. Treat them as color-token when you
+meet them; don't add them speculatively.
+
+## `appearance.customStyles` — not a style key, and the write rule is PER APP TYPE
+
+`appearance.customStyles` is absent from `getStyleItemConfig` and from
+`STYLE_SCHEMA_PROPS` — it is not panel-editable, and this sheet's style
+vocabulary above does not cover it. Whether you may write it depends on the
+app type, not on this sheet:
+
+- **On a WEB app, each block's own sheet says whether to write `appearance.customStyles`.**
+  Nothing else fills this key in or clears it there, so a value written here
+  is the only value it will ever have — `additional.customCSS` does not reach
+  it, because on web that string is served as a real stylesheet instead.
+  Several blocks read a hand-written value (Stack, Card, Icon, Typography and
+  others), some say never to write a new one (Button, Drawer, Modal), and a
+  few declare it `inert` (RichText has no custom-styles hook wired in).
+- **On a MOBILE app, write `additional.customCSS` instead of `appearance.customStyles`: the platform rebuilds `appearance.customStyles` from it.**
+  Every builder save re-parses `additional.customCSS` into this key, and a
+  save with no `additional.customCSS` DELETES it — so a hand-written value
+  does not survive a reload. Write the JSON object into
+  `additional.customCSS` as text, and let this key follow.
+
+Block sheets document the shape and point back here rather than re-explaining
+the vocabulary; read the block's own sheet for whether it is `inert` on this
+key before relying on either branch above.
+
+## Custom CSS and HTML attributes — writable (T12, shipped 2026-07-20)
+
+`additional.htmlAttributes` and `additional.customCSS` are real stored
+fields, writable through `create_block`'s `props` and `update_blocks`'
+`ops[].path` (`'additional.htmlAttributes'` / `'additional.customCSS'`).
+Everything
+else under `additional` (`isRootBlock`, `isSlotRoot`, `slotName`,
+`isCustomCSSValid`) stays platform-managed and refused.
+
+**`additional.htmlAttributes`** — an array of `{key, value}` pairs
+(NOT a flat map). Set the
+WHOLE array on every write, same as the real builder's own field —
+there's no per-key upsert. Diffs per device exactly like content/
+appearance (pass `device` on the edit to target a variant). Values
+containing `{{binding}}` expressions ARE evaluated at render time and
+DO feed the dependency graph on write — this is real platform behavior,
+though it's an
+emergent property of a generic scanner, not a documented/tested
+feature — treat it as real but unofficial.
+
+**`additional.customCSS`** — a raw CSS string. **No per-device
+variant exists on this platform** — the real builder's own CSS field
+always writes one shared value across all devices; a `device` on the
+edit is silently ignored for this one path (matches the platform's
+own lack of a per-device affordance here, not a tool limitation).
+**No dynamic bindings** — `{{...}}` inside `customCSS` is never
+evaluated (confirmed: the write path skips dependency recompute for
+it, and the render path reads the raw block data straight into a
+`<style>` tag, never the evaluated state). Write only literal, static
+CSS.
+
+**A theme colour in custom CSS is its CSS variable.** Write the same
+`var(--…)` string a colour style key stores — the `value` of each colour
+`get_style_options` returns for that key, such as
+`var(--border-secondary)` for a border or `var(--palette-brand-600)` — not a
+hex. The variable follows the app theme; a hex freezes one shade.
+
+**The selector convention (web) — this is the part an agent must get
+right for the CSS to do anything:** there is no auto-scoping. Every
+top-level rule must carry `[data-block-id='<this block's own id>']`
+as its selector, exactly like the platform's own "add custom CSS"
+button seeds:
+```css
+[data-block-id='b_Abc123'] {
+  /* rules here */
+}
+```
+A wrong or missing selector doesn't error — it silently targets the
+wrong block or nothing. The tool WARNS (doesn't refuse) on this and on
+invalid CSS syntax, and auto-computes `isCustomCSSValid` for you —
+read the warning and fix the CSS text, don't ignore it.
+
+**The stored text is always pretty-printed, not whatever you sent
+verbatim** — minified/single-line CSS you write
+comes back 2-space-indented, one declaration per line, one blank line
+between rules. Cosmetic only, the rules themselves aren't rewritten.
+Read the write's response back rather than assuming your original
+formatting survived. **One exception:** the platform's pretty-printer
+strips the quotes off an attribute selector when it re-serializes the
+stored text — `[data-block-id='b_Abc123']` comes back as
+`[data-block-id=b_Abc123]`. Functionally identical (both match the same
+element), but don't diff the read-back text against what you sent
+character-for-character and treat a quote difference as a real change.
+
+**Mobile apps are a different feature entirely.** On `applicationType:
+MOBILE`, "Custom CSS" is relabeled "Custom Styles" in the builder and
+is JSON (a React Native inline style object), not CSS — no selector,
+no `data-block-id`. Check the app's `appType` (via `get_app_overview`)
+before writing `additional.customCSS` — CSS syntax is a web-only
+convention.
+
+**No built-in transition/animation exists.** There is no declarative
+transition/animation key anywhere in the style panel system [checked
+ for `transition`/`animation` — zero hits] — custom
+CSS is the only route to any kind of animation on this platform.
+
+## Fetch map
+
+Options for ANY key on this sheet come from one tool:
+`get_style_options(keys[], applicationType?)`. This sheet is the KEY list
+and the value-KINDS; the tool is the value list.
+

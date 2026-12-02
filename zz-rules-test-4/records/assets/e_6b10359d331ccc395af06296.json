@@ -1,0 +1,19 @@
+{
+  "createdTime": 1796224413948,
+  "deleted": false,
+  "entityType": "solution_linked_assets",
+  "id": "e_6b10359d331ccc395af06296",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796224413948,
+  "modifiedTime": 1796224413948,
+  "ownerUserId": 509520,
+  "properties": {
+    "asset_class": "e_interface",
+    "asset_id": "zz-rules-test-4",
+    "state": "COMPLETED",
+    "solution_id": "e_6b103502331ccc395af0595d"
+  },
+  "standard": false,
+  "version": 0
+}

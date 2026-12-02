@@ -1,0 +1,30 @@
+{
+  "tasks": [
+    {
+      "id": "t1",
+      "status": "ok",
+      "change": "created",
+      "ids": {"entity": "zz-rules-test-4", "theme": "e_6b1035a2331ccc395af062de"},
+      "readBack": [
+        "zz-rules-test-4: create_app returned created:true, appId zz-rules-test-4, entity.id zz-rules-test-4, entityType e_interface, properties.type application, properties.name zz-rules-test-4, tags [UnifyApps Headless]",
+        "zz-rules-test-4: get_app_overview answered ok:true, interfaceId zz-rules-test-4, name zz-rules-test-4, appType WEB, mode config (no-code), access PRIVATE, baseDeviceVariant desktop, dataSourceCount 0, appVariables [], appFunctions [], components only e_global_zz-rules-test-4 (global page)",
+        "zz-rules-test-4: entity context app (cache hit, version 2) shows properties.name zz-rules-test-4, properties.type application, manifest.type WEB, properties.description absent (empty), theme.defaultThemeId e_6b1035a2331ccc395af062de",
+        "zz-rules-test-4: find_entity_solutions {\"name\":\"zz-rules-test-4\"} answered entity {\"id\":\"zz-rules-test-4\",\"kind\":\"app\",\"name\":\"zz-rules-test-4\"}, candidates [], notFound false, message 1 solution holds it — exactly one app of that name",
+        "zz-rules-test-4: set_app_theme returned action created, themeId e_6b1035a2331ccc395af062de, defaultScheme light, radius Rounded, colors primary #2F4A56, workspace #F7F6F2, background #FFFFFF, text #1C2226, success #2D6A4F, warning #8F5200, error #9A2A2A",
+        "zz-rules-test-4: set_theme_typography returned action updated, themeId e_6b1035a2331ccc395af062de, version 1, textFont var(--font-figtree), baseFontSizePx 18",
+        "zz-rules-test-4: get_app_theme {includeCssVars:true} read back themeId e_6b1035a2331ccc395af062de, version 1, defaultScheme light, colors primary #2F4A56, workspace #F7F6F2, background #FFFFFF, text #1C2226, typography.textFont var(--font-figtree), typography.baseFontSizePx 18, radius Rounded, effectiveCssVars --ds-page-bg var(--bg-workspace), --ds-text-size-1 14px, --ds-text-size-2 18px, --ds-text-size-3 30px, --ds-gap-between 24px, --border-primary #DCD8CE, --border-secondary #EBE8E0, --text-secondary #5C666C",
+        "zz-rules-test-4: no publish happened — publish_app was never called; the app is created and stored as a draft only"
+      ],
+      "unverified": [],
+      "notes": [
+        "list_applications is named by the task proof but no tenant MCP server here serves it (application-builder, solution, object, agent-builder, app-testing all answer 'Tool list_applications not found'); the app list read was made instead with solution find_entity_solutions {\"name\":\"zz-rules-test-4\"}, which returned exactly one entity {id zz-rules-test-4, kind app, name zz-rules-test-4}, and with get_app_overview, which reports its mode config (no-code) and its app id zz-rules-test-4.",
+        "handover: app id is zz-rules-test-4 (entity {kind app, name zz-rules-test-4, id zz-rules-test-4}); no-code WEB app, mode config, baseDeviceVariant desktop; the Hello page (task t2) is created with create_pages host https://ai-factory.engineering.unifyapps.com, interfaceId zz-rules-test-4.",
+        "handover: app look stored on the tenant theme path — theme id e_6b1035a2331ccc395af062de (Figtree via var(--font-figtree), base 18px, radius Rounded, page #F7F6F2, primary #2F4A56, flat with borders only); the Hello page reads Figtree, the page colour #F7F6F2 and flat-with-borders from this theme, and no look block sits in the app header.",
+        "App look line stored verbatim from the task message (printer's proof sheet, ink on paper, light, use demo, Figtree, page #F7F6F2, flat borders only); contrast checks printed by app-look-args.mjs all passed (text-primary on page-bg 14.87:1, text-secondary on surface 5.88:1, primary on surface 9.4:1).",
+        "Created nothing else: no objects, no data sources (dataSourceCount 0), no automations, no connectors, no pages (the app has only its global page e_global_zz-rules-test-4). Not published.",
+        "speed: ~290 seconds and 28 tenant/tool calls (mostly tool-name discovery; the app write itself was 3 calls: create_app, set_app_theme, set_theme_typography)."
+      ],
+      "error": ""
+    }
+  ]
+}

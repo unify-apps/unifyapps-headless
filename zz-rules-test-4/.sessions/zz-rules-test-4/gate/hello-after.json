@@ -1,0 +1,68 @@
+{
+  "app": {
+    "id": "zz-rules-test-4",
+    "name": "zz-rules-test-4",
+    "type": "WEB"
+  },
+  "pages": [
+    {
+      "id": "e_6b10367d6169ec117468ee43",
+      "name": "Hello",
+      "counts": {
+        "blocks": 5,
+        "dataSources": 0,
+        "variables": 0,
+        "functions": 0
+      }
+    }
+  ],
+  "skipped": [],
+  "checked": [
+    "never-store-both-content-blockid",
+    "point-page-layout-body-header",
+    "remove-duplicate-page-slugs-duplicate",
+    "set-both-moduleid-moduleinterfacerecordid-module",
+    "set-both-templatecomponentid-templateinterfacerecordid-templatecomponent",
+    "point-submitform-formid-existing-form",
+    "store-block-visibility-block-visibility",
+    "delete-update-mutations-constrained-record",
+    "bind-fileupload-uploadfolderpath-record-user",
+    "give-entity-form-action-submit",
+    "dont-wire-your-own-save",
+    "keep-forms-initialformdata-field-keys",
+    "give-table-editable-columns-identifier",
+    "wire-onsave-handler-tables-saveaction",
+    "hidden-subtree-tens-blocks-one",
+    "operators-condition-menu-unknown-one",
+    "store-flags-condition-objects-never",
+    "never-bind-appearance-loading-value",
+    "set-tables-isdataempty-row-count",
+    "put-step-run-failure-failing",
+    "give-commentinput-sendmessage-action-wired",
+    "set-comments-blocks-assetid-without",
+    "set-aiagentid-copilot-copilotvoice-without",
+    "write-links-openinnewtab-value-true",
+    "write-slider-axisiconpicker-editable-flags",
+    "keep-tables-columns-key-even",
+    "give-page-mode-repeatable-explicit",
+    "give-back-control-event-back",
+    "pair-navigatetospecificpage-true-real-pageid",
+    "link-apps-pages-navigatetopage-never",
+    "keep-way-close-modal-hideonclickoutside",
+    "pass-page-input-navigation-item",
+    "fill-param-target-page-navigatetopage",
+    "fix-style-values-stored-character",
+    "put-block-permissions-block-root",
+    "set-filevisibility-explicitly-fileupload-upload",
+    "give-popover-share-anchorblockid-modal",
+    "set-page-permissions-through-app",
+    "make-page-private-removing-both",
+    "never-put-utils-getauthtoken-output",
+    "never-bind-data-attribute-href",
+    "eval-innerhtml-document-write-data",
+    "api-keys-tokens-secrets-head",
+    "key-token-password-shaped-value"
+  ],
+  "findings": [],
+  "errors": []
+}

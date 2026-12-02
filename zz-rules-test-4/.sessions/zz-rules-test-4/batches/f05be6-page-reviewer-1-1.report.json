@@ -1,0 +1,43 @@
+{
+  "tasks": [
+    {
+      "id": "t3",
+      "status": "ok",
+      "ids": {
+        "entity": "e_6b10367d6169ec117468ee43",
+        "app": "zz-rules-test-4",
+        "block.heading": "b_TjhWN",
+        "block.text": "b_Vd9Yo"
+      },
+      "readBack": [
+        "Hello e_6b10367d6169ec117468ee43: cache outline returned 5 of 5 blocks — Stack body [root_id] holding Typography helloHeading [b_TjhWN] and Typography helloLine [b_Vd9Yo], plus hidden header_id and footer_id.",
+        "Hello e_6b10367d6169ec117468ee43: cache blocks helloHeading returned type PLAIN_TEXT value \"Rules test\", appearance semi-bold / display-xs / text-primary / left, with customCSS font-size var(--ds-text-size-3) (30px), line-height 1.25.",
+        "Hello e_6b10367d6169ec117468ee43: cache blocks helloLine returned type PLAIN_TEXT value \"The app is stored; this page is a read-only check.\", appearance regular / text-sm / text-secondary / left.",
+        "Hello e_6b10367d6169ec117468ee43: cache ds, cache keys and cache events each returned 0 — 0 data sources, 0 variables, 0 form fields, 0 events on 0 chains.",
+        "Hello e_6b10367d6169ec117468ee43: get_app_theme returned textFont var(--font-figtree), workspace #F7F6F2, borders #EBE8E0, radius Rounded, no custom CSS.",
+        "Hello e_6b10367d6169ec117468ee43: ua-browser check passed at 1680x945 (page-1680.png) and 1440x834 (page-1440.png), finalUrl .../preview/hello, title \"Hello | zz-rules-test-4 | Application\", HTTP 200; both shots show one heading \"Rules test\" over one line \"The app is stored; this page is a read-only check.\" on a flat #F7F6F2 page with no card and nothing else."
+      ],
+      "unverified": [],
+      "notes": [
+        "Judged from two ua-browser shots (page-1680.png 1680x945 and page-1440.png 1440x834 in work/f05be6-page-reviewer-1/shots-t3) against the Job, Design and App look, plus the stored outline, block and theme config.",
+        "The dark bar at the top of both shots (app name, page picker, avatar, \"Open in Builder\") is the platform preview chrome, not the page; the page itself carries only the two blocks.",
+        "The shots logged a console error (HTTP 500 on /api/mqtt/connectionDetails, UAFetchError PLATFORM MQTT not found) — platform preview noise, it does not affect the page render.",
+        "speed: about 45s, 8 read calls (cache outline, 3x cache blocks/keys/ds/events/nav/form, get_app_theme, entity context app) plus 1 ua-browser call taking 2 shots."
+      ],
+      "error": "",
+      "review": {
+        "verdict": "pass",
+        "qualities": {
+          "hierarchy": "pass",
+          "grouping": "pass",
+          "alignment": "pass",
+          "contrast": "pass",
+          "readability": "pass",
+          "consistency": "pass",
+          "states": "pass"
+        },
+        "findings": []
+      }
+    }
+  ]
+}

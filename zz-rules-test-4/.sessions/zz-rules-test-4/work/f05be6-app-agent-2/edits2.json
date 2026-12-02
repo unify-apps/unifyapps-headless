@@ -1,0 +1,23 @@
+{
+  "pageId": "e_6b10367d6169ec117468ee43",
+  "knowledgeTokens": [
+    "blocks/stack@af6398","blocks/typography@8ff481","ai-editing/batch-edits@c9442b",
+    "ai-editing/creating-blocks@6b14eb","concepts/blocks@b85fa5","concepts/add-on-slots@1036e2",
+    "concepts/pages/creating-a-page@7398c8","concepts/pages/page-layout@860ce5","concepts/appearance-styles@ce7640"
+  ],
+  "steps": [
+    {
+      "tool": "update_blocks",
+      "args": {
+        "edits": [
+          {
+            "blockId": "b_TjhWN",
+            "ops": [
+              { "op": "set", "path": "additional.customCSS", "value": "[data-block-id='b_TjhWN'] { font-size: var(--ds-text-size-3) !important; line-height: 38px !important; }" }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

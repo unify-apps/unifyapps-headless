@@ -1,0 +1,29 @@
+[
+  {
+    "id": "t1",
+    "kind": "app",
+    "entity": { "kind": "app", "name": "zz-rules-test-4", "id": "zz-rules-test-4" },
+    "title": "Create the no-code app zz-rules-test-4",
+    "body": "Read the live app list first with list_applications and confirm no app named zz-rules-test-4 is already there.\nCreate one no-code application named zz-rules-test-4 on this tenant; do not create a code app and do not create a second app.\nSet the app name to zz-rules-test-4 and leave the app description empty.\nStore the app look from the spec Contract on the app so its page inherits it: Figtree, page #F7F6F2, primary #2F4A56, flat with borders only.\nCreate nothing else: no objects, no data sources, no automations and no connectors for this app.\nDo not publish this app.",
+    "proof": "list_applications shows exactly one app named zz-rules-test-4, of the no-code kind, and reports its app id.",
+    "dependsOn": []
+  },
+  {
+    "id": "t2",
+    "kind": "page-layout",
+    "entity": { "kind": "page", "name": "Hello", "app": "zz-rules-test-4", "appId": "zz-rules-test-4" },
+    "title": "Build the Hello page in zz-rules-test-4",
+    "body": "Open app zz-rules-test-4 and create one page named Hello inside it; do not create a second page.\nAdd one heading block to the page and set its text to Rules test.\nAdd one text block under the heading and set it to one short line of text.\nKeep the page to these two blocks only: no buttons, no tables, no forms, no data sources and no variables.\nLay the two blocks out top to bottom on the page colour from the app look, heading above text, normal spacing and no card around them.\nSave the page, then take the two page pictures your own instructions ask for and check both against this layout.\nDo not publish the app or the page.",
+    "proof": "The saved Hello page read back shows a heading block with the text Rules test and one text block under it, plus two page pictures that both show that layout.",
+    "dependsOn": ["t1"]
+  },
+  {
+    "id": "t3",
+    "kind": "page-review",
+    "entity": { "kind": "page", "name": "Hello", "app": "zz-rules-test-4", "appId": "zz-rules-test-4" },
+    "title": "Review the Hello page against the spec",
+    "body": "Read the saved Hello page in app zz-rules-test-4 and its two pictures.\nCheck that the page shows exactly one heading reading Rules test and one short line of text under it, and nothing else.\nCheck the look matches the spec Contract: Figtree, page #F7F6F2, flat with borders only, no card around the two blocks.\nCheck the page carries no data source, no variable and no automation.\nReport every finding as one line with the exact change wanted, and say plainly when there is none.\nTake the two page pictures your own instructions ask for before you judge the page.",
+    "proof": "A review report on Hello naming each finding with the change wanted, or saying there is none, plus the two pictures this review took.",
+    "dependsOn": ["t2"]
+  }
+]
