@@ -1,0 +1,87 @@
+[
+  {
+    "id": "t1",
+    "title": "Create the Coffee Delivery app and store its look",
+    "kind": "app",
+    "entity": { "kind": "app", "name": "Coffee Delivery", "id": "coffee-delivery" },
+    "dependsOn": [],
+    "body": "Read the live app list first with the application-builder read for the app id coffee-delivery, and confirm no app of the name Coffee Delivery exists.\nCreate one new app named Coffee Delivery with the id coffee-delivery, and store the app look line the dispatch message gives you, exactly as written, in the same step.\nThe app is a no-code web app; it holds no object and no data connection.\nName the app's navigation from the four pages below, so the menu of the published app links Menu, Cart, Checkout and Order placed.\nSet the app's home to the Menu page once that page exists.\nStore the look with the app-look arguments script over the look line file, on the theme path when set_app_theme is available and on the header path when it is not, and read the stored look back.",
+    "proof": "The app list shows an app with the id coffee-delivery and the name Coffee Delivery. The stored look reads back with the primary, page, surface, text, borders and status colours, the font Manrope and the radius values from the line."
+  },
+  {
+    "id": "t2",
+    "title": "Build the Menu page",
+    "kind": "page-layout",
+    "entity": { "kind": "page", "name": "Menu", "appId": "coffee-delivery", "app": "Coffee Delivery" },
+    "dependsOn": ["t1"],
+    "body": "Build the page Menu at the app path /menu in the Coffee Delivery app, and give the page its own look from the app look line the dispatch message carries.\nLay the page out as its design block says: a lead region of drink cards, a category strip, a cart bar and a quiet empty line.\nHold the menu in the app as its own list of drinks for Hot coffee, Cold coffee, Tea and Bakery, each drink with a name, a short description and a price, in the app as data the page reads, not from an object.\nKeep the cart in session storage under the one name the state line of the Contract gives, written by this page and by Cart, and read by Cart and checkout.\nThe Add button on a drink card adds one of that drink to the cart; the quantity stepper on the card raises and lowers that drink's quantity, and a quantity of zero takes the drink out of the cart.\nThe cart bar shows the number of drinks in the cart and the running total, over the delivery fee of 2.00, and its button opens the Cart page.\nGive the page its loading state with skeleton cards, its empty line for a category with no drinks, and a line for a menu that could not be read.",
+    "proof": "get_page_outlines and get_blocks on the Menu page show the category strip, the drink cards with their prices and steppers, the cart bar and the empty line.",
+    "visual": true
+  },
+  {
+    "id": "t3",
+    "title": "Build the Cart page",
+    "kind": "page-layout",
+    "entity": { "kind": "page", "name": "Cart", "appId": "coffee-delivery", "app": "Coffee Delivery" },
+    "dependsOn": ["t1"],
+    "body": "Build the page Cart at the app path /cart in the Coffee Delivery app, and give the page its own look from the app look line the dispatch message carries.\nLay the page out as its design block says: a lead region of cart lines, an order summary, a checkout action and a quiet empty line.\nRead the cart from session storage under the one name the state line of the Contract gives, written by Menu and this page, and read by checkout.\nEach cart line shows the drink name, its unit price, a quantity stepper and its line total, and carries a Remove that takes the drink out of the cart.\nThe order summary shows the subtotal, the flat delivery fee of 2.00, the tip and the grand total as labelled rows, and it re-adds the moment a quantity or a remove changes the cart.\nThe checkout button opens the Checkout page and is disabled while the cart holds no drink.\nGive the page its empty state as a short line with a button back to the Menu, and a line for a cart that could not be read.",
+    "proof": "get_page_outlines and get_blocks on the Cart page show the cart lines, the order summary rows with the 2.00 delivery fee and the checkout button.",
+    "visual": true
+  },
+  {
+    "id": "t4",
+    "title": "Build the Checkout page",
+    "kind": "page-layout",
+    "entity": { "kind": "page", "name": "Checkout", "appId": "coffee-delivery", "app": "Coffee Delivery" },
+    "dependsOn": ["t1"],
+    "body": "Build the page Checkout at the app path /checkout in the Coffee Delivery app, and give the page its own look from the app look line the dispatch message carries.\nLay the page out as its design block says: a lead region of delivery fields, an order summary, a tip choice and the place-order action.\nThe delivery fields are full name, phone, street address, city and a delivery note; the first four are required and each shows its message under the field when it is empty at the moment the order is sent.\nRead the cart from session storage under the one name the state line of the Contract gives, and show the drinks, the subtotal, the flat delivery fee of 2.00, the tip and the total in the order summary.\nOffer the tip as three chips, None, 10% and 15%, with None chosen at the start, and add the chosen tip into the total.\nThe place-order button is disabled while the order is being sent, and while it is disabled it shows that the order is being placed.\nOn success the page writes the order, its number, its estimated delivery time and the delivery address, to session storage under the order name of the state line, and opens the Order placed page. On a failure it keeps the fields and shows a line that the order could not be placed.",
+    "proof": "get_page_outlines and get_blocks on the Checkout page show the delivery fields with their required marks, the order summary, the three tip chips and the place-order button.",
+    "visual": true
+  },
+  {
+    "id": "t5",
+    "title": "Build the Order placed page",
+    "kind": "page-layout",
+    "entity": { "kind": "page", "name": "Order placed", "appId": "coffee-delivery", "app": "Coffee Delivery" },
+    "dependsOn": ["t1"],
+    "body": "Build the page Order placed at the app path /order-placed in the Coffee Delivery app, and give the page its own look from the app look line the dispatch message carries.\nLay the page out as its design block says: a lead region with the order number and the estimated delivery time, a delivering-to region, a button back to the menu and a quiet line for a tab with no order.\nRead the order from session storage under the one name the state line of the Contract gives, written by checkout.\nSet the order number large, with a short confirmed line above it and the estimated delivery time under it, and show the delivery name, street and city the order was placed with.\nThe primary button opens the Menu page and starts a fresh visit, and the app's cart is left as the customer left it for that tab.\nWhen session storage holds no order, show the quiet line with a button back to the Menu rather than an empty receipt.",
+    "proof": "get_page_outlines and get_blocks on the Order placed page show the order number, the estimated delivery time, the delivery address and the button back to the Menu.",
+    "visual": true
+  },
+  {
+    "id": "t6",
+    "title": "Review the Menu page",
+    "kind": "page-review",
+    "entity": { "kind": "page", "name": "Menu", "appId": "coffee-delivery", "app": "Coffee Delivery" },
+    "dependsOn": ["t2"],
+    "body": "Review the Menu page of the Coffee Delivery app against its job line and its design block in the Contract.\nTake your own two pictures of the page on this machine with the ua-browser command, as your instructions say.\nJudge the page on what the customer came for: the drinks with their names, descriptions, prices and quantity steppers lead, the category strip is one row of chips and the cart bar reads the cart.\nCheck the loading state, the empty line for a category with no drinks and the line for a menu that could not be read.\nCheck the page follows the app look line: the one accent is used for the main action and the chosen chip, the font is Manrope, and no page invents a colour or a size.\nReport one finding per line with the page and region it names, and say plainly which are the page's own and which are the platform's.",
+    "proof": "The review report names each region it judged, with the two page pictures attached, and lists every finding with the region it names."
+  },
+  {
+    "id": "t7",
+    "title": "Review the Cart page",
+    "kind": "page-review",
+    "entity": { "kind": "page", "name": "Cart", "appId": "coffee-delivery", "app": "Coffee Delivery" },
+    "dependsOn": ["t3"],
+    "body": "Review the Cart page of the Coffee Delivery app against its job line and its design block in the Contract.\nTake your own two pictures of the page on this machine with the ua-browser command, as your instructions say.\nJudge the page on what the customer came for: the cart lines with their quantities and line totals lead, the order summary reads subtotal, the 2.00 delivery fee, the tip and the total, and a quantity change re-adds the totals.\nCheck the empty state where the cart holds no drink, and the line for a cart that could not be read.\nCheck the checkout button is disabled while the cart is empty, and that the page follows the app look line with the one accent on the main action.\nReport one finding per line with the page and region it names, and say plainly which are the page's own and which are the platform's.",
+    "proof": "The review report names each region it judged, with the two page pictures attached, and lists every finding with the region it names."
+  },
+  {
+    "id": "t8",
+    "title": "Review the Checkout page",
+    "kind": "page-review",
+    "entity": { "kind": "page", "name": "Checkout", "appId": "coffee-delivery", "app": "Coffee Delivery" },
+    "dependsOn": ["t4"],
+    "body": "Review the Checkout page of the Coffee Delivery app against its job line and its design block in the Contract.\nTake your own two pictures of the page on this machine with the ua-browser command, as your instructions say.\nJudge the page on what the customer came for: the delivery fields lead, the order summary reads back the drinks, the subtotal, the 2.00 delivery fee, the tip and the total, and the tip chips offer None, 10% and 15%.\nCheck that a required field left empty shows its message under that field when the order is sent, and that the place-order button shows it is sending while it is disabled.\nCheck the page follows the app look line: one accent, the Manrope font, no colour or size of its own, and the delivery form on a phone at one column.\nReport one finding per line with the page and region it names, and say plainly which are the page's own and which are the platform's.",
+    "proof": "The review report names each region it judged, with the two page pictures attached, and lists every finding with the region it names."
+  },
+  {
+    "id": "t9",
+    "title": "Review the Order placed page",
+    "kind": "page-review",
+    "entity": { "kind": "page", "name": "Order placed", "appId": "coffee-delivery", "app": "Coffee Delivery" },
+    "dependsOn": ["t5"],
+    "body": "Review the Order placed page of the Coffee Delivery app against its job line and its design block in the Contract.\nTake your own two pictures of the page on this machine with the ua-browser command, as your instructions say.\nJudge the page on what the customer came for: the order number reads large with the estimated delivery time under it, and the delivering-to region shows the name, street and city the order was placed with.\nCheck the quiet state for a tab that holds no order, which shows a short line and a button back to the Menu rather than an empty receipt.\nCheck the page follows the app look line: one accent on the main action, the Manrope font, and no colour or size of its own.\nReport one finding per line with the page and region it names, and say plainly which are the page's own and which are the platform's.",
+    "proof": "The review report names each region it judged, with the two page pictures attached, and lists every finding with the region it names."
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "claudeSessionId": "coffee-orbit-uat",
+  "tenant": "orbit.uat.unifyapps.com",
+  "solutionId": "e_6b0fecb7466277122d9b4bf3",
+  "solutionName": "Coffee Delivery",
+  "key": "coffee-delivery--orbit.uat.unifyapps.com--e_6b0fecb7466277122d9b4bf3",
+  "mode": "sonic",
+  "storage": "platform",
+  "openingRequest": null,
+  "userEmail": "shailendra.singh@unifyapps.com",
+  "userId": "40561",
+  "environment": "uat",
+  "startedAt": "2026-12-02T10:02:35.140Z",
+  "planIds": [
+    "e_6b0fed5e466277122d9b59a0"
+  ],
+  "pendingSave": null,
+  "planCreates": {},
+  "noResume": true,
+  "agentNames": [
+    "9b59a0-app-agent-1",
+    "9b59a0-app-agent-2",
+    "9b59a0-app-agent-3",
+    "9b59a0-app-agent-4",
+    "9b59a0-app-agent-5"
+  ]
+}

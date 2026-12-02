@@ -1,0 +1,35 @@
+{
+  "tasks": [
+    {
+      "id": "t1",
+      "status": "ok",
+      "change": "created",
+      "ids": {
+        "entity": "coffee-delivery",
+        "app": "coffee-delivery",
+        "theme": "e_6b0fed95dfeb7c2b38f1c0c5"
+      },
+      "readBack": [
+        "Coffee Delivery [coffee-delivery]: get_app_overview returned ok:true, interfaceId \"coffee-delivery\", name \"Coffee Delivery\", appType WEB, mode config, access PRIVATE, baseDeviceVariant desktop — an app of that id and name exists.",
+        "Coffee Delivery theme e_6b0fed95dfeb7c2b38f1c0c5: get_app_theme (includeCssVars true) read back name \"Coffee Delivery theme\", defaultScheme light, radius Rounded, colors primary #6F4E37, secondary #6F4E37, gray #6B5B4E, text #221A14, background #FFFFFF, workspace #FBF7F2, navigation #FFFFFF, success #2F6B4F, warning #9A6A1F, error #9E2B2B.",
+        "Coffee Delivery theme e_6b0fed95dfeb7c2b38f1c0c5: get_app_theme typography reads textFont var(--font-manrope), baseFontSizePx 14, and effectiveCssVars light holds --fontFamily-text var(--font-manrope) and --fontFamily-display var(--font-manrope) — the font Manrope from the line.",
+        "Coffee Delivery theme e_6b0fed95dfeb7c2b38f1c0c5: get_app_theme effectiveCssVars light reads the line's surface, borders, text and status colours — --bg-secondary #F4EDE5, --bg-tertiary #EFE7DE, --bg-quaternary #E3D8CC, --border-primary #E3D8CC, --border-secondary #EFE7DE, --text-secondary #6B5B4E, --palette-brand-500 #5A3E2B, --palette-brand-800 #3E2A1D, --ds-success var(--palette-success-600), --ds-warning var(--palette-warning-600), --ds-error var(--palette-error-600).",
+        "Coffee Delivery theme e_6b0fed95dfeb7c2b38f1c0c5: get_app_theme effectiveCssVars light reads the line's radius and size values — --ds-radius-small var(--radius-sm), --ds-radius-medium var(--radius-md), --ds-radius-large var(--radius-xl) on radius preset Rounded, --ds-text-size-1 12px, -2 14px, -3 18px, -4 30px, -5 48px, --ds-weight-regular 400, --ds-weight-strong 600, --ds-gap-inside 8px, --ds-gap-between 24px.",
+        "Coffee Delivery [coffee-delivery]: get_navigation returned version 2, applicationType WEB, primary [] and secondary [], defaultPageId \"\" — the menu is still empty because no page of this app exists yet."
+      ],
+      "unverified": [
+        "The app list entry for the id coffee-delivery: read with get_app_overview on the planned id only; a name search of the app list (search_app or a list read) was not run, so the id and name are proven on the app record itself, not on a list screen."
+      ],
+      "notes": [
+        "App look line stored verbatim, theme path: skills/app-craft/scripts/app-look-args.mjs theme over look.txt wrote theme-args.json and typography-args.json; set_app_theme returned action created, themeId e_6b0fed95dfeb7c2b38f1c0c5, version 0; set_theme_typography returned action updated, version 1.",
+        "App look: app look · Coffee Delivery: warm roast-house, kraft paper and espresso · light because customers order in daylight at a bright counter · use demo because it is a customer-facing ordering app a person meets a few times · primary #6F4E37 / #5A3E2B / #3E2A1D · page #FBF7F2 · surface #FFFFFF / #F4EDE5 · text #221A14 / #6B5B4E · borders #E3D8CC / #EFE7DE · status #2F6B4F / #9A6A1F / #9E2B2B · font Manrope (calm, warm, clear) · type 12 / 14 / 18 / 30 / 48 · weights 400 / 600 · radius 6px / 10px / 16px · comfortable · gaps 8 inside / 24 between · groups cards around each drink and each order line, sections open on the page colour · depth flat, borders only · icons one line set, 1.5px stroke, 16 and 20px · bold the drink card with its price and quantity stepper, laid across the top of the menu · motion the cart count ticking up when a drink is added · brand none named · not white cards with a blue button on each because that fits any ordering app · leads the drinks and their prices; steps back the delivery form and the sign-in — stored on the theme path (set_app_theme is available on this tenant).",
+        "handover: app id is coffee-delivery (interfaceId coffee-delivery), appType WEB, mode config, access PRIVATE; theme id e_6b0fed95dfeb7c2b38f1c0c5 holds the app look, so no page carries a look block and pages must use theme tokens / --ds-* names, never hex.",
+        "handover: the app menu is NOT set — get_navigation reads primary [], defaultPageId \"\". apply_navigation_edits refuses a PAGE item for a page that does not exist yet, and no page of coffee-delivery exists at this point, so the four items (Menu, Cart, Checkout, Order placed) and the home must be added by a later task once those pages exist: apply_navigation_edits {appId: \"coffee-delivery\", ops: [{op: \"addItem\", list: \"primary\", item: {type: \"PAGE\", name: \"Menu\", icon: <id from get_icon_options>, pageId: <Menu page id>}}, … Cart, Checkout, Order placed]} then set defaultPageId to the Menu page id.",
+        "Key file: /sandbox/workspace/coffee-delivery-orbit-uat/.sessions/coffee-orbit-uat/work/9b59a0-app-agent-1/look.txt (the App look line, verbatim); theme-args.json and typography-args.json beside it were consumed by set_app_theme and set_theme_typography.",
+        "Builder URL: https://orbit.uat.unifyapps.com/p/0/interfaces/coffee-delivery/overview",
+        "speed: 118s, 13 tenant/plan calls."
+      ],
+      "error": ""
+    }
+  ]
+}

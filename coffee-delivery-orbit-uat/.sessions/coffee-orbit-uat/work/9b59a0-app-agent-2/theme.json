@@ -1,0 +1,1 @@
+get_app_theme: MCP error -32602: Input validation error: Invalid arguments for tool get_app_theme: Invalid input: expected array, received boolean at fullValues

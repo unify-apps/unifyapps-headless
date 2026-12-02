@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "options": [
+    {
+      "kind": "page",
+      "events": [
+        {
+          "eventType": "onPageLoad",
+          "source": "page"
+        },
+        {
+          "eventType": "onPageFocus",
+          "source": "page"
+        },
+        {
+          "eventType": "onPageBack",
+          "source": "page"
+        },
+        {
+          "eventType": "onReceiveMQTTEvent",
+          "source": "page"
+        },
+        {
+          "eventType": "onWalkthroughPreStart",
+          "source": "page"
+        },
+        {
+          "eventType": "onWalkthroughPreEnd",
+          "source": "page"
+        }
+      ],
+      "existingEventCounts": {}
+    }
+  ],
+  "actions": {
+    "configurable": [
+      "controlBlockMethod",
+      "controlDataSource",
+      "controlDrawer",
+      "controlDrawerNavigator",
+      "controlMediaUploads",
+      "controlMediaViewer",
+      "controlModal",
+      "controlNotification",
+      "controlStep",
+      "controlUser",
+      "controlUserLocation",
+      "controlWalkthrough",
+      "copyToClipboard",
+      "downloadFile",
+      "emitPageEvent",
+      "executeScript",
+      "exportData",
+      "importObjects",
+      "logToDebugger",
+      "navigate",
+      "navigateBack",
+      "navigateToPage",
+      "openShareDialog",
+      "sendCustomEvent",
+      "setInterfaceSessionStorage",
+      "setLocalStorage",
+      "setPageVariable",
+      "setURLParameters",
+      "shareEntityRecord",
+      "showNotification",
+      "submitForm",
+      "triggerFunction"
+    ],
+    "platformTotal": 71,
+    "note": "These are the only actions configurable through this toolset today — the platform has many more, but they are not wired here yet, so do not guess their payloads."
+  },
+  "note": "Some blocks also fire pre-configured events the platform injects automatically at runtime (for example a submit Button bound to a Form) — those are not listed here and must never be hand-wired."
+}

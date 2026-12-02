@@ -1,0 +1,664 @@
+{"ok":true,"tokens":["concepts/data-binding/utils@578a19","concepts/data-binding/binding-context@dbec10","concepts/data-binding@62485f"],"alreadyHeld":[],"docs":[{"id":"concepts/data-binding/utils","surface":"context","reason":"requested","requiredBy":[],"bodyBlock":1},{"id":"concepts/data-binding/binding-context","surface":"concept","reason":"requires","requiredBy":["concepts/data-binding/utils"],"bodyBlock":2},{"id":"concepts/data-binding","surface":"concept","reason":"requested","requiredBy":[],"bodyBlock":3}],"omitted":{},"notFound":[]}=== concepts/data-binding/utils ===
+---
+title: 'utils — the helper functions a binding can call, and nothing else'
+type: reference
+surface: context
+partOf: binding-context
+generatedFrom: packages/carbon/src/no-code/hooks/computeContext/entities/utils/ai/validate.ts
+instead: serverUtils, pageFunctions
+---
+
+# utils — the helper functions a binding can call, and nothing else
+
+## Identity
+
+<!-- gen:identity source=sheet input -->
+- **Name:** `utils` — a bare name, reached without an id.
+- **Holds:** the helper functions a binding can call, and nothing else.
+- **Read as:** `{{ utils['formatDate'](someDate, 'dd-MM-yyyy') }}`
+- **Not to be confused with:** `serverUtils`, `pageFunctions`.
+<!-- /gen -->
+
+## Reading it
+
+<!-- gen:authored-reading-it source=knowledge.ts -->
+Every member here is a FUNCTION, and that makes this name behave unlike every other one a
+binding can reach. Two consequences, and both of them bite silently.
+
+**You must CALL it.** `{{ utils['formatDate'] }}` resolves to nothing at all — a binding that ends
+up holding a function gives back nothing, so the block renders empty and no error appears anywhere.
+Only `{{ utils['formatDate'](date, 'dd-MM-yyyy') }}` produces a value. The same is true of trying
+to hand a helper to something else: there is no way to pass one around, only to invoke it.
+
+**A bad call takes the whole binding down, quietly.** If a call throws — a wrong argument shape, a
+member that is not there on this platform — the entire expression is discarded and resolves to
+nothing. Not the failing part: all of it. So a binding that mixes a helper call with other text
+loses the text too, and nothing is written to a console or shown to the visitor.
+
+The one exception to "all functions" is `dateTime`, which holds two ready-made values rather than
+a function, one level deeper than its name suggests. The full path is
+`utils['dateTime']['values']['todayDate']`.
+<!-- /gen -->
+
+## Members
+
+<!-- gen:members source=validate.ts -->
+A `{{ }}` binding is read at every key except where `Binding` says `no`, and it SATISFIES that key's grammar. A binding at a `boolean` key is legal: what is stored is an expression, and the grammar describes what it resolves to.
+
+| Path | Grammar | Binding | Required | Notes |
+|---|---|---|---|---|
+| `adaptSearchToFilter` | any |  |  | An internal helper, reachable but not part of the supported set — it exists for the platform's own tables and can change without warning, so do not build a page on it. It wraps a search box's text into the one filter shape a data query expects. Write the object out yourself instead; it is three keys and it will not move under you. |
+| `compact` | any |  |  | An internal helper, reachable but not part of the supported set — it can change without warning, so do not build a page on it. It drops the empty entries from a list, which is handy for a list assembled from several optional bindings. The original list is left alone. |
+| `dateTime` | object |  |  | The only member that is not a function. It holds two ready-made values, and they sit one level deeper than the name suggests — under `values`, so the paths are `utils.dateTime.values.todayDate` and `utils.dateTime.values.startOfTodayTimestamp`. Nothing else is on this object. |
+| `dateTime.values.startOfTodayTimestamp` | number |  |  | Midnight at the start of today as epoch MILLISECONDS, in the visitor's own timezone. This is the one to compare a stored timestamp against when a page asks whether something happened today. On a server-rendered page it is midnight where the server is. |
+| `dateTime.values.todayDate` | text |  |  | Today's date as text in `dd-MM-yyyy`, in the visitor's own timezone — `09-03-2026`. Compare it against another date formatted the same way, never against a timestamp. On a server-rendered page it is the SERVER's today, which is a different day from the visitor's either side of midnight. |
+| `downloadFile` | any |  |  | The one member that DOES something rather than returning something — on WEB. On a mobile app it is present and does nothing at all, so treat it as web-only however this row reads. A URL string pointing at the platform's own file storage is resolved against the app's domain and gets the visitor's auth token added, so a private file link downloads without being made public; any other URL, and a Blob, goes through as-is. Inside a webview-hosted app only the string form is handled — a Blob there downloads nothing and reports nothing. Because it returns nothing, a binding that calls it resolves to nothing, which is why this belongs on an event rather than in a value a block displays. |
+| `formatDate` | any |  |  | The general date formatter. The pattern is case-sensitive and the cases that matter are `MM` for month against `mm` for minute, `dd` for day against `DD`, and `yyyy` for year against `YYYY`. A pattern carrying `YYYY` or `DD` is rejected, and what you get back then depends on what you passed: a string or a number comes back as text, so the cell shows a raw timestamp instead of a date, while a Date comes back as `""` and the cell is empty. A number is ALWAYS read as epoch milliseconds, so `20260801` formats as the first of January 1970 rather than a date. `0` is treated as no date at all and gives back `""`, which is the one epoch value that cannot be formatted. None of this shows up on the page. |
+| `formatDateByFormatType` | any |  |  | Formats a date by NAME rather than by pattern, so a page reads the same as the rest of the app. Every preset, with what one sample instant — 09 March 2026, 14:07:05 UTC — renders as: `dmyhms` → 09 Mar 2026, 14:07:05 · `dmhms` → 09 Mar, 14:07:05 · `dmyhma` → 09 Mar 2026, 14:07 PM · `dmyhm` → 09 Mar 2026, 14:07 · `hhmm` → 14:07 · `mdyhma` → Mar 09, 2026 2:07 PM · `mdhma` → Mar 09, 2:07PM · `mdyhm` → 03/09/2026 14:07 · `Mdy` → March 09, 2026 · `dMy` → 9 Mar 2026 · `yyyyMMdd` → the `yyyy-MM-dd` pattern, year first with dashes · `ddMMyyyy` → 09-03-2026 · `ddMMyyyyhma` → 09-03-2026 2:07 PM · `ddMMM` → 09 Mar · `dMMM` → 9 Mar · `iso` → the `yyyy-MM-dd'T'HH:mm:ssxxx` pattern, so the zone is written `+00:00` and never `Z` · `hma` → 2:07 PM · `DayMMddyyyy` → Monday, 03-09-2026. The last two, `relative-time-to-now` and `relative-time-ago`, measure against the clock instead of the sample date: for something 8 hours old they give `about 8 hours` and `8 hours ago`. Names are case-sensitive. `dmyhma` pairs a 24-hour clock with an AM/PM marker and really does print `14:07 PM`; reach for `ddMMyyyyhma` or `mdyhma` when you want a 12-hour time. The two relative presets take a third argument of date-fns distance options, which a binding rarely needs. A custom pattern reads `YYYY`, `YY`, `DD` and `D` as the calendar year and the day of the month, so `DD/MM/YYYY` prints `09/03/2026` — `formatDate` refuses those four, so the two helpers differ there. Words in a pattern must be quoted: `dd MMM 'of' yyyy` prints `09 Mar of 2026`, while `dd MMM of yyyy` is refused and gives the input back as text (`""` for a Date). |
+| `formatNumber` | any |  |  | Formats a number for display. `notation` takes `standard`, `compact`, `scientific`, `engineering` and `text`; `text` is the odd one and the most useful — it prints the digits with NO thousands separators, which is what an id or a year wants, and it ignores every other option on the object, so `maximumFractionDigits` under `text` does nothing and a long decimal prints in full. `compactDisplay` is `short` or `long` and only applies under `compact` notation. `maximumFractionDigits` is a ceiling, not a width, so `2` renders 1.5 as `1.5`; add `padDecimalPlaces: true` to get `1.50`. `unit` takes a unit identifier the browser knows, such as `kilobyte` or `kilometer-per-hour`, and `unitDisplay` is `short`, `narrow` or `long`. An identifier the browser does not know is not refused — the whole call fails inside and the bare number is printed, so confirm the identifier rather than inventing one. |
+| `formatShortTimeAgo` | any |  |  | The short twin of the `relative-time-ago` preset, and the one to use for a compact 'x ago' label. English keeps the short letters (`40s ago`, `16m ago`, `5h ago`, `2d ago`, `2mo ago`, `1y ago`). In an app shown in another language the whole phrase is written in that language, plural forms included, always with Western digits: Arabic `قبل يومين`, `قبل 16 دقيقة`; Spanish `hace 16 min`; French `il y a 16 min`. It already carries the 'ago' word, so wrapping it in your own 'ago' or 'منذ' text says it twice; pass `{ addSuffix: false }` when the surrounding text supplies the word, as in a `Synced 4h ago` label. The count rounds to the nearest unit, so 2 minutes 50 seconds reads `3m ago`. A server-built page, a mobile app and the columns and row actions of a Table block get English, as `formatDate` does there. |
+| `formatTime` | any |  |  | Turns a DURATION in milliseconds into readable text — not a clock time, so passing a timestamp gives an age since 1970. `precision` names the SMALLEST unit shown. The text runs from the largest non-zero unit down to the last non-zero one, so a two-minute duration reads ` 2m` at any precision: no zero years in front of it and no zero seconds after it. A zero in the MIDDLE is kept — an hour and ten seconds at `seconds` precision reads ` 1h 0m 10s`. `maxUnits` counts down from the largest non-zero unit and is clamped between 1 and 6, so a bigger number is not an error and simply shows everything the precision allows. A negative number is not guarded and produces a full, meaningless duration. The `comfortable` form spells the units out and is the one to use in a sentence; `compact` suffixes them. |
+| `getAuthToken` | any |  |  | Reads the signed-in visitor's auth token, for a request the app has to authenticate by hand. Present because the APP is a mobile app, not because the visitor is on a phone — a web app opened on a phone does not have it. It never fails: with no stored cookie it gives back an empty string rather than nothing, so a check has to test for an empty string and not for absence. |
+| `parseJson` | any |  |  | Reads JSON text into a value. Malformed text, an empty string and a value that is not there at all give back the fallback, and nothing is logged or shown — so a binding that quietly renders `{}` where an object was expected means the text never parsed. Pass a fallback that makes the failure visible, such as `null` or a list, when you need to tell the two apart. `false` and `0` parse through normally, and a number handed in instead of text comes back as itself. |
+| `stringifyJson` | any |  |  | Turns a value into JSON text — real JSON, with double-quoted keys and strings, so what comes out can be parsed back. `spaces` set to 2 gives the indented form for anything a person reads. The fallback covers only a value JSON refuses outright: one that refers back to itself, or a BigInt. Everything else either serialises or comes back as nothing at all. |
+<!-- /gen -->
+
+## Availability
+
+<!-- gen:availability source=validate.ts -->
+Unless a row below says otherwise, every member is present in page, app, and the server-built context, on web and mobile, when reading or acting, filled by the time any binding runs.
+
+| Member | In which context | Platform | Mode | Filled |
+|---|---|---|---|---|
+| `downloadFile` | page and app contexts | web and mobile | reading or acting | by the time any binding runs |
+| `getAuthToken` | page and app contexts | mobile apps only; absent on web | reading or acting | by the time any binding runs |
+
+- `formatDate` — never absent; it is in every context including the server-built one.
+- `formatDateByFormatType` — never absent; it is in every context including the server-built one.
+- `formatShortTimeAgo` — never absent; it is in every context including the server-built one.
+- `formatTime` — never absent; it is in every context including the server-built one.
+- `downloadFile` — undefined on a server-rendered page — it is the only member the server-built context leaves out, so a binding that calls it resolves to nothing on the first paint and works once the page is running in the browser.
+- `parseJson` — never absent; it is in every context including the server-built one.
+- `stringifyJson` — never absent; it is in every context including the server-built one.
+- `formatNumber` — never absent; it is in every context including the server-built one.
+- `dateTime` — never absent; it is in every context including the server-built one.
+- `dateTime.values.todayDate` — never absent; it is in every context including the server-built one.
+- `dateTime.values.startOfTodayTimestamp` — never absent; it is in every context including the server-built one.
+- `adaptSearchToFilter` — never absent; it is in every context including the server-built one.
+- `compact` — never absent; it is in every context including the server-built one.
+- `getAuthToken` — undefined in a web app, so a call there resolves the whole binding to nothing — and because that is exactly what an empty token also looks like once it is rendered, a page cannot tell the two apart by trying.
+<!-- /gen -->
+
+## Calling it
+
+<!-- gen:callable source=validate.ts -->
+| Member | Takes | Returns | When absent |
+|---|---|---|---|
+| `formatDate` | (date, pattern) — a Date, an ISO string, or epoch MILLISECONDS as a number or numeric string; pattern is a date-fns pattern such as `dd-MM-yyyy` | the formatted text; `""` for an empty, null or `0` date. When the pattern is rejected you get the date back as text if you passed a string or a number, and `""` if you passed a Date | never absent |
+| `formatDateByFormatType` | (date, formatType) — the same date shapes as `formatDate` for every preset except the two relative ones, which take fewer; formatType is one of the named presets in the note, or any date-fns pattern | the formatted text; with no formatType it uses `MM/dd/yyyy H:mm`, giving `03/09/2026 14:07` | never absent |
+| `formatShortTimeAgo` | (date, options) — a Date, an ISO string, or epoch MILLISECONDS as a number or numeric string; options is optional: `{ addSuffix: false }` drops the 'ago' and `{ now }` measures from another instant | short relative text in the app language: `16m ago`, `in 3h`, `2mo ago`; `16m` with `addSuffix: false` | never absent |
+| `formatTime` | (milliseconds, precision, notation, maxUnits) — precision is one of years, months, days, hours, minutes, seconds, milliseconds and defaults to milliseconds; notation is `compact` (default) or `comfortable`; maxUnits defaults to 7, which the helper clamps down to 6 | text such as ` 8y 6mo 8d` compact or `8 years 6 months 8 days` comfortable; `""` for `0` and whenever nothing reaches the precision asked for | never absent |
+| `downloadFile` | (fileUrlOrBlob, filename) — a URL string or a Blob, and the name to save it under | nothing; it starts a download as a side effect | undefined on a server-rendered page, and the binding it sits in resolves to nothing |
+| `parseJson` | (text, fallback) — fallback is what comes back on failure and defaults to `{}` | the parsed value, or the fallback; it never throws | never absent |
+| `stringifyJson` | (value, fallback, spaces) — spaces is the indent width and defaults to 0 | the JSON text; the fallback (or `null` when none was passed) if the value cannot be serialised; it never throws | never absent |
+| `formatNumber` | ONE object — `{ value, locale, maximumFractionDigits, maximumSignificantDigits, notation, compactDisplay, unit, unitDisplay, padDecimalPlaces, currencyDisplay }`. Not positional arguments, and `currencyDisplay` is read off the object but changes nothing | the formatted text; the bare number as text whenever any option is rejected | never absent |
+| `adaptSearchToFilter` | (searchText, fieldName) — fieldName defaults to `lcName` | `{ op: 'ICONTAINS', field: fieldName, values: [searchText] }`, or nothing when searchText is empty | never absent |
+| `compact` | (list) | a new list with every falsy entry removed — `false`, `0`, `""`, `null`, `undefined` and `NaN` | never absent |
+| `getAuthToken` | no arguments | the signed-in visitor's auth token as text, or `""` when there is no auth cookie | undefined in a web app and on a server-rendered page, and the binding it sits in resolves to nothing |
+<!-- /gen -->
+
+## Where the keys come from
+
+<!-- gen:key-source source=knowledge.ts -->
+The Members table above is the complete set. There are no other keys here, so a name absent from it resolves to nothing.
+<!-- /gen -->
+
+## Examples
+
+<!-- gen:examples source=knowledge.ts -->
+**show a stored timestamp as a readable date**
+
+```
+{{ utils['formatDate'](ds_orders['data']['createdAt'], 'dd MMM yyyy') }}
+```
+
+**use the same date format as the rest of the app**
+
+```
+{{ utils['formatDateByFormatType'](ds_orders['data']['updatedAt'], 'ddMMyyyyhma') }}
+```
+
+**show how long ago something happened, from a stored date**
+
+```
+{{ utils['formatDateByFormatType'](ds_orders['data']['updatedAt'], 'relative-time-ago') }}
+```
+
+**show a compact "16m ago" label in the app language**
+
+```
+{{ utils['formatShortTimeAgo'](ds_orders['data']['updatedAt']) }}
+```
+
+**show a large number compactly, the same way for every visitor**
+
+```
+{{ utils['formatNumber']({ value: ds_stats['data']['revenue'], notation: 'compact', compactDisplay: 'short', locale: 'en-US' }) }}
+```
+
+**show a stored duration in milliseconds as text**
+
+```
+{{ utils['formatTime'](ds_job['data']['durationMs'], 'seconds', 'comfortable') }}
+```
+
+**read a value out of JSON text a data source returned**
+
+```
+{{ utils['parseJson'](ds_webhook['data']['rawPayload'], {})['customerName'] }}
+```
+
+**check whether a stored timestamp is from today**
+
+```
+{{ ds_orders['data']['createdAt'] >= utils['dateTime']['values']['startOfTodayTimestamp'] }}
+```
+
+**download a file the visitor asked for, from an event**
+
+```
+{{ utils['downloadFile'](ds_invoice['data']['fileUrl'], 'invoice.pdf') }}
+```
+<!-- /gen -->
+
+## Writing it
+
+<!-- gen:writing-it source=knowledge.ts -->
+Read only. No action writes this; the platform assembles it and a binding reads what it finds.
+<!-- /gen -->
+
+## Notes
+
+<!-- gen:authored-notes source=knowledge.ts -->
+**Almost nothing here reports a failure.** Every helper swallows its own errors and
+hands back something plausible instead: a date that cannot be formatted comes back as the value you
+passed in, a number whose options were rejected comes back as bare digits, JSON that will not parse
+comes back as `{}`. So a page showing a raw timestamp where a date belongs is not a missing
+binding — it is a pattern the formatter rejected. Check the pattern before checking the wiring.
+
+**The one exception is the pair of relative date presets**, `relative-time-ago` and
+`relative-time-to-now`. Nothing catches for those two. Both read a Date, a number, an ISO date
+string and epoch milliseconds written as text. Any numeric text is read as milliseconds, so a bare
+year like `'2024'` and an empty or blank string all land on 1 January 1970. Text the date parser rejects
+(a word, `'2024-13-01'`) throws, and a throw takes the whole binding down, so the block renders
+empty. Format only a value you know is a date.
+
+**`downloadFile` is the only member a server-rendered page drops.** Everything else the web set
+carries, including the two internal helpers, is there on the server too. A binding that calls
+`downloadFile` therefore resolves to nothing for the first paint and works once the page is
+running in the browser, and that flip is invisible while you are building, where everything runs in
+the browser already.
+
+**`getAuthToken` is there because the APP is a mobile app**, not because the visitor is on a
+phone. A web app opened on a phone does not have it. And a token is a credential: putting it into
+displayed text, a link or a query string leaks it to anyone who can see the page.
+
+**The two ready-made dates go stale.** `todayDate` and `startOfTodayTimestamp` are worked out
+when the page's context is assembled and reused while nothing on the page changes, so a page left
+open across midnight keeps yesterday's answer and then jumps to today's when something else
+happens. Anything that has to be right at the moment it runs should format a fresh date rather than
+read these.
+
+**Two members are internal.** `adaptSearchToFilter` and `compact` are reachable from a binding
+and are documented here for anyone who meets them on an existing page, but they are not part of the
+supported set and can change without warning. Do not build on them: write the filter object out by
+hand, and filter a list yourself.
+<!-- /gen -->
+
+## Common mistakes
+
+<!-- gen:mistakes source=validate.ts -->
+- `compact` — It drops `0` and `false` along with the empty entries, so a list of counts loses every zero. Filter the list yourself when a falsy value is real data.
+- `dateTime.values.startOfTodayTimestamp` — It goes stale exactly the way `todayDate` does — fixed when the page context is assembled, so a page open across midnight still reports yesterday's midnight, and an "is it today" check keeps answering yes.
+- `dateTime.values.todayDate` — It is worked out when the page context is assembled, not when the binding reads it, and the context is reused while nothing on the page changes. So a page left open across midnight keeps yesterday's date until something else changes, and then jumps. Anything that must be right at the moment it runs should format a fresh date instead.
+- `downloadFile` — Calling it from a displayed value means the download fires again every time that value recomputes. Put it behind something the visitor triggers.
+- `downloadFile` — Reaching for this on a MOBILE app. The native build of the file helper has an empty body, so the call resolves, returns nothing exactly as documented, and downloads nothing — forever, with no error and no signal anywhere. Because the member is present and returns nothing on every platform, there is no way to tell the working case from the dead one by reading the binding. Use the `downloadFile` ACTION instead, which has a real native implementation.
+- `formatDate` — A date written with no time in it counts as midnight UTC and prints in the visitor's own zone, so everyone west of UTC gets the day before — a stored joining date reads a day early right across the Americas. Pass a value that carries a time, or epoch milliseconds.
+- `formatDate` — `ddmmyyyy` looks like a day-month-year pattern and is not — `mm` means minutes, so it prints something like `09072026` for a 09 March date at 07 minutes past. The month is `MM`.
+- `formatDateByFormatType` — `YYY` is not the calendar year but the week-numbering year, so `MM-dd-YYY` prints the NEXT year for the last days of December (27 December 2026 prints `12-27-2027`). Write `yyyy` or `YYYY`.
+- `formatDateByFormatType` — `relative-time-to-now` says nothing about direction — something 8 hours in the FUTURE also reads `about 8 hours`, so a due date and an overdue one look identical. `relative-time-ago` prints `in 8 hours` for it, and is the one to use wherever a future date can turn up.
+- `formatDateByFormatType` — The two relative presets are the only ones that can take the whole binding down. Both read a Date, a number, an ISO date string and epoch milliseconds written as text, but text the date parser rejects (a word, `2024-13-01`) throws. The throw is not caught, so the binding resolves to nothing and the block renders empty — every other preset hands a date it cannot read straight back instead. Numeric text is not refused either: it is read as milliseconds, so an empty or blank string or a bare year like `2024` reads as 1 January 1970 and prints as decades ago.
+- `formatDateByFormatType` — A name that is not on the preset list is not refused — it is used as a raw date-fns pattern. So `mdy` prints `792026` (minute, day, year) rather than failing, and a typo produces a plausible-looking wrong value that nothing reports.
+- `formatNumber` — It takes one object, so `formatNumber(1234)` renders the text `NaN`. The number goes under a `value` key.
+- `formatNumber` — Leave `locale` out and grouping follows whatever locale the visitor's browser reports, so the same number reads `1,234,567` for one person and `12,34,567` for another, and `compact` gives `1.2M` against `12L`. Pass a locale wherever the output has to be the same for everybody.
+- `formatNumber` — There is no way to format a currency here. `currencyDisplay` is accepted and does nothing, because the style is only ever a plain number or a unit — a money amount comes out with no symbol. Use a block that has its own currency formatting instead.
+- `formatShortTimeAgo` — An empty, null or `0` date is read as 1 January 1970 and prints as decades ago (`57y ago`) rather than nothing. Guard the binding when the date can be missing: `{{ item.updatedAt ? utils.formatShortTimeAgo(item.updatedAt) : "-" }}`.
+- `formatShortTimeAgo` — An undefined date or text the date parser rejects (`yesterday`, `2024-13-01`) throws, so the binding resolves to nothing and the block renders empty, with nothing reported — the same as the two relative presets of `formatDateByFormatType`.
+- `formatTime` — Compact output starts with a leading space — `formatTime(1005)` is `" 1s 5ms"`, not `"1s 5ms"`. Concatenating it after a label gives a double space.
+- `formatTime` — `precision` is a floor, so asking for a unit coarser than the duration gives back an EMPTY string, not a zero. `formatTime(45000, 'minutes')` is `""` and so is a 58-minute duration at `hours` precision — a column of durations formatted at `hours` silently blanks every row under an hour.
+- `getAuthToken` — A token is a credential. A binding that puts it into displayed text, a link or a query string leaks it to anyone who can see the page or the URL, and nothing warns about that.
+- `parseJson` — The text `null` gives back the fallback, not `null` — the helper treats a null parse as a failure. Anything else falsy, including `false` and `0`, comes through intact.
+- `stringifyJson` — `undefined` and a function do not serialise and do NOT reach the fallback — they come back as nothing, so the binding renders empty. The fallback is used only for a value that refers back to itself or holds a BigInt.
+<!-- /gen -->
+
+## Beyond the keys
+
+<!-- gen:authored-beyond source=knowledge.ts -->
+**Prefer a block's own formatting keys over a helper call.** A block that
+displays a value usually has formatting settings of its own — a value type, a number of decimal
+places, a currency, a duration precision. Those survive a theme change and a locale change and read
+back cleanly in the builder; a helper call baked into a binding does not. Reach for `utils` when
+you are assembling a string that no single block setting can express, or when the value is going
+somewhere other than a display.
+
+**Formatting money.** There is no way to do it here — a currency symbol cannot be produced by
+`formatNumber`, whatever options you pass. Use a block that formats currency itself.
+
+**Making output the same for everybody.** `formatNumber` with no `locale` follows whatever
+locale the visitor's browser reports, so grouping and compact suffixes differ per person. Pass a
+locale wherever the page has to look identical for everyone, and leave it out where it should
+follow the visitor.
+
+**Dates follow the app's language.** In a web app whose language the date picker is translated
+into (Arabic, Spanish, French, German, Hebrew, Russian and most others), `formatDate` and
+`formatDateByFormatType` write month and day names, AM/PM, ordinals like `do` and the two
+relative presets in that language; English, a language without a translation, a mobile app and a
+server-rendered first paint get English. Digits do not change, so `yyyy-MM-dd` reads the same for everybody and is safe to
+compare; week-based tokens like `w` and `e` follow the language's own week rules.
+Never compare formatted month or day names with literal English
+text. A `locale` you pass in the relative presets' options still wins.
+
+**Timestamps against dates.** Compare a stored timestamp against
+`utils['dateTime']['values']['startOfTodayTimestamp']`, which is a number, and compare formatted
+text against `utils['dateTime']['values']['todayDate']`, which is text in `dd-MM-yyyy`. Mixing
+the two compares a number with a string and is always false, with nothing to say so.
+
+**Side effects belong on an event.** `downloadFile` is the only member that does something rather
+than returning something. Called from a value a block displays, it fires again every time that
+value recomputes.
+<!-- /gen -->
+
+## See also
+
+<!-- gen:see-also source=sheet input + aliases -->
+- `ai-editing/value-formatting.md`
+- `concepts/data-binding/binding-context.md`
+- `concepts/functions.md`
+<!-- /gen -->
+=== concepts/data-binding/binding-context ===
+---
+title: 'What a binding can reach — the index of every bare name in scope'
+type: reference
+surface: concept
+---
+
+# Context entities — the index of every bare name a binding reaches
+
+Outside an event's actions, everything a `{{ … }}` can see is one of two kinds. An **entity** is reached by
+its id (`var_…`, `func_…`, `b_…`, `e_…`). A **context entity** is reached by a
+bare name, and the set of those names is fixed by the platform.
+
+This sheet is the index of the second kind. It lists every bare name and points
+at that name's own sheet. The sheet is where the name's contents live: which
+members it has, when each one is filled, and what a read gives back when it is
+not. None of that is repeated here. Find the name in the table, then read its
+sheet.
+
+The grammar itself lives in `concepts/data-binding.md`. That sheet covers how
+the braces evaluate, why an entity is reached by id, and what happens to a
+value's type. Read that one for the syntax and this one to find the name you
+want.
+
+## The list is fixed, and the platform owns it
+
+The names come from one fixed list the platform owns, and they are assembled
+into the single object a `{{ … }}` is evaluated against. A name outside this
+list and outside the entity ids is not in scope, and reading it gives back
+nothing, silently.
+
+Being on the list means the name is known and reserved. It does not promise
+that the context you are binding in carries a value for it. Which contexts fill
+a name, and what a read gives back before it is filled, are on that name's own
+sheet.
+
+| Name                  | What it holds                                                                                        | Its sheet                                    |
+| --------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `pageInputs`          | The values a page was opened with, under the names that page itself declares                           | `concepts/data-binding/page-inputs.md`       |
+| `pageParams`          | The named segments of the page's own address, as text                                                  | `concepts/data-binding/page-params.md`       |
+| `userContext`         | The signed-in user's record, plus a second view of the device state                                    | `concepts/data-binding/user-context.md`      |
+| `deviceContext`       | The machine the page is running on, with a different member set on a mobile app than on the web        | `concepts/data-binding/device-context.md`    |
+| `interfaceRecord`     | The app the page belongs to, as a small fixed projection of its record                                 | `concepts/data-binding/interface-record.md`  |
+| `location`            | The URL of the page being viewed, split into its parts                                                 | `concepts/data-binding/location.md`          |
+| `localStorage`        | Values that survive a reload, scoped to this app and shared by every tab of it                         | `concepts/data-binding/local-storage.md`     |
+| `sessionStorage`      | Values that last the session and no longer, scoped to this app and private to one tab of it            | `concepts/data-binding/session-storage.md`   |
+| `envVariables`        | The environment's own configuration, as text, under names the environment declares                     | `concepts/data-binding/env-variables.md`     |
+| `utils`               | The helper functions a binding can call, and nothing else                                              | `concepts/data-binding/utils.md`             |
+| `mediaUploads`        | The files taken on this page, filed under the block that took them                                     | `concepts/data-binding/media-uploads.md`     |
+| `dataSourcesMeta`     | What the platform learned about a data source, keyed by that source's id, never its result             | `concepts/data-binding/data-sources-meta.md` |
+| `runtimeBlocks`       | The state of the per-row block copies a repeated list has generated, keyed by row instance id          | `concepts/data-binding/runtime-blocks.md`    |
+| `theme`               | The active appearance, as three members and nothing else                                               | `concepts/data-binding/theme.md`             |
+| `walkthrough`         | Where a running product tour has got to, and nothing at all when no tour is running                    | `concepts/data-binding/walkthrough.md`       |
+| `queryMeta`           | The backend origin this app calls and the URL prefix it is served under                                | `concepts/data-binding/query-meta.md`        |
+| `appsAndIntegrations` | What the two integration flows handed back, and nothing else                                           | `concepts/data-binding/apps-and-integrations.md` |
+| `actions`             | Five platform actions an expression can fire as it runs, present only where the binding may act        | `concepts/data-binding/actions.md`           |
+| `serverUtils`         | A reserved name no context carries. The helpers it hints at are served under `utils`                   | `concepts/data-binding/server-utils.md`      |
+
+Three more names sit on the same list and are wrapper aliases. They have no
+sheet of their own, and they are below.
+
+## The three wrapper aliases
+
+Three names are namespace wrappers around entities that are also reachable at the
+root. `__PAGE_VARS__` wraps the page-variable map,
+`__PAGE_FUNCTIONS__` wraps the page-function map, and `__SESSION_STORAGE__`
+wraps session storage. All three are still assembled into the context, so a page
+that carries one keeps working.
+
+They are the three names the expression editor hides from autocomplete, and each
+has a root form that reads the same value, which is the one to write.
+
+| Alias                                            | The current form                |
+| ------------------------------------------------ | ------------------------------- |
+| `{{ __PAGE_VARS__['var_<id>']['value'] }}`       | `{{ var_<id>['value'] }}`       |
+| `{{ __PAGE_FUNCTIONS__['func_<id>']['value'] }}` | `{{ func_<id>['value'] }}`      |
+| `{{ __SESSION_STORAGE__['data']['<key>'] }}`     | `{{ sessionStorage['<key>'] }}` |
+
+The current forms work because every page variable, page function and data
+source is spread at the root of the context under its own id. New work is
+written in the id form. The aliases are read only when an existing page already
+carries one.
+
+## Every one of these names is reserved for entity naming
+
+The platform refuses an entity name that collides with a context entity, matched
+case-insensitively. So no variable, function or block can be named
+`userContext`, `location`, `theme`, `actions` or any other name in the set, and
+the same list also reserves the per-entity state members `value`, `instances`,
+`context` and `item`. A read of a bare name is therefore never ambiguous. It is
+always the context entity, except inside an event's actions: there the values
+the event sent, such as `value` or `formData`, are bare names too (see
+`concepts/data-binding.md`).
+
+## See also
+
+- `concepts/data-binding.md` carries the `{{ … }}` grammar, and why every other
+  entity is reached by its id.
+- `concepts/pages/page-variables.md` and `concepts/functions.md` carry the two
+  entities the map aliases wrap.
+</content>
+=== concepts/data-binding ===
+---
+title: "Bindings — the `{{ … }}` expression grammar (entity by id, never by name)"
+type: reference
+surface: concept
+---
+
+# Bindings — the `{{ … }}` expression grammar (entity by id, never by name)
+
+A **binding** is a live value pulled into config with double curly braces:
+`{{ … }}`. It is the single most-used piece of syntax on the platform —
+block props, page-function bodies, variable initialValues, action payloads,
+and condition trees all read live values through it. Get this grammar wrong
+and the config renders **empty with no error** (platform physics: things
+fail silently). This sheet is the one authoritative home for the grammar;
+per-entity sheets link here.
+
+## The one fact everything follows from: the braces hold real JavaScript
+
+The text inside `{{ … }}` is **evaluated as real JavaScript**, against a
+context object where **every entity is already in scope as a variable named
+by its id** — `var_<id>`, `func_<id>`, `e_<id>` (data sources), `b_<id>`
+(blocks) — plus a few context globals (e.g. `userContext`).
+In a page-function
+body the braces are stripped and the referenced values injected before the
+script runs.
+
+Because it is real JavaScript over id-named objects, three things are true at
+once and none of them are guesses:
+
+- `{{ var_PQPB0['value'] }}` works — `var_PQPB0` is a real in-scope object.
+- `{{ variables.selectedPlan }}` **fails silently** — there is no object
+  named `variables` in scope, so it evaluates to `undefined` → empty.
+- `{{ b_form1.submitForm() }}` works — `b_form1` is in scope and the call is
+  a real method call.
+
+So the grammar is not "our convention"; it is what JavaScript does with the
+objects the platform puts in scope. Learn the scope, and every read form
+below is obvious.
+
+## The one rule: reference an entity by its ID, then its keys
+
+```
+{{ <entityId>['<key>']['<subkey>'] … }}
+```
+
+- The handle is always the **id**, and each id is one complete token with
+  its type prefix baked in — `e_…` (data sources), `var_…`, `func_…`,
+  `b_…`. Use the id exactly as a tool returned it; the prefix is part of the
+  id, never something you prepend or strip. Never the display name: there is
+  **no name-based read form** and **no `variables.` / `functions.` /
+  `blocks.` namespace** — those do not exist in the scope.
+- Get the id from a read tool (`get_page_outlines`) or from the create-tool
+  envelope. Never invent, guess, or abbreviate one.
+- **Bracket `['key']` and dot `.key` are equivalent** — both are ordinary
+  JavaScript property access. Real configs use both:
+  `{{ b_FzudK['data']['F_xx3Lo']['F_rc7RW'] }}` and
+  `{{ b_FzudK.data.F_xx3Lo.F_z905e }}` both appear.
+  Prefer
+  **bracket** — it survives keys that aren't valid identifiers (ids with
+  dashes, field keys, spaces). The builder writes the bracket form.
+
+## Why a name-based binding is the silent-failure trap
+
+This is the exact class of bug that motivated this sheet. An agent that
+writes `{{ variables.selectedPlan }}`, `{{ functions.planSummary() }}`, or
+`{{ selectedPlan.value }}` (by name) is reaching for a namespace that other
+low-code tools have but this platform does not. Each one evaluates against a
+scope with no such object → `undefined` → the block renders blank, the
+function returns nothing, the action becomes a no-op. **No error is thrown.**
+The fix is always the same: swap the name for the entity's id.
+
+| The generic-habit form (WRONG, renders empty) | The real form |
+|---|---|
+| `{{ variables.selectedPlan }}` | `{{ var_PQPB0['value'] }}` |
+| `{{ functions.planSummary() }}` | `{{ func_FnVNT['value'] }}` |
+| `{{ selectedPlan.value }}` (by name) | `{{ var_PQPB0['value'] }}` |
+| `{{ self['value'] }}` / `{{ actionContext.value }}` (a block's value in a handler) | `{{ b_<id>['value'] }}` — the block, by its id, or bare `{{ value }}` inside the actions of an event that sends it (§ Reading state inside an event handler) |
+| bare `{{ formData['field'] }}` outside a Form event's actions | `{{ b_<formId>['data']['field'] }}` — the form, by its id (§ Reading state inside an event handler) |
+
+**A read through a missing key voids the whole binding, fallback too.**
+`{{ e_<ds>['data']['properties']['stage'] || '—' }}` shows nothing, not `—`,
+while `['data']` or `['properties']` is absent (a source still loading, a
+record without that object): reading a key of `undefined` throws, and the
+platform catches the throw and gives the WHOLE expression `undefined`, so the
+`||` never runs. Guard each level that can be missing:
+`{{ (e_<ds>['data']?.['properties'] || {})['stage'] || '—' }}`.
+
+## Read forms per entity
+
+Each entity puts a small object in scope under its id. The common keys
+[all VERIFIED 2026-07-20 across real app exports unless noted]:
+
+| Entity | Read form | Notes |
+|---|---|---|
+| Page/app variable | `{{ var_<id>['value'] }}` | `['value']` is the current value. Name-based reads do not exist.|
+| Page function | `{{ func_<id>['value'] }}` | The computed result. If the body returned an object, add the key: `{{ func_<id>['value']['maskDob'] }}`. `['error']` holds a thrown failure. **Read, never called** — see next section. |
+| Data source | `{{ e_<dsId>['data']…path… }}` | The result. Also `['rawData']`, `['isLoading']`, and `['error']` / `['error']['message']` for state. A callable-automation source adds `['executionInstanceId']`, the run behind the result (the builder's "Run Id"). Bind the INNER array for lists (`['data']['objects']` or `['data']['content']`), never the wrapper.|
+| Block value | `{{ b_<id>['value'] }}` | Input-like blocks (SingleSelect, Checkbox…) expose the selected/entered value at `['value']`.|
+| Form data | `{{ b_<formId>['data']['<fieldKey>'] }}` | Field keys are opaque (`F_…` / `field1`); read them from `list_form_fields`.|
+| Repeatable item | `{{ b_<id>['context']['item']['<col>'] }}` | Inside a Repeatable's template: `['context']['item']`, `['context']['index']`, `['context']['primaryKey']`.|
+| Module I/O | `{{ b_<id>['output']['<key>'] }}`, `{{ b_<id>['state']['<key>'] }}` | For embedded module blocks.|
+| Global context keys | `{{ userContext.name }}`, `{{ localStorage… }}`, … | A FIXED, small set in scope directly by bare name (not id-keyed) — the only bare names outside an event's actions. Full list + the id-only rule → § Reading state inside an event handler.|
+
+## Reading state inside an event handler — and the handful of global keys
+
+Outside an event's actions, everything a `{{ }}` can see is one of two kinds:
+
+1. **A fixed, small set of GLOBAL keys**, always available by their bare
+   name: `localStorage`, `sessionStorage`, `location`,
+   `utils`, `pageInputs`, `pageParams`, `userContext`, `deviceContext`,
+   `interfaceRecord`, `runtimeBlocks`, `dataSourcesMeta`, `walkthrough`,
+   `envVariables`, `queryMeta`, `mediaUploads`, `theme`, `actions`,
+   `appsAndIntegrations`, `serverUtils`. That handful is the ENTIRE
+   bare-name vocabulary, apart from the values an event sends (below). (The aliases `__PAGE_VARS__` /
+   `__PAGE_FUNCTIONS__` / `__SESSION_STORAGE__` also exist but are
+   never the ones to author.)
+2. **Every entity's state — reached BY ITS ID.** Page variables
+   (`var_<id>`), functions (`func_<id>`), blocks (`b_<id>`), and data
+   sources (`e_<id>`) are spread at the root under their id. There is NO bare name for a block's value or a
+   form's data — the state store has ONE door: the id.
+
+**Inside an event's actions there is one more kind: the values the event
+sent.** A block sends values with most events, and the runtime spreads them
+onto the TOP level of the context for that event's actions
+(`getActionContext`). So they are read by their bare name, and only there:
+
+| Event | Sends | Read inside its actions as |
+|---|---|---|
+| an input's change event (Toggle `onChange`, Checkbox `onCheckChange`, Slider, PinInput, Password, …) | `{ value }` | `{{ value }}` |
+| a Form's `onChange` / `onFocus` / `onBlur` | `{ formData, fieldId }` | `{{ formData['<fieldKey>'] }}`, `{{ fieldId }}` |
+| a Form's `onSubmit` | `{ formData }` | `{{ formData['<fieldKey>'] }}` |
+
+Each block's sheet lists what its events send. The block's id still works
+too, once the block has stored the value: `{{ b_<id>['value'] }}`,
+`{{ b_<formId>['data']['<fieldKey>'] }}`.
+
+There is NO `actionContext` key: `{{ actionContext.value }}` reads nothing.
+`self` / `this` / `event` are not keys either. Outside the actions of the
+event that sent it, a bare `value` or `formData` is not a key. Each of these
+resolves to `undefined` with no error, and a `setPageVariable` SET fed that
+`undefined` silently CLEARS the variable. When in doubt about a state read,
+find the entity's id and go through it.
+
+**A `{{ }}` binding runs READ-ONLY.** `fetch`, `XMLHttpRequest`, the timers,
+`history`, `document` and the other browser hosts are replaced by quiet
+stand-ins, so a call there gives nothing and the block renders empty or wrong.
+The page's `localStorage` / `sessionStorage` / `location` values READ, but
+their write methods do not exist. The set, the silent failure shapes and where
+the work belongs instead are in § A `{{ }}` binding runs READ-ONLY in
+concepts/bindings.md.
+
+## Functions vs block methods vs actions — where `()` is legal
+
+The `()` in the incident (`{{ functions.planSummary() }}`) came from blurring
+three different things. Keep them apart:
+
+- **A page function is READ, not called.** It runs on its own (automatic) or
+  via the `triggerFunction` action (manual), and its result sits at
+  `func_<id>['value']`. You never write `func_<id>()` — there is no callable
+  there, only a value object.
+- **A block METHOD is called with `()`** — but through the block id, and
+  almost always inside an action/method context, not a display prop:
+  `{{ b_form1.submitForm() }}`. The
+  block object really does carry callable methods.
+- **An action DOES a thing** and is configured as an action node, not a
+  binding at all (see action-nodes.md). Never try to "call" an action from
+  inside `{{ }}`.
+
+Rule of thumb: inside `{{ }}` you READ values (`['value']`, `['data']`) and
+may call a block's own METHOD `(…)`; you never "call" a function or an
+action.
+
+## Where bindings are legal
+
+Anywhere the platform evaluates config against the page context: block prop
+values, page-function bodies (inline, braces stripped before the script
+runs — concepts/functions.md), variable `initialValue` strings
+(concepts/pages/page-variables.md), action payload fields, and the `property` leaves of a
+condition/`runCondition` tree (condition-objects.md). The reachability fence
+(which variables a given context can see) is a scope question, covered in
+concepts/pages/page-variables.md.
+
+**In a block's `content` and `appearance`, evaluation reaches EVERY
+position.** It is a single walk over the whole config that evaluates every
+string it meets; no schema is consulted and no key opts in or out. So nothing in a block's schema
+tells you whether a key "accepts" a binding — the schema is not what decides.
+
+**What decides is the key's editor in the property panel.** A key edited
+through a text input takes a binding in place of its declared type, string or
+not: `content.data` on Repeatable is an array key bound to
+`{{ e_<dsId>['data'] }}`, and a single option's `value` is bound the same way.
+A key edited through a STRUCTURED editor — a list builder, a lookup picker, a
+colour swatch — stores only the shape that editor writes, and that shape is
+the whole contract. `content.options` on the select blocks is the standing
+example: its editor adds, edits, reorders and deletes entries and writes back
+an array every time, so the option list is an array,
+and options that come from somewhere else have their own key —
+`optionsType: "LOOKUP"` with a `foreignKeyReference`. Blocks enforce this:
+`validateConfig` refuses a bound option list and points at the lookup source.
+
+The question to ask before binding an array or object key is therefore "what
+does the panel put here?" — a typed value, or a builder's output. The answer
+per key is carried as a Grammar label in every action and block sheet's key
+table; `config-key-grammar.md` is what those labels mean.
+
+**The exception is an action payload key its reader consumes RAW.** Action
+payloads do not all go through that walk, so here the per-key answer is real
+and has to be checked per action. `setPageVariable`'s `variableId` is matched
+as a literal string, so a bound id can never name a variable and the action
+dies silently — use the static `var_` id. Its
+sibling `controlBlockMethod.blockId` does tolerate one. `controlUser`'s
+`setLanguage` operation computes only the condition objects inside its
+payload, so its `language` key resolves a conditional-value object and passes
+a plain string through untouched.
+
+**Two questions hide behind the word "bindable", and their answers differ.**
+Whether a binding placed here is EVALUATED: everywhere in block config, and
+per-action inside a payload. Whether the key ACCEPTS one: decided by the key's
+editor in block config, and by the reader in an action payload. A key whose
+editor writes a structure takes that structure and nothing else, however
+reliably a binding put there would have been evaluated. So neither answer is
+automatic anywhere, and both are carried per key as the Grammar label in the
+block's or action's own key table.
+
+## Type preservation and coercion
+
+- A value that is **exactly one binding** keeps the referenced value's type
+  — an array stays an array, an object stays an object. This is what lets
+  Repeatable bind `content.data` to `{{ e_<dsId>['data'] }}` and get a real
+  array.
+- **The braces hold an expression, not only a read.** A literal is a legal
+  expression, so `{{ ['png','jpg','pdf'] }}` is a real array and `{{ 42 }}` a
+  real number. With type preservation above, that is how a non-string value
+  is written at a key whose grammar is `text` — the key stores a string, the
+  platform sees the array. See `concepts/config-key-grammar.md`.
+- **Mixing** literal text with a binding (`"Hi {{ b_x['value'] }}"`) makes
+  the whole value a **string** — the binding is stringified into the text.
+- Where a prop expects a string but the binding yields something else, the
+  renderer coerces it rather than erroring: Typography prints a non-string
+  as pretty JSON, Tag calls
+  `toString()`. No error is thrown, so a type mismatch shows
+  up as odd-looking output, never a crash.
+
+## Traps
+
+- **Never reference by name or a `variables.`/`functions.` namespace.** Use
+  the id. Name-based bindings resolve to `undefined` and render empty, with
+  no error — the most common silent break on the platform.
+- **A page function is read (`func_<id>['value']`), never called (`()`).**
+  Calling it is a generic-platform habit that resolves to nothing.
+- **Get the id from a tool, never guess it.** Ids are minted by tools; the
+  create envelope and `get_page_outlines` are the only sources.
+- **Bind the inner array of a data source, not the envelope.** A wrapper
+  object bound where an array is expected renders nothing (repeatable.md).
+- **An array key edited by a structured builder is not bindable.** A select
+  block's `content.options` is the list itself; dynamic options are
+  `optionsType: "LOOKUP"` plus a `foreignKeyReference`.
+- **A single binding preserves type; text + binding becomes a string.** If
+  you need the real array/object, the value must be the binding alone.
+
+## See also
+
+- `concepts/data-binding/binding-context.md` — the fixed set of bare names a binding can reach,
+  and what each one holds. This sheet is the grammar; that one is the contents.
+
+- `concepts/pages/page-variables.md` — declaring/reading variables, the
+  reachability fence (which context sees which variables).
+- `concepts/functions.md` — the `functionBody` contract; `{{ … }}`
+  inline inside a function body.
+- `concepts/data-sources.md` + `concepts/data-source-output-schema.md` —
+  the `e_<dsId>['data']…` shape and how to find the path.
+- `ai-editing/condition-objects.md` — bindings as the `property` leaves of a
+  condition tree (and the CODE proof that binding text is real JavaScript).
+- `actions/control-block-method.md` — calling a block's methods with `()`.
+

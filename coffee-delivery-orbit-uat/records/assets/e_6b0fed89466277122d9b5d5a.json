@@ -1,0 +1,19 @@
+{
+  "createdTime": 1796205961488,
+  "deleted": false,
+  "entityType": "solution_linked_assets",
+  "id": "e_6b0fed89466277122d9b5d5a",
+  "lastModifiedBy": 40561,
+  "lastPlatformUpdateBy": 40561,
+  "lastPlatformUpdateOn": 1796205961488,
+  "modifiedTime": 1796205961488,
+  "ownerUserId": 40561,
+  "properties": {
+    "asset_class": "e_interface",
+    "asset_id": "coffee-delivery",
+    "state": "COMPLETED",
+    "solution_id": "e_6b0fecb7466277122d9b4bf3"
+  },
+  "standard": false,
+  "version": 0
+}

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "interfaceId": "coffee-delivery",
+  "validatedAt": "2026-12-02T10:08:38.916Z",
+  "retiredKeys": [],
+  "members": [
+    {
+      "key": "e_interface:coffee-delivery",
+      "entityType": "e_interface",
+      "id": "coffee-delivery",
+      "parentKey": null
+    },
+    {
+      "key": "e_component:e_global_coffee-delivery",
+      "entityType": "e_component",
+      "id": "e_global_coffee-delivery",
+      "parentKey": "e_interface:coffee-delivery"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+[{"tool":"get_app_overview","args":{"host":"https://orbit.uat.unifyapps.com","interfaceId":"coffee-delivery"}},
+ {"tool":"get_color_tokens","args":{"search":"border"}},
+ {"tool":"get_color_tokens","args":{"search":"bg-"}}]

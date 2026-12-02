@@ -1,0 +1,48 @@
+{
+  "ok": true,
+  "pages": [
+    {
+      "pageId": "e_6b0ff2a7dfeb7c2b38f22659",
+      "pageName": "Checkout",
+      "kind": "PAGE",
+      "version": 0,
+      "view": "tree",
+      "blockCount": 3,
+      "tree": [
+        {
+          "id": "header_id",
+          "name": "header",
+          "type": "Stack",
+          "visibility": false,
+          "content": {
+            "blockIds": [
+              "__PLACEHOLDER__"
+            ]
+          }
+        },
+        {
+          "id": "root_id",
+          "name": "body",
+          "type": "Stack",
+          "content": {
+            "blockIds": [
+              "__PLACEHOLDER__"
+            ]
+          }
+        },
+        {
+          "id": "footer_id",
+          "name": "footer",
+          "type": "Stack",
+          "visibility": false,
+          "content": {
+            "blockIds": [
+              "__PLACEHOLDER__"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "notFound": []
+}

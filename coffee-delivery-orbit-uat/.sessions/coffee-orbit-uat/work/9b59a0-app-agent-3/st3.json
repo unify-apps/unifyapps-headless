@@ -1,0 +1,1484 @@
+{
+  "ok": true,
+  "styles": [
+    {
+      "key": "margin",
+      "valueKind": "directional",
+      "storedContainer": "direction-map",
+      "conditional": {
+        "editable": false,
+        "slot": "inside-direction"
+      },
+      "acceptsCustomValue": true,
+      "storedShapeNote": "the value sits under a direction key: { all: <value> } applies to every side. Per side: { custom: { t, r, b, l } }, a listed id taken from that side's own list in options. A value is a listed option id, or any CSS value written bare in the same slot, e.g. { all: \"2px\" }. The panel mounts no condition editor on this key, so it holds a plain value — a condition object written here renders but no control can hold it afterwards.",
+      "storedExample": {
+        "linked": {
+          "margin": {
+            "all": "m-0"
+          }
+        },
+        "typed": {
+          "margin": {
+            "all": "2px"
+          }
+        },
+        "perSide": {
+          "margin": {
+            "custom": {
+              "t": "mt-0",
+              "r": "me-0",
+              "b": "mb-0",
+              "l": "ms-0"
+            }
+          }
+        }
+      },
+      "options": {
+        "all": [
+          {
+            "id": "m-0",
+            "name": "None",
+            "styleValue": "0px"
+          },
+          {
+            "id": "m-xxs",
+            "name": "xxs",
+            "styleValue": "2px"
+          },
+          {
+            "id": "m-xs",
+            "name": "xs",
+            "styleValue": "4px"
+          },
+          {
+            "id": "m-sm",
+            "name": "sm",
+            "styleValue": "6px"
+          },
+          {
+            "id": "m-md",
+            "name": "md",
+            "styleValue": "8px"
+          },
+          {
+            "id": "m-lg",
+            "name": "lg",
+            "styleValue": "12px"
+          },
+          {
+            "id": "m-xl",
+            "name": "xl",
+            "styleValue": "16px"
+          },
+          {
+            "id": "m-2xl",
+            "name": "2xl",
+            "styleValue": "20px"
+          },
+          {
+            "id": "m-3xl",
+            "name": "3xl",
+            "styleValue": "24px"
+          },
+          {
+            "id": "m-4xl",
+            "name": "4xl",
+            "styleValue": "32px"
+          },
+          {
+            "id": "m-5xl",
+            "name": "5xl",
+            "styleValue": "40px"
+          },
+          {
+            "id": "m-[48px]",
+            "name": "6xl",
+            "styleValue": "48px"
+          },
+          {
+            "id": "m-[84px]",
+            "name": "84px",
+            "styleValue": "84px"
+          },
+          {
+            "id": "m-9xl",
+            "name": "9xl",
+            "styleValue": "96px"
+          },
+          {
+            "id": "m-auto",
+            "name": "Auto"
+          },
+          {
+            "id": "-m-xxs",
+            "name": "xxs",
+            "styleValue": "-2px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-m-xs",
+            "name": "xs",
+            "styleValue": "-4px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-m-sm",
+            "name": "sm",
+            "styleValue": "-6px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-m-md",
+            "name": "md",
+            "styleValue": "-8px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-m-lg",
+            "name": "lg",
+            "styleValue": "-12px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-m-xl",
+            "name": "xl",
+            "styleValue": "-16px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-m-2xl",
+            "name": "2xl",
+            "styleValue": "-20px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-m-3xl",
+            "name": "3xl",
+            "styleValue": "-24px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-m-4xl",
+            "name": "4xl",
+            "styleValue": "-32px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-m-5xl",
+            "name": "5xl",
+            "styleValue": "-40px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-m-6xl",
+            "name": "6xl",
+            "styleValue": "-48px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "m-[-84px]",
+            "name": "84px",
+            "styleValue": "-84px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-m-9xl",
+            "name": "9xl",
+            "styleValue": "-96px",
+            "groupId": "NEGATIVE"
+          }
+        ],
+        "x": [
+          {
+            "id": "mx-0",
+            "name": "None",
+            "styleValue": "0px"
+          },
+          {
+            "id": "mx-xxs",
+            "name": "xxs",
+            "styleValue": "2px"
+          },
+          {
+            "id": "mx-xs",
+            "name": "xs",
+            "styleValue": "4px"
+          },
+          {
+            "id": "mx-sm",
+            "name": "sm",
+            "styleValue": "6px"
+          },
+          {
+            "id": "mx-md",
+            "name": "md",
+            "styleValue": "8px"
+          },
+          {
+            "id": "mx-lg",
+            "name": "lg",
+            "styleValue": "12px"
+          },
+          {
+            "id": "mx-xl",
+            "name": "xl",
+            "styleValue": "16px"
+          },
+          {
+            "id": "mx-2xl",
+            "name": "2xl",
+            "styleValue": "20px"
+          },
+          {
+            "id": "mx-3xl",
+            "name": "3xl",
+            "styleValue": "24px"
+          },
+          {
+            "id": "mx-4xl",
+            "name": "4xl",
+            "styleValue": "32px"
+          },
+          {
+            "id": "mx-5xl",
+            "name": "5xl",
+            "styleValue": "40px"
+          },
+          {
+            "id": "mx-[48px]",
+            "name": "6xl",
+            "styleValue": "48px"
+          },
+          {
+            "id": "mx-[84px]",
+            "name": "84px",
+            "styleValue": "84px"
+          },
+          {
+            "id": "mx-9xl",
+            "name": "9xl",
+            "styleValue": "96px"
+          },
+          {
+            "id": "mx-auto",
+            "name": "Auto"
+          },
+          {
+            "id": "-mx-xxs",
+            "name": "xxs",
+            "styleValue": "-2px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mx-xs",
+            "name": "xs",
+            "styleValue": "-4px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mx-sm",
+            "name": "sm",
+            "styleValue": "-6px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mx-md",
+            "name": "md",
+            "styleValue": "-8px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mx-lg",
+            "name": "lg",
+            "styleValue": "-12px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mx-xl",
+            "name": "xl",
+            "styleValue": "-16px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mx-2xl",
+            "name": "2xl",
+            "styleValue": "-20px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mx-3xl",
+            "name": "3xl",
+            "styleValue": "-24px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mx-4xl",
+            "name": "4xl",
+            "styleValue": "-32px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mx-5xl",
+            "name": "5xl",
+            "styleValue": "-40px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "mx-[-48px]",
+            "name": "6xl",
+            "styleValue": "-48px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "mx-[-84px]",
+            "name": "84px",
+            "styleValue": "-84px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mx-9xl",
+            "name": "9xl",
+            "styleValue": "-96px",
+            "groupId": "NEGATIVE"
+          }
+        ],
+        "y": [
+          {
+            "id": "my-0",
+            "name": "None",
+            "styleValue": "0px"
+          },
+          {
+            "id": "my-xxs",
+            "name": "xxs",
+            "styleValue": "2px"
+          },
+          {
+            "id": "my-xs",
+            "name": "xs",
+            "styleValue": "4px"
+          },
+          {
+            "id": "my-sm",
+            "name": "sm",
+            "styleValue": "6px"
+          },
+          {
+            "id": "my-md",
+            "name": "md",
+            "styleValue": "8px"
+          },
+          {
+            "id": "my-lg",
+            "name": "lg",
+            "styleValue": "12px"
+          },
+          {
+            "id": "my-xl",
+            "name": "xl",
+            "styleValue": "16px"
+          },
+          {
+            "id": "my-2xl",
+            "name": "2xl",
+            "styleValue": "20px"
+          },
+          {
+            "id": "my-3xl",
+            "name": "3xl",
+            "styleValue": "24px"
+          },
+          {
+            "id": "my-4xl",
+            "name": "4xl",
+            "styleValue": "32px"
+          },
+          {
+            "id": "my-5xl",
+            "name": "5xl",
+            "styleValue": "40px"
+          },
+          {
+            "id": "my-[48px]",
+            "name": "6xl",
+            "styleValue": "48px"
+          },
+          {
+            "id": "my-[84px]",
+            "name": "84px",
+            "styleValue": "84px"
+          },
+          {
+            "id": "my-9xl",
+            "name": "9xl",
+            "styleValue": "96px"
+          },
+          {
+            "id": "my-auto",
+            "name": "Auto"
+          },
+          {
+            "id": "-my-xxs",
+            "name": "xxs",
+            "styleValue": "-2px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-my-xs",
+            "name": "xs",
+            "styleValue": "-4px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-my-sm",
+            "name": "sm",
+            "styleValue": "-6px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-my-md",
+            "name": "md",
+            "styleValue": "-8px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-my-lg",
+            "name": "lg",
+            "styleValue": "-12px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-my-xl",
+            "name": "xl",
+            "styleValue": "-16px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-my-2xl",
+            "name": "2xl",
+            "styleValue": "-20px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-my-3xl",
+            "name": "3xl",
+            "styleValue": "-24px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-my-4xl",
+            "name": "4xl",
+            "styleValue": "-32px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-my-5xl",
+            "name": "5xl",
+            "styleValue": "-40px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "my-[-48px]",
+            "name": "6xl",
+            "styleValue": "-48px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "my-[-84px]",
+            "name": "84px",
+            "styleValue": "-84px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-my-9xl",
+            "name": "9xl",
+            "styleValue": "-96px",
+            "groupId": "NEGATIVE"
+          }
+        ],
+        "t": [
+          {
+            "id": "mt-0",
+            "name": "None",
+            "styleValue": "0px"
+          },
+          {
+            "id": "mt-xxs",
+            "name": "xxs",
+            "styleValue": "2px"
+          },
+          {
+            "id": "mt-xs",
+            "name": "xs",
+            "styleValue": "4px"
+          },
+          {
+            "id": "mt-sm",
+            "name": "sm",
+            "styleValue": "6px"
+          },
+          {
+            "id": "mt-md",
+            "name": "md",
+            "styleValue": "8px"
+          },
+          {
+            "id": "mt-lg",
+            "name": "lg",
+            "styleValue": "12px"
+          },
+          {
+            "id": "mt-xl",
+            "name": "xl",
+            "styleValue": "16px"
+          },
+          {
+            "id": "mt-2xl",
+            "name": "2xl",
+            "styleValue": "20px"
+          },
+          {
+            "id": "mt-3xl",
+            "name": "3xl",
+            "styleValue": "24px"
+          },
+          {
+            "id": "mt-4xl",
+            "name": "4xl",
+            "styleValue": "32px"
+          },
+          {
+            "id": "mt-5xl",
+            "name": "5xl",
+            "styleValue": "40px"
+          },
+          {
+            "id": "mt-[48px]",
+            "name": "6xl",
+            "styleValue": "48px"
+          },
+          {
+            "id": "mt-[84px]",
+            "name": "84px",
+            "styleValue": "84px"
+          },
+          {
+            "id": "mt-9xl",
+            "name": "9xl",
+            "styleValue": "96px"
+          },
+          {
+            "id": "mt-auto",
+            "name": "Auto"
+          },
+          {
+            "id": "-mt-xxs",
+            "name": "xxs",
+            "styleValue": "-2px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mt-xs",
+            "name": "xs",
+            "styleValue": "-4px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mt-sm",
+            "name": "sm",
+            "styleValue": "-6px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mt-md",
+            "name": "md",
+            "styleValue": "-8px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mt-lg",
+            "name": "lg",
+            "styleValue": "-12px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mt-xl",
+            "name": "xl",
+            "styleValue": "-16px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mt-2xl",
+            "name": "2xl",
+            "styleValue": "-20px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mt-3xl",
+            "name": "3xl",
+            "styleValue": "-24px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mt-4xl",
+            "name": "4xl",
+            "styleValue": "-32px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mt-5xl",
+            "name": "5xl",
+            "styleValue": "-40px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "mt-[-48px]",
+            "name": "6xl",
+            "styleValue": "-48px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "mt-[-84px]",
+            "name": "84px",
+            "styleValue": "-84px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mt-9xl",
+            "name": "9xl",
+            "styleValue": "-96px",
+            "groupId": "NEGATIVE"
+          }
+        ],
+        "r": [
+          {
+            "id": "me-0",
+            "name": "None",
+            "styleValue": "0px"
+          },
+          {
+            "id": "me-xxs",
+            "name": "xxs",
+            "styleValue": "2px"
+          },
+          {
+            "id": "me-xs",
+            "name": "xs",
+            "styleValue": "4px"
+          },
+          {
+            "id": "me-sm",
+            "name": "sm",
+            "styleValue": "6px"
+          },
+          {
+            "id": "me-md",
+            "name": "md",
+            "styleValue": "8px"
+          },
+          {
+            "id": "me-lg",
+            "name": "lg",
+            "styleValue": "12px"
+          },
+          {
+            "id": "me-xl",
+            "name": "xl",
+            "styleValue": "16px"
+          },
+          {
+            "id": "me-2xl",
+            "name": "2xl",
+            "styleValue": "20px"
+          },
+          {
+            "id": "me-3xl",
+            "name": "3xl",
+            "styleValue": "24px"
+          },
+          {
+            "id": "me-4xl",
+            "name": "4xl",
+            "styleValue": "32px"
+          },
+          {
+            "id": "me-5xl",
+            "name": "5xl",
+            "styleValue": "40px"
+          },
+          {
+            "id": "me-[48px]",
+            "name": "6xl",
+            "styleValue": "48px"
+          },
+          {
+            "id": "me-[84px]",
+            "name": "84px",
+            "styleValue": "84px"
+          },
+          {
+            "id": "me-9xl",
+            "name": "9xl",
+            "styleValue": "96px"
+          },
+          {
+            "id": "me-auto",
+            "name": "Auto"
+          },
+          {
+            "id": "-me-xxs",
+            "name": "xxs",
+            "styleValue": "-2px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-me-xs",
+            "name": "xs",
+            "styleValue": "-4px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-me-sm",
+            "name": "sm",
+            "styleValue": "-6px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-me-md",
+            "name": "md",
+            "styleValue": "-8px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-me-lg",
+            "name": "lg",
+            "styleValue": "-12px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-me-xl",
+            "name": "xl",
+            "styleValue": "-16px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-me-2xl",
+            "name": "2xl",
+            "styleValue": "-20px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-me-3xl",
+            "name": "3xl",
+            "styleValue": "-24px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-me-4xl",
+            "name": "4xl",
+            "styleValue": "-32px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-me-5xl",
+            "name": "5xl",
+            "styleValue": "-40px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "me-[-48px]",
+            "name": "6xl",
+            "styleValue": "-48px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "me-[-84px]",
+            "name": "84px",
+            "styleValue": "-84px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-me-9xl",
+            "name": "9xl",
+            "styleValue": "-96px",
+            "groupId": "NEGATIVE"
+          }
+        ],
+        "b": [
+          {
+            "id": "mb-0",
+            "name": "None",
+            "styleValue": "0px"
+          },
+          {
+            "id": "mb-xxs",
+            "name": "xxs",
+            "styleValue": "2px"
+          },
+          {
+            "id": "mb-xs",
+            "name": "xs",
+            "styleValue": "4px"
+          },
+          {
+            "id": "mb-sm",
+            "name": "sm",
+            "styleValue": "6px"
+          },
+          {
+            "id": "mb-md",
+            "name": "md",
+            "styleValue": "8px"
+          },
+          {
+            "id": "mb-lg",
+            "name": "lg",
+            "styleValue": "12px"
+          },
+          {
+            "id": "mb-xl",
+            "name": "xl",
+            "styleValue": "16px"
+          },
+          {
+            "id": "mb-2xl",
+            "name": "2xl",
+            "styleValue": "20px"
+          },
+          {
+            "id": "mb-3xl",
+            "name": "3xl",
+            "styleValue": "24px"
+          },
+          {
+            "id": "mb-4xl",
+            "name": "4xl",
+            "styleValue": "32px"
+          },
+          {
+            "id": "mb-5xl",
+            "name": "5xl",
+            "styleValue": "40px"
+          },
+          {
+            "id": "mb-[48px]",
+            "name": "6xl",
+            "styleValue": "48px"
+          },
+          {
+            "id": "mb-[84px]",
+            "name": "84px",
+            "styleValue": "84px"
+          },
+          {
+            "id": "mb-9xl",
+            "name": "9xl",
+            "styleValue": "96px"
+          },
+          {
+            "id": "mb-auto",
+            "name": "Auto"
+          },
+          {
+            "id": "-mb-xxs",
+            "name": "xxs",
+            "styleValue": "-2px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mb-xs",
+            "name": "xs",
+            "styleValue": "-4px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mb-sm",
+            "name": "sm",
+            "styleValue": "-6px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mb-md",
+            "name": "md",
+            "styleValue": "-8px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mb-lg",
+            "name": "lg",
+            "styleValue": "-12px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mb-xl",
+            "name": "xl",
+            "styleValue": "-16px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mb-2xl",
+            "name": "2xl",
+            "styleValue": "-20px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mb-3xl",
+            "name": "3xl",
+            "styleValue": "-24px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mb-4xl",
+            "name": "4xl",
+            "styleValue": "-32px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mb-5xl",
+            "name": "5xl",
+            "styleValue": "-40px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "mb-[-48px]",
+            "name": "6xl",
+            "styleValue": "-48px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "mb-[-84px]",
+            "name": "84px",
+            "styleValue": "-84px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-mb-9xl",
+            "name": "9xl",
+            "styleValue": "-96px",
+            "groupId": "NEGATIVE"
+          }
+        ],
+        "l": [
+          {
+            "id": "ms-0",
+            "name": "None",
+            "styleValue": "0px"
+          },
+          {
+            "id": "ms-xxs",
+            "name": "xxs",
+            "styleValue": "2px"
+          },
+          {
+            "id": "ms-xs",
+            "name": "xs",
+            "styleValue": "4px"
+          },
+          {
+            "id": "ms-sm",
+            "name": "sm",
+            "styleValue": "6px"
+          },
+          {
+            "id": "ms-md",
+            "name": "md",
+            "styleValue": "8px"
+          },
+          {
+            "id": "ms-lg",
+            "name": "lg",
+            "styleValue": "12px"
+          },
+          {
+            "id": "ms-xl",
+            "name": "xl",
+            "styleValue": "16px"
+          },
+          {
+            "id": "ms-2xl",
+            "name": "2xl",
+            "styleValue": "20px"
+          },
+          {
+            "id": "ms-3xl",
+            "name": "3xl",
+            "styleValue": "24px"
+          },
+          {
+            "id": "ms-4xl",
+            "name": "4xl",
+            "styleValue": "32px"
+          },
+          {
+            "id": "ms-5xl",
+            "name": "5xl",
+            "styleValue": "40px"
+          },
+          {
+            "id": "ms-[48px]",
+            "name": "6xl",
+            "styleValue": "48px"
+          },
+          {
+            "id": "ms-[84px]",
+            "name": "84px",
+            "styleValue": "84px"
+          },
+          {
+            "id": "ms-9xl",
+            "name": "9xl",
+            "styleValue": "96px"
+          },
+          {
+            "id": "ms-auto",
+            "name": "Auto"
+          },
+          {
+            "id": "-ms-xxs",
+            "name": "xxs",
+            "styleValue": "-2px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-ms-xs",
+            "name": "xs",
+            "styleValue": "-4px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-ms-sm",
+            "name": "sm",
+            "styleValue": "-6px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-ms-md",
+            "name": "md",
+            "styleValue": "-8px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-ms-lg",
+            "name": "lg",
+            "styleValue": "-12px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-ms-xl",
+            "name": "xl",
+            "styleValue": "-16px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-ms-2xl",
+            "name": "2xl",
+            "styleValue": "-20px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-ms-3xl",
+            "name": "3xl",
+            "styleValue": "-24px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-ms-4xl",
+            "name": "4xl",
+            "styleValue": "-32px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-ms-5xl",
+            "name": "5xl",
+            "styleValue": "-40px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "ms-[-48px]",
+            "name": "6xl",
+            "styleValue": "-48px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "ms-[-84px]",
+            "name": "84px",
+            "styleValue": "-84px",
+            "groupId": "NEGATIVE"
+          },
+          {
+            "id": "-ms-9xl",
+            "name": "9xl",
+            "styleValue": "-96px",
+            "groupId": "NEGATIVE"
+          }
+        ]
+      },
+      "customDirectionKeys": [
+        "t",
+        "r",
+        "b",
+        "l"
+      ],
+      "directions": [
+        "all",
+        "x",
+        "y",
+        "t",
+        "r",
+        "b",
+        "l"
+      ],
+      "panelLabel": [
+        "Margin"
+      ]
+    },
+    {
+      "key": "maxWidth",
+      "valueKind": "enum-custom-unit",
+      "storedContainer": "at-key",
+      "conditional": {
+        "editable": false,
+        "slot": "at-key"
+      },
+      "acceptsCustomValue": true,
+      "storedShapeNote": "the value sits DIRECTLY at appearance.styles.maxWidth, with no direction wrapper. A value is a listed option id, or any CSS value in px / % wrapped as { custom: \"24px\" }. The panel mounts no condition editor on this key, so it holds a plain value — a condition object written here renders but no control can hold it afterwards.",
+      "storedExample": {
+        "listed": {
+          "maxWidth": "none"
+        },
+        "custom": {
+          "maxWidth": {
+            "custom": "24px"
+          }
+        }
+      },
+      "options": {
+        "all": [
+          {
+            "id": "none",
+            "name": "None"
+          },
+          {
+            "id": "max-w-[200px]",
+            "name": "xxs",
+            "styleValue": "200px"
+          },
+          {
+            "id": "max-w-[360px]",
+            "name": "xs",
+            "styleValue": "360px"
+          },
+          {
+            "id": "max-w-[400px]",
+            "name": "sm",
+            "styleValue": "400px"
+          },
+          {
+            "id": "max-w-[540px]",
+            "name": "md",
+            "styleValue": "540px"
+          },
+          {
+            "id": "max-w-[640px]",
+            "name": "lg",
+            "styleValue": "640px"
+          },
+          {
+            "id": "max-w-[1024px]",
+            "name": "xl",
+            "styleValue": "1024px"
+          },
+          {
+            "id": "max-w-full",
+            "name": "fill",
+            "styleValue": "100%"
+          }
+        ]
+      },
+      "units": [
+        {
+          "id": "px",
+          "name": "px"
+        },
+        {
+          "id": "%",
+          "name": "%"
+        }
+      ],
+      "panelLabel": [
+        "Max Width",
+        "Max width"
+      ]
+    },
+    {
+      "key": "flexWrap",
+      "valueKind": "static-enum",
+      "storedContainer": "at-key",
+      "conditional": {
+        "editable": false,
+        "slot": "at-key"
+      },
+      "acceptsCustomValue": false,
+      "storedShapeNote": "the value sits DIRECTLY at appearance.styles.flexWrap, with no direction wrapper. A value is the id of a listed option. The panel mounts no condition editor on this key, so it holds a plain value — a condition object written here renders but no control can hold it afterwards.",
+      "storedExample": {
+        "listed": {
+          "flexWrap": "flex-nowrap"
+        },
+        "custom": {
+          "flexWrap": {
+            "custom": "<value>"
+          }
+        }
+      },
+      "options": {
+        "all": [
+          {
+            "id": "flex-nowrap",
+            "name": "No Wrap"
+          },
+          {
+            "id": "flex-wrap",
+            "name": "Wrap"
+          },
+          {
+            "id": "flex-wrap-reverse",
+            "name": "Wrap Reverse"
+          }
+        ]
+      },
+      "panelLabel": [
+        "Wrap"
+      ]
+    },
+    {
+      "key": "overflow",
+      "valueKind": "directional",
+      "storedContainer": "direction-map",
+      "conditional": {
+        "editable": false,
+        "slot": "inside-direction"
+      },
+      "acceptsCustomValue": false,
+      "storedShapeNote": "the value sits under a direction key: { all: <value> } applies to every side. One axis: { x | y: <id> }, the id taken from that axis's own list in options — an id from another list does nothing. A value is the id of a listed option. The panel mounts no condition editor on this key, so it holds a plain value — a condition object written here renders but no control can hold it afterwards.",
+      "storedExample": {
+        "linked": {
+          "overflow": {
+            "all": "overflow-visible"
+          }
+        },
+        "perAxis": {
+          "overflow": {
+            "x": "overflow-x-hidden"
+          }
+        }
+      },
+      "options": {
+        "all": [
+          {
+            "id": "overflow-visible",
+            "name": "Visible",
+            "styleValue": "visible",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "overflow-hidden",
+            "name": "Hidden",
+            "styleValue": "hidden",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "overflow-scroll",
+            "name": "Scroll",
+            "styleValue": "scroll",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "overflow-auto",
+            "name": "Auto",
+            "styleValue": "auto",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "overflow-clip",
+            "name": "Clip",
+            "styleValue": "clip",
+            "hideStyleValueInUI": true
+          }
+        ],
+        "x": [
+          {
+            "id": "overflow-x-hidden",
+            "name": "Hidden",
+            "styleValue": "hidden",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "overflow-x-scroll",
+            "name": "Scroll",
+            "styleValue": "scroll",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "overflow-x-visible",
+            "name": "Visible",
+            "styleValue": "visible",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "overflow-x-auto",
+            "name": "Auto",
+            "styleValue": "auto",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "overflow-x-clip",
+            "name": "Clip",
+            "styleValue": "clip",
+            "hideStyleValueInUI": true
+          }
+        ],
+        "y": [
+          {
+            "id": "overflow-y-hidden",
+            "name": "Hidden",
+            "styleValue": "hidden",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "overflow-y-scroll",
+            "name": "Scroll",
+            "styleValue": "scroll",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "overflow-y-visible",
+            "name": "Visible",
+            "styleValue": "visible",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "overflow-y-auto",
+            "name": "Auto",
+            "styleValue": "auto",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "overflow-y-clip",
+            "name": "Clip",
+            "styleValue": "clip",
+            "hideStyleValueInUI": true
+          }
+        ]
+      },
+      "directions": [
+        "all",
+        "x",
+        "y"
+      ],
+      "panelLabel": [
+        "Overflow"
+      ]
+    },
+    {
+      "key": "boxShadow",
+      "valueKind": "static-enum",
+      "storedContainer": "at-key",
+      "conditional": {
+        "editable": false,
+        "slot": "at-key"
+      },
+      "acceptsCustomValue": true,
+      "storedShapeNote": "the value sits DIRECTLY at appearance.styles.boxShadow, with no direction wrapper. A value is a listed option id, or any CSS value wrapped as { custom: \"0px 1px 2px 0px rgba(16, 24, 40, 0.05)\" }. The panel mounts no condition editor on this key, so it holds a plain value — a condition object written here renders but no control can hold it afterwards.",
+      "storedExample": {
+        "listed": {
+          "boxShadow": "shadow-none"
+        },
+        "custom": {
+          "boxShadow": {
+            "custom": "<value>"
+          }
+        }
+      },
+      "options": {
+        "all": [
+          {
+            "id": "shadow-none",
+            "name": "None",
+            "styleValue": "none",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "shadow-xs",
+            "name": "xs",
+            "styleValue": "0px 1px 2px 0px rgba(16, 24, 40, 0.05)",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "shadow-sm",
+            "name": "sm",
+            "styleValue": "0px 1px 2px 0px rgba(16, 24, 40, 0.06), 0px 1px 3px 0px rgba(16, 24, 40, 0.1)",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "shadow-md",
+            "name": "md",
+            "styleValue": "0px 2px 4px -2px rgba(16, 24, 40, 0.06), 0px 4px 8px -2px rgba(16, 24, 40, 0.1)",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "shadow-lg",
+            "name": "lg",
+            "styleValue": "0px 4px 6px -2px rgba(16, 24, 40, 0.03), 0px 12px 16px -4px rgba(16, 24, 40, 0.08)",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "shadow-xl",
+            "name": "xl",
+            "styleValue": "0px 8px 8px -4px rgba(16, 24, 40, 0.03), 0px 20px 24px -4px rgba(16, 24, 40, 0.08)",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "shadow-2xl",
+            "name": "2xl",
+            "styleValue": "0px 24px 48px -12px rgba(16, 24, 40, 0.18)",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "shadow-3xl",
+            "name": "3xl",
+            "styleValue": "0px 32px 64px -12px rgba(16, 24, 40, 0.14)",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "shadow-overflow-left",
+            "name": "overflow-left",
+            "styleValue": "-2px 0px 4px 0px rgba(16, 24, 40, 0.05)",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "shadow-overflow-right",
+            "name": "overflow-right",
+            "styleValue": "2px 0px 4px 0px rgba(16, 24, 40, 0.05)",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "shadow-overflow-bottom",
+            "name": "overflow-bottom",
+            "styleValue": "0px 2px 4px 0px rgba(16, 24, 40, 0.05)",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "shadow-overflow-top",
+            "name": "overflow-top",
+            "styleValue": "0px -2px 4px 0px rgba(16, 24, 40, 0.05)",
+            "hideStyleValueInUI": true
+          }
+        ]
+      },
+      "panelLabel": [
+        "Shadow"
+      ]
+    }
+  ],
+  "notFound": []
+}

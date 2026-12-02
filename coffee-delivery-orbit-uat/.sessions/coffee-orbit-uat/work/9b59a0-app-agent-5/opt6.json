@@ -1,0 +1,3 @@
+[{"tool":"get_app_overview","args":{"host":"https://orbit.uat.unifyapps.com","interfaceId":"coffee-delivery"}},
+ {"tool":"get_icon_options","args":{"queries":["arrow","chevron","left","check-circle","cup","mug","bag"],"limit":10}},
+ {"tool":"get_page_paths","args":{"host":"https://orbit.uat.unifyapps.com","interfaceId":"coffee-delivery"}}]

@@ -1,0 +1,79 @@
+{
+ "$schema": "http://json-schema.org/draft-07/schema#",
+ "type": "object",
+ "properties": {
+  "host": {
+   "type": "string",
+   "description": "platform host the app lives on, e.g. app.unifyapps.com"
+  },
+  "interfaceId": {
+   "type": "string",
+   "description": "the app/interface these edits target"
+  },
+  "pages": {
+   "minItems": 1,
+   "maxItems": 20,
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "what the page is called in the builder"
+     },
+     "path": {
+      "type": "string",
+      "description": "the page's whole address, e.g. '/orders/:orderId/details'. A ':' segment is a dynamic param. Missing ancestor segments are created, existing ones reused"
+     },
+     "slug": {
+      "description": "the last segment alone, for a page at the root. Ignored when `path` is given",
+      "type": "string"
+     },
+     "isPublic": {
+      "description": "reachable without signing in",
+      "type": "boolean"
+     },
+     "componentType": {
+      "description": "defaults to PAGE. A MODULE or a TEMPLATE_COMPONENT is embedded rather than visited: a module is made with create_modules, which takes a contract instead of an address, and a template component with create_template_component",
+      "type": "string",
+      "enum": [
+       "PAGE",
+       "WALKTHROUGH",
+       "FORM",
+       "FIELD"
+      ]
+     },
+     "templateId": {
+      "description": "a page template of the app's gallery to start the page FROM, read with get_page_template_options. The page is the platform's copy of that template — its page goes in as it is, instead of a blank page. A MODULE or a TEMPLATE_COMPONENT has no address and is refused before any template is read, so the key belongs to a PAGE kind",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name"
+    ]
+   }
+  }
+ },
+ "required": [
+  "host",
+  "interfaceId",
+  "pages"
+ ]
+}
+----
+Create 1-20 pages, each at the address you give it.
+
+`path` is the whole address, e.g. '/orders/:orderId/details'. A segment starting with ':' is a DYNAMIC PARAM. Every missing ancestor segment is created for you and every existing one is REUSED — so placing '/orders/:orderId/details' and then '/orders/:orderId/edit' builds one 'orders' and one ':orderId' shared by both. You never create segments first, read their ids back, and pass them in.
+
+WHAT AN ADDRESS IS MADE OF. Everything before the last segment is a FOLDER on the app's path tree; the last segment is the page's own slug. So a page can never itself be a param — '/orders/:orderId' is a folder ':orderId' holding a page, not a page named ':orderId', and a dynamic slug is refused — end the path with a name, e.g. '/orders/:orderId/details'. '/' is refused too: the app's home is not an address, so give the page a slug such as '/home' and make it the home with apply_navigation_edits setDefaultPage. Inside the page the value arrives as `pageParams['orderId']`, always as text.
+
+COLLISIONS. Two sibling pages cannot share a slug and two sibling folders cannot share a segment — the runtime finds the first and the second is never reached, so both are refused, including two pages in the SAME batch. A page slug MAY equal a sibling folder's segment; those are matched in different positions and never compete.
+
+A static segment always beats a dynamic sibling, so adding '/orders/new' beside '/orders/:orderId' takes that one value away from the param. Allowed, and warned about. A name already used in the app is adjusted rather than refused, and the warning says what it became.
+
+A page created while the app has no default page becomes its default page, as in the builder, so the first page of a new app is its home until apply_navigation_edits setDefaultPage names another. Creating the first nested address moves an app out of flat-slug mode.
+
+STARTING FROM A TEMPLATE. Give `templateId` — an id from get_page_template_options — and the page is NOT made blank: it is the platform's own copy of that gallery template, carrying its blocks, layout, page variables, functions and its own data sources, then placed at `path`/`slug` like any page. The copy keeps no link back: editing the template afterwards changes nothing about this page. `templateId` is resolved against the templates the gallery offers THIS app before anything is written, so an id it does not offer refuses the whole call with nothing created; the template's own name is ignored and the page takes `name`, and the template's visibility is kept unless `isPublic` says otherwise. A page that must be the app's SIGN-IN page is a different thing entirely — make it with create_auth_pages, because the id the sign-in service looks for is what makes it one.
+
+`created` carries the new page entities; the warnings name each page's resolved address. For a MODULE use create_modules, and for a new TEMPLATE_COMPONENT use create_template_component — both are embedded rather than visited, so they take a contract instead of an address.

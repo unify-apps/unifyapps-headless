@@ -1,0 +1,204 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "query": "minus",
+      "total": 6,
+      "icons": [
+        {
+          "id": "Minus",
+          "label": "Minus",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgMinusCircleSolidGray",
+          "label": "Minus Circle Solid Gray",
+          "category": "GENERAL",
+          "colored": true
+        },
+        {
+          "id": "SvgCalendarMinus01",
+          "label": "SvgCalendarMinus01",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgCreditCardMinus",
+          "label": "Credit Card Minus",
+          "category": "FINANCE"
+        },
+        {
+          "id": "SvgFolderMinus",
+          "label": "Folder Minus",
+          "category": "FILES"
+        },
+        {
+          "id": "SvgVolumeMinus",
+          "label": "Volume Minus",
+          "category": "MEDIA_AND_DEVICES"
+        }
+      ],
+      "exactMatch": "Minus"
+    },
+    {
+      "query": "plus",
+      "total": 20,
+      "icons": [
+        {
+          "id": "Plus",
+          "label": "Plus",
+          "category": "GENERAL"
+        },
+        {
+          "id": "Plus01",
+          "label": "Plus 01",
+          "category": "GENERAL"
+        },
+        {
+          "id": "Plus02",
+          "label": "Plus 02",
+          "category": "GENERAL"
+        },
+        {
+          "id": "PlusEb",
+          "label": "Plus Eb",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgPlusMd",
+          "label": "Plus md",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgPlusSolid",
+          "label": "Plus",
+          "category": "GENERAL"
+        },
+        {
+          "id": "FilePlus02",
+          "label": "File Plus 2",
+          "category": "FILES"
+        },
+        {
+          "id": "MessagePlusSquare",
+          "label": "Message Plus Square",
+          "category": "COMMUNICATION"
+        },
+        {
+          "id": "ShieldPlus",
+          "label": "Shield plus",
+          "category": "SECURITY"
+        },
+        {
+          "id": "ShieldPlusSolid",
+          "label": "Shield Plus Solid",
+          "category": "SECURITY"
+        },
+        {
+          "id": "SvgBracketsPlus",
+          "label": "Brackets Plus",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgCreditCardPlus",
+          "label": "Credit Card Plus",
+          "category": "FINANCE"
+        },
+        {
+          "id": "SvgFolderPlus",
+          "label": "Folder Plus",
+          "category": "FILES"
+        },
+        {
+          "id": "SvgGridPlus",
+          "label": "Grid Plus",
+          "category": "LAYOUT"
+        },
+        {
+          "id": "SvgNoCodeFolderPlus",
+          "label": "Folder Plus",
+          "category": "FILES"
+        },
+        {
+          "id": "SvgNoCodeModulePlus",
+          "label": "Module Plus",
+          "category": "FILES"
+        },
+        {
+          "id": "SvgNoCodePagePlus",
+          "label": "Page Plus",
+          "category": "FILES"
+        },
+        {
+          "id": "SvgUserPlus01",
+          "label": "User Plus",
+          "category": "USERS"
+        },
+        {
+          "id": "SvgVolumePlus",
+          "label": "Volume Plus",
+          "category": "MEDIA_AND_DEVICES"
+        },
+        {
+          "id": "UsersPlus",
+          "label": "Users Plus",
+          "category": "USERS"
+        }
+      ],
+      "exactMatch": "Plus"
+    },
+    {
+      "query": "trash",
+      "total": 6,
+      "icons": [
+        {
+          "id": "Trash01",
+          "label": "Trash",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgTrash01",
+          "label": "Trash 1",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgTrash02",
+          "label": "Trash 2",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgTrash05",
+          "label": "Trash 5",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgTrash06",
+          "label": "Trash 6",
+          "category": "GENERAL"
+        },
+        {
+          "id": "SvgTrash07",
+          "label": "Trash 7",
+          "category": "GENERAL"
+        }
+      ]
+    }
+  ],
+  "notFound": [
+    {
+      "query": "shopping-cart",
+      "hint": "no icon name or label contains 'shopping-cart' — try the concrete object the glyph depicts rather than the action it performs (a bin is 'trash', not 'delete'), or pass a category on its own to browse it: GENERAL, ALERTS_AND_FEEDBACK, ARROWS, CHARTS, COMMUNICATION, DEVELOPMENT, EDUCATION, EDITOR, FILES, FINANCE, IMAGES, LAYOUT, MEDIA_AND_DEVICES, SECURITY, TIME, TRAVEL, USERS, COMPONENTS, LOGOS, AI, CUSTOM, UNCATEGORIZED"
+    },
+    {
+      "query": "arrow-left",
+      "hint": "no icon name or label contains 'arrow-left' — try the concrete object the glyph depicts rather than the action it performs (a bin is 'trash', not 'delete'), or pass a category on its own to browse it: GENERAL, ALERTS_AND_FEEDBACK, ARROWS, CHARTS, COMMUNICATION, DEVELOPMENT, EDUCATION, EDITOR, FILES, FINANCE, IMAGES, LAYOUT, MEDIA_AND_DEVICES, SECURITY, TIME, TRAVEL, USERS, COMPONENTS, LOGOS, AI, CUSTOM, UNCATEGORIZED"
+    },
+    {
+      "query": "coffee",
+      "hint": "no icon name or label contains 'coffee' — try the concrete object the glyph depicts rather than the action it performs (a bin is 'trash', not 'delete'), or pass a category on its own to browse it: GENERAL, ALERTS_AND_FEEDBACK, ARROWS, CHARTS, COMMUNICATION, DEVELOPMENT, EDUCATION, EDITOR, FILES, FINANCE, IMAGES, LAYOUT, MEDIA_AND_DEVICES, SECURITY, TIME, TRAVEL, USERS, COMPONENTS, LOGOS, AI, CUSTOM, UNCATEGORIZED"
+    },
+    {
+      "query": "x-close",
+      "hint": "no icon name or label contains 'x-close' — try the concrete object the glyph depicts rather than the action it performs (a bin is 'trash', not 'delete'), or pass a category on its own to browse it: GENERAL, ALERTS_AND_FEEDBACK, ARROWS, CHARTS, COMMUNICATION, DEVELOPMENT, EDUCATION, EDITOR, FILES, FINANCE, IMAGES, LAYOUT, MEDIA_AND_DEVICES, SECURITY, TIME, TRAVEL, USERS, COMPONENTS, LOGOS, AI, CUSTOM, UNCATEGORIZED"
+    }
+  ]
+}

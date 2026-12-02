@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "startedAt": "2026-12-02T10:05:17.401Z",
+  "pid": 1191,
+  "solutionId": "e_6b0fecb7466277122d9b4bf3",
+  "tenant": "orbit.uat.unifyapps.com",
+  "solutionName": "Coffee Delivery",
+  "endedAt": "2026-12-02T10:05:17.905Z",
+  "changed": 0,
+  "failed": 0,
+  "error": null,
+  "reason": null
+}

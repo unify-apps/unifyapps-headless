@@ -1,0 +1,26 @@
+{
+  "version": 5,
+  "lastTenant": "orbit.uat.unifyapps.com",
+  "tenantMcpUrls": {},
+  "tenantStorage": {
+    "orbit.uat.unifyapps.com": {
+      "storage": "platform",
+      "missing": [],
+      "checkedAt": "2026-12-02T10:01:41.086Z"
+    }
+  },
+  "tenantBindings": {},
+  "sessions": {
+    "coffee-orbit-uat": {
+      "path": "/sandbox/workspace/coffee-delivery-orbit-uat",
+      "cwd": "/sandbox/workspace/coffee-delivery-orbit-uat",
+      "tenant": "orbit.uat.unifyapps.com",
+      "solutionId": "e_6b0fecb7466277122d9b4bf3",
+      "solutionName": "Coffee Delivery",
+      "lastUsedAt": "2026-12-02T10:02:35.150Z",
+      "storage": "platform"
+    }
+  },
+  "signIns": {},
+  "workspaces": {}
+}
