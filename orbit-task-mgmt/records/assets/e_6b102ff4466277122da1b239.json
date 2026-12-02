@@ -1,0 +1,19 @@
+{
+  "createdTime": 1796222964074,
+  "deleted": false,
+  "entityType": "solution_linked_assets",
+  "id": "e_6b102ff4466277122da1b239",
+  "lastModifiedBy": 119000,
+  "lastPlatformUpdateBy": 119000,
+  "lastPlatformUpdateOn": 1796222964074,
+  "modifiedTime": 1796222964074,
+  "ownerUserId": 119000,
+  "properties": {
+    "asset_id": "ttm-task-manager",
+    "state": "COMPLETED",
+    "solution_id": "e_6b102cfadfeb7c2b38f847da",
+    "asset_class": "e_interface"
+  },
+  "standard": false,
+  "version": 0
+}

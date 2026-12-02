@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "startedAt": "2026-12-02T14:47:06.752Z",
+  "pid": 6816,
+  "solutionId": "e_6b102cfadfeb7c2b38f847da",
+  "tenant": "orbit.uat.unifyapps.com",
+  "solutionName": "team-task-management",
+  "endedAt": "2026-12-02T14:47:07.399Z",
+  "changed": 0,
+  "failed": 0,
+  "error": null,
+  "reason": null
+}

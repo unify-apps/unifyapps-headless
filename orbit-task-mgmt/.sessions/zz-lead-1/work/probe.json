@@ -1,0 +1,4 @@
+{
+  "tool": "get_objects",
+  "args": { "host": "orbit.uat.unifyapps.com", "objectIds": ["OBJ_placeholder"], "parts": ["meta"] }
+}

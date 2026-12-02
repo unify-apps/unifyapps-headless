@@ -1,0 +1,23 @@
+{
+  "createdTime": 1796222202894,
+  "deleted": false,
+  "entityType": "e_solution",
+  "id": "e_6b102cfadfeb7c2b38f847da",
+  "lastModifiedBy": 119000,
+  "lastPlatformUpdateBy": 119000,
+  "lastPlatformUpdateOn": 1796222828005,
+  "modifiedTime": 1796222828005,
+  "ownerUserId": 119000,
+  "properties": {
+    "name": "team-task-management",
+    "description": "A small team gets one place to run its work: five employees, ten real tasks, and screens that\nshow what is open, what is in progress, what is done and what is late. The dashboard counts come\nfrom the task records themselves, and three automations keep the records honest — an AI pass that\nsummarises a new task and suggests a priority, a daily pass that flags late work and notifies the\nperson who owns it, and a completion pass that stamps the finish date so the dashboard follows.",
+    "planId": "e_6b102f6b466277122da1af06",
+    "status": "planning"
+  },
+  "standard": false,
+  "tags": [
+    "Nebula",
+    "UnifyApps Headless"
+  ],
+  "version": 3
+}

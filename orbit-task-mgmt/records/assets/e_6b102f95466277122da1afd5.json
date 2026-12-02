@@ -1,0 +1,19 @@
+{
+  "createdTime": 1796222869964,
+  "deleted": false,
+  "entityType": "solution_linked_assets",
+  "id": "e_6b102f95466277122da1afd5",
+  "lastModifiedBy": 119000,
+  "lastPlatformUpdateBy": 119000,
+  "lastPlatformUpdateOn": 1796222869964,
+  "modifiedTime": 1796222869964,
+  "ownerUserId": 119000,
+  "properties": {
+    "asset_class": "ENTITY_TYPE",
+    "asset_id": "OBJ_ttm_task",
+    "state": "COMPLETED",
+    "solution_id": "e_6b102cfadfeb7c2b38f847da"
+  },
+  "standard": false,
+  "version": 0
+}

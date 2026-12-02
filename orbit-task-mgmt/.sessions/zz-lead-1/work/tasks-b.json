@@ -1,0 +1,189 @@
+[
+  {
+    "id": "t17",
+    "title": "Bind the Dashboard to the task records",
+    "kind": "page-bind",
+    "entity": { "kind": "page", "name": "Dashboard", "app": "Team Task Manager", "appId": "ttm-task-manager" },
+    "dependsOn": ["t12", "t2"],
+    "body": [
+      "Read first: cache page for the app ttm-task-manager and the Dashboard page id, then the page's outline and its blocks. Bind against the page as its layout built it; change no region name and add no region.",
+      "Done when: every number and every segment on the Dashboard is computed from the Team Tasks records on the tenant and not typed into the page. Total tasks is the count of all Team Tasks records; Pending, In Progress and Completed are the counts by those three status codes; Overdue is the count of records whose overdue field is true; the status chart holds one segment per status code; the priority breakdown holds one count per priority code; and the overdue tasks region lists the records whose overdue field is true, each row showing the task title, the assigned employee's name and the due date.",
+      "The counts are read live when the page loads, so a change made in the app or by an automation shows on the next load. The overdue number must never count a record whose status is completed, which the overdue field already guarantees because the checker clears it: state that in the block's own text if a filter is used.",
+      "Keep the page's loading, empty and error states wired: on a failed read the region shows the could-not-load text with its Retry, and a count of zero shows as zero rather than as blank.",
+      "Take the field names from the Team Tasks object as read, and the page's colours from the stored app look. Read back the page outline and the bound blocks and report the data source names and the bindings you made. Report ids.entity with the page id, readBack, unverified and notes."
+    ],
+    "proof": [
+      "get_page_outlines and get_blocks on the Dashboard show live bindings to the Team Tasks object for the five counts, the status chart, the priority breakdown and the overdue list, and no literal value where a count belongs."
+    ]
+  },
+  {
+    "id": "t18",
+    "title": "Review the Dashboard page",
+    "kind": "page-review",
+    "entity": { "kind": "page", "name": "Dashboard", "app": "Team Task Manager", "appId": "ttm-task-manager" },
+    "dependsOn": ["t17"],
+    "body": [
+      "Judge the Dashboard as the team lead who opens it each morning, from the two pictures you take of it and the page's own outline. Do not change the page: only report.",
+      "Judge it against its job: it answers how much work is open, where it is stuck and what is late. Its first answer must lead, which is the counts strip, and the Overdue number must be the loudest thing on the page.",
+      "Check that the five counts read as labelled numbers rather than as a table of rows, that the status chart and the priority breakdown can be told apart at a glance, that the overdue region is reachable from the Overdue number, and that no region is coloured outside the app's stored look.",
+      "Check the states: nothing here may show an empty white area while a count loads, and a count of zero must read as zero. Judge the spacing and the text sizes against a compact daily tool, not against a marketing page.",
+      "Report the two pictures' paths, one finding line per problem with its region name, and a verdict. Say plainly when a finding cannot be cured by a config change."
+    ],
+    "proof": [
+      "Two page pictures taken and a verdict reported, with one finding line per problem and its region name, and the counts strip confirmed as the leading region."
+    ]
+  },
+  {
+    "id": "t19",
+    "title": "Bind the Task List to the task records",
+    "kind": "page-bind",
+    "entity": { "kind": "page", "name": "Task List", "app": "Team Task Manager", "appId": "ttm-task-manager" },
+    "dependsOn": ["t13", "t2", "t1"],
+    "body": [
+      "Read first: cache page for the app ttm-task-manager and the Task List page id, then the page's outline and its blocks. Bind against the page as its layout built it; change no region name and add no region.",
+      "Done when: the table is bound to the Team Tasks records, one row per record, showing the task title, the assigned employee's name, the priority, the status and the due date; the search field filters the rows by task title as the person types; the priority filter narrows the rows to one priority code, the status filter to one status code, and the two together narrow to both; each row's Edit opens that record's editor and each row's Delete removes that record after asking.",
+      "Deleting must be a real delete of that Team Tasks record and must ask first, never a single-click removal. Editing must write to the same record and leave the other rows untouched. Take every field name from the objects as read, and the page's colours from the stored app look.",
+      "Keep the loading, nothing-found and error states wired, so the nothing-found region appears exactly when the filters match no record. The search and the filters run over the records the page reads; keep them to one read of the table per change rather than one read per row.",
+      "Read back the page outline and the bound blocks and report the data source names, the filter bindings and the two row actions. Report ids.entity with the page id, readBack, unverified and notes."
+    ],
+    "proof": [
+      "get_page_outlines and get_blocks on the Task List show the table bound to Team Tasks with the title, assignee, priority, status and due date columns, the search bound to the task title, the two filters and the Edit and Delete row actions."
+    ]
+  },
+  {
+    "id": "t20",
+    "title": "Review the Task List page",
+    "kind": "page-review",
+    "entity": { "kind": "page", "name": "Task List", "app": "Team Task Manager", "appId": "ttm-task-manager" },
+    "dependsOn": ["t19"],
+    "body": [
+      "Judge the Task List as the team lead working through the day's rows, from the two pictures you take of it and the page's own outline. Do not change the page: only report.",
+      "Judge it against its job: it answers which tasks need me and which are overdue. The search must lead the page, the two filters must sit with it, and the table must show the overdue rows distinctly rather than making the person hunt.",
+      "Check that the search is findable without scrolling, that the filters read as filters and not as buttons, that the Edit and Delete actions sit on their own row and not in a band away from it, and that no colour comes from outside the app's stored look.",
+      "Check the states: the table must show a loading state, and the nothing-found region must read as deliberate rather than as a broken page. Judge the density as a compact operations table, and check that a long title does not push the row's other columns out of sight.",
+      "Report the two pictures' paths, one finding line per problem with its region name, and a verdict. Say plainly when a finding cannot be cured by a config change."
+    ],
+    "proof": [
+      "Two page pictures taken and a verdict reported, with one finding line per problem and its region name, and the search confirmed as the leading control."
+    ]
+  },
+  {
+    "id": "t21",
+    "title": "Bind the Create Task form to the task records",
+    "kind": "page-bind",
+    "entity": { "kind": "page", "name": "Create Task", "app": "Team Task Manager", "appId": "ttm-task-manager" },
+    "dependsOn": ["t14", "t2", "t1"],
+    "body": [
+      "Read first: cache page for the app ttm-task-manager and the Create Task page id, then the page's outline and its blocks. Bind against the page as its layout built it; change no region name and add no field.",
+      "Done when: the Assigned Employee choice lists the Team Employees records by their employee name and stores the chosen one on the task's assigned employee reference; Save creates one Team Tasks record holding the entered Task Title and Description, the chosen employee, the chosen Due Date and the chosen Priority; and the task's Status is written as the pending code, so a task made here arrives as Pending.",
+      "After a save the confirmation region names the saved task, the entered values are cleared, and the person is offered the way on to the Task List. The save must never write a priority other than the one the person chose, and must never write the AI fields.",
+      "Keep the form's states wired: an inline error under a field that fails its rule, Save disabled while the save runs, and on a failed save a banner that keeps the entered values with one Retry. Take every field name and both picklist codes from the objects as read, and the page's colours from the stored app look.",
+      "Read back the page outline and the bound blocks and report the data source names, the create action and the field bindings. Report ids.entity with the page id, readBack, unverified and notes."
+    ],
+    "proof": [
+      "get_page_outlines and get_blocks on the Create Task page show the form bound to the Team Tasks object with the title, description, assigned employee, due date and priority fields and the Save action, and the assigned employee choice bound to Team Employees."
+    ]
+  },
+  {
+    "id": "t22",
+    "title": "Review the Create Task page",
+    "kind": "page-review",
+    "entity": { "kind": "page", "name": "Create Task", "app": "Team Task Manager", "appId": "ttm-task-manager" },
+    "dependsOn": ["t21"],
+    "body": [
+      "Judge the Create Task page as a team member adding a piece of work, from the two pictures you take of it and the page's own outline. Do not change the page: only report.",
+      "Judge it against its job: it answers how do I get this work onto the board. The form must lead the page, its fields must read top to bottom in the order the work is described, and the only action on the page must be the save.",
+      "Check that each field carries a visible label, that the required field is marked as required, that the assigned employee and priority controls read as choices rather than as free text, that the date field reads as a date, and that no colour comes from outside the app's stored look.",
+      "Check the states: an inline error must sit under its own field, Save must read as unavailable while it saves, and a failed save must be visible without losing what was typed. Judge the density as a form people fill in slowly, not as a data table.",
+      "Report the two pictures' paths, one finding line per problem with its region name, and a verdict. Say plainly when a finding cannot be cured by a config change."
+    ],
+    "proof": [
+      "Two page pictures taken and a verdict reported, with one finding line per problem and its region name, and the form confirmed as the page's leading region."
+    ]
+  },
+  {
+    "id": "t23",
+    "title": "Bind the Task Details page to its task record",
+    "kind": "page-bind",
+    "entity": { "kind": "page", "name": "Task Details", "app": "Team Task Manager", "appId": "ttm-task-manager" },
+    "dependsOn": ["t15", "t2", "t1"],
+    "body": [
+      "Read first: cache page for the app ttm-task-manager and the Task Details page id, then the page's outline and its blocks. Bind against the page as its layout built it; change no region name and add no control.",
+      "Done when: the page reads the one Team Tasks record named by its task id in the address and shows its task title, description, assigned employee's name, priority, status, due date, completion date and its overdue flag when it is set; the Status, Priority and Assignee controls each write that same record when the person changes them; and the AI panel shows that record's AI Summary in full with its AI Suggested Priority beside the chosen Priority.",
+      "The AI Suggested Priority is shown, never applied: no control on this page writes the priority from the suggestion by itself, and the panel's own text must make that clear. A change to the Status writes the status field only, and a change to the Priority writes the priority field only.",
+      "Keep the loading, not-found and error states wired, so a task id that matches no record shows the not-found region with its way back to the list. Take every field name and all picklist codes from the objects as read, and the page's colours from the stored app look.",
+      "Read back the page outline and the bound blocks and report the data source names, the three change controls and the AI panel bindings. Report ids.entity with the page id, readBack, unverified and notes."
+    ],
+    "proof": [
+      "get_page_outlines and get_blocks on the Task Details page show the record read by the task id in the address, the Status, Priority and Assignee controls each bound to a write on that record, and the AI Summary and AI Suggested Priority read from the same record."
+    ]
+  },
+  {
+    "id": "t24",
+    "title": "Review the Task Details page",
+    "kind": "page-review",
+    "entity": { "kind": "page", "name": "Task Details", "app": "Team Task Manager", "appId": "ttm-task-manager" },
+    "dependsOn": ["t23"],
+    "body": [
+      "Judge the Task Details page as a team lead working one task, from the two pictures you take of it and the page's own outline. Do not change the page: only report.",
+      "Judge it against its job: it answers what exactly is this task, who owns it and what the AI makes of it. The task's own facts must lead, its change controls must sit with them, and the AI panel must read as a note beside the work rather than as another set of controls.",
+      "Check that the AI Suggested Priority is visibly a suggestion and cannot be mistaken for the task's real priority, that the status, priority and assignee controls read as editable, that the overdue flag and the completion date appear where a person would look for them, and that no colour comes from outside the app's stored look.",
+      "Check the states: while the record loads the page must not show blank fields as if they were empty values, and a task id that matches nothing must show the not-found region. Judge the layout as a page a person stays on, not as a list row.",
+      "Report the two pictures' paths, one finding line per problem with its region name, and a verdict. Say plainly when a finding cannot be cured by a config change."
+    ],
+    "proof": [
+      "Two page pictures taken and a verdict reported, with one finding line per problem and its region name, and the AI Suggested Priority confirmed as clearly a suggestion."
+    ]
+  },
+  {
+    "id": "t25",
+    "title": "Bind the Employees page to both objects",
+    "kind": "page-bind",
+    "entity": { "kind": "page", "name": "Employees", "app": "Team Task Manager", "appId": "ttm-task-manager" },
+    "dependsOn": ["t16", "t1", "t2"],
+    "body": [
+      "Read first: cache page for the app ttm-task-manager and the Employees page id, then the page's outline and its blocks. Bind against the page as its layout built it; change no region name and add no region.",
+      "Done when: the employee list is bound to the Team Employees records, one row per record, showing the employee name, department, designation, e-mail and status; and the assigned tasks region reads the Team Tasks records whose assigned employee is the selected employee and lists each with its priority, status and due date.",
+      "The assigned tasks must come from the tasks that actually name that employee, so an employee with no task shows the region empty rather than showing another person's work. The page reads and displays only: it creates and edits nothing on either object.",
+      "Keep the loading, could-not-load and no-employees-yet states wired, and keep the assigned tasks region behind its row so it opens one click from the list. Take every field name from both objects as read, and the page's colours from the stored app look.",
+      "Read back the page outline and the bound blocks and report the data source names and the bindings between the two objects. Report ids.entity with the page id, readBack, unverified and notes."
+    ],
+    "proof": [
+      "get_page_outlines and get_blocks on the Employees page show the list bound to Team Employees with its five display fields and the assigned tasks region bound to the Team Tasks records filtered by the selected employee."
+    ]
+  },
+  {
+    "id": "t26",
+    "title": "Review the Employees page",
+    "kind": "page-review",
+    "entity": { "kind": "page", "name": "Employees", "app": "Team Task Manager", "appId": "ttm-task-manager" },
+    "dependsOn": ["t25"],
+    "body": [
+      "Judge the Employees page as the team lead checking who is on the team and what is on their plate, from the two pictures you take of it and the page's own outline. Do not change the page: only report.",
+      "Judge it against its job: it answers who is on the team and what is on their plate. The list must lead, and that person's tasks must be one click from their row rather than crowding the list itself.",
+      "Check that each row shows the name, department, designation, e-mail and status, that the status reads as a state rather than as decoration, that the assigned tasks region names the employee it belongs to, and that no colour comes from outside the app's stored look.",
+      "Check the states: the list must show a loading state and a no-employees-yet state, and an employee with no task must show an empty region and not another person's rows. Judge the density as a compact list a person scans.",
+      "Report the two pictures' paths, one finding line per problem with its region name, and a verdict. Say plainly when a finding cannot be cured by a config change."
+    ],
+    "proof": [
+      "Two page pictures taken and a verdict reported, with one finding line per problem and its region name, and the employee list confirmed as the leading region."
+    ]
+  },
+  {
+    "id": "t27",
+    "title": "Publish the Team Task Manager app",
+    "kind": "publish",
+    "entity": { "kind": "app", "name": "Team Task Manager", "id": "ttm-task-manager" },
+    "dependsOn": ["t18", "t20", "t22", "t24", "t26", "t8", "t9", "t10"],
+    "body": [
+      "Read first: get_app_overview for ttm-task-manager, get_page_paths for the app, and read every page's outline. Every page must exist at the address its task gave it, hold its regions, and be bound, before this task runs.",
+      "Done when: the app Team Task Manager is published as one new version, and the published app opens on its Dashboard with the menu entries Dashboard, Task List, Create Task and Employees present, the pages reachable at /home, /tasks, /tasks/new, /tasks/:taskId/detail and /employees, and the app still PRIVATE.",
+      "Before publishing, confirm that both objects hold the seeded records, that the three automations are deployed, and that each page's data source points at the objects and not at a sample. A page left unbound must not be published as if it worked: stop and report it instead.",
+      "Publish only this app, and change no page's content in this task. Publish after the automations are deployed, so a task created from the published app reaches the deployed creation and completion automations.",
+      "Read back and report: the publish result and the app's version list, quoting the new published version and the app's pages with their addresses. Report ids.entity with the app id, readBack, unverified and notes."
+    ],
+    "proof": [
+      "The publish read-back and the version list show a new published version of Team Task Manager carrying all five pages at their addresses and the four menu entries, and the app still PRIVATE."
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "version": 5,
+  "lastTenant": "orbit.uat.unifyapps.com",
+  "tenantMcpUrls": {},
+  "tenantStorage": {
+    "orbit.uat.unifyapps.com": {
+      "storage": "platform",
+      "missing": [],
+      "checkedAt": "2026-12-02T14:35:44.013Z"
+    }
+  },
+  "tenantBindings": {},
+  "sessions": {
+    "zz-lead-1": {
+      "path": "/sandbox/workspace/orbit-task-mgmt",
+      "cwd": "/sandbox/workspace/orbit-task-mgmt",
+      "tenant": "orbit.uat.unifyapps.com",
+      "solutionId": "e_6b102cfadfeb7c2b38f847da",
+      "solutionName": "team-task-management",
+      "lastUsedAt": "2026-12-02T14:36:45.043Z",
+      "storage": "platform"
+    }
+  },
+  "signIns": {},
+  "workspaces": {}
+}

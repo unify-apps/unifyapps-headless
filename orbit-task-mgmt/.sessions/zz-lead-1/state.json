@@ -1,0 +1,23 @@
+{
+  "claudeSessionId": "zz-lead-1",
+  "tenant": "orbit.uat.unifyapps.com",
+  "solutionId": "e_6b102cfadfeb7c2b38f847da",
+  "solutionName": "team-task-management",
+  "key": "team-task-management--orbit.uat.unifyapps.com--e_6b102cfadfeb7c2b38f847da",
+  "mode": "sonic",
+  "storage": "platform",
+  "openingRequest": null,
+  "userId": "119000",
+  "environment": "uat",
+  "startedAt": "2026-12-02T14:36:45.034Z",
+  "planIds": [
+    "e_6b102f6b466277122da1af06"
+  ],
+  "pendingSave": null,
+  "planCreates": {},
+  "noResume": true,
+  "agentNames": [
+    "a1af06-fde-agent-1",
+    "a1af06-app-agent-1"
+  ]
+}

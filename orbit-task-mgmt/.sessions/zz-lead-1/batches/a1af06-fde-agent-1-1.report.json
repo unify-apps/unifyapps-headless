@@ -1,0 +1,37 @@
+{
+  "tasks": [
+    {
+      "id": "t1",
+      "status": "ok",
+      "change": "created",
+      "ids": { "entity": "OBJ_ttm_employee" },
+      "readBack": [
+        "Team Employees OBJ_ttm_employee: get_objects returned id OBJ_ttm_employee, name \"Team Employees\", store MONGO, required [employee_name, email, department, designation, status].",
+        "Team Employees fields: employee_name string title Employee Name required; email string title Email required uniqueKey true; department string title Department required; designation string title Designation required; status string single-select title Status required default active with oneOf [{const active, title Active},{const inactive, title Inactive}], picklists.status [active, inactive].",
+        "Team Employees: unmirroredFields [] (both schema halves carry every field); indexes [] (no custom index; unique key on email only)."
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: Team Employees · 0 records now, tens of rows at most (a page load and a task-assignment lookup) · reads: Employees page load lists every row → none (a full scan of tens of rows) ; task-assignment lookup into one Team Employees record → unique key on email·left without an index: the Employees page list read (no filter field to index; tens of rows at 100× is still trivial).",
+        "handover: Team Employees object id is OBJ_ttm_employee (store MONGO); t2's assigned_employee foreignKey targets ENTITY_ID:OBJ_ttm_employee."
+      ],
+      "error": ""
+    },
+    {
+      "id": "t2",
+      "status": "ok",
+      "change": "created",
+      "ids": { "entity": "OBJ_ttm_task" },
+      "readBack": [
+        "Team Tasks OBJ_ttm_task: get_objects returned id OBJ_ttm_task, name \"Team Tasks\", store MONGO, required [title, priority, status].",
+        "Team Tasks fields: title string title Task Title required nameField; description string title Description; assigned_employee string single-select title Assigned Employee foreignKey reference ENTITY_ID:OBJ_ttm_employee; priority string single-select title Priority required default medium with oneOf [high High, medium Medium, low Low]; status string single-select title Status required default pending with oneOf [pending Pending, in_progress In Progress, completed Completed]; due_date integer format date dateFormat epoch title Due Date; ai_summary string title AI Summary; ai_suggested_priority string single-select title AI Suggested Priority with oneOf [high, medium, low]; overdue boolean title Overdue default false; overdue_notice string title Overdue Notice; created_date integer format date-time dateFormat epoch title Created Date; completion_date integer format date-time dateFormat epoch title Completion Date.",
+        "Team Tasks: picklists priority [high, medium, low], status [pending, in_progress, completed], ai_suggested_priority [high, medium, low]; unmirroredFields [] (both schema halves carry every field); indexes []."
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: Team Tasks · 0 records now, tens or hundreds of rows · reads: app page load lists every row → none (full scan of a small table) ; daily overdue check fetches only open tasks by status + due_date range → none (a status or due_date index was not requested); the table stays small (tens to hundreds of rows), so no custom index was added, as the task states. · left without an index: the daily overdue check's status IN (pending, in_progress) + due_date LT today read, and the app list read — both small at this size and neither index was named by the task."
+      ],
+      "error": ""
+    }
+  ]
+}
