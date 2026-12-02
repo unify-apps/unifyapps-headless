@@ -28,7 +28,7 @@ In the agent, type:
 /ua:setup
 ```
 
-In Codex type `$ua:setup`. In Copilot CLI, ask in words: "set up UnifyApps Headless here".
+In Codex type `$ua:setup`. In Kiro type `/ua-setup`. In Copilot CLI, ask in words: "set up UnifyApps Headless here".
 
 Setup asks a few questions and does the rest:
 

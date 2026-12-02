@@ -12,6 +12,7 @@ import claude from './targets/claude.mjs';
 import codex from './targets/codex.mjs';
 import copilot from './targets/copilot.mjs';
 import gemini from './targets/gemini.mjs';
+import kiro from './targets/kiro.mjs';
 import opencode from './targets/opencode.mjs';
 
-export const TARGETS = Object.freeze([claude, codex, opencode, gemini, copilot]);
+export const TARGETS = Object.freeze([claude, codex, opencode, gemini, copilot, kiro]);

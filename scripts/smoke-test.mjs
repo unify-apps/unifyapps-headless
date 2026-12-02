@@ -714,6 +714,79 @@ try {
   record('Codex runs the guard, the session sync and the builder-finished signal through its own registration', false, error.message);
 }
 
+// Kiro tells a hook neither which agent is calling nor which session a subagent
+// belongs to, so the guard knows a builder only from the ledger of the builders
+// a session started. The payloads below are the shapes kiro-cli 3.8.1 sent.
+try {
+  const name = 'Kiro holds a builder to the guard from its start to its return, and keeps a person\'s own files';
+  const { handle, ledgerFile } = await import(new URL('./kiro-hooks.mjs', import.meta.url));
+  const { kiroEvent, mcpToolName, runningBuilders, callerOf, GUARDED_MATCHER } = await import(new URL('./kiro/host-events.mjs', import.meta.url));
+  const { writeKiroFiles, removeKiroFiles, kiroSkill } = await import(new URL('./folder/kiro-files.mjs', import.meta.url));
+  const problems = [];
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'ua-kiro-'));
+  const folder = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ua-kiro-work-')));
+  const payload = (event, tool, input, more = {}) => ({ session_id: 'sess_1', hook_event_name: event, cwd: folder, tool_name: tool, tool_input: input, ...more });
+  const refused = async (input) => (await handle(input, { home }))?.hookSpecificOutput?.permissionDecision === 'deny';
+  const outside = payload('PreToolUse', 'fs_write', { path: path.join(os.homedir(), 'planted.txt'), text: 'x' });
+  const secret = payload('PreToolUse', 'execute_bash', { command: 'cat ~/.ssh/id_rsa', description: 'x', cwd: null });
+  const start = (builder) => payload('PreToolUse', 'invoke_sub_agent', { name: builder, prompt: 'x' });
+  const back = (builder) => payload('PostToolUse', 'invoke_sub_agent', { name: builder }, { tool_response: 'done' });
+
+  if (await refused(outside) || await refused(secret)) problems.push('the person\'s own session was refused');
+  await handle(start('ua-fde-agent'), { home });
+  if (!await refused(outside)) problems.push('a builder wrote outside the working folder');
+  if (!await refused(secret)) problems.push('a builder read a sign-in secret');
+  if (await refused(payload('PreToolUse', 'fs_write', { path: path.join(folder, 'report.json'), text: '{}' }))) problems.push('a builder could not write inside the working folder');
+  await handle(start('ua-app-agent'), { home });
+  await handle(back('ua-fde-agent'), { home });
+  if (!await refused(outside)) problems.push('one builder returning freed another that was still running');
+  await handle(back('ua-app-agent'), { home });
+  if (await refused(outside)) problems.push('the session stayed jailed after its builders returned');
+  await handle(start('someone-elses-agent'), { home });
+  if (await refused(outside)) problems.push('another person\'s subagent was taken for a builder');
+  await handle(start('ua-fde-agent'), { home });
+  await handle({ session_id: 'sess_1', hook_event_name: 'Stop', cwd: folder }, { home });
+  if (fs.existsSync(ledgerFile('sess_1', home))) problems.push('the end of a turn left a builder in the ledger');
+  if (ledgerFile('../x', home) !== null) problems.push('a session id that is not one named a ledger file');
+  if (callerOf(runningBuilders('+ua:fde-agent\n+ua:design-capture\n')) !== 'ua:builder') problems.push('two kinds of builder at once were read as one of them');
+  if (!new RegExp(GUARDED_MATCHER, 'u').test('execute_bash') || new RegExp(GUARDED_MATCHER, 'u').test('execute_bash_x')) problems.push('the guard matcher does not name Kiro\'s shell tool exactly');
+  if (mcpToolName('mcp_ua_automation_code_deploy_workflow', ['automation-code', 'object']) !== 'mcp__plugin_ua_automation-code__deploy_workflow') problems.push('a tenant tool was not read back to its Claude name');
+  if (kiroEvent(payload('PreToolUse', 'read_file', { path: '/a' }))?.tool_name !== 'Read') problems.push('read_file is not weighed as a read');
+  const stop = await handle({ session_id: 'sess_1', hook_event_name: 'SubagentStop', cwd: folder, agent_name: 'someone-elses-agent', agent_id: '1' }, { home });
+  if (stop) problems.push('another person\'s subagent finishing was reported as a builder');
+  const context = (await handle({ session_id: 'sess_1', hook_event_name: 'SessionStart', cwd: folder }, { home }))?.hookSpecificOutput?.additionalContext ?? '';
+  if (!context.includes('ua-NAME') || !context.includes(root)) problems.push('a Kiro session is not told the plugin folder and its own names');
+
+  const kiro = path.join(home, 'kiro');
+  fs.mkdirSync(path.join(kiro, 'settings'), { recursive: true });
+  fs.mkdirSync(path.join(kiro, 'skills', 'ua-setup'), { recursive: true });
+  fs.writeFileSync(path.join(kiro, 'skills', 'ua-setup', 'SKILL.md'), 'theirs');
+  fs.writeFileSync(path.join(kiro, 'settings', 'mcp.json'), JSON.stringify({ mcpServers: { theirs: { command: 'x' } }, other: 1 }), { mode: 0o600 });
+  const counts = writeKiroFiles(root, { home: kiro });
+  writeKiroFiles(root, { home: kiro });
+  const mcp = JSON.parse(fs.readFileSync(path.join(kiro, 'settings', 'mcp.json'), 'utf8'));
+  if (!mcp.mcpServers.theirs || mcp.other !== 1 || !mcp.mcpServers['ua-solution']) problems.push('the person\'s mcp.json was not merged');
+  if ((fs.statSync(path.join(kiro, 'settings', 'mcp.json')).mode & 0o777) !== 0o600) problems.push('the person\'s mcp.json lost its mode');
+  if (fs.readFileSync(path.join(kiro, 'skills', 'ua-setup', 'SKILL.md'), 'utf8') !== 'theirs') problems.push('a skill folder the person made was replaced');
+  if (!/^name: ua-plan$/mu.test(fs.readFileSync(path.join(kiro, 'skills', 'ua-plan', 'SKILL.md'), 'utf8'))) problems.push('a skill is not named as its Kiro folder');
+  if (fs.existsSync(path.join(kiro, 'skills', 'ua-ua-safety'))) problems.push('a skill already named ua- was prefixed twice');
+  const fde = JSON.parse(fs.readFileSync(path.join(kiro, 'agents', 'ua-fde-agent.json'), 'utf8'));
+  if (!fde.tools.includes('@ua-object') || !fde.tools.includes('@ua-connection/list_connections') || fde.tools.includes('@ua-automation-code')) problems.push('the fde builder is not limited to its own servers');
+  if (fde.prompt.includes('CLAUDE_PLUGIN_ROOT') || !fde.resources.every((resource) => fs.existsSync(resource.slice('skill://'.length)))) problems.push('the fde builder names a folder or a skill that is not there');
+  if (counts.agents !== fs.readdirSync(path.join(root, 'agents')).filter((file) => file.endsWith('.md')).length) problems.push('not every builder was written for Kiro');
+  const long = kiroSkill(`---\nname: x\ndescription: ${'word '.repeat(400)}\n---\nbody\n`, 'ua-x');
+  if (/^description:\s*(.+)$/mu.exec(long)[1].length > 1024) problems.push('a description longer than Kiro shows was kept');
+  removeKiroFiles({ home: kiro });
+  const after = JSON.parse(fs.readFileSync(path.join(kiro, 'settings', 'mcp.json'), 'utf8'));
+  if (Object.keys(after.mcpServers).join() !== 'theirs' || fs.readdirSync(path.join(kiro, 'agents')).length || fs.readdirSync(path.join(kiro, 'hooks')).length
+    || fs.readdirSync(path.join(kiro, 'skills')).join() !== 'ua-setup') problems.push('uninstalling left this plugin behind, or took something of the person\'s');
+  fs.rmSync(home, { recursive: true, force: true });
+  fs.rmSync(folder, { recursive: true, force: true });
+  record(name, problems.length === 0, problems.slice(0, 8).join('\n        '));
+} catch (error) {
+  record('Kiro holds a builder to the guard from its start to its return, and keeps a person\'s own files', false, error.message);
+}
+
 // One folder works in one tenant workspace. Three things decide that, and each
 // is checked here: what a create carries so the new item lands in the folder's
 // workspace, which write or link is refused because the item it names lives in
