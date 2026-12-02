@@ -1,7 +1,7 @@
 ---
 name: app-config-review
 description: "Reviews a no-code app's stored config, not the live app, and writes a report in the solution folder: a verdict (ready, polish-before-ship, block-before-ship or not-evaluable), a scorecard by area and P0 to P3 findings, each with its rule, evidence and confidence. Pulls the platform's own page and automation checks first, runs the rulebook's script checks, then per page a config-reviewer agent that also judges how the page is built and a perf reviewer that weighs its speed against record counts and automation run times, a second model to double-check them, and an app-wide pass. `perf` runs the speed review alone, on every page. Changes nothing in the app; offers to fix the findings through app-agent and to write them up as tickets, each only after a yes. Use when the person types /ua:app-config-review, optionally with perf, an app, page names or changed, asks whether an app follows the best practices, or asks why an app or page is slow. A critique of the live app's design or UX is /ua:review-loop."
-allowed-tools: Bash(bash:*), Agent, Read, Write, ToolSearch, Artifact, AskUserQuestion
+allowed-tools: Bash(node:*), Agent, Read, Write, ToolSearch, Artifact, AskUserQuestion
 ---
 
 # App config review

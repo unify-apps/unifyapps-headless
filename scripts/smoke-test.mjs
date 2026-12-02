@@ -173,6 +173,21 @@ try {
   record('every server and hook starts node, with no shell', false, error.message);
 }
 
+// 5c. Copilot denies every tool call when a PreToolUse hook exits non-zero, so
+// its own forms of each hook (`bash`, `powershell`) must find Node without
+// PATH, do nothing when there is none, pass the payload on, and never fail.
+// selfTest runs each form for real in every shell this machine has; the
+// Windows job in checks.yml runs it under PowerShell 7 and 5.1.
+try {
+  const { copilotHooksAreCurrent, selfTest } = await import(new URL('./release/copilot-hooks.mjs', import.meta.url));
+  const { shells, problems } = selfTest(root);
+  if (!copilotHooksAreCurrent(root)) problems.unshift('hooks/hooks.json is out of date: run node scripts/release/copilot-hooks.mjs');
+  if (!shells.length) problems.push('no shell to run the forms in');
+  record(`Copilot's hooks find Node without PATH and never block a tool call by failing (${shells.join(', ')})`, problems.length === 0, problems.slice(0, 8).join('\n        '));
+} catch (error) {
+  record("Copilot's hooks find Node without PATH and never block a tool call by failing", false, error.message);
+}
+
 // 6. Every skill folder the plugin manifest lists has a readable SKILL.md with
 // the two fields the Agent Skills format requires, and a name that matches its
 // folder. A skill short of either is skipped silently at load time.

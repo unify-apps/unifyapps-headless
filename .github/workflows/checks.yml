@@ -23,6 +23,32 @@ jobs:
       # for the person. See scripts/smoke-test.mjs.
       - run: npm test
 
+  windows:
+    name: windows hooks and install
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      # Copilot runs hooks through PowerShell on Windows and denies every tool
+      # call when a PreToolUse hook fails. Each hook's Copilot form is run here
+      # for real, under PowerShell 7 and Windows PowerShell 5.1, with no Node on
+      # PATH: it must find the private Node, do nothing without one, pass the
+      # payload on, and let the real guard refuse what it refuses.
+      - run: node scripts/release/copilot-hooks.mjs --check
+      - run: node scripts/release/copilot-hooks.mjs --selftest
+      # install.ps1 on a machine with no Node of its own: it downloads Node 22
+      # into a fresh UA_HOME, checks it, and the installer runs on it.
+      - name: install.ps1 with no Node on PATH
+        shell: powershell
+        run: |
+          $env:UA_HOME = Join-Path $env:RUNNER_TEMP 'ua-home'
+          $env:Path = "$env:SystemRoot\System32;$env:SystemRoot\System32\WindowsPowerShell\v1.0"
+          powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 --list
+          if ($LASTEXITCODE -ne 0) { throw "install.ps1 exited $LASTEXITCODE" }
+          if (-not (Test-Path (Join-Path $env:UA_HOME 'runtime\node\node.exe'))) { throw 'install.ps1 did not install the private Node' }
+
   manifest:
     name: plugin manifest
     runs-on: ubuntu-latest

@@ -15,6 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderFolderMap } from './folder-guide.mjs';
 import { assertHome, atomicFile } from '../lib/session-paths.mjs';
+import { nodeInvocation } from '../lib/node-launch.mjs';
 
 const GUIDE_FILE = new URL('../../skills/setup/references/solution-guide.md', import.meta.url);
 /** The file every supported agent reads. */
@@ -36,7 +37,7 @@ export function pluginVersion() {
 }
 
 export function guideBlock({ pluginVersion: version = pluginVersion() } = {}) {
-  const text = fs.readFileSync(GUIDE_FILE, 'utf8').replace('{{FOLDER_MAP}}', renderFolderMap()).replaceAll('{{UA_CLI}}', UA_CLI)
+  const text = fs.readFileSync(GUIDE_FILE, 'utf8').replace('{{FOLDER_MAP}}', renderFolderMap()).replaceAll('{{UA_NODE}}', nodeInvocation()).replaceAll('{{UA_CLI}}', UA_CLI)
     .replaceAll('{{UA_SKILLS}}', UA_SKILLS).replaceAll('{{UA_TOOL_CALLS}}', UA_TOOL_CALLS).trimEnd();
   return `<!-- nebula:start v${version} -->\n${text}\n${GUIDE_END}`;
 }

@@ -1,7 +1,7 @@
 ---
 name: give-feedback
 description: Zips and uploads this UnifyApps Headless session's transcript and saves one classified report record per issue to the active solution, which is how a person reports a UnifyApps Headless bug or asks for a UnifyApps Headless feature. Use when the person types /ua:give-feedback with or without a description, or asks in chat to save the session, report a bug in UnifyApps Headless, or request a feature for UnifyApps Headless.
-allowed-tools: Skill, Bash(bash:*), Bash(mktemp:*), Bash(rm:*), Write, Read, AskUserQuestion
+allowed-tools: Skill, Bash(node:*), Bash(mktemp:*), Bash(rm:*), Write, Read, AskUserQuestion
 ---
 
 # Save UnifyApps Headless session

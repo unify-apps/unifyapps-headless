@@ -2,7 +2,7 @@
 user-invocable: false
 name: ua-change
 description: "Builds changes to a UnifyApps solution from the main session — directly in chat, by calling the UnifyApps Headless MCP tools or by briefing the builder agents (fde-agent, automation-agent, app-agent, agent-builder, code-app-agent, graph-agent) to work in parallel, then checking every read-back and linking what was made to the solution. Also runs a plan made with /ua:plan, and resumes and finishes one. Use for every change request in a UnifyApps Headless solution folder: it first hands the change to the loop that fits, and builds it directly only when the person said not to use a loop or no loop fits."
-allowed-tools: Bash(bash:*), Read, Write, Edit, Agent, Task, Skill, AskUserQuestion
+allowed-tools: Bash(node:*), Read, Write, Edit, Agent, Task, Skill, AskUserQuestion
 ---
 
 Load `ua-safety` before your first tenant read.

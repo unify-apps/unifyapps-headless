@@ -31,6 +31,24 @@ Notable changes to UnifyApps Headless.
   session to the builder rules from the moment it starts a builder until that
   builder returns. Kiro IDE reads the same skills, builders and servers but not
   the hooks.
+- GitHub Copilot: a hook that cannot start Node no longer refuses every tool
+  call. Copilot denies a call when a PreToolUse hook fails, so on a machine with
+  no `node` on PATH (no Node, or only the private one) a session could not even
+  read a file. Each hook now has its own `bash` and `powershell` form for
+  Copilot, written from its command by `scripts/release/copilot-hooks.mjs`: it
+  finds the private Node first, then `node` on PATH, does nothing when there is
+  none, and exits 0 as Claude Code treats a hook, so only what the hook prints
+  can refuse a call. A new Windows check runs each form under PowerShell 7 and
+  Windows PowerShell 5.1, and `install.ps1` on a machine with no Node.
+- Setup: when `node` is not found it uses the private Node, and when there is no
+  Node at all it says so and gives the one install command instead of retrying.
+  It no longer asks Copilot users to add the MCP servers to
+  `~/.copilot/mcp-config.json`: the plugin brings them, and a second copy runs
+  each server twice. The folder guide names the Node that wrote it, so a machine
+  whose only Node is the private one can run the commands it lists.
+- Setup, plan, change, app-config-review and give-feedback pre-approve `node`
+  commands instead of `bash` ones, since every command they run is `node` now.
+
 - Security: the auto-mode allow rule for `run-node.sh` now names a plugin
   script. The old rule let the launcher run any arguments, so
   `run-node.sh -e "<code>"` ran without a prompt. Run the permissions command
