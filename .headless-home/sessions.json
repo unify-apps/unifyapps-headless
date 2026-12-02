@@ -1,0 +1,16 @@
+{
+  "version": 5,
+  "lastTenant": "atlas.unifyapps.com",
+  "tenantMcpUrls": {},
+  "tenantStorage": {},
+  "tenantBindings": {},
+  "sessions": {},
+  "signIns": {
+    "neb527": {
+      "cwd": "/sandbox/workspace/neb527",
+      "tenant": "atlas.unifyapps.com",
+      "at": "2026-12-02T10:46:59.819Z"
+    }
+  },
+  "workspaces": {}
+}
