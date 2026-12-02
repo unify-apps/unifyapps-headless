@@ -1,7 +1,7 @@
 ---
 name: plan
 description: Makes a plan for a change to a UnifyApps solution, only when the person asks for one or types /ua:plan — first asks Sonic (a quick plan) or Zen (an in-depth plan), then reads what the change touches, asks only what the reads leave unclear, writes a spec and a task graph, shows it and asks one yes, then runs it through the builder agents with ua-change. Every change asked in chat without a plan goes through ua-change, which hands it to the loop that fits or builds it directly when none does.
-allowed-tools: Bash(bash:*), Read, Write, Edit, Task, Skill, AskUserQuestion
+allowed-tools: Bash(node:*), Read, Write, Edit, Task, Skill, AskUserQuestion
 ---
 
 Load `ua-safety` before your first tenant read.
