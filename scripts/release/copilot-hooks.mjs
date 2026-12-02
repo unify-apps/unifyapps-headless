@@ -151,10 +151,14 @@ export function selfTest(root = ROOT) {
         env: { PATH: bare, HOME: probe, USERPROFILE: probe, UA_HOME: uaHome, SystemRoot: process.env.SystemRoot ?? '' },
       });
       const out = String(result.stdout ?? '').trim();
-      if (result.status !== 0 || !ok(out)) problems.push(`${label}: ${name}: exit ${result.status}, printed "${out.slice(0, 160)}" ${String(result.stderr ?? '').trim().split('\n')[0] ?? ''}`);
+      if (result.status !== 0 || !ok(out)) problems.push(`${label}: ${name}: ${result.error?.code === 'ETIMEDOUT' ? 'timed out after 60s' : `exit ${result.status}`}, printed "${out.slice(0, 160)}" ${String(result.stderr ?? '').trim().split('\n')[0] ?? ''}`);
     }
   }
-  fs.rmSync(probe, { recursive: true, force: true });
+  // Best effort: on Windows a Node a timed-out hook left running still holds
+  // node.exe open, and the results matter more than the temporary folder.
+  try { fs.rmSync(probe, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 }); } catch (error) {
+    process.stderr.write(`copilot-hooks: left ${probe} behind (${error.code ?? error.message})\n`);
+  }
   return { shells, problems };
 }
 
