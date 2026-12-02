@@ -62,7 +62,8 @@ const bashForm = ({ script, rest }) => [
 const powershellForm = ({ script, rest }) => [
   '$r = "${CLAUDE_PLUGIN_ROOT}"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }',
   '$h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME \'.unifyapps-solutions\' }',
-  '$n = "$h/runtime/node/node.exe"; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }',
+  // node.exe is the private Node on Windows; bin/node where pwsh runs elsewhere.
+  '$n = "$h/runtime/node/node.exe"; if (-not (Test-Path $n)) { $n = "$h/runtime/node/bin/node" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }',
   `$input | & $n "$r/${script}"${rest}; exit 0`,
 ].join('; ');
 
@@ -83,7 +84,8 @@ export function hooksWithCopilotForms(root = ROOT) {
   return `${JSON.stringify(json, null, 2)}\n`;
 }
 
-export const copilotHooksAreCurrent = (root = ROOT) => fs.readFileSync(path.join(root, HOOKS_FILE), 'utf8') === hooksWithCopilotForms(root);
+// Line endings aside: git on Windows may check the file out with CRLF.
+export const copilotHooksAreCurrent = (root = ROOT) => fs.readFileSync(path.join(root, HOOKS_FILE), 'utf8').replace(/\r\n/gu, '\n') === hooksWithCopilotForms(root);
 
 /** The full path of `name` on this process's PATH, or null. */
 function onPath(name) {
