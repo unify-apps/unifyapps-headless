@@ -6,6 +6,8 @@
 // variable for the server, and starts it in the session's folder. So a server
 // finds the plugin at the place Codex installs it, which is fixed:
 // `${CODEX_HOME:-~/.codex}/plugins/cache/<marketplace>/<plugin>/<version>`.
+// Each server runs a few lines of Node (`lib/node-launch.mjs`) that work that
+// folder out and start the script from it, so no shell is needed.
 // The version is part of that path, so this file is written again whenever the
 // version changes (`setVersion` in the publish run), and the smoke test fails
 // when it is out of date.
@@ -15,32 +17,37 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loaderArgs, loaderCode } from '../lib/node-launch.mjs';
 
 export const CODEX_MANIFEST = '.codex-plugin/plugin.json';
 const ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const readJson = (root, file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
-const quote = (text) => `"${text.replace(/["\\$`]/gu, '\\$&')}"`;
 
-/** The folder Codex installs this version into, as a shell expression. */
-export function codexRootExpression(root = ROOT) {
+/** The folder Codex installs this version into, as a JavaScript expression for `loaderCode`. */
+export function codexRootCode(root = ROOT) {
   const plugin = readJson(root, '.claude-plugin/plugin.json');
   const marketplace = readJson(root, '.claude-plugin/marketplace.json').name;
-  return `\${CODEX_HOME:-$HOME/.codex}/plugins/cache/${marketplace}/${plugin.name}/${plugin.version}`;
+  const parts = ['plugins', 'cache', marketplace, plugin.name, plugin.version].map((part) => {
+    if (!/^[\w.@-]+$/u.test(part)) throw new Error(`Codex manifest: "${part}" cannot be part of the install path.`);
+    return `'${part}'`;
+  });
+  return `p.join(process.env.CODEX_HOME||p.join(require('os').homedir(),'.codex'),${parts.join(',')})`;
 }
 
-/** One Claude MCP server as a Codex one: the same launcher, from the Codex folder. */
-function codexServer(server, rootExpression) {
-  if (server.command !== 'bash') throw new Error(`Codex manifest: a server must start with bash, not ${server.command}.`);
-  const args = server.args.map((arg) => (arg.startsWith('${CLAUDE_PLUGIN_ROOT}/')
-    ? `"$r/${arg.slice('${CLAUDE_PLUGIN_ROOT}/'.length)}"` : quote(arg)));
+const PREFIX = '${CLAUDE_PLUGIN_ROOT}/';
+
+/** One Claude MCP server as a Codex one: the same script, from the Codex folder. */
+function codexServer(name, server, code) {
+  const [script, ...rest] = server.args;
+  if (server.command !== 'node' || !script?.startsWith(PREFIX)) throw new Error(`Codex manifest: server "${name}" must run node ${PREFIX}<script>.`);
   // Codex passes a server only some of its environment; CODEX_HOME is named so
   // a person who moved Codex's folder still has the server find the plugin.
-  return { command: 'bash', args: ['-c', `r="${rootExpression}"; export CLAUDE_PLUGIN_ROOT="$r" UA_AGENT=codex; exec bash ${args.join(' ')}`], env_vars: ['CODEX_HOME'] };
+  return { command: 'node', args: loaderArgs(code, script.slice(PREFIX.length), ...rest), env_vars: ['CODEX_HOME'] };
 }
 
 export function codexManifest(root = ROOT) {
   const claude = readJson(root, '.claude-plugin/plugin.json');
-  const rootExpression = codexRootExpression(root);
+  const code = loaderCode(codexRootCode(root), { CLAUDE_PLUGIN_ROOT: { raw: 'r' }, UA_AGENT: 'codex' });
   return {
     name: claude.name,
     version: claude.version,
@@ -50,7 +57,7 @@ export function codexManifest(root = ROOT) {
     repository: 'https://github.com/unify-apps/unifyapps-headless',
     license: 'MIT',
     skills: claude.skills,
-    mcpServers: Object.fromEntries(Object.entries(claude.mcpServers).map(([name, server]) => [name, codexServer(server, rootExpression)])),
+    mcpServers: Object.fromEntries(Object.entries(claude.mcpServers).map(([name, server]) => [name, codexServer(name, server, code)])),
     interface: {
       displayName: 'UnifyApps Headless',
       shortDescription: 'Build UnifyApps solutions from Codex.',

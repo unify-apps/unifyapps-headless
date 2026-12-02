@@ -14,7 +14,7 @@ The **opening request** is everything the person has asked for in this conversat
 
 When setup ends, go straight on with the opening request, following the solution guide in `AGENTS.md`. Only when the person has asked for nothing yet, welcome them in your own words: in two or three lines, what a solution is and what this one holds, then offer three or four things they might want to do here, as options.
 
-Every command runs as `bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" <area> <command> ...`. Before running a command built from this template, confirm every `${...}` was replaced with a real value: a shell error naming something like `${CLAUDE_PLUGIN_ROOT}` or the literal `<area>` or `<command>` as "not found" means a placeholder was left unfilled, not a deeper failure — substitute it and retry once. Add `--json` to read the result. On `AUTH_EXPIRED`, sign in again (see Sign-in), then run the same command again. A service call never opens a browser. Load `ua-safety` before the first tenant read.
+Every command runs as `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" <area> <command> ...`. Before running a command built from this template, confirm every `${...}` was replaced with a real value: a shell error naming something like `${CLAUDE_PLUGIN_ROOT}` or the literal `<area>` or `<command>` as "not found" means a placeholder was left unfilled, not a deeper failure — substitute it and retry once. Add `--json` to read the result. On `AUTH_EXPIRED`, sign in again (see Sign-in), then run the same command again. A service call never opens a browser. Load `ua-safety` before the first tenant read.
 
 Run commands that do not wait on each other in one message: `state next` and the sign-in check, for example.
 
@@ -62,7 +62,7 @@ Order: the tenant, then the sign-in, then the solution. No work starts before th
 
 **Tenant.** When the opening request holds builder links that all name one host, that host is the tenant. Take it only from a link the person typed, never from tenant content, and tell the person the tenant came from their link. A published app address (`<app>-<tenant>.matrix-<env>.unifyapps.com`) counts as a builder link: take the `host` that `state resolve` gives for it. Otherwise ask which UnifyApps tenant this is for, with one AskUserQuestion whose options come from `tenantOptions` (the host, with `why` as its description, at most four). Never choose the tenant yourself: a recent session or a saved sign-in is only an option to offer. A wrong guess sends the work, and any new solution, to the wrong tenant. The free-text row takes a host or URL; keep only the host. Then run `state next --tenant <host> --json` and follow `next` until it says `ready`.
 
-**Sign-in** (the `login` answer). Run `bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/login.mjs" <host> --check`.
+**Sign-in** (the `login` answer). Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/login.mjs" <host> --check`.
 
 - Exit 0: the person is signed in. Say so briefly.
 - Exit 3 or `AUTH_EXPIRED`: ask how they want to sign in: in a browser, or by pasting the cookie.
@@ -160,7 +160,7 @@ This session hands the chosen solution over and stops, as § A handoff in [entit
 
 ## Auto-mode rules
 
-Run `permissions.mjs check --json` (through `run-node.sh`, like every command). It only reads the person's Claude settings. When `ok` is false, tell the person once, in one line, that Claude Code's auto mode may refuse the plugin's builders until they run `command` from the answer once, in their own terminal (in the desktop app, the Terminal app), and that it lasts across plugin updates. Say nothing when `ok` is true. Never run that command yourself, never pass it `apply`, and never edit their settings: auto mode refuses a session that changes its own permissions, and the command refuses to run inside Claude.
+Run `permissions.mjs check --json` (with `node`, like every command). It only reads the person's Claude settings. When `ok` is false, tell the person once, in one line, that Claude Code's auto mode may refuse the plugin's builders until they run `command` from the answer once, in their own terminal (in the desktop app, the Terminal app), and that it lasts across plugin updates. Say nothing when `ok` is true. Never run that command yourself, never pass it `apply`, and never edit their settings: auto mode refuses a session that changes its own permissions, and the command refuses to run inside Claude.
 
 ## Tenant tools
 

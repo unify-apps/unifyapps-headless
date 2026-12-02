@@ -11,8 +11,8 @@ The canvas renders an overlay open when the overlay block is SELECTED in the
 builder, and selection is addressable by URL: `?blockId=<overlay block id>`.
 
 ```bash
-bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser> open-page "<builder URL>?blockId=<sheetBlockId>"
-bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser> screenshot --filename=<sheet>.png
+node "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser> open-page "<builder URL>?blockId=<sheetBlockId>"
+node "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser> screenshot --filename=<sheet>.png
 ```
 
 `open-page` loads that exact URL, query included. The query survives

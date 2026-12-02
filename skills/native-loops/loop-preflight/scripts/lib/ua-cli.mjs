@@ -34,16 +34,14 @@ export function isLocalBuild(root, version) {
   }
 }
 
-/** How to start the CLI: $UA_CLI_OVERRIDE (a fake for tests), else run-node.sh + ua.mjs, else node. */
+/** How to start the CLI: $UA_CLI_OVERRIDE (a fake for tests), else ua.mjs with the Node that runs this. */
 export function uaInvocation(root) {
   const override = process.env.UA_CLI_OVERRIDE;
   if (override) {
     return /\.(?:mjs|cjs|js)$/u.test(override) ? { file: process.execPath, args: [override] } : { file: 'bash', args: [override] };
   }
   if (!root) return null;
-  const runNode = path.join(root, 'scripts', 'run-node.sh');
-  const cli = path.join(root, 'scripts', 'ua.mjs');
-  return fs.existsSync(runNode) ? { file: 'bash', args: [runNode, cli] } : { file: process.execPath, args: [cli] };
+  return { file: process.execPath, args: [path.join(root, 'scripts', 'ua.mjs')] };
 }
 
 export function parseJsonOutput(text) {

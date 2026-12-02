@@ -20,7 +20,7 @@ builder's Releases tab uses. Release management is confusing the first time, so 
 
 The main session runs this skill; no builder agent does. Every command below runs from the solution
 folder as
-`bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-release/scripts/release.mjs" <command> ...`.
+`node "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-release/scripts/release.mjs" <command> ...`.
 Work in `.sessions/<sessionId>/drafts/release/` (the work folder below).
 
 ## What each build needs

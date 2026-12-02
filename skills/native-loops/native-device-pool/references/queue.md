@@ -27,13 +27,13 @@ A queue file written before the loops renamed their words reads the same: the ki
 ## Commands
 
 ```sh
-bash "$S/device-pool.sh" queue add --run <run folder> --page <pageId> --page-name <Page> --pass <n> [--kind visual-check|retest|replay|touch-feedback|interaction|performance|acceptance|realtime|capture|loading|a11y|responsive|data-layer] [--platform mobile|web] [--regions a,b] [--version draft|published] --app <appId> --endpoint <url> --bundle-id <id> [--test-user u] [--sign-in-flow f] [--plan p] [--solution-dir d] [--issues <issue log>] [--steps <steps file in the run folder>] [--side before|after] [--note "max passes 4"]
-bash "$S/device-pool.sh" queue list [--status queued|running|done|failed] [--kind K] [--platform mobile|web] [--mine] [--run <run folder>]
-bash "$S/device-pool.sh" queue take [<id>] [--kind K] --udid <udid>          # a simulator test runner (platform mobile)
-bash "$S/device-pool.sh" queue take <id> --platform web                     # a WEB test runner: its browser folder, no simulator
-bash "$S/device-pool.sh" queue done <id> --result <folder> --summary "<line>" --gaps k --off b --missing s --shown "draft vN"
-bash "$S/device-pool.sh" queue fail <id> --reason "<what>"   |   queue requeue <id>   |   queue cancel <id> [--force]
-bash "$S/device-pool.sh" queue await <id> --wait 3600 [--poll 15]
+node "$S/device-pool.mjs" queue add --run <run folder> --page <pageId> --page-name <Page> --pass <n> [--kind visual-check|retest|replay|touch-feedback|interaction|performance|acceptance|realtime|capture|loading|a11y|responsive|data-layer] [--platform mobile|web] [--regions a,b] [--version draft|published] --app <appId> --endpoint <url> --bundle-id <id> [--test-user u] [--sign-in-flow f] [--plan p] [--solution-dir d] [--issues <issue log>] [--steps <steps file in the run folder>] [--side before|after] [--note "max passes 4"]
+node "$S/device-pool.mjs" queue list [--status queued|running|done|failed] [--kind K] [--platform mobile|web] [--mine] [--run <run folder>]
+node "$S/device-pool.mjs" queue take [<id>] [--kind K] --udid <udid>          # a simulator test runner (platform mobile)
+node "$S/device-pool.mjs" queue take <id> --platform web                     # a WEB test runner: its browser folder, no simulator
+node "$S/device-pool.mjs" queue done <id> --result <folder> --summary "<line>" --gaps k --off b --missing s --shown "draft vN"
+node "$S/device-pool.mjs" queue fail <id> --reason "<what>"   |   queue requeue <id>   |   queue cancel <id> [--force]
+node "$S/device-pool.mjs" queue await <id> --wait 3600 [--poll 15]
 ```
 
 `await` blocks until the request is done (exit 0, the record on stdout), failed (exit 1) or still pending when the wait runs out (exit 3, `STILL_PENDING` with the queue position). A run starts it in the background so the session is re-invoked when a test runner has measured for it; the loop orchestrator combines the two waits: an agent never waits for a simulator, it queues the check and carries on. `device-pool status` shows the queue.

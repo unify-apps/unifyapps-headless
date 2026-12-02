@@ -11,7 +11,7 @@ The approved conversations become an evaluation the run loop can start: a
 dataset, the metrics that check it and an experiment, all made through the
 agent builder as one plan.
 
-`N` is `bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`;
+`N` is `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`;
 `T` is `node "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/loop-orchestrator/scripts/loops.mjs" target`.
 
 ## Gate

@@ -6,7 +6,7 @@ user-invocable: false
 
 # Native route map
 
-Build the app's navigation graph from page config and list the routes into one page. Reads only. UnifyApps Headless reads follow [shared rules](../loop-orchestrator/references/rules.md#ua-ownership); `UnifyApps Headless` below is UnifyApps Headless's own CLI, `bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`.
+Build the app's navigation graph from page config and list the routes into one page. Reads only. UnifyApps Headless reads follow [shared rules](../loop-orchestrator/references/rules.md#ua-ownership); `UnifyApps Headless` below is UnifyApps Headless's own CLI, `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`.
 
 | Situation | Read | Acceptance |
 | --- | --- | --- |

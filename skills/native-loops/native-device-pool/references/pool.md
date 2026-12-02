@@ -5,7 +5,7 @@ Goal: `N` simulators named `ua-sim-01` … `ua-sim-<NN>`, all on one iOS runtime
 ## Init
 
 ```sh
-bash "$S/device-pool.sh" pool init --count <N> --preview-app <path-or-url>
+node "$S/device-pool.mjs" pool init --count <N> --preview-app <path-or-url>
 ```
 
 `native-setup` runs this with the laptop's size: `loops.mjs` reads RAM and performance cores and passes `--count` (see `limits.md` of the loops). Without `--count`, `init` takes `config.pool.size` (`device-pool config set pool.size=<N>`; an older config's `pool.count` is read too), else the size of the pool that already exists, else the laptop default when the loops are installed beside this block.
@@ -43,7 +43,7 @@ What it does, in order, under the `pool-init` lock so two sessions cannot race i
 
 A simulator driven outside the pool has no reservation, so the hooks cannot keep other sessions off it and `device-pool status` does not show it. Add it instead:
 
-- **A new device:** `bash "$S/device-pool.sh" pool init --count <N+1>`. `init` keeps the existing devices and creates (or clones with `--clone-from <udid of a pool device>`, which keeps the app and the deep-link answer) only `loops-<N+1>`.
+- **A new device:** `node "$S/device-pool.mjs" pool init --count <N+1>`. `init` keeps the existing devices and creates (or clones with `--clone-from <udid of a pool device>`, which keeps the app and the deep-link answer) only `loops-<N+1>`.
 - **A simulator that already exists** (for example one you used by hand): shut it down, `xcrun simctl rename <udid> ua-sim-<NN+1>`, then `pool init --count <N+1>` adopts it by name and installs the Preview app when it is missing.
 - Then `pool status` lists it; `reserve` hands it out like the others. Set `pool.size` in the config (`device-pool config set pool.size=<N+1>`) so the doctor and the next `init` agree.
 

@@ -32,6 +32,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { nodeInvocation } from '../lib/node-launch.mjs';
 
 /** How an entry in that config is recognised as ours, so a person's own hooks are left alone. */
 const HOOK_ENTRY = path.join('scripts', 'codex-hooks.mjs');
@@ -51,7 +52,7 @@ export const codexConfigFile = () => path.join(process.env.CODEX_HOME || path.jo
  * behaviour the plugin does not have on Codex.
  */
 export function codexHooks(pluginRoot) {
-  const command = `bash "${path.join(pluginRoot, 'scripts', 'run-node.sh')}" "${path.join(pluginRoot, HOOK_ENTRY)}"`;
+  const command = `${nodeInvocation()} "${path.join(pluginRoot, HOOK_ENTRY)}"`;
   const entry = (timeout) => ({ hooks: [{ type: 'command', command, timeout }] });
   const matched = (matcher, timeout) => ({ matcher, ...entry(timeout) });
   return {

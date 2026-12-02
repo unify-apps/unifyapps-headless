@@ -45,7 +45,7 @@ export function blockError(result) {
   return data?.error?.message ?? data?.message ?? (String(result.stderr || result.stdout).trim().split('\n').filter(Boolean).at(-1) ?? `exit ${result.status}`);
 }
 
-/** UnifyApps Headless's CLI: `bash run-node.sh ua.mjs <args> --json` in the solution folder. */
+/** UnifyApps Headless's CLI: `node ua.mjs <args> --json` in the solution folder, with the Node that runs this. */
 export function ua(args, { cwd, session, timeout = 120_000 } = {}) {
   const override = process.env.LOOPS_UA_CLI;
   const full = [...args, ...(session ? ['--session', session] : []), '--json'];
@@ -56,8 +56,8 @@ export function ua(args, { cwd, session, timeout = 120_000 } = {}) {
     argv = [override, ...full];
   } else {
     if (!fs.existsSync(UA.cli)) throw missing(`UnifyApps Headless's CLI is not at ${UA.cli}`);
-    command = 'bash';
-    argv = [UA.runNode, UA.cli, ...full];
+    command = process.execPath;
+    argv = [UA.cli, ...full];
   }
   const result = spawnSync(command, argv, { cwd, encoding: 'utf8', timeout, maxBuffer: 256 << 20, stdio: ['ignore', 'pipe', 'pipe'] });
   const json = parseJsonOut(result.stdout);

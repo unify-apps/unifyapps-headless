@@ -11,7 +11,7 @@
 Every command runs as
 
 ```bash
-bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" \
+node \
   "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" <area> <command> … --json
 ```
 

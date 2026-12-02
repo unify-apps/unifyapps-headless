@@ -4,6 +4,26 @@ Notable changes to UnifyApps Headless.
 
 ## Unreleased
 
+- Bash is no longer needed to run the plugin, on macOS, Linux or Windows: every
+  MCP server and hook starts `node` directly instead of `bash run-node.sh`, the
+  Playwright server's launcher is now `scripts/playwright-mcp.mjs`, and the
+  hooks that run in Claude Code only or in Gemini CLI only check that in Node
+  rather than with a shell `[ -n … ]`. Skills run their scripts as
+  `node "<plugin>/…/x.mjs"`. Node 22 is the only requirement. Run the
+  permissions command once more (`/ua:setup` names it when it is needed) so
+  Claude Code's auto mode allows the `node` spelling.
+- The five skill scripts that were bash are Node now, with the same output and
+  exit codes: the design-critic loops' `wait-pages`, `capture` and `frames`, and
+  `device-pool`, which keeps choosing `LOOPS_NODE` or `config.nodeBin` and still
+  never fails a hook. Skills run them as `node "<path>.mjs"`.
+- macOS: `npx`, which starts the Playwright server and installs its browser,
+  runs the package through zsh instead of `/bin/sh` (bash on macOS), unless
+  `npm_config_script_shell` is set.
+- Windows: `install.ps1` installs from PowerShell, with a private Node 22 when
+  the machine has none, and the installer finds `claude.cmd`-style commands.
+  When the installer used its private Node, it writes that Node's full path
+  into the installed copy, since no `PATH` names it.
+
 - Security: the auto-mode allow rule for `run-node.sh` now names a plugin
   script. The old rule let the launcher run any arguments, so
   `run-node.sh -e "<code>"` ran without a prompt. Run the permissions command

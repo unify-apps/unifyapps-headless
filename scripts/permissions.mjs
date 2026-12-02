@@ -11,12 +11,14 @@
 // `apply` refuses to run inside a Claude Code session: auto mode refuses a
 // session that edits its own permissions, and a setting the agent could write
 // for itself would be no setting. The person runs it in their own terminal.
+import './lib/runtime-path.mjs'; // first: UnifyApps Headless's own runtimes on PATH, for the programs this starts
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ASK_RULES, allowRules, mergeRules, missingRules, retiredRules } from './lib/permission-rules.mjs';
 import { pluginId } from './release/plugin-id.mjs';
+import { nodeInvocation } from './lib/node-launch.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -44,7 +46,7 @@ export function versionsDir(configDir, { pluginRoot = root, env = process.env } 
 
 /** The one command the person runs in their own terminal. */
 export function fixCommand(pluginRoot = root) {
-  return `bash "${path.join(pluginRoot, 'scripts', 'run-node.sh')}" "${path.join(pluginRoot, 'scripts', 'permissions.mjs')}"`;
+  return `${nodeInvocation()} "${path.join(pluginRoot, 'scripts', 'permissions.mjs')}"`;
 }
 
 function readSettings(file) {

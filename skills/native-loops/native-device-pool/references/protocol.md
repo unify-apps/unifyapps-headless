@@ -2,7 +2,7 @@
 
 What a loop does in every device phase, in this order. Steps 1 and 8 are the reservation; 2 to 6 are preconditions the history showed were skipped (Home behind sign-in, a stale tree after a save, a device check on the wrong app version); 7 is the work. Argent tool names are the MCP names; a builder without the MCP runs the same tools as `argent run <tool> --args '<json>'` from Bash with its own reservation; the [Bash guard](hooks.md#the-bash-guard-argent-run-and-friends) applies the same rules to those calls, so name the reserved udid in `--args` or `--udid`. Below, `S="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-device-pool/scripts"`.
 
-1. **Acquire.** `bash "$S/device-pool.sh" acquire --task "<loop> <page>"` with a Bash timeout of at least 120 s. Loops pass `--wait 90` and retry up to six times; the output's `udid`, `bundleId` and `profile` are the only device values the phase uses. Exit 3 after the retries: report the holders and stop the phase.
+1. **Acquire.** `node "$S/device-pool.mjs" acquire --task "<loop> <page>"` with a Bash timeout of at least 120 s. Loops pass `--wait 90` and retry up to six times; the output's `udid`, `bundleId` and `profile` are the only device values the phase uses. Exit 3 after the retries: report the holders and stop the phase.
 
 2. **Boot.** `mcp__argent__boot-device {udid, headless: true}`. A no-op on a booted device; it also attaches argent's transport to the simulator, which the pool's own `simctl boot` does not.
 
@@ -12,7 +12,7 @@ What a loop does in every device phase, in this order. Steps 1 and 8 are the res
    - another app open → `mcp__argent__shake`, then "Exit Application" in the DebugMenu (take the tap point from the tree the shake returned);
    - `mcp__argent__open-url {udid, url: "matrix://open?url=<app endpoint>"}`;
    - the first deep link on a simulator shows iOS's "Open in UnifyApps Preview?": `mcp__argent__await-ui-element {condition: "visible", selector: {text: "Open"}, timeoutMs: 3000}` and tap "Open" once; record it with `pool set <udid> deepLinkPromptSeen=true`;
-   - choose Draft or Published as the run requires (the DebugMenu's switch): the fix and build loops always open Draft, since the Preview app runs drafts and the loops never publish; Published only when the person saw the issue on the published app. A client build (the app's own store or test build, which the test loop uses) runs the published app only, and record what the device now shows: `bash "$S/device-pool.sh" pool set <udid> currentApp.endpoint=<endpoint> currentApp.version="draft v<N>"` (or `published v<M>`).
+   - choose Draft or Published as the run requires (the DebugMenu's switch): the fix and build loops always open Draft, since the Preview app runs drafts and the loops never publish; Published only when the person saw the issue on the published app. A client build (the app's own store or test build, which the test loop uses) runs the published app only, and record what the device now shows: `node "$S/device-pool.mjs" pool set <udid> currentApp.endpoint=<endpoint> currentApp.version="draft v<N>"` (or `published v<M>`).
 
    Dismiss a LogBox banner before the first tap of the phase.
 
@@ -23,7 +23,7 @@ What a loop does in every device phase, in this order. Steps 1 and 8 are the res
 
 7. **Actions.** The phase's taps, screenshots, measurements and flows. Tap points come from the tree the last tool returned, never from pixels. Measurement screenshots use `mcp__argent__screenshot {udid, scale: 1.0, includeImageInContext: false}` and go to disk; the report embeds downscaled copies and at most two images per pass are looked at. A memory warning, which some rendering bugs need before they show ([device traps](../../loop-orchestrator/references/device-traps.md) D17): `printf 1 > ~/Library/Developer/CoreSimulator/Devices/<udid>/data/var/run/memory_warning_simulation`, then a fresh layout.
 
-8. **Release.** `bash "$S/device-pool.sh" release` on every exit path of the phase: success, error, stop. A phase that forgets this holds a simulator until the hook on Claude Code's Stop event or the TTL frees it.
+8. **Release.** `node "$S/device-pool.mjs" release` on every exit path of the phase: success, error, stop. A phase that forgets this holds a simulator until the hook on Claude Code's Stop event or the TTL frees it.
 
 ## Evidence row
 

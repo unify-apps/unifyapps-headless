@@ -8,8 +8,8 @@ Each one runs once, on the session's own device, then the step is retried once. 
 | a `native-*` tool answers `restart_required` | `mcp__argent__restart-app {udid, bundleId}`; the PostToolUse hook clears the device's `currentApp`, so redo [protocol](protocol.md) step 4 | retry |
 | `service_stale` | `argent server stop && argent server start --detach`, only when `device-pool status` shows no other session mid-phase (every session shares the one tool-server); otherwise wait and retry | retry |
 | `connect_pending` | wait and retry the tool, up to five times with a few seconds between | retry |
-| `init_failed` (the devtools injection never attached) | `bash "$S/device-pool.sh" pool boot --udid <udid>` (shutdown + boot), then `boot-device` again | redo steps 2–4 |
-| Preview app missing (`launch-app` fails, `pool status` shows `missing`) | `bash "$S/device-pool.sh" pool install --udid <udid>`; happened 9 times in one earlier app build | redo steps 3–4 |
+| `init_failed` (the devtools injection never attached) | `node "$S/device-pool.mjs" pool boot --udid <udid>` (shutdown + boot), then `boot-device` again | redo steps 2–4 |
+| Preview app missing (`launch-app` fails, `pool status` shows `missing`) | `node "$S/device-pool.mjs" pool install --udid <udid>`; happened 9 times in one earlier app build | redo steps 3–4 |
 | `AUTH_EXPIRED` from UnifyApps Headless during a device phase | not a device problem: release the reservation, hand the run back with the message | stop |
 | `POOL_EXHAUSTED` after the retries | report the holders table; do not evict (`release --force` is for a human) | stop |
 | argent's tool-server will not start, or answers for the wrong service: its default port 3001 is held by another local server (`lsof -nP -iTCP:3001 -sTCP:LISTEN`) | `argent server start --detach --port 0` (any free port), only when `device-pool status` shows no other session mid-phase; `argent server status --json` names the port, and `argent run` and the MCP read it from argent's state file. `loops.mjs doctor` reports the holder | retry |

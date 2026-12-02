@@ -50,7 +50,7 @@ such check was possible, say so in `proof` instead of claiming one.
 
 **The page cache is your pre-write read.** When the dispatch gives you both
 ids, run
-`bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" entity context page <pageId> --app-id <interfaceId> --save --session <id> --json`
+`node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" entity context page <pageId> --app-id <interfaceId> --save --session <id> --json`
 (the `--session` of your `plan report` command, or of your brief) before any page read. It works from any folder. A page is about 140 KB, more
 than one Bash reply shows, so `--save` writes it to the `file` the reply names,
 a file named after this page, and prints only its `id`, `name` and `version`.

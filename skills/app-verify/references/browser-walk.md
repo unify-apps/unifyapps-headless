@@ -38,7 +38,7 @@ is `browser/` inside the work folder your message names. Below, `<browser>`
 stands for it:
 
 ```bash
-bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser> <command> [args]
+node "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser> <command> [args]
 ```
 
 **Start with `open-page <url>`**, and use it again for every next page. It
@@ -129,8 +129,8 @@ What each `open-page` exit means for the report:
 ## The builder page screenshot
 
 ```bash
-bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser> open-page "<builder URL>"
-bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser> screenshot --filename=<name>.png
+node "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser> open-page "<builder URL>"
+node "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser> screenshot --filename=<name>.png
 ```
 
 The file lands in `<browser>/<name>.png`.
@@ -173,9 +173,9 @@ right-edge cut from the frame itself — report it as the frame's own
 min-width clipping, not as an app defect.
 
 ```bash
-bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser> open-page "<preview URL>"
-bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser> page-shot 1440
-bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser> page-shot 1366
+node "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser> open-page "<preview URL>"
+node "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser> page-shot 1440
+node "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser> page-shot 1366
 ```
 
 Each sets the window to that device size (Laptop 1440 x 834, Laptop 1366 x
@@ -191,7 +191,7 @@ A page whose data hangs on a page input (a `requestId`, a record id) shows
 only its empty state without one. Give the input to the shot:
 
 ```bash
-bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser> page-shot 1440 --input requestId=r_123
+node "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser> page-shot 1440 --input requestId=r_123
 ```
 
 Each `--input <name>=<value>` goes on the last `open-page` URL as a query

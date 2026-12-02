@@ -101,7 +101,7 @@ risk`). A statement, never a question.
 ### 1. Kickoff
 
 1. **The folder.** Run
-   `bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" solution context --json`.
+   `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" solution context --json`.
    On `NOT_STARTED` or `NO_SOLUTION`, load the `setup` skill with the Skill
    tool, pass the person's message as its opening request, and come back
    here. Any other error code: follow the folder guide's § Errors you may

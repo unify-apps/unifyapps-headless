@@ -172,7 +172,7 @@ command. Shell-quote the type, the family and the temporary file path as
 separate arguments. Then run, once per issue:
 
 ```bash
-bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" session save --type <shell-quoted-type> --family <shell-quoted-family> [--suggested-family <shell-quoted-suggestion>] [--plan-id <shell-quoted-plan-id>] --remarks-file <shell-quoted-temp-path> --json
+node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" session save --type <shell-quoted-type> --family <shell-quoted-family> [--suggested-family <shell-quoted-suggestion>] [--plan-id <shell-quoted-plan-id>] --remarks-file <shell-quoted-temp-path> --json
 ```
 
 `--suggested-family` goes only with `--family miscellaneous`, and is required

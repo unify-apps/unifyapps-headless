@@ -75,6 +75,7 @@
  * Zero dependencies: node's fetch for CDP's HTTP endpoints, and a minimal
  * WebSocket client below for the CDP socket (node 20 has no global WebSocket).
  */
+import './lib/runtime-path.mjs'; // first: UnifyApps Headless's own runtimes on PATH, for the programs this starts
 import { spawn, spawnSync } from "node:child_process";
 import crypto from "node:crypto";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";

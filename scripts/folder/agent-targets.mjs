@@ -25,6 +25,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { assertHome, atomicFile } from '../lib/session-paths.mjs';
+import { nodeCommand } from '../lib/node-launch.mjs';
 
 const PLUGIN_ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url)));
 /** Where Codex, OpenCode and Copilot all look for a project's skills. */
@@ -52,11 +53,14 @@ export function pluginServers() {
 /**
  * The command a pointer file runs, built from the plugin's absolute paths.
  *
- * `.mcp.json` wraps every launcher in `bash -c` so that Claude Code can resolve
- * its own `$CLAUDE_PLUGIN_ROOT` at run time. No other tool sets that variable,
- * and passing the wrapper on would leave a shell line that resolves to nothing,
- * so the launcher is named directly instead: the plugin's own `run-node.sh`,
- * the bridge, and the route this server serves.
+ * `.mcp.json` starts every server through a few lines of Node that find the
+ * plugin from `$PLUGIN_ROOT`, `$CLAUDE_PLUGIN_ROOT` or the folder the host
+ * started in. Here the folder is known, so the script is named directly: Node,
+ * the bridge, and the route this server serves. No shell is involved.
+ *
+ * `command` is what starts Node: `nodeCommand()` (the private Node's full path
+ * when that is the one running, else `node`) for a file written on this
+ * machine, plain `node` for a file that is committed.
  *
  * Every run rewrites these files, so an update that installs the plugin in a new
  * folder moves the paths with it.
@@ -64,14 +68,14 @@ export function pluginServers() {
  * Throws when a server in `.mcp.json` is not one of the two launchers below,
  * rather than writing a pointer file that cannot start.
  */
-export function resolvedCommand(name, server) {
+export function resolvedCommand(name, server, command = nodeCommand()) {
   const script = (file) => path.join(PLUGIN_ROOT, 'scripts', file);
   const launcher = (server.args ?? []).join(' ');
   if (launcher.includes('mcp-bridge.mjs')) {
-    return { command: 'bash', args: [script('run-node.sh'), script('mcp-bridge.mjs'), `/mcp/${name}`] };
+    return { command, args: [script('mcp-bridge.mjs'), `/mcp/${name}`] };
   }
-  if (launcher.includes('playwright-mcp.sh')) {
-    return { command: 'bash', args: [script('playwright-mcp.sh')] };
+  if (launcher.includes('playwright-mcp.mjs')) {
+    return { command, args: [script('playwright-mcp.mjs')] };
   }
   throw new Error(`Cannot write a pointer file for the "${name}" MCP server: it uses a launcher this does not know.`);
 }

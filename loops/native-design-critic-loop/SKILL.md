@@ -29,7 +29,7 @@ Only one agent may drive a device at a time, so phase 1 is a single explorer. Cr
 
 Anything typed after `/ua:native-design-critic-loop` (the app, a device, `--pages`, `--flows`, `--page`) already answers its question. Ask the rest at once, then do not ask again until the report:
 
-1. Which app (name or bundle id / package) and which device (`list-devices`; prefer a running one). Never pick a simulator another session holds: `bash "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-device-pool/scripts/device-pool.sh" status` lists them. If the chosen device is one of the loops' `ua-sim-<nn>` simulators, reserve it with `device-pool.sh reserve --task "app critique" --prefer <udid>` before the first device call, and `release` it after the report, on every exit path.
+1. Which app (name or bundle id / package) and which device (`list-devices`; prefer a running one). Never pick a simulator another session holds: `node "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-device-pool/scripts/device-pool.mjs" status` lists them. If the chosen device is one of the loops' `ua-sim-<nn>` simulators, reserve it with `device-pool.mjs reserve --task "app critique" --prefer <udid>` before the first device call, and `release` it after the report, on every exit path.
    - On a physical iPhone, also ask whether a simulator or Android build of the same app exists. Only those can be screen-recorded, which catches flashes, blanks and frame-level timing that stills miss.
 2. Test account to use. Credentials go in argent secrets (`{{secret:NAME}}`), never in chat or files.
 3. Scope: whole app (default cap 25 pages), named flows, or **single page** (`--page`). A single page is explored and used completely, every sheet and after-action state included, and nothing else is walked.
@@ -45,10 +45,10 @@ Create the run folder (`RUN` below): `./app-critique/<app-slug>-<YYYYMMDD-HHMM>/
 
 Dispatch one `general-purpose` agent in the background with the explorer prompt in [references/agents.md](references/agents.md). It walks the app breadth first from launch and finishes each page while it is standing on it, so no page is walked to twice:
 
-1. **Capture** the page at rest with `scripts/capture.sh` (screenshot, tree and layout in one call) and add its row to `navmap.md`.
+1. **Capture** the page at rest with `scripts/capture.mjs` (screenshot, tree and layout in one call) and add its row to `navmap.md`.
 2. **Use the page.** A screenshot at rest shows maybe a third of it; the rest hides behind controls: sheets, menus, popovers, long-press menus, swipe actions, expandable sections, pickers, tooltips, and the states that only appear after acting (loading, results, success, error, empty). Build a control ledger of every pressable and operate each one (within the off-limits list). Every surface that opens is captured as a state and probed like a page of its own. A surface whose tree matches one already probed elsewhere is only diffed and screenshotted. See "Use the page" in [references/capture.md](references/capture.md).
 3. **Run the behaviour probes** that fit the page type and each surface: back, scroll, keyboard, validation, loading, empty, background and resume, double tap, pull to refresh, press feedback, scroll indicators, optional passes.
-4. **Time it.** Measure the page open, back, every sheet and every allowed core action (3 runs each), plus cold start (3 launches, timed once per run, before any other timing), as in "Timing probes" in capture.md. On an iOS simulator or Android, also record the key transitions on video and turn them into frames and a change timeline with `scripts/frames.sh`.
+4. **Time it.** Measure the page open, back, every sheet and every allowed core action (3 runs each), plus cold start (3 launches, timed once per run, before any other timing), as in "Timing probes" in capture.md. On an iOS simulator or Android, also record the key transitions on video and turn them into frames and a change timeline with `scripts/frames.mjs`.
 5. **Reproduce before leaving.** Every behaviour that looks wrong (a tap that does nothing, a lost input, a wrong result) is tried a second time on the spot and recorded as `repro 2/2` or `repro 1/2`. An intermittent result is evidence too.
 6. Writes `ledger.md`, `probes.md`, `timings.md` and `states/`, then touches `pages/NN-<slug>/DONE`. A page is not done while its ledger has an untried row without a reason.
 
@@ -58,7 +58,7 @@ Behaviour is half of this review, and speed is part of behaviour. A page that lo
 
 ### 2. Critique (pipelined, evidence only)
 
-While the explorer runs, the main thread runs `bash "${CLAUDE_PLUGIN_ROOT}/loops/native-design-critic-loop/scripts/wait-pages.sh" RUN <pages-dispatched>` in the background. Each time it exits, dispatch critics for the newly finished pages and start it again with the new count, until it reports `EXPLORE_DONE`.
+While the explorer runs, the main thread runs `node "${CLAUDE_PLUGIN_ROOT}/loops/native-design-critic-loop/scripts/wait-pages.mjs" RUN <pages-dispatched>` in the background. Each time it exits, dispatch critics for the newly finished pages and start it again with the new count, until it reports `EXPLORE_DONE`.
 
 - **Page critics**, as pages finish: 2–3 small pages per agent. A page with more than about 20 states gets one critic per surface group instead (for a chat page: composer and attachments; sending and answers; answer actions and sheets; edge replies and navigation). Each gets its page folder, its page type, [references/checklist.md](references/checklist.md) and [references/taxonomy.md](references/taxonomy.md).
 - After `EXPLORE_DONE`, in one message: **one consistency critic** for all pages (the same thing should look and behave the same everywhere, theme included: colour per role, corner radius, shadow, borders, fonts, state styles) and **one flow critic** for the navigation map and probes (dead ends, lost state, confusing back stacks, tab behaviour, modals without a way out, flows that take too many steps).

@@ -6,7 +6,7 @@ user-invocable: false
 
 # Native test data
 
-A slow page is often slow only with many rows. Test with the biggest real record, or seed one big enough, and list everything you make. UnifyApps Headless and manifest rules are in [shared rules](../loop-orchestrator/references/rules.md#ua-ownership); `UnifyApps Headless` below is UnifyApps Headless's own CLI, `bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`.
+A slow page is often slow only with many rows. Test with the biggest real record, or seed one big enough, and list everything you make. UnifyApps Headless and manifest rules are in [shared rules](../loop-orchestrator/references/rules.md#ua-ownership); `UnifyApps Headless` below is UnifyApps Headless's own CLI, `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`.
 
 | Situation | Read | Acceptance |
 | --- | --- | --- |

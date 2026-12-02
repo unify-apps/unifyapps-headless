@@ -1,6 +1,6 @@
 # Procedure
 
-One page, one run. Work from the solution folder (where UnifyApps Headless is set up for the app's tenant). Below, `R="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-logic-review/scripts"` and `L="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-lint/scripts"`. `UnifyApps Headless` commands below are UnifyApps Headless's own CLI (`bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`). Write every file to `OUT`: inside a UnifyApps Headless loop run, `<run>/findings/logic/<pageId>/` of the run folder ([shared rules § Run folder](../../loop-orchestrator/references/rules.md#run-folder)); on its own, `<solution folder>/.nebula/loops/reviews/<pageId>-<version>/`.
+One page, one run. Work from the solution folder (where UnifyApps Headless is set up for the app's tenant). Below, `R="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-logic-review/scripts"` and `L="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-lint/scripts"`. `UnifyApps Headless` commands below are UnifyApps Headless's own CLI (`node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`). Write every file to `OUT`: inside a UnifyApps Headless loop run, `<run>/findings/logic/<pageId>/` of the run folder ([shared rules § Run folder](../../loop-orchestrator/references/rules.md#run-folder)); on its own, `<solution folder>/.nebula/loops/reviews/<pageId>-<version>/`.
 
 ## 1. Preflight
 

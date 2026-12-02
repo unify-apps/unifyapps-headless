@@ -2,8 +2,11 @@
 // The device pool: simulators, one reservation per session, page locks, named
 // locks, the device queue and the guard hooks, over LOOPS_HOME (default <UA_HOME>/loops, ~/.unifyapps-solutions/loops).
 // Zero dependencies, Node 22+.
-import { existsSync, realpathSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { accessSync, appendFileSync, constants, existsSync, readFileSync, realpathSync } from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { defaultHome } from './lib/home.mjs';
 import { parseArgs } from 'node:util';
 import { loopsHome, readConfig, ensureHome, statePaths } from './lib/state.mjs';
 import { handleHook, HOOK_EVENTS } from './lib/hooks.mjs';
@@ -288,8 +291,50 @@ async function main(argv) {
   }
 }
 
+// What `device-pool.sh` did before this file was started directly:
+// - a Node the person chose wins over the one running: LOOPS_NODE, else
+//   config.json's nodeBin (a bin folder), so it is used for every command;
+// - `hook <event>` never fails the tool call that triggered it: it exits 0,
+//   and its errors go to <LOOPS_HOME>/logs/hooks.err when that folder exists.
+const CHOSEN = 'UA_DEVICE_POOL_NODE';
+const runnable = (file) => { try { accessSync(file, constants.X_OK); return true; } catch { return false; } };
+const sameFile = (a, b) => { try { return realpathSync(a) === realpathSync(b); } catch { return false; } };
+
+/** The Node the person chose, when it is not the one running, else null. */
+export function chosenNode(env = process.env) {
+  if (env[CHOSEN]) return null;
+  const home = env.LOOPS_HOME || defaultHome(env);
+  let nodeBin = null;
+  try { nodeBin = JSON.parse(readFileSync(path.join(home, 'config.json'), 'utf8')).nodeBin; } catch { /* no config */ }
+  const candidates = [env.LOOPS_NODE, typeof nodeBin === 'string' && nodeBin ? path.join(nodeBin, process.platform === 'win32' ? 'node.exe' : 'node') : null];
+  const found = candidates.find((file) => file && runnable(file));
+  return found && !sameFile(found, process.execPath) ? found : null;
+}
+
+/** In hook mode, errors go to the hooks log (or nowhere) and the exit is always 0. */
+function hookMode() {
+  const logs = path.join(process.env.LOOPS_HOME || defaultHome(), 'logs');
+  const log = existsSync(logs) ? path.join(logs, 'hooks.err') : null;
+  process.stderr.write = (chunk, ...rest) => {
+    if (log) { try { appendFileSync(log, chunk); } catch { /* a hook never fails on its log */ } }
+    const done = rest.find((arg) => typeof arg === 'function');
+    if (done) done();
+    return true;
+  };
+  const exit = process.exit.bind(process);
+  process.exit = () => exit(0);
+  process.on('uncaughtException', (error) => { process.stderr.write(`${error?.stack ?? error}\n`); exit(0); });
+}
+
 // Compare real paths: Node resolves the main module through symlinks (~/.claude/skills links), argv[1] does not.
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
+  const hook = process.argv[2] === 'hook';
+  const node = chosenNode();
+  if (node) {
+    const result = spawnSync(node, [fileURLToPath(import.meta.url), ...process.argv.slice(2)], { stdio: 'inherit', env: { ...process.env, [CHOSEN]: node } });
+    process.exit(hook ? 0 : (result.status ?? 1));
+  }
+  if (hook) hookMode();
   main(process.argv.slice(2)).then(
     (code) => process.exit(code),
     (error) => {

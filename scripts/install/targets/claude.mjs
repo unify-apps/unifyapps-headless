@@ -10,6 +10,7 @@ import { installLocal } from '../../install-local.mjs';
 import { pluginId } from '../../release/plugin-id.mjs';
 import { UA_HOME } from '../../lib/session-paths.mjs';
 import { run, versionOf, which } from '../util.mjs';
+import { nodeInvocation } from '../../lib/node-launch.mjs';
 
 const privateCopy = () => path.join(UA_HOME, 'runtime', 'claude', 'node_modules', '.bin');
 const claude = () => which('claude', [privateCopy()]);
@@ -32,7 +33,7 @@ export default {
     // The auto-mode rules live in the person's own Claude settings, and the
     // script refuses to run inside a Claude session, so a refusal is a note.
     const rules = spawnSync(process.execPath, [path.join(pluginRoot, 'scripts', 'permissions.mjs'), 'apply'], { encoding: 'utf8' });
-    if (rules.status !== 0) notes.push(`Auto-mode permission rules were not added. Run this in your own terminal: bash "${path.join(pluginRoot, 'setup.sh')}" --permissions`);
+    if (rules.status !== 0) notes.push(`Auto-mode permission rules were not added. Run this in your own terminal: ${nodeInvocation()} "${path.join(pluginRoot, 'scripts', 'permissions.mjs')}" apply`);
     return { start: 'Open a new terminal, run `claude`, and type /ua:setup.', notes };
   },
 

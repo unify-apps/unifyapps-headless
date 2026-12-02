@@ -15,7 +15,7 @@ CHECK=false
 case "${1:-}" in
   --check) CHECK=true ;;
   # Only the permission rules, for a person who installed before setup wrote them.
-  --permissions) exec bash "$HERE/scripts/run-node.sh" "$HERE/scripts/permissions.mjs" apply ;;
+  --permissions) exec node "$HERE/scripts/permissions.mjs" apply ;;
 esac
 have() { command -v "$1" >/dev/null 2>&1; }
 ok() { printf '  OK  %s\n' "$*"; }

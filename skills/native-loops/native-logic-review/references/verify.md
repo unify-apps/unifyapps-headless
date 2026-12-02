@@ -4,7 +4,7 @@ Every finding that depends on how the page behaves is proven before it is report
 
 ## 1. Is there a Preview build?
 
-Run `bash "$S/device-pool.sh" pool status --json`.
+Run `node "$S/device-pool.mjs" pool status --json`.
 
 | What it shows | Path |
 | --- | --- |

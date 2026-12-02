@@ -77,7 +77,7 @@ read cheaply is in the design skill's
 [knowledge-reads.md](../app-design/references/knowledge-reads.md). In short:
 
 - When your message already has both an app id and page id, first run
-  `bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" entity context page <pageId> --app-id <interfaceId> --save --json`,
+  `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" entity context page <pageId> --app-id <interfaceId> --save --json`,
   from any folder. `--save` writes the page to the `file` its reply names, a
   file named after this page, and prints only its `id`, `name` and
   `version`: check they are your page, then read the file. Never save the

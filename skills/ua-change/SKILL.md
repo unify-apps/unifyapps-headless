@@ -9,7 +9,7 @@ Load `ua-safety` before your first tenant read.
 
 # Build a change
 
-Every command runs as `bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" <area> <command> ...` with `--json`.
+Every command runs as `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" <area> <command> ...` with `--json`.
 
 A change asked in chat goes to its loop first (§ Loop first). A plan exists only when the person asked for one (the `plan` skill), and then § Run a plan applies.
 
@@ -28,7 +28,7 @@ A loop builds a change and proves it: pages in a browser or on a device, an AI a
    | A design or UX review | `review` | `ua:review-loop` |
 
 2. **The thing.** Name the app, AI agent or automation the ask is about, as the person gave it: its name, id or link. Otherwise the ticket key or Figma link; when the ask names an app and a link, pass the app. Never pass the whole sentence while it names a thing: the lookup matches a name, not the words around it. `cache app|agent|wf "<name>"` confirms a name you are unsure of. When the ask names no thing, pass the whole ask with the kind of thing you read it to be: [which loop](../native-loops/loop-orchestrator/references/which-loop.md) lists the kinds (`app`, `automation`, `ai-agent`, `content`, `object`, `unknown`) and when each fits. Never guess: an ask that could be two kinds is `unknown`, and the person is asked.
-3. **Resolve it.** Run `bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/loop-orchestrator/scripts/loops.mjs" target "<the thing>" --verb <verb> --json`, with `--mode` for `test`, and `--kind <kind>` (and `--app "<name>"` for an app) when you passed the whole ask.
+3. **Resolve it.** Run `node "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/loop-orchestrator/scripts/loops.mjs" target "<the thing>" --verb <verb> --json`, with `--mode` for `test`, and `--kind <kind>` (and `--app "<name>"` for an app) when you passed the whole ask.
 4. **Hand over.**
    - It names a `command`: load `ua:<command>` with the Skill tool.
    - `target` is `ticket` or `design`, or a `test` ask has no clear mode: load the verb's front door from step 1, whatever the `reason` says. It reads the ticket or the frames, or picks the mode, and names the loop.

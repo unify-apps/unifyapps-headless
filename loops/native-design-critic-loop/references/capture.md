@@ -30,7 +30,7 @@
       probe-*.png     a screenshot for every probe result
       timings.md      measured times for this page's opens and actions (see Timing probes)
       recording-*.mp4 simulator and Android only: video of the page's key transitions
-      frames-*/       frames and change timeline from scripts/frames.sh
+      frames-*/       frames and change timeline from scripts/frames.mjs
       states/         every surface and after-action state, .png + .txt
       DONE            empty marker: the page is final and a critic may start on it
   timings.md          app-wide timing table: cold start, every page open, every core action
@@ -53,9 +53,9 @@
 ## Base capture per page
 
 1. Wait for the page to settle: `await-screen-idle`, or `await-ui-element` for a known element.
-2. Run `scripts/capture.sh --udid <id> --out pages/NN-<slug>/screen --screen <W>x<H> --platform ios|android --layout`. One call saves `screen.png` at full resolution, `screen.txt` (the describe tree, verbatim) and `layout.json`. `--screen` is in points or dp from device.md, never pixels.
+2. Run `node scripts/capture.mjs --udid <id> --out pages/NN-<slug>/screen --screen <W>x<H> --platform ios|android --layout`. One call saves `screen.png` at full resolution, `screen.txt` (the describe tree, verbatim) and `layout.json`. `--screen` is in points or dp from device.md, never pixels.
    - Look at a downscaled shot (default scale) only when you need to decide where to go next.
-3. If the page scrolls, swipe momentum-free (`momentum: false`; older argent called it `settle: true`) until the content stops changing. Save each step with `capture.sh --out pages/NN-<slug>/scroll-N`, which writes `scroll-N.png` and its tree `scroll-N.txt`.
+3. If the page scrolls, swipe momentum-free (`momentum: false`; older argent called it `settle: true`) until the content stops changing. Save each step with `capture.mjs --out pages/NN-<slug>/scroll-N`, which writes `scroll-N.png` and its tree `scroll-N.txt`.
 4. Add a line to `navmap.md`:
 
    `NN | slug | page type | reached by | parent | notes`
@@ -76,13 +76,13 @@
 
 Sources: every interactive element in screen.txt, plus every control visible on the screenshot that the tree misses (icons, chevrons, avatars, chips, cards). Add new rows for controls found inside each surface you open. Done means no row left untried without a reason.
 
-**Operate every control** and capture each resulting state into `states/NN-<state>.png` and `.txt` with `capture.sh --out pages/NN-<slug>/states/NN-<state>`:
+**Operate every control** and capture each resulting state into `states/NN-<state>.png` and `.txt` with `capture.mjs --out pages/NN-<slug>/states/NN-<state>`:
 - tap; long-press (about 600 ms) on rows, bubbles, cards and text; swipe left and right on list rows; expand and collapse every chevron or "show more";
 - open every sheet, menu, picker, popover and dialog; inside it, operate its own controls, type into its inputs, then close it every way the platform allows (swipe down, tap outside, close button, Android back) and reopen to see if input was kept;
 - perform the core action when the brief allows (send the message, apply the filter, add the item) and stay for every after-action state: in-progress, streaming, thoughts or reasoning, result, actions on the result, error, empty;
 - repeat the core action with edge input: very long, multi-line, gibberish, a query with no answer, an empty submit, a double submit, a second action while the first is still running, backgrounding mid-action.
 
-**Bursts for transitions.** Straight after any action that changes the screen, run `capture.sh --burst 0,1,3 --out .../states/NN-<state>`: small frames at 0, 1 and 3 s, then the settled full-resolution frame and tree, in one call. Add more seconds for slow states (streaming, uploads). Fast burst frames may be the small screenshot an action returns; the settled frame of every state must be a full-resolution capture. A critic marks any finding that rests only on a small frame as `likely`. Record time to first feedback and time to final state. A blank, a jump or a flash between them is evidence.
+**Bursts for transitions.** Straight after any action that changes the screen, run `capture.mjs --burst 0,1,3 --out .../states/NN-<state>`: small frames at 0, 1 and 3 s, then the settled full-resolution frame and tree, in one call. Add more seconds for slow states (streaming, uploads). Fast burst frames may be the small screenshot an action returns; the settled frame of every state must be a full-resolution capture. A critic marks any finding that rests only on a small frame as `likely`. Record time to first feedback and time to final state. A blank, a jump or a flash between them is evidence.
 
 **Surfaces seen before.** The same sheet or menu often opens from several places. When a surface opens, compare its tree with the ones already probed (`diff` the two `.txt` files). Same labels and frames within about 1 pt: screenshot it, write "same as <path>" in the ledger, and do not probe it again. Any difference (a missing option, other spacing, kept or lost input): probe it fully, because that difference is the finding.
 
@@ -162,10 +162,10 @@ and add the page's lines to the run's `timings.md`. Round to 0.1 s. Record what 
 A video catches what single frames miss: flashes, blanks, jumps and frame-level timing. On targets that support it, for every page's key transitions (open, back, each sheet, the core action, a long scroll):
 
 1. `screen-recording-start`, perform the transition, wait until settled, `screen-recording-stop`; save as `pages/NN-<slug>/recording-<transition>.mp4`.
-2. Run `scripts/frames.sh <video> pages/NN-<slug>/frames-<transition>` (10 frames a second, plus `changes.txt`, a timeline of every visible change).
+2. Run `node scripts/frames.mjs <video> pages/NN-<slug>/frames-<transition>` (10 frames a second, plus `changes.txt`, a timeline of every visible change).
 3. In `timings.md`, record from the video: time to the first change after the tap, the last change (settled), and any spike that reverts within 0.5 s (a flash or blank). Copy the frames that show a problem into `states/`.
 
-On a physical iPhone this pass does not exist: say so in coverage, and rely on the timing probes and bursts. `frames.sh` needs `ffmpeg`; without it, skip this pass, say so in coverage, and rely on the same probes.
+On a physical iPhone this pass does not exist: say so in coverage, and rely on the timing probes and bursts. `frames.mjs` needs `ffmpeg`; without it, skip this pass, say so in coverage, and rely on the same probes.
 
 ## Measurements
 

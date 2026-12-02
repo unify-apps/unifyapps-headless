@@ -175,7 +175,7 @@ below the fold at 375, has a worse issue than any spacing problem.
 ### 2. Critique (pipelined, evidence only)
 
 While the explorer runs, the main thread runs
-`bash "${CLAUDE_PLUGIN_ROOT}/loops/app-design-critic-loop/scripts/wait-pages.sh" RUN <pages-dispatched>`
+`node "${CLAUDE_PLUGIN_ROOT}/loops/app-design-critic-loop/scripts/wait-pages.mjs" RUN <pages-dispatched>`
 in the background. Each time it exits, dispatch critics for the newly finished
 pages and start it again with the new count, until it reports `EXPLORE_DONE`.
 

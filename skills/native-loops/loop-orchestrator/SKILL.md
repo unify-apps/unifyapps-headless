@@ -67,9 +67,9 @@ every loop and skill:
 - `loops <cmd>` is `node "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/loop-orchestrator/scripts/loops.mjs" <cmd>`
   (`--help` on any command prints its lines; `--json` for machine output; every command takes `--session`).
 - `UnifyApps Headless <area> <cmd>` is
-  `bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" <area> <cmd>`,
+  `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" <area> <cmd>`,
   with `--json` and `--session <this session's id>`.
-- `device-pool <cmd>` is `bash "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-device-pool/scripts/device-pool.sh" <cmd>`:
+- `device-pool <cmd>` is `node "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-device-pool/scripts/device-pool.mjs" <cmd>`:
   the simulator pool and the reservations (MOBILE), and the device queue (both platforms).
 - `B` is `node "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser folder>`, UnifyApps Headless's own browser (WEB).
 - `W` is `${CLAUDE_PLUGIN_ROOT}/skills/web-loops/web-browser/scripts` (WEB).

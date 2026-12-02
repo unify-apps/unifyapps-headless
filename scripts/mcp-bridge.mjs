@@ -29,6 +29,7 @@
 // without the person's yes (`destructiveCall`), a page built by hand at a
 // sign-in address such as /login (`handBuiltAuthPage`), and a call that changes
 // an existing item without the version it read (`missingVersionProblem`).
+import './lib/runtime-path.mjs'; // first: UnifyApps Headless's own runtimes on PATH, for the programs this starts
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

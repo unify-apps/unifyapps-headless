@@ -8,7 +8,7 @@ user-invocable: false
 
 One machine, many sessions, a pool of simulators. A session holds one simulator at a time, through a reservation it makes at the start of a device phase and releases at the end. Everything lives under `LOOPS_HOME` (default `~/.unifyapps-solutions/loops`, or `$UA_HOME/loops`; a legacy `~/.agentic-loops` is moved there once, the first time a script runs). The plugin's hooks keep sessions off each other's devices. Shared rules are in [rules](../loop-orchestrator/references/rules.md#device-reservation-and-profiles).
 
-Below, `S="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-device-pool/scripts"` and `device-pool <cmd>` is `bash "$S/device-pool.sh" <cmd>`. `native-setup` builds the pool and installs the Preview app; this block is what it and every device step call.
+Below, `S="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-device-pool/scripts"` and `device-pool <cmd>` is `node "$S/device-pool.mjs" <cmd>`. `native-setup` builds the pool and installs the Preview app; this block is what it and every device step call.
 
 | Situation | Read | Acceptance |
 | --- | --- | --- |

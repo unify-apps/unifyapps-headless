@@ -119,6 +119,60 @@ for (const [event, groups] of Object.entries(hooks.hooks ?? {})) {
 }
 record('every declared MCP server and hook target exists', missingTargets.length === 0, missingTargets.join('\n        '));
 
+// 5b. Nothing the plugin starts needs bash: every server in every host's
+// manifest and every hook starts `node`, `.mcp.json` matches what its generator
+// writes, its few lines of Node start the named script as the entry point, and
+// the installer's pinning swaps only a bare `node`.
+try {
+  const { LAUNCH_FILES, ROOT_FROM_ENV, loaderArgs, loaderCode, nodeCommand, pinNode, runtimePath, RUNTIME_HOME } = await import(new URL('./lib/node-launch.mjs', import.meta.url));
+  const { mcpJsonIsCurrent } = await import(new URL('./release/mcp-json.mjs', import.meta.url));
+  const problems = [];
+  const commands = (value, out = []) => {
+    if (Array.isArray(value)) value.forEach((item) => commands(item, out));
+    else if (value && typeof value === 'object') {
+      if (typeof value.command === 'string') out.push(value.command);
+      Object.values(value).forEach((item) => commands(item, out));
+    }
+    return out;
+  };
+  for (const file of LAUNCH_FILES) {
+    for (const command of commands(JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')))) {
+      if (command !== 'node' && !command.startsWith('node ')) problems.push(`${file}: starts "${command.slice(0, 60)}", not node`);
+    }
+  }
+  if (!mcpJsonIsCurrent(root)) problems.push('.mcp.json is out of date: run node scripts/release/mcp-json.mjs');
+  const probe = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ua-launch-')));
+  fs.mkdirSync(path.join(probe, 'scripts'));
+  fs.writeFileSync(path.join(probe, 'scripts', 'probe.mjs'), "import path from 'node:path'; import { fileURLToPath } from 'node:url';\n"
+    + "process.stdout.write(`${path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)}:${process.argv.slice(2).join(',')}:${process.env.UA_AGENT ?? ''}`);\n");
+  const env = { ...process.env, PLUGIN_ROOT: '', CLAUDE_PLUGIN_ROOT: probe, UA_AGENT: '' };
+  const launched = spawnSync(process.execPath, loaderArgs(loaderCode(ROOT_FROM_ENV, { UA_AGENT: 'probe' }), 'scripts/probe.mjs', '/mcp/x'), { env, encoding: 'utf8' });
+  if (launched.stdout !== 'true:/mcp/x:probe') problems.push(`the .mcp.json loader did not start the script as its entry point: "${launched.stdout}" ${launched.stderr.trim().split('\n')[0] ?? ''}`);
+  const privateNode = path.join(RUNTIME_HOME, 'node', 'bin', 'node');
+  if (nodeCommand(privateNode) !== privateNode || nodeCommand('/usr/local/bin/node') !== 'node') problems.push('nodeCommand does not pin the private Node only');
+  if (!runtimePath('/usr/bin').startsWith(path.join(RUNTIME_HOME, 'node'))) problems.push('runtimePath does not put the private Node first');
+  const { npmShellEnv } = await import(new URL('./lib/node-launch.mjs', import.meta.url));
+  if (npmShellEnv({}, 'darwin', () => true).npm_config_script_shell !== '/bin/zsh') problems.push('npx on macOS would run its package through /bin/sh, which is bash');
+  if (npmShellEnv({ npm_config_script_shell: '/bin/dash' }, 'darwin', () => true).npm_config_script_shell !== '/bin/dash') problems.push('npmShellEnv replaced a shell the person chose');
+  if ('npm_config_script_shell' in npmShellEnv({}, 'linux', () => true)) problems.push('npmShellEnv changed npm on Linux');
+  for (const file of LAUNCH_FILES) {
+    fs.mkdirSync(path.dirname(path.join(probe, file)), { recursive: true });
+    fs.copyFileSync(path.join(root, file), path.join(probe, file));
+  }
+  if (pinNode(probe, 'node').length) problems.push('pinNode changed a copy for a bare node');
+  const pinned = '/opt/ua home/node';
+  pinNode(probe, pinned);
+  for (const file of LAUNCH_FILES) {
+    for (const command of commands(JSON.parse(fs.readFileSync(path.join(probe, file), 'utf8')))) {
+      if (command !== pinned && !command.startsWith(`"${pinned}" `)) problems.push(`pinNode left ${file} starting "${command.slice(0, 40)}"`);
+    }
+  }
+  fs.rmSync(probe, { recursive: true, force: true });
+  record('every server and hook starts node, with no shell', problems.length === 0, problems.slice(0, 8).join('\n        '));
+} catch (error) {
+  record('every server and hook starts node, with no shell', false, error.message);
+}
+
 // 6. Every skill folder the plugin manifest lists has a readable SKILL.md with
 // the two fields the Agent Skills format requires, and a name that matches its
 // folder. A skill short of either is skipped silently at load time.
@@ -523,8 +577,9 @@ try {
   const claudeSkills = JSON.parse(fs.readFileSync(path.join(root, '.claude-plugin', 'plugin.json'), 'utf8')).skills;
   if (JSON.stringify(manifest.skills) !== JSON.stringify(claudeSkills)) problems.push('the Codex manifest does not serve the same skill folders as the Claude one');
   for (const [name, server] of Object.entries(manifest.mcpServers ?? {})) {
-    const files = [...server.args[1].matchAll(/"\$r\/([^"]+)"/gu)].map((match) => match[1]);
-    if (!files.length || !files.every((file) => fs.existsSync(path.join(root, file)))) problems.push(`Codex server ${name} names a file that does not exist`);
+    const [flag, , file] = server.args;
+    if (server.command !== 'node' || flag !== '-e') problems.push(`Codex server ${name} does not start with node -e`);
+    if (!file || !fs.existsSync(path.join(root, file))) problems.push(`Codex server ${name} names a file that does not exist`);
   }
   record(`the installer knows ${TARGETS.map((target) => target.label).join(', ')}`, problems.length === 0, problems.slice(0, 8).join('\n        '));
 } catch (error) {
@@ -542,13 +597,29 @@ try {
   const servers = Object.keys(JSON.parse(fs.readFileSync(path.join(root, '.mcp.json'), 'utf8')).mcpServers).filter((name) => name !== 'playwright');
   for (const name of servers) if (!geminiManifest().mcpServers[name]) problems.push(`Gemini has no ${name} server`);
   if (!fs.readFileSync(path.join(root, 'commands', 'ua', 'setup.toml'), 'utf8').includes('skills/setup/SKILL.md')) problems.push('/ua:setup does not name the setup skill');
+  const { HOOK_IF_ROOT, HOOK_UNLESS_CLAUDE } = await import(new URL('./lib/node-launch.mjs', import.meta.url));
   const hooks = JSON.parse(fs.readFileSync(path.join(root, 'hooks', 'hooks.json'), 'utf8')).hooks;
   for (const event of ['SessionStart', 'SessionEnd', 'Notification', 'BeforeTool', 'AfterTool', 'BeforeAgent', 'AfterAgent', 'PreCompress', 'BeforeModel', 'AfterModel', 'BeforeToolSelection']) {
     for (const { command } of (hooks[event] ?? []).flatMap((group) => group.hooks)) {
       const gemini = command.includes('${extensionPath}');
-      if (gemini ? !command.startsWith('[ -z "${CLAUDE_PLUGIN_ROOT}" ] || exit 0;') : !command.startsWith('[ -n "${CLAUDE_PLUGIN_ROOT}" ] || exit 0;')) problems.push(`${event} hook runs in the wrong agent: ${command.slice(0, 80)}`);
+      const guard = gemini ? `node -e "${HOOK_UNLESS_CLAUDE}" "\${CLAUDE_PLUGIN_ROOT}" "\${extensionPath}" ` : `node -e "${HOOK_IF_ROOT}" "\${CLAUDE_PLUGIN_ROOT}" `;
+      if (!command.startsWith(guard)) problems.push(`${event} hook runs in the wrong agent: ${command.slice(0, 80)}`);
     }
   }
+  // The guards themselves: each runs its script in its own agent only.
+  const probe = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ua-guard-')));
+  fs.mkdirSync(path.join(probe, 'scripts'));
+  fs.writeFileSync(path.join(probe, 'scripts', 'probe.mjs'), "import path from 'node:path'; import { fileURLToPath } from 'node:url';\n"
+    + "process.stdout.write(`ran:${path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)}:${process.argv.slice(2).join(',')}`);\n");
+  const guarded = (code, ...args) => spawnSync(process.execPath, ['-e', code, ...args], { encoding: 'utf8' });
+  const cases = [
+    ['a Claude hook in Claude Code', guarded(HOOK_IF_ROOT, probe, 'scripts/probe.mjs', 'x'), 'ran:true:x'],
+    ['a Claude hook in Gemini', guarded(HOOK_IF_ROOT, '', 'scripts/probe.mjs'), ''],
+    ['the Gemini hook in Gemini', guarded(HOOK_UNLESS_CLAUDE, '', probe, 'scripts/probe.mjs'), 'ran:true:'],
+    ['the Gemini hook in Claude Code', guarded(HOOK_UNLESS_CLAUDE, probe, '', 'scripts/probe.mjs'), ''],
+  ];
+  for (const [label, result, want] of cases) if (result.status !== 0 || result.stdout !== want) problems.push(`${label}: exit ${result.status}, printed "${result.stdout}"${result.stderr ? ` ${result.stderr.trim().split('\n')[0]}` : ''}`);
+  fs.rmSync(probe, { recursive: true, force: true });
   const note = spawnSync(process.execPath, [path.join(root, 'scripts', 'gemini-session.mjs')], { encoding: 'utf8' });
   const context = JSON.parse(note.stdout || '{}').hookSpecificOutput?.additionalContext ?? '';
   if (!context.includes(root) || /[<>]/u.test(context)) problems.push('the Gemini session note does not name the plugin folder, or has angle brackets Gemini would escape');

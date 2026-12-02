@@ -11,7 +11,7 @@ One ticket at a time: planned, built by the automation agent and the FDE
 agent, and proven by test runs on seed records, each inspected step by step.
 
 Load `ua-safety` before the first tenant read. `N` is
-`bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`;
+`node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`;
 `T` is `node "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/loop-orchestrator/scripts/loops.mjs" target`;
 `RUN` is the run folder `automation/<slug>/build-<YYYYMMDD-HHMM>/`.
 

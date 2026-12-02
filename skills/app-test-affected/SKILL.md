@@ -80,8 +80,8 @@ yourself, then call again once.
 ## 2. The app
 
 1. The code app the PR belongs to: the app the person named, else the solution's apps
-   (`bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" entity context solution --json`)
-   whose `bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" cache app <id> --json` answers `mode` `code`. One such app: that one. Several:
+   (`node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" entity context solution --json`)
+   whose `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" cache app <id> --json` answers `mode` `code`. One such app: that one. Several:
    ask which with AskUserQuestion, the one whose name matches the repository first. None:
    ask the person for the app.
 2. The app's name in that `cache app` answer gives `<app slug>`. Without the CLI only:
@@ -89,7 +89,7 @@ yourself, then call again once.
    say so and stop.
 3. The platform screen URL is `https://<tenant host>/p/0/interfaces/<appId>/tests/test-cases`:
    a code app's id is the id Test Studio files its cases under, and
-   `bash "${CLAUDE_PLUGIN_ROOT}/scripts/run-node.sh" "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" solution context --json` names the tenant. Every app-testing call takes it as `url`.
+   `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" solution context --json` names the tenant. Every app-testing call takes it as `url`.
 4. `derive_matrix_url {url}` answers the deployed app's URL: the address the cases were
    recorded on, which the script needs to read their pages.
 

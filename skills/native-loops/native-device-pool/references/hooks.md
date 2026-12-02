@@ -16,7 +16,7 @@ The plugin runs the same six hook events two ways, both through `scripts/plugin-
 
 | Claude Code event | Matcher | `<event>` | Started by |
 | --- | --- | --- | --- |
-| `SessionStart` | — | `session-start` | `hooks/hooks.json`: `run-node.sh skills/native-loops/native-device-pool/scripts/plugin-hook.mjs <event>` |
+| `SessionStart` | — | `session-start` | `hooks/hooks.json`: `node skills/native-loops/native-device-pool/scripts/plugin-hook.mjs <event>` |
 | `SessionEnd` | — | `session-end` | the same |
 | `Stop` | — | `stop` | the same |
 | `PostToolUse` | `mcp__argent__.*` | `post-tool` | the same |
@@ -28,7 +28,7 @@ They run in every UnifyApps Headless session, mobile or not, so `plugin-hook.mjs
 - no `LOOPS_HOME/pool.json` → return at once, no output, no file created (a hook never moves the legacy home or a pre-rename `leases/` folder; the first `device-pool` command does);
 - `pretool-bash` whose command does not contain `argent` → never reaches this file: the tool guard checks first.
 
-`bash "$S/device-pool.sh" hook <event>` still runs the same handlers, for testing with stdin fixtures below.
+`node "$S/device-pool.mjs" hook <event>` still runs the same handlers, for testing with stdin fixtures below.
 
 Past that, hooks read files only, never `simctl`; on any internal error they print nothing and exit 0, except the stop-all check, which needs no state and runs first. Errors go to `logs/hooks.err` when the folder exists.
 
@@ -82,9 +82,9 @@ A hook is a process reading one JSON object on stdin:
 ```sh
 S="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-device-pool/scripts"
 printf '%s' '{"session_id":"me","hook_event_name":"PreToolUse","tool_name":"mcp__argent__stop-all-simulator-servers","tool_input":{},"cwd":"/tmp"}' \
-  | LOOPS_HOME=/tmp/loops-test bash "$S/device-pool.sh" hook pre-tool
+  | LOOPS_HOME=/tmp/loops-test node "$S/device-pool.mjs" hook pre-tool
 printf '%s' '{"session_id":"me","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"argent run restart-app --args '"'"'{\"udid\":\"<udid of another session>\"}'"'"'"},"cwd":"/tmp"}' \
-  | LOOPS_HOME=/tmp/loops-test bash "$S/device-pool.sh" hook pretool-bash
+  | LOOPS_HOME=/tmp/loops-test node "$S/device-pool.mjs" hook pretool-bash
 ```
 
 The first prints the deny once `/tmp/loops-test` holds a pool; both print nothing without one. `LOOPS_HOME` points the hook at any state folder, and `LOOPS_FAKE_SIMCTL=1` lets `pool init` build a pool without Xcode, which is how the plugin's tests set up a foreign reservation and an unreserved device before replaying each row of the tables.

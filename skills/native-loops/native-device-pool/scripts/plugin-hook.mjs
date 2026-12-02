@@ -5,6 +5,7 @@
 // (argent's MCP tools and Bash commands that name argent), so Bash pays no
 // second process. Without a pool every path returns at once, imports nothing
 // heavy and writes nothing. A hook never fails a session: errors are swallowed.
+import '../../../../scripts/lib/runtime-path.mjs'; // first: UnifyApps Headless's own runtimes on PATH, for the programs this starts
 import { existsSync, realpathSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';

@@ -21,6 +21,7 @@ import { compareVersions, parseVersion, readVersions, setCatalogueSource, setVer
 import { writeCodexManifest } from './codex-manifest.mjs';
 import { writeCopilotFiles } from './copilot-manifest.mjs';
 import { writeAntigravityFiles } from './antigravity-manifest.mjs';
+import { writeMcpJson } from './mcp-json.mjs';
 
 const ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url)));
 
@@ -72,6 +73,7 @@ export function prepare(root, options, tags = execFileSync('git', ['tag', '-l', 
     writeCodexManifest(root);
     writeCopilotFiles(root);
     writeAntigravityFiles(root);
+    writeMcpJson(root);
     // Antigravity installs a tag by URL, so the README names the newest one.
     if (!prerelease) {
       const readme = path.join(root, 'README.md');

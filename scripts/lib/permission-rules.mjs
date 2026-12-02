@@ -22,6 +22,8 @@
 // also accepts `run-node.sh -e "<any code>"`. Its rule therefore names the
 // script too: the first argument must be a `.mjs` file in the same versions
 // folder. The broad rule older releases wrote is RETIRED: `apply` takes it out.
+// The `node` rules hold to the same limit: `node` is allowed only with a `.mjs`
+// file from the versions folder as its first argument, never `node -e`.
 
 /** Every UnifyApps Headless MCP server, allowed whole, so a tool a later release adds is
  * covered too: auto mode refused tools no single-tool rule named (2026-10-11,
@@ -80,9 +82,11 @@ export const ASK_RULES = Object.freeze([
   'mcp__plugin_ua_playwright__browser_run_code_unsafe',
 ]);
 
-/** The commands a UnifyApps Headless skill runs by path, in both spellings: the
- * launcher with a plugin script as its first argument (with arguments after it,
- * and without, which ` *` does not match), and the CLI. */
+/** The commands a UnifyApps Headless skill runs by path, in both spellings: `node`
+ * with a plugin script as its first argument (with arguments after it, and
+ * without, which ` *` does not match), the CLI, and the `run-node.sh` launcher
+ * that releases up to 0.0.9 ran every script through, kept so a session still
+ * on one of those versions is not refused. */
 function cliRules(versionsDir, version) {
   const launcher = `${versionsDir}/${version}/scripts/run-node.sh`;
   const script = `${versionsDir}/${version === '*' ? '' : `${version}/`}*.mjs`;
@@ -91,6 +95,8 @@ function cliRules(versionsDir, version) {
     `Bash(bash ${launcher} ${script} *)`, `Bash(bash "${launcher}" "${script}" *)`,
     `Bash(bash ${launcher} ${script})`, `Bash(bash "${launcher}" "${script}")`,
     `Bash(node ${cli} *)`, `Bash(node "${cli}" *)`,
+    `Bash(node ${script} *)`, `Bash(node "${script}" *)`,
+    `Bash(node ${script})`, `Bash(node "${script}")`,
   ];
 }
 
