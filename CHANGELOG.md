@@ -2,7 +2,7 @@
 
 Notable changes to UnifyApps Headless.
 
-## Unreleased
+## 0.0.11
 
 - GitHub Copilot: the tenant tools (objects, apps, automations, …) now appear
   after setup. Copilot starts the plugin's MCP servers from its own plugin
