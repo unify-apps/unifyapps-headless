@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "lastTenant": "qa.unifyapps.com",
+  "tenantMcpUrls": {},
+  "tenantStorage": {
+    "qa.unifyapps.com": {
+      "storage": "platform",
+      "missing": [],
+      "checkedAt": "2026-12-02T11:07:25.151Z"
+    }
+  },
+  "tenantBindings": {},
+  "sessions": {},
+  "signIns": {
+    "es-cit-1": {
+      "cwd": "/sandbox/workspace/es-citations",
+      "tenant": "qa.unifyapps.com",
+      "at": "2026-12-02T11:07:25.172Z"
+    }
+  },
+  "workspaces": {}
+}
