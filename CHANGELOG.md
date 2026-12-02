@@ -2,7 +2,7 @@
 
 Notable changes to UnifyApps Headless.
 
-## Unreleased
+## 0.0.10
 
 - Bash is no longer needed to run the plugin, on macOS, Linux or Windows: every
   MCP server and hook starts `node` directly instead of `bash run-node.sh`, the
