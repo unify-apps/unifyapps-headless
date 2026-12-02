@@ -40,7 +40,7 @@ No platform UI and no hand-built task list. Ask in chat, in your own words. Unif
 
 ## Install
 
-UnifyApps Headless works in Claude Code, Codex, OpenCode, Gemini CLI, Antigravity and GitHub Copilot CLI. Install it in the agent you use, then sign in to your UnifyApps tenant with `/ua:setup`.
+UnifyApps Headless works in Claude Code, Codex, OpenCode, Gemini CLI, Antigravity, GitHub Copilot CLI and Kiro. Install it in the agent you use, then sign in to your UnifyApps tenant with `/ua:setup`.
 
 ### Claude Code
 
@@ -196,6 +196,30 @@ Remove:
 copilot plugin uninstall ua@unifyapps-headless
 copilot plugin marketplace remove unifyapps-headless
 ```
+
+---
+
+### Kiro
+
+Kiro has no plugin command that carries skills, MCP servers, builders and hooks together, so the installer writes each into Kiro's home, `~/.kiro`. Install with Kiro CLI 3 or later already installed (`kiro-cli --version`), either way:
+
+```bash
+# from GitHub, signed in with `gh auth login`
+gh api -H 'Accept: application/vnd.github.raw' repos/unify-apps/unifyapps-headless/contents/install.sh | bash -s -- --agents kiro
+
+# or from a clone of this repository
+bash setup.sh --agents kiro
+```
+
+Start `kiro-cli` in an empty folder and type `/ua-setup`. In Kiro every skill, builder and MCP server of UnifyApps Headless is named `ua-…`: `/ua:plan` is `/ua-plan`, the `app-agent` builder is `ua-app-agent`, the `object` server is `ua-object`.
+
+Update: run the install command again, then start a new Kiro session. Remove, from a clone:
+
+```bash
+bash setup.sh --uninstall --agents kiro
+```
+
+Kiro IDE reads the same skills, builders and servers from `~/.kiro`. It does not read the hooks there, so in the IDE the builders run without the UnifyApps Headless guard.
 
 ---
 

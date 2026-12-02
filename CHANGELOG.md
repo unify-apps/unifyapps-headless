@@ -23,7 +23,14 @@ Notable changes to UnifyApps Headless.
   the machine has none, and the installer finds `claude.cmd`-style commands.
   When the installer used its private Node, it writes that Node's full path
   into the installed copy, since no `PATH` names it.
-
+- Kiro: `bash setup.sh --agents kiro` installs UnifyApps Headless into Kiro CLI 3
+  and later. The tenant MCP servers, the skills (typed as `/ua-<name>`), the
+  builders (`ua-<name>`, each given only its own servers) and the hooks go into
+  `~/.kiro`, beside whatever the person keeps there. The builder guard runs on
+  Kiro: Kiro does not tell a hook which agent is calling, so the guard holds a
+  session to the builder rules from the moment it starts a builder until that
+  builder returns. Kiro IDE reads the same skills, builders and servers but not
+  the hooks.
 - Security: the auto-mode allow rule for `run-node.sh` now names a plugin
   script. The old rule let the launcher run any arguments, so
   `run-node.sh -e "<code>"` ran without a prompt. Run the permissions command
