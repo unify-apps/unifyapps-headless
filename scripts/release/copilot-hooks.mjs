@@ -120,6 +120,9 @@ export function selfTest(root = ROOT) {
   if (process.platform === 'win32') fs.copyFileSync(process.execPath, nodeFile);
   else fs.symlinkSync(fs.realpathSync(process.execPath), nodeFile);
   fs.mkdirSync(noNode);
+  // The private Node on its own, before any shell: if this fails, every case that needs it fails too.
+  const direct = spawnSync(nodeFile, ['-e', 'process.stdout.write(String(require("fs").readFileSync(0)))'], { input: 'direct-ok', encoding: 'utf8', timeout: 60_000 });
+  if (direct.stdout !== 'direct-ok') problems.push(`the private Node does not run by itself: ${direct.error?.code ?? `exit ${direct.status}`}, printed "${direct.stdout}" ${String(direct.stderr ?? '').trim().slice(0, 400)}`);
   // A PATH with the system's own folders and no Node.
   const bare = process.platform === 'win32'
     ? [path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32'), path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0')].join(';')
@@ -151,7 +154,7 @@ export function selfTest(root = ROOT) {
         env: { PATH: bare, HOME: probe, USERPROFILE: probe, UA_HOME: uaHome, SystemRoot: process.env.SystemRoot ?? '' },
       });
       const out = String(result.stdout ?? '').trim();
-      if (result.status !== 0 || !ok(out)) problems.push(`${label}: ${name}: ${result.error?.code === 'ETIMEDOUT' ? 'timed out after 60s' : `exit ${result.status}`}, printed "${out.slice(0, 160)}" ${String(result.stderr ?? '').trim().split('\n')[0] ?? ''}`);
+      if (result.status !== 0 || !ok(out)) problems.push(`${label}: ${name}: ${result.error?.code === 'ETIMEDOUT' ? 'timed out after 60s' : `exit ${result.status}`}, printed "${out.slice(0, 160)}" ${String(result.stderr ?? '').trim().replace(/\s+/gu, ' ').slice(0, 600)}`);
     }
   }
   // Best effort: on Windows a Node a timed-out hook left running still holds
