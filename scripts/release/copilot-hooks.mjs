@@ -128,6 +128,15 @@ export function selfTest(root = ROOT) {
     ? [path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32'), path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0')].join(';')
     : '/usr/bin:/bin';
 
+  // The machine's own environment with Node taken off PATH, as Copilot gives a
+  // hook. A bare environment is no test: on Windows, Node started from
+  // PowerShell with only a handful of variables prints nothing and never exits.
+  // Every spelling of PATH (Windows' is often `Path`) is dropped first, so the
+  // child gets exactly one.
+  const hookEnv = (set) => {
+    const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(path|ua_home|claude_plugin_root|npm_config_script_shell)$/iu.test(key)));
+    return { ...env, ...set };
+  };
   const runners = [];
   const bash = process.platform === 'win32' ? null : '/bin/bash';
   if (bash && fs.existsSync(bash)) runners.push(['bash', (form) => [bash, ['-c', form.bash]]]);
@@ -151,21 +160,9 @@ export function selfTest(root = ROOT) {
       const pluginRoot = name.startsWith('runs the real guard') ? fs.realpathSync(root) : plugin;
       const result = spawnSync(exe, args.map((arg) => arg.replaceAll(plugin, pluginRoot)), {
         input, encoding: 'utf8', timeout: 60_000,
-        env: { PATH: bare, HOME: probe, USERPROFILE: probe, UA_HOME: uaHome, SystemRoot: process.env.SystemRoot ?? '' },
+        env: hookEnv({ PATH: bare, HOME: probe, USERPROFILE: probe, UA_HOME: uaHome }),
       });
       const out = String(result.stdout ?? '').trim();
-      if ((result.status !== 0 || !ok(out)) && label !== 'bash' && name.startsWith('finds the private Node')) {
-        // Diagnostic: which part of the PowerShell line loses the output.
-        for (const [variant, code] of [
-          ['no stdin', `& '${nodeFile}' -e "console.log('A')"; exit 0`],
-          ['a literal piped', `'lit' | & '${nodeFile}' -e "process.stdin.on('data',d=>console.log('B:'+d))"; exit 0`],
-          ['$input piped', `$input | & '${nodeFile}' -e "process.stdin.on('data',d=>console.log('C:'+d)).on('end',()=>console.log('C-end'))"; exit 0`],
-          ['[Console]::In', `[Console]::In.ReadToEnd() | & '${nodeFile}' -e "process.stdin.on('data',d=>console.log('D:'+d))"; exit 0`],
-        ]) {
-          const v = spawnSync(exe, [...args.slice(0, -1), code], { input: '{"tool":"x"}', encoding: 'utf8', timeout: 20_000, env: { PATH: bare, HOME: probe, USERPROFILE: probe, SystemRoot: process.env.SystemRoot ?? '' } });
-          problems.push(`  diag ${label} [${variant}]: ${v.error?.code ?? `exit ${v.status}`}, out "${String(v.stdout ?? '').trim().replace(/\s+/gu, ' ').slice(0, 200)}" err "${String(v.stderr ?? '').trim().replace(/\s+/gu, ' ').slice(0, 300)}"`);
-        }
-      }
       if (result.status !== 0 || !ok(out)) problems.push(`${label}: ${name}: ${result.error?.code === 'ETIMEDOUT' ? 'timed out after 60s' : `exit ${result.status}`}, printed "${out.slice(0, 160)}" ${String(result.stderr ?? '').trim().replace(/\s+/gu, ' ').slice(0, 600)}`);
     }
   }
