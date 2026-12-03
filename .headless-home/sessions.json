@@ -1,0 +1,26 @@
+{
+  "version": 5,
+  "lastTenant": "ai-factory.engineering.unifyapps.com",
+  "tenantMcpUrls": {},
+  "tenantStorage": {
+    "ai-factory.engineering.unifyapps.com": {
+      "storage": "platform",
+      "missing": [],
+      "checkedAt": "2026-12-03T09:32:55.089Z"
+    }
+  },
+  "tenantBindings": {},
+  "sessions": {
+    "zz-menu-test-2": {
+      "path": "/sandbox/workspace/zz-menu-test-2",
+      "cwd": "/sandbox/workspace/zz-menu-test-2",
+      "tenant": "ai-factory.engineering.unifyapps.com",
+      "solutionId": "e_6b1139176e722b213032be4f",
+      "solutionName": "zz-menu-test-2",
+      "lastUsedAt": "2026-12-03T09:40:42.431Z",
+      "storage": "platform"
+    }
+  },
+  "signIns": {},
+  "workspaces": {}
+}

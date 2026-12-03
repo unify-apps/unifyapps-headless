@@ -1,0 +1,29 @@
+[
+  {
+    "id": "t1",
+    "title": "Create the no-code app zz-menu-test-2 and store its look",
+    "kind": "app",
+    "entity": { "kind": "app", "name": "zz-menu-test-2", "id": "zz-menu-test-2" },
+    "dependsOn": [],
+    "body": "Done when the tenant ai-factory.engineering.unifyapps.com holds one no-code app whose name is zz-menu-test-2, whose sub-domain id is zz-menu-test-2, and whose visibility is PRIVATE.\nStore the app look the spec's Contract gives for zz-menu-test-2, exactly the values on that line: primary #6B4226 / #8A5A38 / #4A2C18, page #FAF7F2, surface #FFFFFF / #F3EEE7, text #2B1D14 / #6B5A4C, borders #E0D8CD / #EDE7DE, status #2F6B4F / #8A5510 / #9C3131, font Manrope, type 12 / 14 / 18 / 30, weights 400 / 600, radius 4px / 8px / 12px, compact, gaps 8 inside / 24 between.\nCreate no page, no object, no automation and no data source in this task: it makes the app record and its look only.\nRead back the app overview after the write and quote the app's name, its id and that the look is stored on it.\nReport the app id in ids.entity, the read-back line in readBack, and any part of the look that could not be stored in unverified.",
+    "proof": "The app overview for zz-menu-test-2 answers with the app's name and its id, and the look read back from the app matches the values the spec gives."
+  },
+  {
+    "id": "t2",
+    "title": "Build the Menu page of zz-menu-test-2",
+    "kind": "page-layout",
+    "entity": { "kind": "page", "name": "Menu", "app": "zz-menu-test-2", "appId": "zz-menu-test-2" },
+    "dependsOn": ["t1"],
+    "body": "Done when the app zz-menu-test-2 holds one page named Menu at the address /menu, built to the design line the spec carries for the Menu page, and it is the app's only page and its default page.\nThe page holds three regions in this order. First a row of category tabs reading Hot Coffee, Iced Coffee and Tea and Other; pressing a tab changes which drinks are listed below and leaves the cart as it is. Second the drinks list of the chosen tab: each drink is a ruled row under its category showing the drink's name, its price in AED with two decimals, and a short description, with a quantity stepper on the row and an Add button on the row; the stepper starts at 1 and never goes below 1 or above 99. Third a bar fixed at the bottom of the page showing the number of items in the cart and the total of the cart, which reads 0 items and AED 0.00 while the cart is empty.\nHold the whole menu as sample data inside the page: about twelve clearly fictional drinks spread over the three categories, each with a name, a price and a short description. The page reads no object and writes no object, and pressing Add changes only what is held on the page.\nGive the page its three states: a loading state while the menu is being shown, the text \"No drinks in this category yet.\" inside the list when the chosen tab holds no drink, and the text \"Couldn't load the menu.\" with a Retry control when the sample menu cannot be shown.\nApply the app look of zz-menu-test-2 to the page, and use the sizes, gaps, radius and grouping that look names; the cart bar is the one dark band on the page and the rest of the page stays quiet.\nRead the page back and quote its address, its page id, the tab labels, and that the cart bar shows an item count and a total.\nReport the page id in ids.entity, the read-back line in readBack, and note in handover the exact page id and the app id the next task needs.",
+    "proof": "Reading the Menu page back answers with the page id, the address /menu, the three tab labels Hot Coffee, Iced Coffee and Tea and Other, drink rows that carry a name, a price and a description, a quantity stepper and an Add button on each row, and a cart bar reading an item count and a total."
+  },
+  {
+    "id": "t3",
+    "title": "Review the Menu page of zz-menu-test-2",
+    "kind": "page-review",
+    "entity": { "kind": "page", "name": "Menu", "app": "zz-menu-test-2", "appId": "zz-menu-test-2" },
+    "dependsOn": ["t2"],
+    "body": "Judge the built Menu page of zz-menu-test-2 against its job line, as the counter team member who opens it at the till and as a walk-in customer who opens it on a phone.\nThe job is: what drinks are there and what this round costs, and what is already in the cart; the main action is adding a drink to the cart; the states are loading, nothing in this category, and could not load.\nCheck that the category tabs read Hot Coffee, Iced Coffee and Tea and Other and switch which drinks are listed, that each drink row shows the drink's name, its price and a short description, that each row carries a quantity stepper and an Add button, and that the bar at the bottom of the page shows the number of items in the cart and the total.\nCheck that the page reads the app look of zz-menu-test-2 and that the cart bar is the page's strongest band while the rest of the page stays quiet, and check the three states are reachable and readable.\nTake two pictures of the page and judge them; name each fault you find as one line with the region it is in and the change you would make, and name anything you could not judge.",
+    "proof": "The review answers with a verdict on the Menu page, two pictures of it, and one line per fault naming its region and the change wanted, or a line saying no fault was found."
+  }
+]

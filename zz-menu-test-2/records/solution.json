@@ -1,0 +1,23 @@
+{
+  "createdTime": 1796290839110,
+  "deleted": false,
+  "entityType": "e_solution",
+  "id": "e_6b1139176e722b213032be4f",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796290984625,
+  "modifiedTime": 1796290984625,
+  "ownerUserId": 509520,
+  "properties": {
+    "name": "zz-menu-test-2",
+    "description": "The counter team and walk-in customers open one Menu page in the zz-menu-test-2 app to see the coffee shop's drinks and put a round together. They pick a category tab, read each drink's name, its price and a short description, set a quantity and press Add. A bar fixed at the bottom of the page shows how many items are in the cart and the running total. Every drink is sample data held inside the page: the page reads no object and writes no object, and nothing is published or deleted.",
+    "planId": "e_6b1139a86e722b213032c1e8",
+    "status": "planning"
+  },
+  "standard": false,
+  "tags": [
+    "Nebula",
+    "UnifyApps Headless"
+  ],
+  "version": 3
+}

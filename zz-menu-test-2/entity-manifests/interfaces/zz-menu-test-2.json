@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "interfaceId": "zz-menu-test-2",
+  "validatedAt": "2026-12-03T09:45:15.470Z",
+  "retiredKeys": [],
+  "members": [
+    {
+      "key": "e_interface:zz-menu-test-2",
+      "entityType": "e_interface",
+      "id": "zz-menu-test-2",
+      "parentKey": null
+    },
+    {
+      "key": "e_component:e_global_zz-menu-test-2",
+      "entityType": "e_component",
+      "id": "e_global_zz-menu-test-2",
+      "parentKey": "e_interface:zz-menu-test-2"
+    }
+  ]
+}

@@ -1,0 +1,818 @@
+{
+  "ok": true,
+  "styles": [
+    {
+      "key": "borderWidth",
+      "valueKind": "directional",
+      "storedContainer": "direction-map",
+      "conditional": {
+        "editable": false,
+        "slot": "inside-direction"
+      },
+      "acceptsCustomValue": true,
+      "storedShapeNote": "the value sits under a direction key: { all: <value> } applies to every side. Per side: { custom: { t, r, b, l } }, a listed id taken from that side's own list in options. A value is a listed option id, or any CSS value written bare in the same slot, e.g. { all: \"1px\" }. The panel edits this key only through its border-stroke control, which writes the three stroke keys together and stores this one as {\"all\":\"1px\"}. The panel mounts no condition editor on this key, so it holds a plain value — a condition object written here renders but no control can hold it afterwards.",
+      "storedExample": {
+        "linked": {
+          "borderWidth": {
+            "all": "border-0"
+          }
+        },
+        "typed": {
+          "borderWidth": {
+            "all": "1px"
+          }
+        },
+        "perSide": {
+          "borderWidth": {
+            "custom": {
+              "t": "border-t-0",
+              "r": "border-e-0",
+              "b": "border-b-0",
+              "l": "border-s-0"
+            }
+          }
+        },
+        "viaStrokeControl": {
+          "borderWidth": {
+            "all": "1px"
+          }
+        }
+      },
+      "options": {
+        "all": [
+          {
+            "id": "border-0",
+            "name": "None",
+            "styleValue": "0px"
+          },
+          {
+            "id": "border",
+            "name": "sm",
+            "styleValue": "1px"
+          },
+          {
+            "id": "border-2",
+            "name": "md",
+            "styleValue": "2px"
+          },
+          {
+            "id": "border-[3px]",
+            "name": "lg",
+            "styleValue": "3px"
+          },
+          {
+            "id": "border-4",
+            "name": "xl",
+            "styleValue": "4px"
+          }
+        ],
+        "x": [
+          {
+            "id": "border-x-0",
+            "name": "None",
+            "styleValue": "0px"
+          },
+          {
+            "id": "border-x",
+            "name": "sm",
+            "styleValue": "1px"
+          },
+          {
+            "id": "border-x-2",
+            "name": "md",
+            "styleValue": "2px"
+          },
+          {
+            "id": "border-x-[3px]",
+            "name": "lg",
+            "styleValue": "3px"
+          },
+          {
+            "id": "border-x-4",
+            "name": "xl",
+            "styleValue": "4px"
+          }
+        ],
+        "y": [
+          {
+            "id": "border-y-0",
+            "name": "None",
+            "styleValue": "0px"
+          },
+          {
+            "id": "border-y",
+            "name": "sm",
+            "styleValue": "1px"
+          },
+          {
+            "id": "border-y-2",
+            "name": "md",
+            "styleValue": "2px"
+          },
+          {
+            "id": "border-y-[3px]",
+            "name": "lg",
+            "styleValue": "3px"
+          },
+          {
+            "id": "border-y-4",
+            "name": "xl",
+            "styleValue": "4px"
+          }
+        ],
+        "t": [
+          {
+            "id": "border-t-0",
+            "name": "None",
+            "styleValue": "0px"
+          },
+          {
+            "id": "border-t",
+            "name": "sm",
+            "styleValue": "1px"
+          },
+          {
+            "id": "border-t-2",
+            "name": "md",
+            "styleValue": "2px"
+          },
+          {
+            "id": "border-t-[3px]",
+            "name": "lg",
+            "styleValue": "3px"
+          },
+          {
+            "id": "border-t-4",
+            "name": "xl",
+            "styleValue": "4px"
+          }
+        ],
+        "r": [
+          {
+            "id": "border-e-0",
+            "name": "None",
+            "styleValue": "0px"
+          },
+          {
+            "id": "border-e",
+            "name": "sm",
+            "styleValue": "1px"
+          },
+          {
+            "id": "border-e-2",
+            "name": "md",
+            "styleValue": "2px"
+          },
+          {
+            "id": "border-e-[3px]",
+            "name": "lg",
+            "styleValue": "3px"
+          },
+          {
+            "id": "border-e-4",
+            "name": "xl",
+            "styleValue": "4px"
+          }
+        ],
+        "b": [
+          {
+            "id": "border-b-0",
+            "name": "None",
+            "styleValue": "0px"
+          },
+          {
+            "id": "border-b",
+            "name": "sm",
+            "styleValue": "1px"
+          },
+          {
+            "id": "border-b-2",
+            "name": "md",
+            "styleValue": "2px"
+          },
+          {
+            "id": "border-b-[3px]",
+            "name": "lg",
+            "styleValue": "3px"
+          },
+          {
+            "id": "border-b-4",
+            "name": "xl",
+            "styleValue": "4px"
+          }
+        ],
+        "l": [
+          {
+            "id": "border-s-0",
+            "name": "None",
+            "styleValue": "0px"
+          },
+          {
+            "id": "border-s",
+            "name": "sm",
+            "styleValue": "1px"
+          },
+          {
+            "id": "border-s-2",
+            "name": "md",
+            "styleValue": "2px"
+          },
+          {
+            "id": "border-s-[3px]",
+            "name": "lg",
+            "styleValue": "3px"
+          },
+          {
+            "id": "border-s-4",
+            "name": "xl",
+            "styleValue": "4px"
+          }
+        ]
+      },
+      "customDirectionKeys": [
+        "t",
+        "r",
+        "b",
+        "l"
+      ],
+      "directions": [
+        "all",
+        "x",
+        "y",
+        "t",
+        "r",
+        "b",
+        "l"
+      ],
+      "panelLabel": [
+        "Border width"
+      ]
+    },
+    {
+      "key": "borderStyle",
+      "valueKind": "static-enum",
+      "storedContainer": "direction-map",
+      "conditional": {
+        "editable": false,
+        "slot": "inside-direction"
+      },
+      "acceptsCustomValue": true,
+      "storedShapeNote": "the value sits under a direction key: { all: <value> } applies to every side. Per side: { custom: { t, r, b, l } }, a listed id taken from that side's own list in options. A value is a listed option id, or any CSS value wrapped as { custom: \"solid\" }. The panel edits this key only through its border-stroke control, which writes the three stroke keys together and stores this one as {\"all\":\"border-solid\"}. The panel mounts no condition editor on this key, so it holds a plain value — a condition object written here renders but no control can hold it afterwards.",
+      "storedExample": {
+        "linked": {
+          "borderStyle": {
+            "all": "border-none"
+          }
+        },
+        "typed": {
+          "borderStyle": {
+            "all": "solid"
+          }
+        },
+        "perSide": {
+          "borderStyle": {
+            "custom": {
+              "t": "border-none",
+              "r": "border-none",
+              "b": "border-none",
+              "l": "border-none"
+            }
+          }
+        },
+        "viaStrokeControl": {
+          "borderStyle": {
+            "all": "border-solid"
+          }
+        }
+      },
+      "options": {
+        "all": [
+          {
+            "id": "border-none",
+            "name": "None",
+            "styleValue": "none",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "border-solid",
+            "name": "Solid",
+            "styleValue": "solid",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "border-dashed",
+            "name": "Dashed",
+            "styleValue": "dashed",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "border-dotted",
+            "name": "Dotted",
+            "styleValue": "dotted",
+            "hideStyleValueInUI": true
+          }
+        ]
+      },
+      "customDirectionKeys": [
+        "t",
+        "r",
+        "b",
+        "l"
+      ],
+      "directions": [
+        "all"
+      ],
+      "panelLabel": [
+        "Border style"
+      ]
+    },
+    {
+      "key": "layout",
+      "valueKind": "static-enum",
+      "storedContainer": "at-key",
+      "conditional": {
+        "editable": false,
+        "slot": "at-key"
+      },
+      "acceptsCustomValue": false,
+      "storedShapeNote": "the value sits DIRECTLY at appearance.styles.layout, with no direction wrapper. A value is the id of a listed option. The panel mounts no condition editor on this key, so it holds a plain value — a condition object written here renders but no control can hold it afterwards.",
+      "storedExample": {
+        "listed": {
+          "layout": "none"
+        },
+        "custom": {
+          "layout": {
+            "custom": "<value>"
+          }
+        }
+      },
+      "options": {
+        "all": [
+          {
+            "id": "none",
+            "name": "None"
+          },
+          {
+            "id": "flex-shrink-0",
+            "name": "Hug"
+          },
+          {
+            "id": "flex-shrink",
+            "name": "Contain"
+          },
+          {
+            "id": "flex-grow",
+            "name": "Fill"
+          },
+          {
+            "id": "self-start",
+            "name": "Start"
+          },
+          {
+            "id": "self-center",
+            "name": "Center"
+          },
+          {
+            "id": "self-end",
+            "name": "End"
+          },
+          {
+            "id": "self-stretch",
+            "name": "Stretch"
+          },
+          {
+            "id": "self-baseline",
+            "name": "Baseline"
+          },
+          {
+            "id": "self-auto",
+            "name": "Auto"
+          }
+        ]
+      },
+      "panelLabel": [
+        "Flex Layout",
+        "Flex layout",
+        "Layout"
+      ],
+      "alsoAnAppearanceProp": {
+        "blocks": [
+          "Chat",
+          "Form",
+          "Repeatable",
+          "RepeatableGrid",
+          "RepeatableList"
+        ],
+        "appearanceValues": [
+          "BUBBLE",
+          "column",
+          "row",
+          "list",
+          "grid"
+        ],
+        "styleValues": [
+          "none",
+          "flex-shrink-0",
+          "flex-shrink",
+          "flex-grow",
+          "self-start",
+          "self-center",
+          "self-end",
+          "self-stretch",
+          "self-baseline",
+          "self-auto"
+        ],
+        "panelLabel": "Layout",
+        "note": "on Chat, Form, Repeatable, RepeatableGrid, RepeatableList, 'appearance.layout' is a separate prop from 'appearance.styles.layout' and takes its own values — the ones listed in appearanceValues, not the style option ids."
+      }
+    },
+    {
+      "key": "height",
+      "valueKind": "enum-custom-unit",
+      "storedContainer": "at-key",
+      "conditional": {
+        "editable": false,
+        "slot": "at-key"
+      },
+      "acceptsCustomValue": true,
+      "storedShapeNote": "the value sits DIRECTLY at appearance.styles.height, with no direction wrapper. A value is a listed option id, or any CSS value in px / % wrapped as { custom: \"24px\" }. The panel mounts no condition editor on this key, so it holds a plain value — a condition object written here renders but no control can hold it afterwards.",
+      "storedExample": {
+        "listed": {
+          "height": "h-auto"
+        },
+        "custom": {
+          "height": {
+            "custom": "24px"
+          }
+        }
+      },
+      "options": {
+        "all": [
+          {
+            "id": "h-auto",
+            "name": "Auto",
+            "styleValue": "Auto"
+          },
+          {
+            "id": "h-[200px]",
+            "name": "xxs",
+            "styleValue": "200px"
+          },
+          {
+            "id": "h-[360px]",
+            "name": "xs",
+            "styleValue": "360px"
+          },
+          {
+            "id": "h-[400px]",
+            "name": "sm",
+            "styleValue": "400px"
+          },
+          {
+            "id": "h-[540px]",
+            "name": "md",
+            "styleValue": "540px"
+          },
+          {
+            "id": "h-[640px]",
+            "name": "lg",
+            "styleValue": "640px"
+          },
+          {
+            "id": "h-[1024px]",
+            "name": "xl",
+            "styleValue": "1024px"
+          },
+          {
+            "id": "h-full",
+            "name": "Fill",
+            "styleValue": "100%"
+          },
+          {
+            "id": "h-fit",
+            "name": "Fit",
+            "styleValue": "fit-content",
+            "hideStyleValueInUI": true
+          }
+        ]
+      },
+      "units": [
+        {
+          "id": "px",
+          "name": "px"
+        },
+        {
+          "id": "%",
+          "name": "%"
+        }
+      ],
+      "panelLabel": [
+        "Height"
+      ]
+    },
+    {
+      "key": "minHeight",
+      "valueKind": "enum-custom-unit",
+      "storedContainer": "at-key",
+      "conditional": {
+        "editable": false,
+        "slot": "at-key"
+      },
+      "acceptsCustomValue": true,
+      "storedShapeNote": "the value sits DIRECTLY at appearance.styles.minHeight, with no direction wrapper. A value is a listed option id, or any CSS value in px / % wrapped as { custom: \"24px\" }. The panel mounts no condition editor on this key, so it holds a plain value — a condition object written here renders but no control can hold it afterwards.",
+      "storedExample": {
+        "listed": {
+          "minHeight": "none"
+        },
+        "custom": {
+          "minHeight": {
+            "custom": "24px"
+          }
+        }
+      },
+      "options": {
+        "all": [
+          {
+            "id": "none",
+            "name": "None"
+          },
+          {
+            "id": "min-h-[200px]",
+            "name": "xxs",
+            "styleValue": "200px"
+          },
+          {
+            "id": "min-h-[360px]",
+            "name": "xs",
+            "styleValue": "360px"
+          },
+          {
+            "id": "min-h-[400px]",
+            "name": "sm",
+            "styleValue": "400px"
+          },
+          {
+            "id": "min-h-[540px]",
+            "name": "md",
+            "styleValue": "540px"
+          },
+          {
+            "id": "min-h-[640px]",
+            "name": "lg",
+            "styleValue": "640px"
+          },
+          {
+            "id": "min-h-[1024px]",
+            "name": "xl",
+            "styleValue": "1024px"
+          },
+          {
+            "id": "min-h-full",
+            "name": "fill",
+            "styleValue": "100%"
+          }
+        ]
+      },
+      "units": [
+        {
+          "id": "px",
+          "name": "px"
+        },
+        {
+          "id": "%",
+          "name": "%"
+        }
+      ],
+      "panelLabel": [
+        "Min Height",
+        "Min height"
+      ]
+    },
+    {
+      "key": "width",
+      "valueKind": "enum-custom-unit",
+      "storedContainer": "at-key",
+      "conditional": {
+        "editable": false,
+        "slot": "at-key"
+      },
+      "acceptsCustomValue": true,
+      "storedShapeNote": "the value sits DIRECTLY at appearance.styles.width, with no direction wrapper. A value is a listed option id, or any CSS value in px / % wrapped as { custom: \"24px\" }. The panel mounts no condition editor on this key, so it holds a plain value — a condition object written here renders but no control can hold it afterwards.",
+      "storedExample": {
+        "listed": {
+          "width": "w-auto"
+        },
+        "custom": {
+          "width": {
+            "custom": "24px"
+          }
+        }
+      },
+      "options": {
+        "all": [
+          {
+            "id": "w-auto",
+            "name": "Auto",
+            "styleValue": "Auto"
+          },
+          {
+            "id": "w-[200px]",
+            "name": "xxs",
+            "styleValue": "200px"
+          },
+          {
+            "id": "w-[360px]",
+            "name": "xs",
+            "styleValue": "360px"
+          },
+          {
+            "id": "w-[400px]",
+            "name": "sm",
+            "styleValue": "400px"
+          },
+          {
+            "id": "w-[540px]",
+            "name": "md",
+            "styleValue": "540px"
+          },
+          {
+            "id": "w-[640px]",
+            "name": "lg",
+            "styleValue": "640px"
+          },
+          {
+            "id": "w-[1024px]",
+            "name": "xl",
+            "styleValue": "1024px"
+          },
+          {
+            "id": "w-full",
+            "name": "Fill",
+            "styleValue": "100%"
+          },
+          {
+            "id": "inherit",
+            "name": "Inherit",
+            "styleValue": "inherit",
+            "hideStyleValueInUI": true
+          },
+          {
+            "id": "w-fit",
+            "name": "Fit Content",
+            "styleValue": "fit-content",
+            "hideStyleValueInUI": true
+          }
+        ]
+      },
+      "units": [
+        {
+          "id": "px",
+          "name": "px"
+        },
+        {
+          "id": "%",
+          "name": "%"
+        }
+      ],
+      "panelLabel": [
+        "Width"
+      ]
+    },
+    {
+      "key": "alignItems",
+      "valueKind": "static-enum",
+      "storedContainer": "at-key",
+      "conditional": {
+        "editable": false,
+        "slot": "at-key"
+      },
+      "acceptsCustomValue": false,
+      "storedShapeNote": "the value sits DIRECTLY at appearance.styles.alignItems, with no direction wrapper. A value is the id of a listed option. The panel mounts no condition editor on this key, so it holds a plain value — a condition object written here renders but no control can hold it afterwards.",
+      "storedExample": {
+        "listed": {
+          "alignItems": "items-start"
+        },
+        "custom": {
+          "alignItems": {
+            "custom": "<value>"
+          }
+        }
+      },
+      "options": {
+        "all": [
+          {
+            "id": "items-start",
+            "name": "Start"
+          },
+          {
+            "id": "items-center",
+            "name": "Center"
+          },
+          {
+            "id": "items-end",
+            "name": "End"
+          },
+          {
+            "id": "items-stretch",
+            "name": "Stretch"
+          },
+          {
+            "id": "items-baseline",
+            "name": "Baseline"
+          }
+        ]
+      },
+      "alsoAnAppearanceProp": {
+        "blocks": [
+          "Stack"
+        ],
+        "appearanceValues": [
+          "flex-start",
+          "center",
+          "flex-end",
+          "stretch"
+        ],
+        "styleValues": [
+          "items-start",
+          "items-center",
+          "items-end",
+          "items-stretch",
+          "items-baseline"
+        ],
+        "panelLabel": "Align",
+        "note": "on Stack, 'appearance.alignItems' is a separate prop from 'appearance.styles.alignItems' and takes its own values — the ones listed in appearanceValues, not the style option ids."
+      }
+    },
+    {
+      "key": "justifyContent",
+      "valueKind": "static-enum",
+      "storedContainer": "at-key",
+      "conditional": {
+        "editable": false,
+        "slot": "at-key"
+      },
+      "acceptsCustomValue": false,
+      "storedShapeNote": "the value sits DIRECTLY at appearance.styles.justifyContent, with no direction wrapper. A value is the id of a listed option. The panel mounts no condition editor on this key, so it holds a plain value — a condition object written here renders but no control can hold it afterwards.",
+      "storedExample": {
+        "listed": {
+          "justifyContent": "justify-start"
+        },
+        "custom": {
+          "justifyContent": {
+            "custom": "<value>"
+          }
+        }
+      },
+      "options": {
+        "all": [
+          {
+            "id": "justify-start",
+            "name": "Start"
+          },
+          {
+            "id": "justify-center",
+            "name": "Center"
+          },
+          {
+            "id": "justify-end",
+            "name": "End"
+          },
+          {
+            "id": "justify-between",
+            "name": "Space Between"
+          },
+          {
+            "id": "justify-around",
+            "name": "Space Around"
+          },
+          {
+            "id": "justify-evenly",
+            "name": "Space Evenly"
+          }
+        ]
+      },
+      "alsoAnAppearanceProp": {
+        "blocks": [
+          "Stack"
+        ],
+        "appearanceValues": [
+          "flex-start",
+          "center",
+          "flex-end",
+          "space-between"
+        ],
+        "styleValues": [
+          "justify-start",
+          "justify-center",
+          "justify-end",
+          "justify-between",
+          "justify-around",
+          "justify-evenly"
+        ],
+        "panelLabel": "Distribute",
+        "note": "on Stack, 'appearance.justifyContent' is a separate prop from 'appearance.styles.justifyContent' and takes its own values — the ones listed in appearanceValues, not the style option ids."
+      }
+    }
+  ],
+  "notFound": []
+}

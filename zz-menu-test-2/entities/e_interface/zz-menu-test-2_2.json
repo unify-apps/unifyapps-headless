@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "key": "e_interface:zz-menu-test-2",
+  "entityType": "e_interface",
+  "id": "zz-menu-test-2",
+  "version": 2,
+  "cachedAt": "2026-12-03T09:45:15.460Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796291053597,
+    "deleted": false,
+    "entityType": "e_interface",
+    "grants": {
+      "configs": [
+        {
+          "permissions": [
+            "A",
+            "C",
+            "S",
+            "VI",
+            "D",
+            "T",
+            "E",
+            "V",
+            "M_L"
+          ],
+          "principalIds": [
+            "509520"
+          ],
+          "principalType": "USER"
+        }
+      ]
+    },
+    "id": "zz-menu-test-2",
+    "lastModifiedBy": 509520,
+    "lastPlatformUpdateBy": 509520,
+    "lastPlatformUpdateOn": 1796291070566,
+    "modifiedTime": 1796291070566,
+    "ownerUserId": 509520,
+    "properties": {
+      "standard": false,
+      "deviceDetails": {
+        "base": "desktop"
+      },
+      "metadata": {
+        "logo": {
+          "small": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg",
+          "large": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-lg-4.svg",
+          "favicon": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg"
+        },
+        "_counter": {
+          "_mqttTopicCounter": 0,
+          "_pageCount": 0,
+          "_moduleCount": 0,
+          "_templateComponentCount": 0
+        }
+      },
+      "solutionApp": false,
+      "manifest": {
+        "type": "WEB"
+      },
+      "flags": {
+        "shouldReEvaluateUsingEntityIds": true,
+        "shouldSkipReEvaluationOnServer": true
+      },
+      "type": "application",
+      "locale": {
+        "defaultLocale": "en-US"
+      },
+      "navigation": {
+        "secondary": [],
+        "defaultPageId": "",
+        "appearance": {
+          "SM": {
+            "primary": [],
+            "navigationItem": {
+              "selectionVariant": "stroke",
+              "labelVariant": "none"
+            },
+            "navigationBar": {
+              "overflowDetails": {
+                "icon": "Menu01",
+                "label": "More"
+              },
+              "position": "bottom",
+              "type": "fixed",
+              "navigatorType": "BottomTabsNavigator"
+            },
+            "styles": {
+              "width": "w-auto",
+              "height": {
+                "custom": "56px"
+              },
+              "borderWidth": {
+                "t": "border-t"
+              },
+              "borderColor": "border-secondary",
+              "borderRadius": {
+                "all": "rounded-none"
+              },
+              "padding": {
+                "all": "p-0"
+              }
+            }
+          },
+          "LG": {
+            "primary": [],
+            "navigationItem": {
+              "selectionVariant": "stroke",
+              "labelVariant": "none"
+            },
+            "navigationBar": {
+              "overflowDetails": {
+                "icon": "Menu01",
+                "label": "More"
+              },
+              "position": "start",
+              "type": "fixed",
+              "navigatorType": "Standard"
+            },
+            "styles": {
+              "width": {
+                "custom": "56px"
+              },
+              "height": "h-auto",
+              "borderWidth": {
+                "r": "border-e"
+              },
+              "borderColor": "border-secondary",
+              "borderRadius": {
+                "all": "rounded-none"
+              },
+              "gap": {
+                "y": "gap-y-3xl"
+              },
+              "padding": {
+                "t": "pt-lg"
+              },
+              "gapSecondary": {
+                "y": "gap-y-lg"
+              }
+            }
+          },
+          "XL": {
+            "primary": [],
+            "navigationItem": {
+              "selectionVariant": "stroke",
+              "labelVariant": "expandable"
+            },
+            "navigationBar": {
+              "overflowDetails": {
+                "icon": "Menu01",
+                "label": "More"
+              },
+              "position": "start",
+              "type": "fixed",
+              "navigatorType": "Standard"
+            },
+            "styles": {
+              "width": {
+                "custom": "56px"
+              },
+              "height": "h-auto",
+              "borderWidth": {
+                "r": "border-e"
+              },
+              "borderColor": "border-secondary",
+              "borderRadius": {
+                "all": "rounded-none"
+              },
+              "gap": {
+                "y": "gap-y-3xl"
+              },
+              "padding": {
+                "t": "pt-lg"
+              },
+              "gapSecondary": {
+                "y": "gap-y-lg"
+              }
+            }
+          },
+          "MD": {
+            "primary": [],
+            "navigationItem": {
+              "selectionVariant": "stroke",
+              "labelVariant": "none"
+            },
+            "navigationBar": {
+              "overflowDetails": {
+                "icon": "Menu01",
+                "label": "More"
+              },
+              "position": "start",
+              "type": "fixed",
+              "navigatorType": "Standard"
+            },
+            "styles": {
+              "width": {
+                "custom": "56px"
+              },
+              "height": "h-auto",
+              "borderWidth": {
+                "r": "border-e"
+              },
+              "borderColor": "border-secondary",
+              "borderRadius": {
+                "all": "rounded-none"
+              },
+              "gap": {
+                "y": "gap-y-3xl"
+              },
+              "padding": {
+                "t": "pt-lg"
+              },
+              "gapSecondary": {
+                "y": "gap-y-lg"
+              }
+            }
+          }
+        },
+        "primary": []
+      },
+      "interfacePageIdVsSlugMap": {
+        "e_global_zz-menu-test-2": "global-page-of-zz-menu-test-2"
+      },
+      "name": "zz-menu-test-2",
+      "theme": {
+        "defaultThemeId": "e_6b1139fe896707208125e637"
+      },
+      "provisionApp": false,
+      "entityDetailsMap": {
+        "e_global_zz-menu-test-2": {
+          "slug": "global-page-of-zz-menu-test-2",
+          "isPublic": false,
+          "type": "PAGE"
+        }
+      }
+    },
+    "standard": false,
+    "tags": [
+      "UnifyApps Headless"
+    ],
+    "version": 2
+  }
+}

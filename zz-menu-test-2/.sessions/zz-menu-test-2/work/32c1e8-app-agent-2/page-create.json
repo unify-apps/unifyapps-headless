@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "created": [
+    {
+      "id": "e_6b113f528967072081261aaf",
+      "entityType": "e_component",
+      "name": "Menu"
+    }
+  ],
+  "updated": [
+    {
+      "id": "zz-menu-test-2",
+      "entityType": "e_interface",
+      "name": "zz-menu-test-2"
+    }
+  ],
+  "deleted": [],
+  "warnings": [
+    "'Menu' (e_6b113f528967072081261aaf) is at /menu"
+  ],
+  "versions": {
+    "e_6b113f528967072081261aaf": 0,
+    "zz-menu-test-2": 3
+  }
+}

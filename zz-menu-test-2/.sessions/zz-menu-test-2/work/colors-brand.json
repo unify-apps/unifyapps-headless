@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "total": 24,
+  "tokens": [
+    "text-brand-primary",
+    "text-brand-dark",
+    "text-brand-darkest",
+    "text-brand-light",
+    "text-brand-lighter",
+    "text-brand-medium",
+    "text-brand-mild",
+    "text-brand-primary_alt",
+    "text-brand-secondary",
+    "text-brand-tertiary",
+    "text-palette-brand-secondary-100",
+    "text-palette-brand-secondary-200",
+    "text-palette-brand-secondary-25",
+    "text-palette-brand-secondary-300",
+    "text-palette-brand-secondary-400",
+    "text-palette-brand-secondary-50",
+    "text-palette-brand-secondary-500",
+    "text-palette-brand-secondary-600",
+    "text-palette-brand-secondary-700",
+    "text-palette-brand-secondary-800",
+    "text-palette-brand-secondary-900",
+    "text-palette-brand-secondary-950",
+    "text-utility-brand-200",
+    "text-utility-brand-300"
+  ],
+  "truncated": false,
+  "families": [
+    "brand",
+    "palette",
+    "utility"
+  ],
+  "note": "Store the token string as `appearance.color`. Typography also accepts { \"custom\": \"#RRGGBB\" }, which most blocks do not. The brand family is NAMED, not numbered: text-brand-primary exists, text-brand-600 does not."
+}

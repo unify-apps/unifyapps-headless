@@ -1,0 +1,73 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "query": "refresh",
+      "total": 9,
+      "icons": [
+        {
+          "id": "RefreshCcw01",
+          "label": "Refresh 1",
+          "category": "ARROWS"
+        },
+        {
+          "id": "RefreshCcw02",
+          "label": "Refresh 2",
+          "category": "ARROWS"
+        },
+        {
+          "id": "RefreshCcw05",
+          "label": "Refresh 5",
+          "category": "ARROWS"
+        },
+        {
+          "id": "RefreshCcw06",
+          "label": "Refresh 6",
+          "category": "ARROWS"
+        },
+        {
+          "id": "RefreshCw01",
+          "label": "Refresh",
+          "category": "ARROWS"
+        },
+        {
+          "id": "SvgRefreshCcw05Solid",
+          "label": "Refresh 5",
+          "category": "ARROWS"
+        },
+        {
+          "id": "ClockRefresh",
+          "label": "Clock Refresh",
+          "category": "TIME"
+        },
+        {
+          "id": "ClockRefresh2",
+          "label": "Clock Refresh 2",
+          "category": "TIME"
+        },
+        {
+          "id": "SvgRefreshCcw01Solid",
+          "label": "SvgRefreshCcw01Solid",
+          "category": "GENERAL"
+        }
+      ]
+    },
+    {
+      "query": "cart",
+      "total": 1,
+      "icons": [
+        {
+          "id": "SvgShoppingCart01",
+          "label": "Shopping Cart",
+          "category": "GENERAL"
+        }
+      ]
+    }
+  ],
+  "notFound": [
+    {
+      "query": "coffee",
+      "hint": "no icon name or label contains 'coffee' — try the concrete object the glyph depicts rather than the action it performs (a bin is 'trash', not 'delete'), or pass a category on its own to browse it: GENERAL, ALERTS_AND_FEEDBACK, ARROWS, CHARTS, COMMUNICATION, DEVELOPMENT, EDUCATION, EDITOR, FILES, FINANCE, IMAGES, LAYOUT, MEDIA_AND_DEVICES, SECURITY, TIME, TRAVEL, USERS, COMPONENTS, LOGOS, AI, CUSTOM, UNCATEGORIZED"
+    }
+  ]
+}
