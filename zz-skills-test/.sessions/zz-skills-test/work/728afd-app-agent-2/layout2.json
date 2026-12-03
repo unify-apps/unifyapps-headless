@@ -1,0 +1,82 @@
+{
+  "ok": true,
+  "created": [],
+  "updated": [
+    {
+      "id": "b_G84go",
+      "componentType": "Stack",
+      "displayName": "teamRowIdentity",
+      "parentId": "b_lfLRW"
+    },
+    {
+      "id": "b_Hi6zV",
+      "componentType": "Typography",
+      "displayName": "teamPersonName",
+      "parentId": "b_G84go"
+    },
+    {
+      "id": "b_OYxSu",
+      "componentType": "Typography",
+      "displayName": "teamPersonRole",
+      "parentId": "b_G84go"
+    },
+    {
+      "id": "b_sj2T0",
+      "componentType": "Tag",
+      "displayName": "teamStatusTag",
+      "parentId": "b_lfLRW"
+    },
+    {
+      "id": "b_m0LlP",
+      "componentType": "IconButton",
+      "displayName": "teamRowAction",
+      "parentId": "b_lfLRW"
+    },
+    {
+      "id": "b_Fm3j1",
+      "componentType": "Loader",
+      "displayName": "teamSkeleton1",
+      "parentId": "b_1cBvY"
+    },
+    {
+      "id": "b_98qiT",
+      "componentType": "Loader",
+      "displayName": "teamSkeleton2",
+      "parentId": "b_1cBvY"
+    },
+    {
+      "id": "b_dy6hj",
+      "componentType": "Loader",
+      "displayName": "teamSkeleton3",
+      "parentId": "b_1cBvY"
+    },
+    {
+      "id": "b_FIfYU",
+      "componentType": "Typography",
+      "displayName": "teamErrorText",
+      "parentId": "b_UzgRC"
+    },
+    {
+      "id": "b_jMrgr",
+      "componentType": "Button",
+      "displayName": "teamRetry",
+      "parentId": "b_UzgRC"
+    },
+    {
+      "id": "root_id",
+      "componentType": "Stack",
+      "displayName": "body"
+    },
+    {
+      "id": "b_l7JRc",
+      "componentType": "Typography",
+      "displayName": "teamHeading",
+      "parentId": "root_id"
+    }
+  ],
+  "deleted": [],
+  "versions": {
+    "e_6b1142c16169ec117472c1e4": 2,
+    "zz-skills-test": 5
+  }
+}

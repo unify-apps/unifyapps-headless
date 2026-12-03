@@ -1,0 +1,330 @@
+{
+  "pageId": "e_6b1142c16169ec117472c1e4",
+  "knowledgeTokens": ["ai-editing/batch-edits@c9442b","ai-editing/creating-blocks@6b14eb","ai-editing/condition-objects@642bcb","concepts/blocks@b85fa5","concepts/add-on-slots@1036e2","concepts/icon-names@f0f9a7","blocks/stack@af6398","blocks/loader@b04b36","blocks/typography@8ff481","blocks/repeatable@363102","blocks/tag@272ae3","blocks/icon-button@b9b662","blocks/button@8b5037","concepts/pages/loading-states@45e719","concepts/pages/creating-a-page@7398c8","concepts/interface-record/app-navigation@3bc3ff","concepts/appearance-styles@ce7640","concepts/data-sources@ff1c91","concepts/pages/routing-and-urls@7a3b2b","concepts/data-sources/run-behavior-and-triggering@61f470","ai-editing/prepare-data-source@579e49","actions/show-notification@566d6f","actions/control-data-source@a9bd37","concepts/pages/page-variables@10c4e2","concepts/functions@dde37d","concepts/pages/page-settings@8c307b","ai-editing/action-nodes@c435da","concepts/pages/page-layout@860ce5","concepts/data-binding/apps-and-integrations@7c804e","concepts/data-layer@c66111","concepts/data-binding/binding-context@dbec10","concepts/data-binding@62485f","concepts/data-binding/data-sources-meta@bf5a59","concepts/data-source-settings@2caed1","concepts/data-source-output-schema@e69d02","ai-editing/data-source-resource-shape@3f0d01"],
+  "steps": [
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Typography",
+        "tempId": "t_heading",
+        "name": "teamHeading",
+        "placement": { "parentBlockId": "root_id" },
+        "props": [
+          { "path": "content.type", "value": "PLAIN_TEXT" },
+          { "path": "content.value", "value": "Team" },
+          { "path": "appearance.variant", "value": "display-xs" },
+          { "path": "appearance.weight", "value": "semi-bold" },
+          { "path": "appearance.color", "value": "text-primary" }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Typography",
+        "tempId": "t_help",
+        "name": "teamHelp",
+        "placement": { "parentBlockId": "root_id" },
+        "props": [
+          { "path": "content.type", "value": "PLAIN_TEXT" },
+          { "path": "content.value", "value": "Who is on the team, what each person does, and whether they are free right now." },
+          { "path": "appearance.variant", "value": "text-sm" },
+          { "path": "appearance.weight", "value": "regular" },
+          { "path": "appearance.color", "value": "text-secondary" }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Repeatable",
+        "tempId": "t_roster",
+        "name": "teamRoster",
+        "placement": { "parentBlockId": "root_id" }
+      }
+    },
+    {
+      "tool": "delete_blocks",
+      "args": { "blockIds": ["t_roster.card"] }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Stack",
+        "tempId": "t_row",
+        "name": "teamRow",
+        "placement": { "parentBlockId": "t_roster" },
+        "children": [
+          {
+            "componentType": "Stack",
+            "tempId": "t_rowIdentity",
+            "children": [
+              { "componentType": "Typography", "tempId": "t_personName" },
+              { "componentType": "Typography", "tempId": "t_personRole" }
+            ]
+          },
+          { "componentType": "Tag", "tempId": "t_statusTag" },
+          { "componentType": "IconButton", "tempId": "t_rowAction" }
+        ]
+      }
+    },
+    {
+      "tool": "update_blocks",
+      "args": {
+        "edits": [
+          {
+            "blockId": "t_row",
+            "ops": [
+              { "op": "set", "path": "appearance.direction", "value": "row" },
+              { "op": "set", "path": "appearance.alignItems", "value": "center" },
+              { "op": "set", "path": "appearance.justifyContent", "value": "space-between" },
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-lg" } },
+              { "op": "set", "path": "appearance.styles.padding", "value": { "y": "py-md" } },
+              { "op": "set", "path": "appearance.styles.width", "value": "w-full" }
+            ]
+          },
+          {
+            "blockId": "t_rowIdentity",
+            "ops": [
+              { "op": "set", "path": "appearance.direction", "value": "column" },
+              { "op": "set", "path": "appearance.alignItems", "value": "flex-start" },
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-xxs" } },
+              { "op": "set", "path": "appearance.styles.layout", "value": "flex-grow" }
+            ]
+          },
+          {
+            "blockId": "t_personName",
+            "ops": [
+              { "op": "set", "path": "content.type", "value": "PLAIN_TEXT" },
+              { "op": "set", "path": "content.value", "value": "{{ t_roster['context']['item']['name'] }}" },
+              { "op": "set", "path": "appearance.variant", "value": "text-sm" },
+              { "op": "set", "path": "appearance.weight", "value": "semi-bold" },
+              { "op": "set", "path": "appearance.color", "value": "text-primary" }
+            ]
+          },
+          {
+            "blockId": "t_personRole",
+            "ops": [
+              { "op": "set", "path": "content.type", "value": "PLAIN_TEXT" },
+              { "op": "set", "path": "content.value", "value": "{{ t_roster['context']['item']['role'] }}" },
+              { "op": "set", "path": "appearance.variant", "value": "text-xs" },
+              { "op": "set", "path": "appearance.weight", "value": "regular" },
+              { "op": "set", "path": "appearance.color", "value": "text-secondary" }
+            ]
+          },
+          {
+            "blockId": "t_statusTag",
+            "ops": [
+              { "op": "set", "path": "content.label", "value": "{{ t_roster['context']['item']['status'] }}" },
+              { "op": "set", "path": "appearance.size", "value": "sm" },
+              { "op": "set", "path": "appearance.variant", "value": "soft" },
+              { "op": "set", "path": "appearance.shape", "value": "square" },
+              {
+                "op": "set",
+                "path": "appearance.color",
+                "value": {
+                  "conditionalValueFilters": [
+                    {
+                      "propertyValue": "success",
+                      "conditions": {
+                        "type": "filter",
+                        "payload": {
+                          "operator": "AND",
+                          "filters": [
+                            {
+                              "property": "{{ t_roster['context']['item']['status'] }}",
+                              "filter": { "operator": "EQUAL", "value": "available" }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "propertyValue": "warning",
+                      "conditions": {
+                        "type": "filter",
+                        "payload": {
+                          "operator": "AND",
+                          "filters": [
+                            {
+                              "property": "{{ t_roster['context']['item']['status'] }}",
+                              "filter": { "operator": "EQUAL", "value": "busy" }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "defaultValue": "gray"
+                }
+              }
+            ]
+          },
+          {
+            "blockId": "t_rowAction",
+            "ops": [
+              { "op": "set", "path": "content.icon", "value": "SvgVolumeMax" },
+              { "op": "set", "path": "content.addOns.tooltip.content", "value": "Say this person's name" },
+              { "op": "set", "path": "appearance.variant", "value": "ghost" },
+              { "op": "set", "path": "appearance.color", "value": "neutral" },
+              { "op": "set", "path": "appearance.size", "value": "sm" }
+            ]
+          },
+          {
+            "blockId": "t_roster",
+            "ops": [
+              { "op": "set", "path": "appearance.layout", "value": "list" },
+              { "op": "set", "path": "appearance.direction", "value": "vertical" },
+              {
+                "op": "set",
+                "path": "appearance.separator",
+                "value": {
+                  "enabled": true,
+                  "appearance": {
+                    "styles": {
+                      "backgroundColor": "bg-tertiary",
+                      "height": { "custom": "1px" },
+                      "width": "w-full"
+                    }
+                  }
+                }
+              },
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-0" } },
+              { "op": "set", "path": "appearance.styles.width", "value": "w-full" },
+              {
+                "op": "set",
+                "path": "content.data",
+                "value": "{{ [{\"id\":\"p1\",\"name\":\"Ada Lovelace\",\"role\":\"Process Analyst\",\"status\":\"available\"},{\"id\":\"p2\",\"name\":\"Grace Hopper\",\"role\":\"Systems Lead\",\"status\":\"busy\"},{\"id\":\"p3\",\"name\":\"Alan Turing\",\"role\":\"Data Scientist\",\"status\":\"away\"},{\"id\":\"p4\",\"name\":\"Katherine Johnson\",\"role\":\"Delivery Manager\",\"status\":\"available\"},{\"id\":\"p5\",\"name\":\"Linus Torvalds\",\"role\":\"Platform Engineer\",\"status\":\"busy\"}] }}"
+              },
+              { "op": "set", "path": "content.primaryKey", "value": { "key": "id", "path": "id" } }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Stack",
+        "tempId": "t_loading",
+        "name": "teamLoading",
+        "placement": { "parentBlockId": "root_id" },
+        "props": [{ "path": "visibility", "value": { "value": false } }],
+        "children": [
+          { "componentType": "Loader", "tempId": "t_skeleton1" },
+          { "componentType": "Loader", "tempId": "t_skeleton2" },
+          { "componentType": "Loader", "tempId": "t_skeleton3" }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Typography",
+        "tempId": "t_empty",
+        "name": "teamEmpty",
+        "placement": { "parentBlockId": "root_id" },
+        "props": [
+          { "path": "content.type", "value": "PLAIN_TEXT" },
+          { "path": "content.value", "value": "Nobody on the team to show yet." },
+          { "path": "appearance.variant", "value": "text-sm" },
+          { "path": "appearance.weight", "value": "regular" },
+          { "path": "appearance.color", "value": "text-secondary" },
+          { "path": "visibility", "value": { "value": false } }
+        ]
+      }
+    },
+    {
+      "tool": "create_block",
+      "args": {
+        "componentType": "Stack",
+        "tempId": "t_errorRow",
+        "name": "teamErrorRow",
+        "placement": { "parentBlockId": "root_id" },
+        "props": [{ "path": "visibility", "value": { "value": false } }],
+        "children": [
+          { "componentType": "Typography", "tempId": "t_errorText" },
+          { "componentType": "Button", "tempId": "t_retry" }
+        ]
+      }
+    },
+    {
+      "tool": "update_blocks",
+      "args": {
+        "edits": [
+          {
+            "blockId": "t_loading",
+            "ops": [
+              { "op": "set", "path": "appearance.direction", "value": "column" },
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-md" } },
+              { "op": "set", "path": "appearance.styles.width", "value": "w-full" }
+            ]
+          },
+          {
+            "blockId": "t_skeleton1",
+            "ops": [
+              { "op": "set", "path": "appearance.type", "value": "CONTENT" },
+              { "op": "set", "path": "appearance.contentStyle", "value": "solid" },
+              { "op": "set", "path": "appearance.styles.height", "value": { "custom": "56px" } },
+              { "op": "set", "path": "appearance.styles.width", "value": "w-full" },
+              { "op": "set", "path": "appearance.styles.backgroundColor", "value": "bg-tertiary" },
+              { "op": "set", "path": "appearance.styles.borderRadius", "value": { "all": "rounded-md" } }
+            ]
+          },
+          {
+            "blockId": "t_skeleton2",
+            "ops": [
+              { "op": "set", "path": "appearance.type", "value": "CONTENT" },
+              { "op": "set", "path": "appearance.contentStyle", "value": "solid" },
+              { "op": "set", "path": "appearance.styles.height", "value": { "custom": "56px" } },
+              { "op": "set", "path": "appearance.styles.width", "value": "w-full" },
+              { "op": "set", "path": "appearance.styles.backgroundColor", "value": "bg-tertiary" },
+              { "op": "set", "path": "appearance.styles.borderRadius", "value": { "all": "rounded-md" } }
+            ]
+          },
+          {
+            "blockId": "t_skeleton3",
+            "ops": [
+              { "op": "set", "path": "appearance.type", "value": "CONTENT" },
+              { "op": "set", "path": "appearance.contentStyle", "value": "solid" },
+              { "op": "set", "path": "appearance.styles.height", "value": { "custom": "56px" } },
+              { "op": "set", "path": "appearance.styles.width", "value": "w-full" },
+              { "op": "set", "path": "appearance.styles.backgroundColor", "value": "bg-tertiary" },
+              { "op": "set", "path": "appearance.styles.borderRadius", "value": { "all": "rounded-md" } }
+            ]
+          },
+          {
+            "blockId": "t_errorRow",
+            "ops": [
+              { "op": "set", "path": "appearance.direction", "value": "row" },
+              { "op": "set", "path": "appearance.alignItems", "value": "center" },
+              { "op": "set", "path": "appearance.justifyContent", "value": "space-between" },
+              { "op": "set", "path": "appearance.styles.gap", "value": { "all": "gap-lg" } },
+              { "op": "set", "path": "appearance.styles.width", "value": "w-full" }
+            ]
+          },
+          {
+            "blockId": "t_errorText",
+            "ops": [
+              { "op": "set", "path": "content.type", "value": "PLAIN_TEXT" },
+              { "op": "set", "path": "content.value", "value": "Could not load the team roster." },
+              { "op": "set", "path": "appearance.variant", "value": "text-sm" },
+              { "op": "set", "path": "appearance.weight", "value": "regular" },
+              { "op": "set", "path": "appearance.color", "value": "text-secondary" }
+            ]
+          },
+          {
+            "blockId": "t_retry",
+            "ops": [
+              { "op": "set", "path": "content.value", "value": "Retry" },
+              { "op": "set", "path": "appearance.variant", "value": "outline" },
+              { "op": "set", "path": "appearance.color", "value": "neutral" },
+              { "op": "set", "path": "appearance.size", "value": "sm" },
+              { "op": "set", "path": "appearance.styles.layout", "value": "flex-shrink-0" }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

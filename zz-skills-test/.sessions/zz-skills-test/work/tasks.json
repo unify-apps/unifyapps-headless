@@ -1,0 +1,42 @@
+[
+  {
+    "id": "t1",
+    "kind": "app",
+    "entity": { "kind": "app", "name": "zz-skills-test", "id": "zz-skills-test" },
+    "title": "Create the zz-skills-test no-code app and store its look",
+    "dependsOn": [],
+    "body": "Read: entity context app --name \"zz-skills-test\" --json; the app must not be on the tenant yet. If an app of that name already exists, stop and report it, because this plan creates a new one.\nDone when: the tenant holds one no-code app named zz-skills-test with the id zz-skills-test, type web, and its own theme carries the App look this task was given: primary #2F6E63 / #3E8579 / #234F47, page #F7F6F3, surface #FFFFFF / #EFEDE7, text #1F2422 / #5E6560, borders #DCD9D2 / #EAE8E2, status #2F6E4F / #8A5A12 / #9B3B34, font Manrope, type 13 / 15 / 18 / 24 / 32, weights 400 / 600, radius 6px / 10px / 14px, gaps 8 inside / 24 between, flat with borders, one line icon set at 1.5px stroke in 16 and 20px.\nApply the write once: create the app with create_app, naming the id zz-skills-test, then store the look by the theme path (set_app_theme and set_theme_typography), or by the app header path when the tenant serves no theme write for this app, exactly as the App look line you were given reads. The look is written by this task and by no later task. Then read it back.\nRead back: get_app_overview and get_app_theme with includeCssVars true for the app zz-skills-test, and quote the theme id and the colour values those reads answer.\nReport ids (the app id), readBack, unverified, notes; put the App look line and the path you took in notes.",
+    "proof": "get_app_overview names the app zz-skills-test, and get_app_theme with includeCssVars reads back the stored look values, primary #2F6E63 among them.",
+    "visual": false
+  },
+  {
+    "id": "t2",
+    "kind": "page-layout",
+    "entity": { "kind": "page", "name": "Team", "app": "zz-skills-test", "appId": "zz-skills-test" },
+    "title": "Lay out the Team page",
+    "dependsOn": ["t1"],
+    "body": "Read: entity context page --name \"Team\" --app-id zz-skills-test --json, and read the app's blocks and pages as they stand. The app was created by the task you wait on, so no Team page exists yet.\nDone when: the app zz-skills-test holds one page named Team at the address /team, and that page is the app's default page. The page carries, in page order: a heading that reads Team; one line of help text under it saying who is on the team, what they do and whether they are free; then one ruled roster region holding five rows, each row with the person's name, the role beneath it, a status tag and an icon button at the end of the row; and the three quiet states the job names, an empty line reading that the team has nobody to show, skeleton rows for loading, and a line with a Retry for a failed read, in place of the roster.\nApply the write once: create the page and its blocks in the app's own tools, with block names that are camelCase identifiers such as teamHeading, teamRoster, teamStatusTag and teamRowAction, and set the address /team and the default page with the app's navigation edit. The colours, sizes, gaps and radius come from the app look you were given; this page adds no colour of its own.\nRead back: get_page_paths and get_page_outlines for the Team page, and get_navigation for defaultPageId, and quote the address, the block names and the default page id they answer.\nReport ids (the page id and each block id), readBack, unverified, notes.",
+    "proof": "get_page_paths shows the Team page at /team and get_navigation names it as defaultPageId; get_page_outlines lists the heading, the help line, the roster with its five rows, the status tags, the row buttons and the empty, loading and failed states by block name.",
+    "visual": true
+  },
+  {
+    "id": "t3",
+    "kind": "page-bind",
+    "entity": { "kind": "page", "name": "Team", "app": "zz-skills-test", "appId": "zz-skills-test" },
+    "title": "Bind the Team page's five sample rows and its toast",
+    "dependsOn": ["t2"],
+    "body": "Read: entity context page --name \"Team\" --app-id zz-skills-test --json, and read the page's blocks and data sources as they stand. The layout task you wait on made the page and its blocks; nothing is bound to data yet.\nDone when: the Team page shows its five sample rows from inside the page and needs no object: Ada Lovelace, Process Analyst, available; Grace Hopper, Systems Lead, busy; Alan Turing, Data Scientist, away; Katherine Johnson, Delivery Manager, available; Linus Torvalds, Platform Engineer, busy. Each row shows the name, the role and the status tag as the plain words available, busy and away, with available reading as success, busy as warning and away as the quiet state. The icon button on each row shows a toast whose message is that row's person name, and the toast is raised by the row button's own click action, not by the page.\nApply the write once: hold the five rows in the page itself, as a page variable or a page-level static data source that the roster reads, and bind the roster's item fields to the row's name, role and status blocks; then add the row button's click action that raises the toast with that row's name. The empty, loading and failed states stay wired to that same source, so the roster shows the empty line when the rows are gone.\nRead back: get_data_sources, get_page_outlines and get_blocks for the Team page, and quote the source that holds the five rows, the row field bindings and the toast action on the row button.\nReport ids (the source id, the page id and the button block id), readBack, unverified, notes.",
+    "proof": "get_data_sources names the page-level source holding the five rows, and get_blocks on the page shows the roster reading that source, the name, role and status bindings on each row, and the toast action on the row's icon button.",
+    "visual": true
+  },
+  {
+    "id": "t4",
+    "kind": "page-review",
+    "entity": { "kind": "page", "name": "Team", "app": "zz-skills-test", "appId": "zz-skills-test" },
+    "title": "Review the Team page against its job",
+    "dependsOn": ["t3"],
+    "body": "Take the two pictures of the Team page as you were told to, on the tenant's own preview address for the page, and judge them against the page's job.\nAs the person the page is for, ask: does the page open on a heading that reads Team with one line of help text under it; can you see five people, each row with a name, a role and a status tag; can you tell at a glance who is available, who is busy and who is away; is there an icon button on each row that reads as something you press to hear that person's name; and would a toast with the person's name be the thing you expect from that press.\nJudge the empty, loading and failed states from the page's reads, and say whether each has a place on the page.\nJudge the look: one accent, the status tags the only colour in a row, no card inside a card, no emoji standing in for an icon, and the help text quiet under the heading.\nWrite the verdict as the person's answer with the two picture paths, and where a region fails, name the region and the one change that would fix it.",
+    "proof": "the review file names both picture paths, the verdict on each part of the job, and any region it found wanting with the one change wanted.",
+    "visual": false
+  }
+]

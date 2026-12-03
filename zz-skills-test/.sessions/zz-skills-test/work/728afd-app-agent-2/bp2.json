@@ -1,0 +1,81 @@
+{
+  "ok": true,
+  "app": {
+    "interfaceId": "zz-skills-test",
+    "failing": []
+  },
+  "pages": [
+    {
+      "pageId": "e_6b1142c16169ec117472c1e4",
+      "pageName": "Team",
+      "score": 91,
+      "categories": {
+        "performance": 93,
+        "usability": 98,
+        "security": 100,
+        "issues": 98
+      },
+      "passedChecks": 153,
+      "totalChecks": 157,
+      "failing": [
+        {
+          "checkCategory": "performance",
+          "checkDescription": "Automatically triggering data sources on page load causes unnecessary network calls and slows initial page render, especially with multiple data sources. Disable automatic execution and trigger data sources manually when needed to improve page load performance.",
+          "checkHeader": "Unnecessary data source calls",
+          "checkId": "CHECK_2",
+          "checkImpact": "critical",
+          "checkTitle": "Disable run on page load for automatic data sources",
+          "ignored": false,
+          "impactedEntityIconKey": "dataSource",
+          "impactedEntityId": "e_6b11469f6169ec117472ef8a",
+          "impactedEntityName": "teamRows",
+          "impactedEntityType": "dataSource",
+          "status": "failed"
+        },
+        {
+          "checkCategory": "usability",
+          "checkDescription": "Button-triggered data sources without loading feedback can cause users to click multiple times, creating duplicate requests and poor user experience. Show loading indicators or disable the button until the data source completes so users know their action is being processed.",
+          "checkHeader": "No loading state present",
+          "checkId": "CHECK_9",
+          "checkImpact": "medium",
+          "checkTitle": "Provide loading feedback for button-triggered data sources",
+          "ignored": false,
+          "impactedEntityIconKey": "Button",
+          "impactedEntityId": "b_jMrgr",
+          "impactedEntityName": "teamRetry",
+          "impactedEntityType": "block",
+          "status": "failed"
+        },
+        {
+          "checkCategory": "performance",
+          "checkDescription": "Each page should have a document title configured to improve accessibility, SEO, and overall user experience. Missing titles can make navigation and identification of pages difficult.",
+          "checkHeader": "Ensure all pages have a document title set",
+          "checkId": "CHECK_88",
+          "checkImpact": "medium",
+          "checkTitle": "All pages should have a document title set.",
+          "ignored": false,
+          "impactedEntityIconKey": "page",
+          "impactedEntityId": "e_6b1142c16169ec117472c1e4",
+          "impactedEntityName": "Team",
+          "impactedEntityType": "page",
+          "status": "failed"
+        },
+        {
+          "checkCategory": "issues",
+          "checkDescription": "Repeatable components without pagination load all data at once, which causes memory bloat and sluggish performance. Enable pagination to load data in manageable chunks and keep your application running smoothly.",
+          "checkHeader": "Slow data loading",
+          "checkId": "CHECK_1",
+          "checkImpact": "medium",
+          "checkTitle": "Enable pagination for repeatables",
+          "ignored": false,
+          "impactedEntityIconKey": "Repeatable",
+          "impactedEntityId": "b_62Rc2",
+          "impactedEntityName": "teamRoster",
+          "impactedEntityType": "block",
+          "status": "failed"
+        }
+      ]
+    }
+  ],
+  "notFound": []
+}

@@ -1,0 +1,125 @@
+{
+  "ok": true,
+  "status": "ready_to_create",
+  "preview": {
+    "type": "APPLICATION",
+    "name": "teamRowsStatic",
+    "properties": {
+      "context": {
+        "appName": "utility_by_unifyapps",
+        "resourceName": "utility_by_unifyapps_to_json_object",
+        "resourceVersion": 10
+      },
+      "inputs": {
+        "jsonString": "{\"rows\":[{\"id\":\"p1\",\"name\":\"Ada Lovelace\",\"role\":\"Process Analyst\",\"status\":\"available\"},{\"id\":\"p2\",\"name\":\"Grace Hopper\",\"role\":\"Systems Lead\",\"status\":\"busy\"},{\"id\":\"p3\",\"name\":\"Alan Turing\",\"role\":\"Data Scientist\",\"status\":\"away\"},{\"id\":\"p4\",\"name\":\"Katherine Johnson\",\"role\":\"Delivery Manager\",\"status\":\"available\"},{\"id\":\"p5\",\"name\":\"Linus Torvalds\",\"role\":\"Platform Engineer\",\"status\":\"busy\"}]}",
+        "jsonSchema": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "advancedOptions": {
+        "runBehaviour": "automatic",
+        "timing": {
+          "runQueryOnPageLoad": true
+        }
+      }
+    }
+  },
+  "outputSchema": {
+    "hasTransformer": false,
+    "topLevelType": "object",
+    "arrayPaths": [
+      "['data']['result']['rows']"
+    ],
+    "shapeNote": "the result is an OBJECT, not an array — a list consumer must bind an array that actually holds what it should repeat over (found: ['data']['result']['rows']), never ['data'] itself.",
+    "bindingHint": "result paths are read as {{ e_<dataSourceId>['data']…path… }}",
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "result": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pills": {
+      "data": "this schema",
+      "rawData": "the same shape — with no transformer the two pills are identical"
+    },
+    "schemaSource": "derived-from-config",
+    "derivedIsDynamic": false
+  },
+  "violations": [],
+  "normalizedInputs": {
+    "jsonString": "{\"rows\":[{\"id\":\"p1\",\"name\":\"Ada Lovelace\",\"role\":\"Process Analyst\",\"status\":\"available\"},{\"id\":\"p2\",\"name\":\"Grace Hopper\",\"role\":\"Systems Lead\",\"status\":\"busy\"},{\"id\":\"p3\",\"name\":\"Alan Turing\",\"role\":\"Data Scientist\",\"status\":\"away\"},{\"id\":\"p4\",\"name\":\"Katherine Johnson\",\"role\":\"Delivery Manager\",\"status\":\"available\"},{\"id\":\"p5\",\"name\":\"Linus Torvalds\",\"role\":\"Platform Engineer\",\"status\":\"busy\"}]}",
+    "jsonSchema": {
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "notes": [],
+  "note": "nothing was written. Show the user this payload and get a yes, then send it as one entry of create_data_sources' sources, adding the choices that have no default: scope ('page' or 'app'), pageId, and properties.advancedOptions.runBehaviour ('manual' or 'automatic'). `outputSchema` is the answer get_data_source_output_schemas would give for this source once written, so bind pages from it without that read; when it holds `unavailable` instead, that says why. `violations` is what the platform found wrong in the values sent — an input key the resource does not declare is named there together with the key it meant, and it is NOT refused, so a key left unfixed is stored as sent; `normalizedInputs` is the same values as the node would really hold them, with the resource's own defaults filled in; `notes` says in plain sentences what the read changed and what it could not settle, and a field it names as showing a PLACEHOLDER schema must not be filled from guesswork — take its shape from whatever really defines it and add no field neither source declares"
+}

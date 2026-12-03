@@ -1,0 +1,414 @@
+{
+  "ok": true,
+  "version": 2,
+  "blocks": {
+    "b_l7JRc": {
+      "component": {
+        "componentType": "Typography",
+        "content": {
+          "type": "PLAIN_TEXT",
+          "value": "Team"
+        },
+        "appearance": {
+          "weight": "semi-bold",
+          "variant": "display-xs",
+          "color": "text-primary",
+          "align": "left"
+        },
+        "slots": {}
+      },
+      "id": "b_l7JRc",
+      "v": 0,
+      "visibility": {
+        "value": true
+      },
+      "displayName": "teamHeading",
+      "dpOn": [],
+      "dataSourceIds": [],
+      "parentId": "root_id",
+      "additional": {
+        "customCSS": "[data-block-id='b_l7JRc'] {\n  font-size: var(--ds-text-size-4) !important;\n  line-height: 1.25 !important;\n}",
+        "isCustomCSSValid": true
+      }
+    },
+    "b_lfLRW": {
+      "component": {
+        "componentType": "Stack",
+        "content": {
+          "blockIds": [
+            "b_G84go",
+            "b_sj2T0",
+            "b_m0LlP",
+            "__PLACEHOLDER__"
+          ]
+        },
+        "appearance": {
+          "direction": "row",
+          "alignItems": "center",
+          "justifyContent": "space-between",
+          "reverseOrder": false,
+          "styles": {
+            "gap": {
+              "all": "gap-lg"
+            },
+            "backgroundColor": "bg-transparent",
+            "padding": {
+              "y": "py-md"
+            },
+            "width": "w-full"
+          },
+          "wrapContent": false,
+          "theme": "inherit"
+        }
+      },
+      "id": "b_lfLRW",
+      "v": 0,
+      "visibility": {
+        "value": true
+      },
+      "displayName": "teamRow",
+      "dpOn": [],
+      "dataSourceIds": [],
+      "parentId": "b_62Rc2"
+    },
+    "b_G84go": {
+      "component": {
+        "componentType": "Stack",
+        "content": {
+          "blockIds": [
+            "b_Hi6zV",
+            "b_OYxSu",
+            "__PLACEHOLDER__"
+          ]
+        },
+        "appearance": {
+          "direction": "column",
+          "alignItems": "flex-start",
+          "justifyContent": "flex-start",
+          "reverseOrder": false,
+          "styles": {
+            "gap": {
+              "all": "gap-xxs"
+            },
+            "backgroundColor": "bg-transparent",
+            "padding": {
+              "all": "p-0"
+            },
+            "layout": "flex-grow"
+          },
+          "wrapContent": false,
+          "theme": "inherit"
+        }
+      },
+      "id": "b_G84go",
+      "v": 0,
+      "visibility": {
+        "value": true
+      },
+      "parentId": "b_lfLRW",
+      "displayName": "teamRowIdentity",
+      "dpOn": [],
+      "dataSourceIds": []
+    },
+    "b_sj2T0": {
+      "component": {
+        "componentType": "Tag",
+        "content": {
+          "label": "{{ b_62Rc2['context']['item']['status'] }}"
+        },
+        "appearance": {
+          "color": {
+            "conditionalValueFilters": [
+              {
+                "propertyValue": "success",
+                "conditions": {
+                  "type": "filter",
+                  "payload": {
+                    "operator": "AND",
+                    "filters": [
+                      {
+                        "property": "{{ b_62Rc2['context']['item']['status'] }}",
+                        "filter": {
+                          "operator": "EQUAL",
+                          "value": "available"
+                        }
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "propertyValue": "warning",
+                "conditions": {
+                  "type": "filter",
+                  "payload": {
+                    "operator": "AND",
+                    "filters": [
+                      {
+                        "property": "{{ b_62Rc2['context']['item']['status'] }}",
+                        "filter": {
+                          "operator": "EQUAL",
+                          "value": "busy"
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "defaultValue": "gray"
+          },
+          "size": "sm",
+          "variant": "soft",
+          "shape": "square"
+        }
+      },
+      "id": "b_sj2T0",
+      "v": 0,
+      "visibility": {
+        "value": true
+      },
+      "parentId": "b_lfLRW",
+      "displayName": "teamStatusTag",
+      "dpOn": [
+        {
+          "id": "b_62Rc2",
+          "p": [
+            "b_62Rc2['context']['item']['status']"
+          ]
+        }
+      ],
+      "cP": [
+        {
+          "p": "appearance.color.conditionalValueFilters[0].conditions"
+        },
+        {
+          "p": "appearance.color.conditionalValueFilters[1].conditions"
+        }
+      ],
+      "dP": [
+        {
+          "p": "content.label"
+        },
+        {
+          "p": "appearance.color.conditionalValueFilters[0].conditions.payload.filters[0].property"
+        },
+        {
+          "p": "appearance.color.conditionalValueFilters[1].conditions.payload.filters[0].property"
+        }
+      ],
+      "dataSourceIds": []
+    },
+    "b_m0LlP": {
+      "component": {
+        "componentType": "IconButton",
+        "content": {
+          "icon": "SvgVolumeMax",
+          "addOns": {
+            "tooltip": {
+              "content": "Say this person's name"
+            }
+          }
+        },
+        "appearance": {
+          "color": "neutral",
+          "size": "sm",
+          "variant": "ghost"
+        }
+      },
+      "id": "b_m0LlP",
+      "v": 0,
+      "visibility": {
+        "value": true
+      },
+      "parentId": "b_lfLRW",
+      "displayName": "teamRowAction",
+      "dpOn": [],
+      "dataSourceIds": []
+    },
+    "b_62Rc2": {
+      "component": {
+        "componentType": "Repeatable",
+        "content": {
+          "data": "{{ [{\"id\":\"p1\",\"name\":\"Ada Lovelace\",\"role\":\"Process Analyst\",\"status\":\"available\"},{\"id\":\"p2\",\"name\":\"Grace Hopper\",\"role\":\"Systems Lead\",\"status\":\"busy\"},{\"id\":\"p3\",\"name\":\"Alan Turing\",\"role\":\"Data Scientist\",\"status\":\"away\"},{\"id\":\"p4\",\"name\":\"Katherine Johnson\",\"role\":\"Delivery Manager\",\"status\":\"available\"},{\"id\":\"p5\",\"name\":\"Linus Torvalds\",\"role\":\"Platform Engineer\",\"status\":\"busy\"}] }}",
+          "blockId": "b_lfLRW",
+          "autoSelect": "none",
+          "scrollable": false,
+          "primaryKey": {
+            "key": "id",
+            "path": "id"
+          }
+        },
+        "appearance": {
+          "layout": "list",
+          "direction": "vertical",
+          "separator": {
+            "enabled": true,
+            "appearance": {
+              "styles": {
+                "backgroundColor": "bg-tertiary",
+                "height": {
+                  "custom": "1px"
+                },
+                "width": "w-full"
+              }
+            }
+          },
+          "styles": {
+            "gap": {
+              "all": "gap-0"
+            },
+            "width": "w-full"
+          }
+        }
+      },
+      "id": "b_62Rc2",
+      "v": 0,
+      "displayName": "teamRoster",
+      "dpOn": [],
+      "dP": [
+        {
+          "p": "content.data"
+        }
+      ],
+      "dataSourceIds": [],
+      "parentId": "root_id"
+    },
+    "b_BFWac": {
+      "component": {
+        "componentType": "Typography",
+        "content": {
+          "type": "PLAIN_TEXT",
+          "value": "Nobody on the team to show yet."
+        },
+        "appearance": {
+          "weight": "regular",
+          "variant": "text-sm",
+          "color": "text-secondary",
+          "align": "left"
+        },
+        "slots": {}
+      },
+      "id": "b_BFWac",
+      "v": 0,
+      "visibility": {
+        "value": false
+      },
+      "displayName": "teamEmpty",
+      "dpOn": [],
+      "dataSourceIds": [],
+      "parentId": "root_id"
+    },
+    "b_1cBvY": {
+      "component": {
+        "componentType": "Stack",
+        "content": {
+          "blockIds": [
+            "b_Fm3j1",
+            "b_98qiT",
+            "b_dy6hj",
+            "__PLACEHOLDER__"
+          ]
+        },
+        "appearance": {
+          "direction": "column",
+          "alignItems": "stretch",
+          "justifyContent": "flex-start",
+          "reverseOrder": false,
+          "styles": {
+            "gap": {
+              "all": "gap-md"
+            },
+            "backgroundColor": "bg-transparent",
+            "padding": {
+              "all": "p-0"
+            },
+            "width": "w-full"
+          },
+          "wrapContent": false,
+          "theme": "inherit"
+        }
+      },
+      "id": "b_1cBvY",
+      "v": 0,
+      "visibility": {
+        "value": false
+      },
+      "displayName": "teamLoading",
+      "dpOn": [],
+      "dataSourceIds": [],
+      "parentId": "root_id"
+    },
+    "b_Fm3j1": {
+      "component": {
+        "componentType": "Loader",
+        "content": {},
+        "appearance": {
+          "type": "CONTENT",
+          "size": "md",
+          "styles": {
+            "width": "w-full",
+            "height": {
+              "custom": "56px"
+            },
+            "backgroundColor": "bg-tertiary",
+            "borderRadius": {
+              "all": "rounded-md"
+            }
+          },
+          "contentStyle": "solid"
+        }
+      },
+      "id": "b_Fm3j1",
+      "v": 0,
+      "visibility": {
+        "value": true
+      },
+      "parentId": "b_1cBvY",
+      "displayName": "teamSkeleton1",
+      "dpOn": [],
+      "dataSourceIds": []
+    },
+    "b_UzgRC": {
+      "component": {
+        "componentType": "Stack",
+        "content": {
+          "blockIds": [
+            "b_FIfYU",
+            "b_jMrgr",
+            "__PLACEHOLDER__"
+          ]
+        },
+        "appearance": {
+          "direction": "row",
+          "alignItems": "center",
+          "justifyContent": "space-between",
+          "reverseOrder": false,
+          "styles": {
+            "gap": {
+              "all": "gap-lg"
+            },
+            "backgroundColor": "bg-transparent",
+            "padding": {
+              "all": "p-0"
+            },
+            "width": "w-full"
+          },
+          "wrapContent": false,
+          "theme": "inherit"
+        }
+      },
+      "id": "b_UzgRC",
+      "v": 0,
+      "visibility": {
+        "value": false
+      },
+      "displayName": "teamErrorRow",
+      "dpOn": [],
+      "dataSourceIds": [],
+      "parentId": "root_id"
+    }
+  },
+  "notFound": [],
+  "legacyKeys": []
+}

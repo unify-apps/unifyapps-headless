@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "pageId": "e_6b1142c16169ec117472c1e4",
+  "dataSources": [
+    {
+      "id": "e_6b11469f6169ec117472ef8a",
+      "name": "teamRows",
+      "runBehaviour": "automatic",
+      "hasOutputSchema": false,
+      "handlerCount": 0,
+      "scope": "page",
+      "version": 0
+    }
+  ],
+  "note": "names are not unique — use ids"
+}

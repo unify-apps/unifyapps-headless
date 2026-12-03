@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "created": [],
+  "updated": [
+    {
+      "id": "b_62Rc2",
+      "componentType": "Repeatable",
+      "displayName": "teamRoster",
+      "parentId": "root_id"
+    },
+    {
+      "id": "b_1cBvY",
+      "componentType": "Stack",
+      "displayName": "teamLoading",
+      "parentId": "root_id"
+    },
+    {
+      "id": "b_BFWac",
+      "componentType": "Typography",
+      "displayName": "teamEmpty",
+      "parentId": "root_id"
+    },
+    {
+      "id": "b_UzgRC",
+      "componentType": "Stack",
+      "displayName": "teamErrorRow",
+      "parentId": "root_id"
+    },
+    {
+      "id": "b_jMrgr",
+      "componentType": "Button",
+      "displayName": "teamRetry",
+      "parentId": "b_UzgRC"
+    },
+    {
+      "id": "b_jMrgr",
+      "componentType": "Button",
+      "displayName": "teamRetry",
+      "parentId": "b_UzgRC"
+    }
+  ],
+  "deleted": [],
+  "versions": {
+    "e_6b1142c16169ec117472c1e4": 7,
+    "zz-skills-test": 11
+  }
+}

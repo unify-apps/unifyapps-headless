@@ -1,0 +1,26 @@
+{
+  "version": 5,
+  "lastTenant": "ai-factory.engineering.unifyapps.com",
+  "tenantMcpUrls": {},
+  "tenantStorage": {
+    "ai-factory.engineering.unifyapps.com": {
+      "storage": "platform",
+      "missing": [],
+      "checkedAt": "2026-12-03T09:57:00.583Z"
+    }
+  },
+  "tenantBindings": {},
+  "sessions": {
+    "zz-skills-test": {
+      "path": "/sandbox/workspace/zz-skills-test",
+      "cwd": "/sandbox/workspace/zz-skills-test",
+      "tenant": "ai-factory.engineering.unifyapps.com",
+      "solutionId": "e_6b113d938967072081260295",
+      "solutionName": "zz-skills-test",
+      "lastUsedAt": "2026-12-03T09:59:51.263Z",
+      "storage": "platform"
+    }
+  },
+  "signIns": {},
+  "workspaces": {}
+}

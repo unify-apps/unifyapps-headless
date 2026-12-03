@@ -1,0 +1,291 @@
+{
+  "ok": true,
+  "created": [
+    {
+      "id": "b_l7JRc",
+      "componentType": "Typography",
+      "displayName": "teamHeading",
+      "parentId": "root_id"
+    },
+    {
+      "id": "b_63QkE",
+      "componentType": "Typography",
+      "displayName": "teamHelp",
+      "parentId": "root_id"
+    },
+    {
+      "id": "b_62Rc2",
+      "componentType": "Repeatable",
+      "displayName": "teamRoster",
+      "parentId": "root_id"
+    },
+    {
+      "id": "b_pJSkN",
+      "componentType": "Card",
+      "displayName": "card1",
+      "parentId": "b_62Rc2"
+    },
+    {
+      "id": "b_HEzhq",
+      "componentType": "Stack",
+      "displayName": "body1",
+      "parentId": "b_pJSkN"
+    },
+    {
+      "id": "b_frXNq",
+      "componentType": "Typography",
+      "displayName": "text3",
+      "parentId": "b_HEzhq"
+    },
+    {
+      "id": "b_lfLRW",
+      "componentType": "Stack",
+      "displayName": "teamRow",
+      "parentId": "b_62Rc2"
+    },
+    {
+      "id": "b_G84go",
+      "componentType": "Stack",
+      "displayName": "stack3",
+      "parentId": "b_lfLRW"
+    },
+    {
+      "id": "b_Hi6zV",
+      "componentType": "Typography",
+      "displayName": "text4",
+      "parentId": "b_G84go"
+    },
+    {
+      "id": "b_OYxSu",
+      "componentType": "Typography",
+      "displayName": "text5",
+      "parentId": "b_G84go"
+    },
+    {
+      "id": "b_sj2T0",
+      "componentType": "Tag",
+      "displayName": "tag1",
+      "parentId": "b_lfLRW"
+    },
+    {
+      "id": "b_m0LlP",
+      "componentType": "IconButton",
+      "displayName": "iconButton1",
+      "parentId": "b_lfLRW"
+    },
+    {
+      "id": "b_1cBvY",
+      "componentType": "Stack",
+      "displayName": "teamLoading",
+      "parentId": "root_id"
+    },
+    {
+      "id": "b_Fm3j1",
+      "componentType": "Loader",
+      "displayName": "loader1",
+      "parentId": "b_1cBvY"
+    },
+    {
+      "id": "b_98qiT",
+      "componentType": "Loader",
+      "displayName": "loader2",
+      "parentId": "b_1cBvY"
+    },
+    {
+      "id": "b_dy6hj",
+      "componentType": "Loader",
+      "displayName": "loader3",
+      "parentId": "b_1cBvY"
+    },
+    {
+      "id": "b_BFWac",
+      "componentType": "Typography",
+      "displayName": "teamEmpty",
+      "parentId": "root_id"
+    },
+    {
+      "id": "b_UzgRC",
+      "componentType": "Stack",
+      "displayName": "teamErrorRow",
+      "parentId": "root_id"
+    },
+    {
+      "id": "b_FIfYU",
+      "componentType": "Typography",
+      "displayName": "text7",
+      "parentId": "b_UzgRC"
+    },
+    {
+      "id": "b_jMrgr",
+      "componentType": "Button",
+      "displayName": "button1",
+      "parentId": "b_UzgRC"
+    }
+  ],
+  "updated": [
+    {
+      "id": "root_id",
+      "componentType": "Stack",
+      "displayName": "body"
+    },
+    {
+      "id": "root_id",
+      "componentType": "Stack",
+      "displayName": "body"
+    },
+    {
+      "id": "root_id",
+      "componentType": "Stack",
+      "displayName": "body"
+    },
+    {
+      "id": "b_62Rc2",
+      "componentType": "Repeatable",
+      "displayName": "teamRoster",
+      "parentId": "root_id"
+    },
+    {
+      "id": "b_62Rc2",
+      "componentType": "Repeatable",
+      "displayName": "teamRoster",
+      "parentId": "root_id"
+    },
+    {
+      "id": "b_lfLRW",
+      "componentType": "Stack",
+      "displayName": "teamRow",
+      "parentId": "b_62Rc2"
+    },
+    {
+      "id": "b_G84go",
+      "componentType": "Stack",
+      "displayName": "stack3",
+      "parentId": "b_lfLRW"
+    },
+    {
+      "id": "b_Hi6zV",
+      "componentType": "Typography",
+      "displayName": "text4",
+      "parentId": "b_G84go"
+    },
+    {
+      "id": "b_OYxSu",
+      "componentType": "Typography",
+      "displayName": "text5",
+      "parentId": "b_G84go"
+    },
+    {
+      "id": "b_sj2T0",
+      "componentType": "Tag",
+      "displayName": "tag1",
+      "parentId": "b_lfLRW"
+    },
+    {
+      "id": "b_m0LlP",
+      "componentType": "IconButton",
+      "displayName": "iconButton1",
+      "parentId": "b_lfLRW"
+    },
+    {
+      "id": "b_62Rc2",
+      "componentType": "Repeatable",
+      "displayName": "teamRoster",
+      "parentId": "root_id"
+    },
+    {
+      "id": "root_id",
+      "componentType": "Stack",
+      "displayName": "body"
+    },
+    {
+      "id": "root_id",
+      "componentType": "Stack",
+      "displayName": "body"
+    },
+    {
+      "id": "root_id",
+      "componentType": "Stack",
+      "displayName": "body"
+    },
+    {
+      "id": "b_1cBvY",
+      "componentType": "Stack",
+      "displayName": "teamLoading",
+      "parentId": "root_id"
+    },
+    {
+      "id": "b_Fm3j1",
+      "componentType": "Loader",
+      "displayName": "loader1",
+      "parentId": "b_1cBvY"
+    },
+    {
+      "id": "b_98qiT",
+      "componentType": "Loader",
+      "displayName": "loader2",
+      "parentId": "b_1cBvY"
+    },
+    {
+      "id": "b_dy6hj",
+      "componentType": "Loader",
+      "displayName": "loader3",
+      "parentId": "b_1cBvY"
+    },
+    {
+      "id": "b_UzgRC",
+      "componentType": "Stack",
+      "displayName": "teamErrorRow",
+      "parentId": "root_id"
+    },
+    {
+      "id": "b_FIfYU",
+      "componentType": "Typography",
+      "displayName": "text7",
+      "parentId": "b_UzgRC"
+    },
+    {
+      "id": "b_jMrgr",
+      "componentType": "Button",
+      "displayName": "button1",
+      "parentId": "b_UzgRC"
+    }
+  ],
+  "deleted": [
+    "b_pJSkN",
+    "b_HEzhq",
+    "b_frXNq"
+  ],
+  "warnings": [
+    "'b_62Rc2' (Repeatable) content.data has a binding that is 391 characters long (over 200). Block inputs should read a value, not compute one: move the data adaptation into a manual page function (runBehaviour 'manual', run by a triggerFunction action on page load or on the data source's onSuccess) and bind the block to {{ func_x['value'] }}."
+  ],
+  "blockIdsByKey": {
+    "b_62Rc2": {
+      "card": "b_pJSkN",
+      "cardBody": "b_HEzhq",
+      "cardDescription": "b_frXNq"
+    }
+  },
+  "idByTempId": {
+    "t_heading": "b_l7JRc",
+    "t_help": "b_63QkE",
+    "t_roster": "b_62Rc2",
+    "t_row": "b_lfLRW",
+    "t_rowIdentity": "b_G84go",
+    "t_personName": "b_Hi6zV",
+    "t_personRole": "b_OYxSu",
+    "t_statusTag": "b_sj2T0",
+    "t_rowAction": "b_m0LlP",
+    "t_loading": "b_1cBvY",
+    "t_skeleton1": "b_Fm3j1",
+    "t_skeleton2": "b_98qiT",
+    "t_skeleton3": "b_dy6hj",
+    "t_empty": "b_BFWac",
+    "t_errorRow": "b_UzgRC",
+    "t_errorText": "b_FIfYU",
+    "t_retry": "b_jMrgr"
+  },
+  "versions": {
+    "e_6b1142c16169ec117472c1e4": 1,
+    "zz-skills-test": 4
+  }
+}

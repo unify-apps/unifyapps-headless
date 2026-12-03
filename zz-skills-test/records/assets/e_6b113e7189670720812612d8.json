@@ -1,0 +1,19 @@
+{
+  "createdTime": 1796292209472,
+  "deleted": false,
+  "entityType": "solution_linked_assets",
+  "id": "e_6b113e7189670720812612d8",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796292209472,
+  "modifiedTime": 1796292209472,
+  "ownerUserId": 509520,
+  "properties": {
+    "asset_class": "e_interface",
+    "asset_id": "zz-skills-test",
+    "state": "COMPLETED",
+    "solution_id": "e_6b113d938967072081260295"
+  },
+  "standard": false,
+  "version": 0
+}

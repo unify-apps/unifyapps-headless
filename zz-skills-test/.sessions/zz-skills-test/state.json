@@ -1,0 +1,24 @@
+{
+  "claudeSessionId": "zz-skills-test",
+  "tenant": "ai-factory.engineering.unifyapps.com",
+  "solutionId": "e_6b113d938967072081260295",
+  "solutionName": "zz-skills-test",
+  "key": "zz-skills-test--ai-factory.engineering.unifyapps.com--e_6b113d938967072081260295",
+  "mode": "sonic",
+  "storage": "platform",
+  "openingRequest": null,
+  "userEmail": "shailendra.singh@unifyapps.com",
+  "userId": "509520",
+  "environment": "uat",
+  "startedAt": "2026-12-03T09:59:51.254Z",
+  "planIds": [
+    "e_6b113e0e6169ec1174728afd"
+  ],
+  "pendingSave": null,
+  "planCreates": {},
+  "noResume": true,
+  "agentNames": [
+    "728afd-app-agent-1",
+    "728afd-app-agent-2"
+  ]
+}

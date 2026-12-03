@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "interfaceId": "zz-skills-test",
+  "validatedAt": "2026-12-03T10:04:34.518Z",
+  "retiredKeys": [],
+  "members": [
+    {
+      "key": "e_interface:zz-skills-test",
+      "entityType": "e_interface",
+      "id": "zz-skills-test",
+      "parentKey": null
+    },
+    {
+      "key": "e_component:e_global_zz-skills-test",
+      "entityType": "e_component",
+      "id": "e_global_zz-skills-test",
+      "parentKey": "e_interface:zz-skills-test"
+    }
+  ]
+}

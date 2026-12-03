@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "created": [],
+  "updated": [
+    {
+      "id": "e_6b1142c16169ec117472c1e4",
+      "name": "Team",
+      "changed": [
+        "documentTitle"
+      ]
+    },
+    {
+      "id": "b_jMrgr",
+      "componentType": "Button",
+      "displayName": "teamRetry",
+      "parentId": "b_UzgRC"
+    }
+  ],
+  "deleted": [],
+  "versions": {
+    "e_6b1142c16169ec117472c1e4": 5,
+    "zz-skills-test": 9
+  }
+}

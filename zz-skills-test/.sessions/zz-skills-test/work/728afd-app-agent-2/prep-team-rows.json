@@ -1,0 +1,30 @@
+{
+  "host": "ai-factory.engineering.unifyapps.com",
+  "interfaceId": "zz-skills-test",
+  "appName": "code_by_unifyapps",
+  "resourceName": "code_by_unifyapps_javascript",
+  "name": "teamRows",
+  "inputs": {
+    "code": "result = { rows: [ { id: 'p1', name: 'Ada Lovelace', role: 'Process Analyst', status: 'available' }, { id: 'p2', name: 'Grace Hopper', role: 'Systems Lead', status: 'busy' }, { id: 'p3', name: 'Alan Turing', role: 'Data Scientist', status: 'away' }, { id: 'p4', name: 'Katherine Johnson', role: 'Delivery Manager', status: 'available' }, { id: 'p5', name: 'Linus Torvalds', role: 'Platform Engineer', status: 'busy' } ] };",
+    "isAsync": false,
+    "input": { "type": "object", "properties": {} },
+    "output": {
+      "type": "object",
+      "properties": {
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "role": { "type": "string" },
+              "status": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "advancedOptions": { "runBehaviour": "automatic", "timing": { "runQueryOnPageLoad": true } }
+}

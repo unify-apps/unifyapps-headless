@@ -1,0 +1,23 @@
+{
+  "createdTime": 1796291987957,
+  "deleted": false,
+  "entityType": "e_solution",
+  "id": "e_6b113d938967072081260295",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796292110768,
+  "modifiedTime": 1796292110768,
+  "ownerUserId": 509520,
+  "properties": {
+    "name": "zz-skills-test",
+    "description": "A person on the tenant opens a small no-code app, zz-skills-test, and lands on one page named Team. The page has a heading and one line of help text, then a list of five people, each row with a name, a role and a status tag, and an icon button that shows a toast with that person's name. The five people are sample rows kept inside the page, so the app needs no object and no automation. The person asked for the page to be reviewed once it is built, and for nothing to be published or deleted.",
+    "planId": "e_6b113e0e6169ec1174728afd",
+    "status": "planning"
+  },
+  "standard": false,
+  "tags": [
+    "Nebula",
+    "UnifyApps Headless"
+  ],
+  "version": 3
+}
