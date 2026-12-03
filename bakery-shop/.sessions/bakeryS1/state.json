@@ -11,12 +11,15 @@
   "userId": "509520",
   "environment": "uat",
   "startedAt": "2026-12-02T15:28:41.714Z",
-  "planIds": [],
-  "pendingSave": {
-    "file": "/sandbox/workspace/bakery-shop/.sessions/bakeryS1/work/spec.md",
-    "tasksFile": "/sandbox/workspace/bakery-shop/.sessions/bakeryS1/work/tasks.json",
-    "hash": "13da7bd2679bdefe",
-    "status": "proposed",
-    "mode": "sonic"
-  }
+  "planIds": [
+    "e_6b1139ca331ccc395af96937"
+  ],
+  "pendingSave": null,
+  "planCreates": {},
+  "noResume": true,
+  "agentNames": [
+    "f96937-fde-agent-1",
+    "f96937-code-app-agent-1",
+    "f96937-code-app-agent-2"
+  ]
 }

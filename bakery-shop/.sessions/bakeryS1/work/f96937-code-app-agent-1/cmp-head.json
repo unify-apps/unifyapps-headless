@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "appId": "app-99b4c544d0b6",
+  "branch": "main",
+  "version": "b2a7fc9978a1",
+  "from": "b2a7fc9978a137ce32ac3e9bb537e7e25d15f51f",
+  "head": "b2a7fc9978a137ce32ac3e9bb537e7e25d15f51f",
+  "same": true,
+  "files": [],
+  "note": "'main' has exactly the files of b2a7fc9978a1."
+}

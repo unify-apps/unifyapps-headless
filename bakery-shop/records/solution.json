@@ -5,12 +5,13 @@
   "id": "e_6b103926331ccc395af0905b",
   "lastModifiedBy": 509520,
   "lastPlatformUpdateBy": 509520,
-  "lastPlatformUpdateOn": 1796225321320,
-  "modifiedTime": 1796225321320,
+  "lastPlatformUpdateOn": 1796291018287,
+  "modifiedTime": 1796291018287,
   "ownerUserId": 509520,
   "properties": {
     "name": "bakery-shop",
-    "description": "",
+    "description": "A Code Builder code app on tenant ai-factory.engineering.unifyapps.com: a React storefront\nfor an online bakery that sells baked goods and takes delivery orders. The app shows a\nproduct catalog read from a Product object, a cart, and a checkout form that captures the\ncustomer name, phone, delivery address, delivery date and delivery slot, writes an Order\nrecord, and shows an order confirmation with the order id and total. Built with code on the\ntenant (Code Builder, manifest.mode code) — not a no-code app and not a repository project.",
+    "planId": "e_6b1139ca331ccc395af96937",
     "status": "planning"
   },
   "standard": false,
@@ -18,5 +19,5 @@
     "Nebula",
     "UnifyApps Headless"
   ],
-  "version": 1
+  "version": 3
 }

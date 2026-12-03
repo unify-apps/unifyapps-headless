@@ -1,0 +1,68 @@
+{
+  "ok": true,
+  "held": true,
+  "holdId": "f11db9e022fa4691a0f959e820e9276f",
+  "branch": "main",
+  "head": "dfb8dece5e3e276cb46c1349a872da1290d95e37",
+  "savedFiles": [
+    {
+      "path": "app/bun.lock",
+      "status": "modified"
+    },
+    {
+      "path": "app/src/App.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/src/components/ShopLayout.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/src/data/bindings.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/src/data/orders.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/src/data/products.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/src/data/types.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/src/lib/delivery.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/src/lib/money.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/src/lib/store.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/src/routes/Cart.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/src/routes/Checkout.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/src/routes/Confirmation.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/src/routes/Storefront.tsx",
+      "status": "added"
+    }
+  ],
+  "builtAsSaved": false,
+  "idleLimitSeconds": 900,
+  "previewUrl": "https://ai-factory.engineering.unifyapps.com/agent-api/preview/b/app-99b4c544d0b6/main/"
+}

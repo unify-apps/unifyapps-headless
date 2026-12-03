@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "key": "e_data_source:e_6b113aeb6e722b213032ca70",
+  "entityType": "e_data_source",
+  "id": "e_6b113aeb6e722b213032ca70",
+  "version": 0,
+  "cachedAt": "2026-12-03T09:59:34.377Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796291307623,
+    "deleted": false,
+    "deploymentState": {
+      "deployedAt": 1796291307657,
+      "deployedBy": 509520,
+      "entityVersion": 0,
+      "version": 1
+    },
+    "entityType": "e_data_source",
+    "id": "e_6b113aeb6e722b213032ca70",
+    "lastModifiedBy": 509520,
+    "lastPlatformUpdateBy": 509520,
+    "lastPlatformUpdateOn": 1796291307659,
+    "modifiedTime": 1796291307659,
+    "ownerUserId": 509520,
+    "properties": {
+      "metadata": {
+        "isManuallyRenamed": false
+      },
+      "dpOn": [],
+      "inputs": {
+        "triggerInputCondition": "{{triggerInputCondition}}",
+        "shouldSearchInAnalyticsStore": false,
+        "object_type": "{{object_type}}",
+        "includeRoleMappings": false,
+        "includeCurrentUserPermissions": false,
+        "translationsOption": "DEFAULT",
+        "numberOfRecordsToFetch": "SINGLE",
+        "readThroughSessionVariables": false
+      },
+      "advancedOptions": {
+        "refetchOnWindowFocus": true,
+        "timing": {
+          "runQueryOnPageLoad": false,
+          "runQueryPeriodically": false
+        },
+        "runBehaviour": "automatic"
+      },
+      "name": "data_fetchOne_app-99b4c544d0b6",
+      "context": {
+        "appName": "storage_by_unifyapps",
+        "resourceName": "storage_by_unifyapps_fetch_records"
+      },
+      "interfaceId": "app-99b4c544d0b6",
+      "type": "APPLICATION",
+      "dP": [
+        {
+          "p": "inputs.object_type"
+        },
+        {
+          "p": "inputs.triggerInputCondition"
+        }
+      ],
+      "interfacePageId": "e_global_app-99b4c544d0b6"
+    },
+    "standard": false,
+    "version": 0
+  }
+}

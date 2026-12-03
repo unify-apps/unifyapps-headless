@@ -1,0 +1,61 @@
+{
+  "tasks": [
+    {
+      "id": "t1",
+      "status": "ok",
+      "change": "created",
+      "ids": { "entity": "obj_8qfnh" },
+      "readBack": [
+        "Product: get_objects obj_8qfnh returned name \"Product\", pluralName \"Products\", fields [name, description, price, category, imageUrl, available], required [name, price], unmirroredFields []",
+        "Product: fieldDefinitions name type string required, description type string (optional), price type number required, category type string (optional), imageUrl type string (optional), available type boolean with default true",
+        "Product: settings.access external false, skipPermissionsFilter false (locked by default, ua-secure-by-default rule 1); store MONGO",
+        "Product: indexes [available_category_name (available asc, category asc, name asc)] status SUCCESS"
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: Product · 3 records now (seeded by t3), catalog grows slowly, one row per product · reads: storefront catalog list (filter available EQUAL true, sort name) → index available_category_name (available asc, category asc, name asc) ; product-by-id read (order/checkout) → none needed · indexes: available_category_name SUCCESS · left without an index: none",
+        "handover: Product object id is obj_8qfnh; name \"Product\", plural \"Products\"; fields name (string, required, nameField), description (string), price (number, required), category (string), imageUrl (string), available (boolean, default true). Wire the app's data source to obj_8qfnh, never to the name.",
+        "no existing object named Product was on the tenant before this write (search kind=object query=Product returned only zz-bakery-test-product obj_9q0wu, a different name)",
+        "speed: 2 calls to build and read back the object, under 1 second of tool time"
+      ],
+      "error": ""
+    },
+    {
+      "id": "t2",
+      "status": "ok",
+      "change": "created",
+      "ids": { "entity": "obj_6j20x" },
+      "readBack": [
+        "Order: get_objects obj_6j20x returned name \"Order\", pluralName \"Orders\", fields [customerName, phone, address, city, items, subtotal, deliveryFee, total, status, deliveryDate, deliverySlot, placedAt], required [customerName, phone, address, items, subtotal, deliveryFee, total], unmirroredFields []",
+        "Order: fieldDefinitions customerName string required, phone string required, address string required, city string (optional), items string required (JSON text, format textarea), subtotal number required, deliveryFee number required, total number required, status string optional default \"pending\", deliveryDate string optional, deliverySlot string optional, placedAt integer format date-time dateFormat epoch (optional)",
+        "Order: settings.access external false, skipPermissionsFilter false (locked by default, ua-secure-by-default rule 1); store MONGO",
+        "Order: indexes [status_placed (status asc, placedAt desc)] status SUCCESS"
+      ],
+      "unverified": [],
+      "notes": [
+        "speed: Order · 0 records now, one row per placed order, grows with orders · reads: orders list (filter status EQUAL, sort placedAt desc) → index status_placed (status asc, placedAt desc) ; order confirmation read by record id → none needed · indexes: status_placed SUCCESS · left without an index: none",
+        "handover: Order object id is obj_6j20x; name \"Order\", plural \"Orders\"; fields customerName (string, required, nameField), phone (string, required), address (string, required), city (string), items (string, required, holds the cart lines as JSON text), subtotal/deliveryFee/total (number, required), status (string, default pending), deliveryDate (string), deliverySlot (string), placedAt (integer, epoch millis date-time). Write the Order row to obj_6j20x, and send placedAt as epoch milliseconds, never a date string.",
+        "no existing object named Order was on the tenant before this write (search kind=object query=Order returned only zz-bakery-test-order obj_y8ho6, zz-bakery-test-order-item obj_sbl70, zz-pizza-orders obj_4dia4, zz-pizza-order-items obj_v78te — different names)",
+        "speed: 2 calls to build and read back the object, under 1 second of tool time"
+      ],
+      "error": ""
+    },
+    {
+      "id": "t3",
+      "status": "ok",
+      "change": "created",
+      "ids": { "entity": "obj_8qfnh" },
+      "readBack": [
+        "Product obj_8qfnh: get_records returned total 3 with Sourdough Loaf price 24 category bread available true, Chocolate Croissant price 12 category pastry available true, Red Velvet Cupcake price 18 category cake available true",
+        "Product obj_8qfnh: apply_record_edits returned results ok true for all three creates, recordIds e_6b113a4b6e722b213032c5ea (Sourdough Loaf), e_6b113a4b6e722b213032c5eb (Chocolate Croissant), e_6b113a4b6e722b213032c5ec (Red Velvet Cupcake)",
+        "Product obj_8qfnh: get_records filtered available EQUAL true returned total 3, all three rows present with their price and category"
+      ],
+      "unverified": [],
+      "notes": [
+        "handover: three Product rows seeded in obj_8qfnh — Sourdough Loaf (24, bread), Chocolate Croissant (12, pastry), Red Velvet Cupcake (18, cake), all available true; record ids e_6b113a4b6e722b213032c5ea, e_6b113a4b6e722b213032c5eb, e_6b113a4b6e722b213032c5ec. The storefront's available filter returns exactly these three.",
+        "speed: 2 calls (one apply_record_edits for all three rows, one get_records read-back), under 1 second of tool time"
+      ],
+      "error": ""
+    }
+  ]
+}

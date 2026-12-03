@@ -1,0 +1,36 @@
+{
+  "host": "https://ai-factory.engineering.unifyapps.com",
+  "objectId": "obj_8qfnh",
+  "edits": [
+    {
+      "op": "create",
+      "properties": {
+        "name": "Sourdough Loaf",
+        "description": "Slow-fermented sourdough loaf with a crackling crust.",
+        "price": 24,
+        "category": "bread",
+        "available": true
+      }
+    },
+    {
+      "op": "create",
+      "properties": {
+        "name": "Chocolate Croissant",
+        "description": "Buttery croissant filled with dark chocolate.",
+        "price": 12,
+        "category": "pastry",
+        "available": true
+      }
+    },
+    {
+      "op": "create",
+      "properties": {
+        "name": "Red Velvet Cupcake",
+        "description": "Red velvet cupcake with cream cheese frosting.",
+        "price": 18,
+        "category": "cake",
+        "available": true
+      }
+    }
+  ]
+}

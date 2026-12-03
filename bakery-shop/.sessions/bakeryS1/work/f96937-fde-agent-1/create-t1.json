@@ -1,0 +1,33 @@
+{
+  "host": "https://ai-factory.engineering.unifyapps.com",
+  "steps": [
+    {
+      "tool": "create_object",
+      "args": {
+        "name": "Product",
+        "pluralName": "Products",
+        "description": "The bakery catalog: one record per product sold in the online bakery shop.",
+        "fields": {
+          "name": { "type": "string", "title": "Name", "nameField": true, "searchable": true, "sortable": true },
+          "description": { "type": "string", "title": "Description", "format": "textarea" },
+          "price": { "type": "number", "title": "Price", "sortable": true },
+          "category": { "type": "string", "title": "Category", "searchable": true, "sortable": true },
+          "imageUrl": { "type": "string", "title": "Image URL" },
+          "available": { "type": "boolean", "title": "Available", "default": true, "sortable": true }
+        },
+        "required": ["name", "price"],
+        "fieldOrder": ["name", "description", "price", "category", "imageUrl", "available"],
+        "indexes": [
+          {
+            "name": "available_category_name",
+            "fields": [
+              { "field": "available", "direction": "asc" },
+              { "field": "category", "direction": "asc" },
+              { "field": "name", "direction": "asc" }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

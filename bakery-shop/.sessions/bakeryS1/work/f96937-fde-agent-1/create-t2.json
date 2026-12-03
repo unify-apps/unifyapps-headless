@@ -1,0 +1,38 @@
+{
+  "host": "https://ai-factory.engineering.unifyapps.com",
+  "steps": [
+    {
+      "tool": "create_object",
+      "args": {
+        "name": "Order",
+        "pluralName": "Orders",
+        "description": "One placed delivery order of the online bakery shop.",
+        "fields": {
+          "customerName": { "type": "string", "title": "Customer name", "nameField": true },
+          "phone": { "type": "string", "title": "Phone" },
+          "address": { "type": "string", "title": "Address", "format": "textarea" },
+          "city": { "type": "string", "title": "City" },
+          "items": { "type": "string", "title": "Items", "format": "textarea" },
+          "subtotal": { "type": "number", "title": "Subtotal" },
+          "deliveryFee": { "type": "number", "title": "Delivery fee" },
+          "total": { "type": "number", "title": "Total" },
+          "status": { "type": "string", "title": "Status", "default": "pending", "sortable": true },
+          "deliveryDate": { "type": "string", "title": "Delivery date" },
+          "deliverySlot": { "type": "string", "title": "Delivery slot" },
+          "placedAt": { "type": "integer", "format": "date-time", "dateFormat": "epoch", "title": "Placed at", "sortable": true }
+        },
+        "required": ["customerName", "phone", "address", "items", "subtotal", "deliveryFee", "total"],
+        "fieldOrder": ["customerName", "phone", "address", "city", "items", "subtotal", "deliveryFee", "total", "status", "deliveryDate", "deliverySlot", "placedAt"],
+        "indexes": [
+          {
+            "name": "status_placed",
+            "fields": [
+              { "field": "status", "direction": "asc" },
+              { "field": "placedAt", "direction": "desc" }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

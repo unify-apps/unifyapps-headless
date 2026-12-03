@@ -1,0 +1,27 @@
+{
+  "tasks": [
+    {
+      "id": "t5",
+      "status": "ok",
+      "change": "updated",
+      "ids": {"entity": "app-99b4c544d0b6"},
+      "readBack": [
+        "BakeryShop app-99b4c544d0b6: get_code_app returned ok true, name \"BakeryShop\", interfaceRecord {\"exists\": true, \"version\": 2, \"mode\": \"code\", \"security\": \"PUBLIC\"}, defaultBranch \"main\", head {\"sha\": \"b2a7fc9978a137ce32ac3e9bb537e7e25d15f51f\", \"message\": \"BakeryShop storefront, cart, checkout and confirmation\", \"date\": \"2026-12-03T09:54:40Z\"}, busy false",
+        "BakeryShop app-99b4c544d0b6: the checkout at app-99b4c544d0b6/main holds app/src/routes/Storefront.tsx, Cart.tsx, Checkout.tsx and Confirmation.tsx, and app/src/App.tsx routes them at \"/\", \"/cart\", \"/checkout\" and \"/confirmation\"; the checkout's newest commit is \"engine b2a7fc9978a137ce32ac3e9bb537e7e25d15f51f\"",
+        "BakeryShop app-99b4c544d0b6: publish_code_app returned ok true, version \"v1\", commitHash \"b2a7fc9978a137ce32ac3e9bb537e7e25d15f51f\", branch \"main\", deployed {\"deployed\": true, \"commitHash\": \"b2a7fc9978a137ce32ac3e9bb537e7e25d15f51f\", \"entityVersion\": 4} with routes /login Login, /forgot-password Forgot Password, /update-password Update Password, / Storefront, /cart Cart, /checkout Checkout, /confirmation Confirmation",
+        "BakeryShop app-99b4c544d0b6: list_code_app_versions returned ok true, published[0] {\"version\": 1, \"sha\": \"b2a7fc9978a137ce32ac3e9bb537e7e25d15f51f\", \"note\": \"Online bakery shop with delivery: storefront, cart, checkout and confirmation pages.\", \"createdTime\": 1796292022710, \"live\": true}",
+        "BakeryShop app-99b4c544d0b6: get_code_app after the publish returned head {\"sha\": \"78ef7e9cd6976898f8df567f59ce50620e3a565c\", \"message\": \"publish v1\", \"date\": \"2026-12-03T10:00:23Z\"} and deployment {\"deployed\": true, \"commitHash\": \"b2a7fc9978a137ce32ac3e9bb537e7e25d15f51f\", \"entityVersion\": 4}, mode \"code\""
+      ],
+      "unverified": [
+        "preview url: publish_code_app's answer carried no preview field this run; the app's preview url is https://ai-factory.engineering.unifyapps.com/agent-api/preview/b/app-99b4c544d0b6/main/ as t4's read-back recorded it. A load of that url would settle it."
+      ],
+      "notes": [
+        "Answer from the person: yes, publish BakeryShop (the accepted spec names it under Ready when; released without asking again).",
+        "BakeryShop first publish added its own empty commit \"publish v1\" 78ef7e9cd6976898f8df567f59ce50620e3a565c on top of the published commit b2a7fc9978a137ce32ac3e9bb537e7e25d15f51f; list_code_app_versions shows that commit as publishedAs [1], as the skill says is expected.",
+        "handover: BakeryShop app-99b4c544d0b6 is live as published version v1 (version id 1, live true) built from commit b2a7fc9978a137ce32ac3e9bb537e7e25d15f51f; preview https://ai-factory.engineering.unifyapps.com/agent-api/preview/b/app-99b4c544d0b6/main/, routes / (Storefront), /cart, /checkout, /confirmation plus /login, /forgot-password, /update-password; security PUBLIC.",
+        "speed: ~70s and 5 tool calls (get_code_app, list_code_app_versions, get_branch_codebase, publish_code_app, list_code_app_versions + read-back get_code_app)."
+      ],
+      "error": ""
+    }
+  ]
+}

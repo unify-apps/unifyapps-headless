@@ -1,0 +1,18 @@
+{
+  "createdTime": 1796291017804,
+  "deleted": false,
+  "entityType": "solution_spec",
+  "id": "e_6b1139c9896707208125e53c",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796291018165,
+  "modifiedTime": 1796291018165,
+  "ownerUserId": 509520,
+  "properties": {
+    "spec_html": "",
+    "spec_md": "---\nnebula: 3\nmode: \"sonic\"\nformat: \"spec\"\ntitle: \"Online bakery shop with delivery (code app)\"\ntouches: [{\"kind\":\"object\",\"name\":\"Product\"},{\"kind\":\"object\",\"name\":\"Order\"},{\"kind\":\"code-app\",\"name\":\"BakeryShop\"}]\naskBeforeDeploy: true\nreleaseYes: [{\"action\":\"publish\",\"kind\":\"code-app\",\"name\":\"BakeryShop\"}]\nacceptedAt: \"2026-12-03T09:43:37.728Z\"\nacceptedBy: {\"clientId\":\"020816a0-2a7c-4c03-bb88-f93b22afe8d4\"}\nplanIds: [\"e_6b1139ca331ccc395af96937\"]\nlatestPlanId: \"e_6b1139ca331ccc395af96937\"\nplanId: \"e_6b1139ca331ccc395af96937\"\n---\n# Online bakery shop with delivery (code app)\n\n## Requested outcome\n\nA Code Builder code app on tenant ai-factory.engineering.unifyapps.com: a React storefront\nfor an online bakery that sells baked goods and takes delivery orders. The app shows a\nproduct catalog read from a Product object, a cart, and a checkout form that captures the\ncustomer name, phone, delivery address, delivery date and delivery slot, writes an Order\nrecord, and shows an order confirmation with the order id and total. Built with code on the\ntenant (Code Builder, manifest.mode code) — not a no-code app and not a repository project.\n\n## Touches\n\n- object · Product · new\n- object · Order · new\n- code-app · BakeryShop · new\n\n## Ready when\n\n- get_objects shows Product with every field the body lists.\n- get_objects shows Order with every field the body lists.\n- get_records shows the three starter Product rows.\n- get_code_app shows BakeryShop with manifest.mode code and the pushed head.\n- publish BakeryShop\n\n## Assumptions\n\n- Check this: the shop is built as one Code Builder code app named BakeryShop on this\n  tenant; the Product and Order objects are the tenant objects the app reads and writes.\n- Payment is not taken: checkout records the order and its delivery details only.\n- Delivery pricing is a flat fee shown in the cart, summed into the order total.\n- No sign-in wall in front of the storefront; the app uses Code Builder's template pages.\n",
+    "solutionId": "e_6b103926331ccc395af0905b"
+  },
+  "standard": false,
+  "version": 1
+}

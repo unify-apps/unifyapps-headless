@@ -1,0 +1,7 @@
+{
+  "ok": false,
+  "reason": "busy",
+  "error": "another call on this held branch is still running; wait for its answer, then call again",
+  "hint": "Someone else — a Code Builder chat, another person, or another of your own agents — has this branch, and nothing was written; `error` says who. Try again once they are done.",
+  "changed": "nothing"
+}

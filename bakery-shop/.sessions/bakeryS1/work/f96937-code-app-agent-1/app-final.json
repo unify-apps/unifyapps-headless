@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "appId": "app-99b4c544d0b6",
+  "name": "BakeryShop",
+  "interfaceRecord": {
+    "exists": true,
+    "version": 2,
+    "mode": "code",
+    "security": "PUBLIC"
+  },
+  "defaultBranch": "main",
+  "head": {
+    "sha": "b2a7fc9978a137ce32ac3e9bb537e7e25d15f51f",
+    "message": "BakeryShop storefront, cart, checkout and confirmation",
+    "date": "2026-12-03T09:54:40Z"
+  },
+  "gitLinked": false,
+  "branchRule": "Not linked to a git repository: work only on main.",
+  "busy": false,
+  "deployment": {
+    "deployed": false
+  }
+}

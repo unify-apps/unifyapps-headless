@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "key": "e_interface:app-99b4c544d0b6",
+  "entityType": "e_interface",
+  "id": "app-99b4c544d0b6",
+  "version": 2,
+  "cachedAt": "2026-12-03T09:59:34.348Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796291244660,
+    "deleted": false,
+    "entityType": "e_interface",
+    "grants": {
+      "configs": [
+        {
+          "permissions": [
+            "A",
+            "C",
+            "S",
+            "VI",
+            "D",
+            "T",
+            "E",
+            "V",
+            "M_L"
+          ],
+          "principalIds": [
+            "509520"
+          ],
+          "principalType": "USER"
+        }
+      ]
+    },
+    "id": "app-99b4c544d0b6",
+    "lastModifiedBy": 509520,
+    "lastPlatformUpdateBy": 509520,
+    "lastPlatformUpdateOn": 1796291876664,
+    "modifiedTime": 1796291876664,
+    "ownerUserId": 509520,
+    "properties": {
+      "standard": false,
+      "deviceDetails": {
+        "base": "desktop"
+      },
+      "metadata": {
+        "logo": {
+          "small": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg",
+          "large": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-lg-4.svg",
+          "favicon": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg"
+        },
+        "_counter": {
+          "_mqttTopicCounter": 0,
+          "_pageCount": 0,
+          "_moduleCount": 0,
+          "_templateComponentCount": 0
+        }
+      },
+      "solutionApp": false,
+      "manifest": {
+        "type": "WEB",
+        "mode": "code"
+      },
+      "flags": {
+        "shouldReEvaluateUsingEntityIds": true,
+        "shouldSkipReEvaluationOnServer": true
+      },
+      "type": "application",
+      "locale": {
+        "defaultLocale": "en-US"
+      },
+      "navigation": {
+        "secondary": [],
+        "defaultPageId": "",
+        "primary": []
+      },
+      "security": {
+        "type": "PUBLIC"
+      },
+      "interfacePageIdVsSlugMap": {
+        "e_global_app-99b4c544d0b6": "global-page-of-app-99b4c544d0b6"
+      },
+      "name": "BakeryShop",
+      "theme": {
+        "defaultThemeId": "UNIFYAPPS_DEFAULT_THEME"
+      },
+      "provisionApp": false,
+      "integrations": {
+        "appAnalytics": {
+          "enabled": true
+        }
+      },
+      "entityDetailsMap": {
+        "e_global_app-99b4c544d0b6": {
+          "slug": "global-page-of-app-99b4c544d0b6",
+          "isPublic": false,
+          "type": "PAGE"
+        }
+      }
+    },
+    "standard": false,
+    "tags": [],
+    "version": 2
+  }
+}

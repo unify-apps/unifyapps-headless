@@ -1,0 +1,32 @@
+{
+  "tasks": [
+    {
+      "id": "t4",
+      "status": "ok",
+      "change": "created",
+      "ids": { "entity": "app-99b4c544d0b6" },
+      "readBack": [
+        "BakeryShop app-99b4c544d0b6: get_code_app returned ok true, name \"BakeryShop\", interfaceRecord {\"exists\": true, \"version\": 2, \"mode\": \"code\", \"security\": \"PUBLIC\"}, defaultBranch \"main\", head {\"sha\": \"b2a7fc9978a137ce32ac3e9bb537e7e25d15f51f\", \"message\": \"BakeryShop storefront, cart, checkout and confirmation\", \"date\": \"2026-12-03T09:54:40Z\"}, busy false",
+        "BakeryShop app-99b4c544d0b6: the engine built and committed the pushed change — list_code_app_versions saved[0] {\"sha\": \"b2a7fc9978a137ce32ac3e9bb537e7e25d15f51f\", \"message\": \"BakeryShop storefront, cart, checkout and confirmation\", \"author\": \"Shailendra\", \"date\": \"2026-12-03T09:54:40Z\"} above \"Created BakeryShop\" dfb8dece5e3e276cb46c1349a872da1290d95e37; get_code_hold answered savedFiles [] builtAsSaved false",
+        "BakeryShop app-99b4c544d0b6: compare_code_versions to the head commit b2a7fc9978a137ce32ac3e9bb537e7e25d15f51f answered ok true, same true, files 0 against a head download that returned pulled true, files 110",
+        "BakeryShop app-99b4c544d0b6: the committed app/src/data/bindings.ts names ENTITY { product: 'obj_8qfnh', order: 'obj_6j20x' } and FETCH id \"e_6b113aeb896707208125ed13\" (create \"e_6b113aeb896707208125ed1d\"), and the checkout writes through it",
+        "BakeryShop app-99b4c544d0b6: the committed routes are app/src/routes/Storefront.tsx, Cart.tsx, Checkout.tsx and Confirmation.tsx with app/src/components/ShopLayout.tsx over app/src/data/products.ts (available EQUAL true), orders.ts (create + read one by id), lib/store.ts (lines, subtotal, DELIVERY_FEE 10, total) and lib/delivery.ts (slots); local build green (tsc -b exit 0, oxlint 0 errors, vite build \"✓ built in 1.26s\")"
+      ],
+      "unverified": [
+        "Publish: the app is not published — deployment.deployed false; the spec's ready-when line 'publish BakeryShop' waits for a code-publish task.",
+        "Signed-out storefront: the PUBLIC setting is proved only by a signed-out load of the real published link, which does not exist until the app is published; the preview always runs inside the tenant session.",
+        "A live write of one Order row through the app's CREATE binding at run time was not exercised (no browser step in this task); the binding ids, the payload field names and placedAt as Date.now() epoch millis are sent as the Order object schema requires."
+      ],
+      "notes": [
+        "speed: 1182 s wall and 41 tool calls for the whole t4 build (app created, data sources provisioned, 5 screens written, local build, push, build read back).",
+        "handover: BakeryShop is code app app-99b4c544d0b6 (interfaceRecord.mode \"code\", defaultBranch \"main\", head b2a7fc9978a137ce32ac3e9bb537e7e25d15f51f, preview https://ai-factory.engineering.unifyapps.com/agent-api/preview/b/app-99b4c544d0b6/main/). Its five storage dataSources are e_6b113aeb896707208125ed13 (fetch), e_6b113aeb6e722b213032ca70 (fetchOne), e_6b113aeb896707208125ed1d (create), e_6b113aeb6e722b213032ca75 (update), e_6b113aeb896707208125ed21 (delete). A code-publish task publishes this app.",
+        "Change check: code-app BakeryShop · routes in App.tsx (template Home replaced by the shop layout over /, /cart, /checkout, /confirmation) · readers: the app's own router only, no page, automation or agent · kept the engine-owned files (vite.config.ts, main.tsx, index.css) and all three template sign-in routes /login, /forgot-password, /update-password exactly as the template ships them.",
+        "Change check: code-app BakeryShop · settings panel security · read by nothing else (a new app; no page or automation reads its privacy) · set to PUBLIC because the accepted spec's assumption says 'No sign-in wall in front of the storefront' and the plan's ready-when list is about the app's code; the batch body names no privacy, so it is called out here rather than assumed silently.",
+        "Ripple: only this — the app is new, the solution cache held no app before it, and no page, automation or agent reads it.",
+        "No plan change: the storefront's available filter matches the three seeded Product rows the handover named (Sourdough Loaf 24, Chocolate Croissant 12, Red Velvet Cupcake 18).",
+        "feedback:\nBug: A push_code_patch that answers PLATFORM_UNREACHABLE/HTTP 504 has in fact landed on the branch, and every retry while that request is still in flight answers busy although no answer to the first call is ever coming.\nContext: push_code_patch {appId: app-99b4c544d0b6, holdId: f11db9e022fa4691a0f959e820e9276f, localPath: app-99b4c544d0b6/main} after hold_code_branch returned head dfb8dece5e3e276cb46c1349a872da1290d95e37; surface scripts/mcp-bridge.mjs pushFromCheckout.\nWhere: mcp-tool\nEvidence: first push raised UaError: Tenant MCP returned HTTP 504 at mcp-bridge.mjs:1146 inside pushFromCheckout (~60 s), then two identical pushes answered {\"ok\": false, \"reason\": \"busy\", \"error\": \"another call on this held branch is still running; wait for its answer, then call again\", \"changed\": \"nothing\"}; get_code_app afterwards showed head b2a7fc9978a137ce32ac3e9bb537e7e25d15f51f \"BakeryShop storefront, cart, checkout and confirmation\" and get_code_hold squared savedFiles [] — the 504 push had been built and committed.\nCause: Confirmed: the bridge's ~60 s client timeout reports an engine push that finishes later as a platform failure, and the in-flight request makes retries answer busy instead of already_committed.\nRegression: on a held code-app branch, push a change whose engine build takes longer than the bridge timeout, push the same change again — today the first raises HTTP 504 and the retry answers busy; after a fix the retry answers already_committed naming the new head."
+      ],
+      "error": ""
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "interfaceId": "app-99b4c544d0b6",
+  "validatedAt": "2026-12-03T10:00:35.593Z",
+  "retiredKeys": [],
+  "members": [
+    {
+      "key": "e_interface:app-99b4c544d0b6",
+      "entityType": "e_interface",
+      "id": "app-99b4c544d0b6",
+      "parentKey": null
+    },
+    {
+      "key": "e_component:e_global_app-99b4c544d0b6",
+      "entityType": "e_component",
+      "id": "e_global_app-99b4c544d0b6",
+      "parentKey": "e_interface:app-99b4c544d0b6"
+    },
+    {
+      "key": "e_data_source:e_6b113aeb896707208125ed21",
+      "entityType": "e_data_source",
+      "id": "e_6b113aeb896707208125ed21",
+      "parentKey": "e_component:e_global_app-99b4c544d0b6"
+    },
+    {
+      "key": "e_data_source:e_6b113aeb896707208125ed1d",
+      "entityType": "e_data_source",
+      "id": "e_6b113aeb896707208125ed1d",
+      "parentKey": "e_component:e_global_app-99b4c544d0b6"
+    },
+    {
+      "key": "e_data_source:e_6b113aeb896707208125ed13",
+      "entityType": "e_data_source",
+      "id": "e_6b113aeb896707208125ed13",
+      "parentKey": "e_component:e_global_app-99b4c544d0b6"
+    },
+    {
+      "key": "e_data_source:e_6b113aeb6e722b213032ca75",
+      "entityType": "e_data_source",
+      "id": "e_6b113aeb6e722b213032ca75",
+      "parentKey": "e_component:e_global_app-99b4c544d0b6"
+    },
+    {
+      "key": "e_data_source:e_6b113aeb6e722b213032ca70",
+      "entityType": "e_data_source",
+      "id": "e_6b113aeb6e722b213032ca70",
+      "parentKey": "e_component:e_global_app-99b4c544d0b6"
+    }
+  ]
+}

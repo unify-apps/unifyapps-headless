@@ -1,0 +1,19 @@
+{
+  "createdTime": 1796291134148,
+  "deleted": false,
+  "entityType": "solution_linked_assets",
+  "id": "e_6b113a3e896707208125e849",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796291134148,
+  "modifiedTime": 1796291134148,
+  "ownerUserId": 509520,
+  "properties": {
+    "asset_class": "ENTITY_TYPE",
+    "asset_id": "obj_8qfnh",
+    "state": "COMPLETED",
+    "solution_id": "e_6b103926331ccc395af0905b"
+  },
+  "standard": false,
+  "version": 0
+}
