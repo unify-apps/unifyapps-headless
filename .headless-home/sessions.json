@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "lastTenant": "ai-factory.engineering.unifyapps.com",
+  "tenantMcpUrls": {},
+  "tenantStorage": {
+    "ai-factory.engineering.unifyapps.com": {
+      "storage": "platform",
+      "missing": [],
+      "checkedAt": "2026-12-03T12:16:52.324Z"
+    }
+  },
+  "tenantBindings": {},
+  "sessions": {},
+  "signIns": {
+    "check1": {
+      "cwd": "/sandbox/workspace/zz-headless-check",
+      "tenant": "ai-factory.engineering.unifyapps.com",
+      "at": "2026-12-03T12:16:52.338Z"
+    }
+  },
+  "workspaces": {}
+}

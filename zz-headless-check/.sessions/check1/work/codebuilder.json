@@ -1,0 +1,404 @@
+{
+  "ok": true,
+  "skills": [
+    {
+      "name": "analytics",
+      "version": "4",
+      "description": "Record custom analytics events from the app with the SDK's useCustomEvent hook, so they show up in the app's Insights → Events tab. Load whenever the user asks to track / measure / instrument something, wants analytics or usage data, asks \"how many people clicked X\", or asks where their events went. Also covers manage_custom_events, the tool that syncs the app's event list onto its record — REQUIRED on any turn that adds, renames or deletes an event. Not about building a charts SCREEN inside the app (that is ordinary app data).",
+      "loadedBy": [
+        "app-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 0
+    },
+    {
+      "name": "app-plan",
+      "version": "21",
+      "description": "PLAN.md format for specifying a web app before building it",
+      "loadedBy": [
+        "app-planner"
+      ],
+      "alwaysInPrompt": [],
+      "files": 0
+    },
+    {
+      "name": "app-users",
+      "version": "3",
+      "description": "How to create a SIGN-IN ACCOUNT (a login) for the app being built, using the create_app_user tool — it creates the platform user and grants them access to this app in one call. Load this whenever the user asks to add a user, create a login/account, invite someone, or give a person access to the app. This is NOT about building a users/agents SCREEN inside the app (that is ordinary app data); it is about who can sign in.",
+      "loadedBy": [
+        "app-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 0
+    },
+    {
+      "name": "artifact-plan",
+      "version": "4",
+      "description": "PLAN.md format for specifying a single-page HTML/CSS/JS app before building it",
+      "loadedBy": [
+        "artifact-page-planner"
+      ],
+      "alwaysInPrompt": [
+        {
+          "agent": "artifact-page-planner",
+          "path": "SKILL.md"
+        }
+      ],
+      "files": 0
+    },
+    {
+      "name": "authentication",
+      "version": "10",
+      "description": "How authentication works in the generated app — every app is PRIVATE by default (requires sign-in). Public vs private is the INTERFACE's security.type (set via update_app_security), which the SDK resolves automatically once the app passes its application/interface id to AppBuilderProvider; it only decides whether sign-in is ENFORCED. The agent ALWAYS builds and stitches all three auth routes — /login, /forgot-password, /update-password — on EVERY app, public or private, via the SDK auth hooks (@unifyapps/app-builder-sdk/hooks/auth). Load this whenever building any app.",
+      "loadedBy": [
+        "app-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 0
+    },
+    {
+      "name": "automation-integration",
+      "version": "13",
+      "description": "How to connect a generated app to an existing UnifyApps automation (workflow) — find it, read its input/output schema, confirm an I/O mapping with the user, create the dataSource that authorizes the call (it writes the call's id and context into `src/data/callables.ts` — import it, never retype it), then write the executeWorkflowNode code. MANDATORY whenever the user asks the app to \"call / run / trigger / use an automation\" (or names one). Uses the find_automation / get_automation_schema / confirm_automation_mapping / create_datasource tools and the @unifyapps/app-builder-sdk/hooks/workflow runtime hooks. Backend objects/records are a SEPARATE concern — see the `backend-integration` skill. Also covers the outcome check every call needs: a failed automation comes back as HTTP 200 with its own failure in the body, so the wrapper must throw or the app reports success for work that never happened.",
+      "loadedBy": [
+        "app-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 0
+    },
+    {
+      "name": "backend-integration",
+      "version": "16",
+      "description": "How to build an app whose data lives in the backend (durable, shared records) instead of localStorage. Covers the build-time flow (create_object / create_records for objects you mint and seed; read_object + relationship mapping for objects the USER provides, which are used as they are — never re-created, never seeded — and are the only ones allowed when the user says to create no new objects) and the runtime CRUD in the generated app, which goes through four dataSource bindings executed via @unifyapps/app-builder-sdk/hooks/workflow — NEVER the entity API. MANDATORY whenever the plan says the app is BACKEND-STITCHED — load this BEFORE calling any entity tool or writing any data-access code. Authentication (login pages, making an app public) is a SEPARATE concern — see the `authentication` skill.",
+      "solutionDescription": "How to build an app whose data lives in backend objects the solution already provides — the runtime CRUD in the generated app goes through dataSource bindings executed via @unifyapps/app-builder-sdk/hooks/workflow, NEVER the entity API. MANDATORY before writing any data-access code.",
+      "loadedBy": [
+        "app-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 0
+    },
+    {
+      "name": "best-practices",
+      "version": "25",
+      "description": "Thirteen code shapes that keep shipping wrong in built apps — the signed-in user hardcoded instead of read from user context, dates and ranges written down at build time instead of derived from the clock, a figure, id or status written into the screen instead of read from the data, related-record ids leaking into the UI, forms with no validation or invented values pre-filled into their inputs, saves that leave the list on screen stale, a success message for a write that never happened, charts with no legend, stat cards that print every digit instead of a compact figure, a filter widened or dropped because it matched nothing, hand-rolled or misaligned dropdowns, dialogs that never close after a successful submit, and a mobile-only drawer hidden with `lg:hidden` that blurs and freezes the desktop page. Each one compiles and looks plausible, so the build gate never catches it.",
+      "loadedBy": [],
+      "alwaysInPrompt": [
+        {
+          "agent": "app-builder",
+          "path": "SKILL.md"
+        }
+      ],
+      "files": 0
+    },
+    {
+      "name": "code-review-and-quality",
+      "version": "1",
+      "description": "Conducts multi-axis code review. Use before merging any change. Use when reviewing code written by yourself, another agent, or a human. Use when you need to assess code quality across multiple dimensions before it enters the main branch.",
+      "loadedBy": [
+        "app-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 2
+    },
+    {
+      "name": "code-simplification",
+      "version": "1",
+      "description": "Simplifies code for clarity. Use when refactoring code for clarity without changing behavior. Use when code works but is harder to read, maintain, or extend than it should be. Use when reviewing code that has accumulated unnecessary complexity.",
+      "loadedBy": [
+        "app-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 0
+    },
+    {
+      "name": "content-security-policy",
+      "version": "4",
+      "description": "The app is served under a Content-Security-Policy — the platform's defaults plus what the OWNER configures, plus the external origins the engine grants automatically because your code reaches them. You neither write it nor read it, and there is nothing to wire up. Load this when a browser request is blocked by CSP (a fetch, an image, a font, an embedded iframe, a script CDN) so you report it instead of coding around it, and before editing app/index.html so you don't delete the block that carries the policy.",
+      "loadedBy": [
+        "app-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 0
+    },
+    {
+      "name": "copilot",
+      "version": "15",
+      "description": "Build a copilot / AI assistant / chatbot into the app — a REAL UnifyApps AI agent via the SDK copilot parts, or a hardcoded mock for a UI-only app. Load whenever the user asks for any of those.",
+      "loadedBy": [
+        "app-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 0
+    },
+    {
+      "name": "design-system-default",
+      "version": "3",
+      "description": "The DEFAULT design system for code apps — shadcn/ui components in src/components/ui plus Tailwind v4 semantic tokens, and the theme policy that goes with it (the planner DOES choose fonts and a palette here and locks them into theme.json). Load this when app/package.json depends on tailwindcss and app/src/components/ui exists. If the app instead depends on @telekom-ods/react-ui-kit-base, load design-system-telekom-ods — the two have opposite theme rules and opposite component sets. Includes a Charts section (recharts rules + a worked chart).",
+      "loadedBy": [
+        "app-builder",
+        "app-planner"
+      ],
+      "alwaysInPrompt": [],
+      "files": 0
+    },
+    {
+      "name": "design-system-telekom-ods",
+      "version": "22",
+      "description": "The Telekom ODS design system — Deutsche Telekom's own component library from the private @telekom-ods/react-ui-kit package (~208 components), with per-component docs in app/docs/design-system/. Load this when app/package.json depends on @telekom-ods/react-ui-kit: these apps have NO shadcn/ui and NO Radix, and their Tailwind is PLAIN Tailwind — no ODS token is mapped into its theme, so there is no bg-card and no p-component-3 class. The rule is a split: className carries Tailwind's own values (p-3, gap-2, rounded-lg, text-sm), and an ODS token is written out as var(--colours-basic-background-card) in a style attribute or a .css file, where the dependency is visible. It also carries this system's brand and theme policy, which is the opposite of the default one's.",
+      "loadedBy": [
+        "app-builder",
+        "app-planner"
+      ],
+      "alwaysInPrompt": [],
+      "files": 0
+    },
+    {
+      "name": "document-assets",
+      "version": "4",
+      "description": "How the app ships and renders a file the user attached in chat (a PDF, a logo, a CSV, any document), and how ANY static asset the app ships gets referenced, whoever added it. Attachment bytes already sit on this server in the session's attachments folder, named by the [attachments] note on the message. MANDATORY whenever the user attaches a file the app should display or bundle, pastes a storage/presigned URL (\"render this PDF\", \"use this logo\") and asks you to use it, or whenever you add an image or document to app/public/ or app/src/assets/ yourself. Copy the bytes into app/public/ and reference them through import.meta.env.BASE_URL; render PDFs with react-pdf. NEVER write a presigned URL (anything carrying X-Amz-*, Signature=, Expires= or a token query param) into source, and never render a PDF with <iframe>, <embed> or <object>.",
+      "loadedBy": [
+        "app-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 0
+    },
+    {
+      "name": "doubt-driven-development",
+      "version": "1",
+      "description": "Subjects every non-trivial decision to a fresh-context adversarial review before it stands. Use when correctness matters more than speed, when working in unfamiliar code, when stakes are high (production, security-sensitive logic, irreversible operations), or any time a confident output would be cheaper to verify now than to debug later.",
+      "loadedBy": [
+        "app-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 1
+    },
+    {
+      "name": "environment-variables",
+      "version": "2",
+      "description": "Where a value the app needs belongs — a tenant environment variable, the app's own `app/.env`, or neither — and how to create, read, change and delete a tenant variable with `read_env_variables` / `manage_env_variables`. MANDATORY before you put ANY credential, API key, token, password or connection string anywhere in an app, and before you create or change a tenant variable. The rule it exists to enforce: anything the build can read is in the shipped bundle, and the bundle is public to every visitor — so a secret the app must USE is read by an automation, never by the app.",
+      "solutionDescription": "Where a value belongs on UnifyApps — a tenant environment variable versus an app's own build config — and the rule that keeps a secret out of a browser bundle. Load before putting any credential into an app.",
+      "loadedBy": [
+        "app-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 0
+    },
+    {
+      "name": "file-upload",
+      "version": "9",
+      "description": "How the generated app uploads files — images, avatars, attachments, documents, CSVs, anything the user picks from disk, drops on a dropzone, or captures. There is exactly ONE way, `useUppy` from `@unifyapps/app-builder-sdk/hooks/upload`, and it hands back a stored URL you persist on a record in whichever of THREE shapes the object's field declares — a bare string, the platform file descriptor for a `file-uploader` field, or the plan's own attachment object. MANDATORY whenever the app has any file/image input — load it BEFORE writing an `<input type=\"file\">`, a dropzone, an avatar picker, or an attachments field. NEVER hand-roll an upload (fetch + FormData to /api/uploads), never base64 a file into a record, never keep a `blob:` URL as if it were storage.",
+      "loadedBy": [
+        "app-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 0
+    },
+    {
+      "name": "frontend-ui-engineering",
+      "version": "5",
+      "description": "Builds production-quality, accessible, responsive user-facing UIs. Use when building or modifying interfaces and pages, creating components, implementing layouts, meeting WCAG accessibility requirements, managing state, or when the output needs to look and feel production-quality rather than AI-generated.",
+      "loadedBy": [
+        "app-builder",
+        "artifact-page-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 1
+    },
+    {
+      "name": "impeccable",
+      "version": "4.9.0",
+      "description": "Use when the user wants to design, redesign, shape, critique, audit, polish, simplify, harden, animate, or otherwise improve a frontend interface: websites, landing pages, dashboards, product UI, components, forms, settings, onboarding, empty states, and native iOS or Android screens. Handles UX review, hierarchy, layout, typography, color, motion, UX copy, accessibility, responsive behavior, edge cases, and capturing or documenting design systems (DESIGN.md, tokens). Also for making bland UI bolder, loud UI quieter, or ambitious visual effects. Not for backend-only or non-UI tasks.",
+      "loadedBy": [
+        "app-builder",
+        "app-planner",
+        "artifact-page-builder",
+        "artifact-page-planner"
+      ],
+      "alwaysInPrompt": [
+        {
+          "agent": "app-builder",
+          "path": "reference/layout.md"
+        },
+        {
+          "agent": "app-builder",
+          "path": "reference/operate.md"
+        },
+        {
+          "agent": "app-planner",
+          "path": "reference/colorize.md"
+        },
+        {
+          "agent": "app-planner",
+          "path": "reference/operate.md"
+        },
+        {
+          "agent": "artifact-page-builder",
+          "path": "SKILL.md"
+        },
+        {
+          "agent": "artifact-page-builder",
+          "path": "reference/craft-floor.md"
+        },
+        {
+          "agent": "artifact-page-builder",
+          "path": "reference/layout.md"
+        },
+        {
+          "agent": "artifact-page-builder",
+          "path": "reference/operate.md"
+        },
+        {
+          "agent": "artifact-page-planner",
+          "path": "reference/colorize.md"
+        },
+        {
+          "agent": "artifact-page-planner",
+          "path": "reference/operate.md"
+        }
+      ],
+      "files": 63
+    },
+    {
+      "name": "incremental-implementation",
+      "version": "1",
+      "description": "Delivers changes incrementally. Use when implementing any feature or change that touches more than one file. Use when you're about to write a large amount of code at once, or when a task feels too big to land in one step.",
+      "loadedBy": [
+        "app-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 1
+    },
+    {
+      "name": "localization",
+      "version": "24",
+      "description": "Turn translation on for an app, add a language, and make the layout survive it. Load BEFORE your first string on any app that needs i18n — the user named a UI language (in their brief, their answer to the planner, a follow-up, or anywhere in the conversation), `languages.json` lists more than one language, or the app already uses `useTranslation` — on any turn, a plan-approved first build included. Also load it when the user asks for a language switcher, \"make it Arabic/Spanish/Japanese\", asks about RTL or text direction, asks why dates/numbers/currency read wrong for their region, asks to translate records rather than UI copy, or before telling a user any of that cannot be done. An English-only app never loads it — its strings are plain text, and live in <strings>.",
+      "loadedBy": [
+        "app-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 1
+    },
+    {
+      "name": "map-actions",
+      "version": "7",
+      "description": "MANDATORY when users draw, select or lasso an area on a map and ask an AI agent about what falls inside it — territory or catchment planning, comparing one region with the rest, picking a group of stores or sites. Carries the prebuilt `<MapAreaTools>`: when to use it (only with an agent), its props, linking the screen's own copilot, `context` for an agent that reads fixed fields, and the layout it owns. NOT for plotting pins or routes — that is `maps`, which any map screen loads as well.",
+      "loadedBy": [
+        "app-builder",
+        "app-planner"
+      ],
+      "alwaysInPrompt": [],
+      "files": 3
+    },
+    {
+      "name": "maps",
+      "version": "27",
+      "description": "MANDATORY for any map screen — locator, fleet tracking, territory, pins from lat/lng, route, geofence — on Leaflet (the default) or on `mapbox-gl`/`maplibre-gl`. Carries the seven Leaflet defaults that are silently wrong, the basemap table, the visual-design pass, the live-map rules for anything that moves, the pin and cluster traps, the Mapbox/MapLibre marker trap that walks pins off their coordinates, and the pointer to `map-actions` (the prebuilt `<MapAreaTools>`) for drawing an area and asking about it. NOT for charts — those are recharts.",
+      "loadedBy": [
+        "app-builder",
+        "app-planner"
+      ],
+      "alwaysInPrompt": [],
+      "files": 1
+    },
+    {
+      "name": "object-data",
+      "version": "17",
+      "description": "How a generated app reads and writes its backend records at RUN TIME — reads through the shipped `useData`, writes through the shipped `useCreateRecord` / `useUpdateRecord` / `useDeleteRecord` hooks (which own the response envelope, so a create hands back the new record's real id at `response`, and the cache refresh). Covers the five object-agnostic dataSource bindings, the exact filter structure, pagination, and the response envelope. BACKEND APPS ONLY — load it before writing any data-access code when the plan says PERSISTENCE: backend, or when adding a backend to an app that was UI-only. A local/UI-only app has no bindings and must never provision them. The app must never call the platform entity API; those are build-time tools. Provisioning the objects themselves (create_object / create_records), and building on an object the USER already owns (read_object — never create a second one), are covered by `backend-integration`.",
+      "loadedBy": [
+        "app-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 0
+    },
+    {
+      "name": "password-policy",
+      "version": "1",
+      "description": "How the app's password rules work — they are CONFIG, owned by the app's owner on the platform and enforced by the API, never rules you write. Read them at runtime with usePasswordPolicy() from @/lib/passwordPolicy, render the form from what it returns, and let the API's rejection cover the rules a browser can't check. Load this whenever you build, restyle or review any screen that SETS a password (/update-password, a change-password box in settings) — and to know why sign-in and forgot-password must NOT validate a password at all.",
+      "loadedBy": [
+        "app-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 0
+    },
+    {
+      "name": "performance",
+      "version": "2",
+      "description": "Big data in the browser — a derived array that must keep its identity, and how many points a map layer holds before it needs a worker-indexed layer.",
+      "loadedBy": [],
+      "alwaysInPrompt": [
+        {
+          "agent": "app-builder",
+          "path": "SKILL.md"
+        },
+        {
+          "agent": "app-planner",
+          "path": "SKILL.md"
+        }
+      ],
+      "files": 0
+    },
+    {
+      "name": "realtime-mqtt",
+      "version": "1",
+      "description": "Realtime / live updates between open copies of the app — MQTT topics through the SDK's useMqttSubscribe and useMqttPublish. Load for: realtime, live updates, \"without refreshing\", two users seeing the same change, a shared board or queue, an MQTT event an automation publishes into the app, or \"why does the other tab not update\". Covers topic naming, the no-retention rule, and why it is silent in preview. Not for notifying someone whose tab is closed, and not for polling.",
+      "loadedBy": [
+        "app-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 0
+    },
+    {
+      "name": "roles-and-permissions",
+      "version": "9",
+      "description": "Use whenever a brief names or implies two kinds of person (agent/requester, admin/staff) — even if it never says \"role\" or \"permission\". Make real roles and logins, never a persona switcher. Covers the three platform nouns (permission group, role, team), the tools that create them (`list_access` first, then `create_permission_group` / `create_role` with `object_permissions`, `create_team`, `assign_role`, `create_app_user` — one REAL login per persona, whose password you must hand back), what the running app can read about the signed-in user (`useGetApiUserContext` with includeRoles/includeTeams), the per-record check (`useRecordAccess` / `useCanAccessRecord` from `@unifyapps/app-builder-sdk/hooks/permissions`) and the per-key check (`useHasPermission` from `@/lib/permissionKeys`), and the one rule that governs all of it — gating the UI on a role is TAILORING, never a guard, because a hidden control is still a reachable API, and a `where` clause the client sends is no stronger than a `.filter()` in the browser (anything the caller can add, it can remove) — data a role must not see needs its own object or a session-scoped workflow, decided while planning the DATA MODEL. Also covers what you still cannot do (per-record shares, rule-based teams) and why a `roles` table in app data, or a client-side persona switcher, is the worst possible substitute. Load it when the user ASKS for access control — different roles, who may do what, separate logins — which is usually a follow-on edit, not the first build; a brief that merely names several kinds of person is describing its domain, not requesting RBAC. When the ask does come, treat it as a DATA MODEL change and re-plan the objects: bolting role flags onto finished components is the retrofit that comes out fake.",
+      "loadedBy": [
+        "app-builder",
+        "app-planner"
+      ],
+      "alwaysInPrompt": [],
+      "files": 0
+    },
+    {
+      "name": "spec-driven-development",
+      "version": "1",
+      "description": "Creates specs before coding. Use when starting a new project, feature, or significant change and no specification exists yet. Use when requirements are unclear, ambiguous, or only exist as a vague idea.",
+      "loadedBy": [
+        "app-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 0
+    },
+    {
+      "name": "theming",
+      "version": "9",
+      "description": "How the app's colours, font and corner radius actually get set — the platform owns them, the engine bakes them into CSS, and you style through semantic tokens. Load this when the user asks to change the theme or branding, to switch or refresh a platform theme, when you are about to touch a colour/font/radius value anywhere, or when you need to know which token to reach for. Also load it before telling a user something about the theme cannot be done.",
+      "loadedBy": [
+        "app-builder",
+        "artifact-page-builder"
+      ],
+      "alwaysInPrompt": [],
+      "files": 0
+    },
+    {
+      "name": "workflow-authoring",
+      "version": "9",
+      "description": "Write a UnifyApps automation as a TypeScript program against the wfc builder API, compile it, and publish it for its automationId. Covers the DSL, the condition IR, finding actions in the 14,433-action catalog, and the traps that break a workflow at run time.",
+      "loadedBy": [
+        "workflow-builder",
+        "workflow-planner"
+      ],
+      "alwaysInPrompt": [
+        {
+          "agent": "workflow-builder",
+          "path": "SKILL.md"
+        },
+        {
+          "agent": "workflow-planner",
+          "path": "SKILL.md"
+        }
+      ],
+      "files": 0
+    }
+  ],
+  "note": "Written for Code Builder’s own agent. Where a skill names a tool this server does not have, use the one here that does the same job, or say what is missing. read_code_skill reads one."
+}
