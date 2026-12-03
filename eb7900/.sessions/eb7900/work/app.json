@@ -1,0 +1,1064 @@
+{
+  "interfaceId": "axis-no-code",
+  "ref": {
+    "kind": "current"
+  },
+  "entityCount": 528,
+  "fullEntities": [
+    {
+      "createdTime": 1787672830357,
+      "deleted": false,
+      "deploymentState": {
+        "deployedAt": 1792751442014,
+        "deployedBy": 195435,
+        "entityVersion": 10,
+        "version": 2
+      },
+      "entityType": "e_interface",
+      "grants": {
+        "configs": [
+          {
+            "permissions": [
+              "A",
+              "C",
+              "S",
+              "VI",
+              "D",
+              "T",
+              "E",
+              "V",
+              "M_L"
+            ],
+            "principalIds": [
+              "201467"
+            ],
+            "principalType": "USER"
+          }
+        ]
+      },
+      "id": "axis-no-code",
+      "lastModifiedBy": 195435,
+      "lastPlatformUpdateBy": 195435,
+      "lastPlatformUpdateOn": 1792751980555,
+      "modifiedTime": 1792751980555,
+      "ownerUserId": 201467,
+      "properties": {
+        "standard": false,
+        "deviceDetails": {
+          "base": "desktop"
+        },
+        "metadata": {
+          "logo": {
+            "small": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-sm-3-comp.svg",
+            "large": "https://assets.unifyapps.com/interface/brand-logo/brand-logo-lg-3-comp.svg",
+            "favicon": "https://uat-uploads.unifyapps.com/user-uploads/147/1788822432628/Unifyapps_favicon.ico"
+          },
+          "advanced": {
+            "location": {
+              "enable": false,
+              "liveTrackingMode": "manual"
+            }
+          },
+          "_counter": {
+            "_pageCount": 42,
+            "_mqttTopicCounter": 3,
+            "_dataSourceCounter": 117,
+            "_moduleCount": 6,
+            "_variableCounter": 2,
+            "_functionCounter": 3,
+            "_templateComponentCount": 0
+          }
+        },
+        "publicPageIds": [
+          "axis-no-code_login"
+        ],
+        "manifest": {
+          "type": "WEB"
+        },
+        "pagePermissions": {
+          "e_6a89a3db31696e1ce46432bb": {},
+          "e_6a8a0951b722fc7ed800f9e7": {},
+          "e_6a89a3db31696e1ce46432d3": {},
+          "e_6a8b3376b722fc7ed808e981": {},
+          "e_6a8b62ab31696e1ce46c4f80": {},
+          "e_6a8c022031696e1ce4763851": {},
+          "e_6a89a3db31696e1ce46432c3": {},
+          "e_6a89a3db31696e1ce46432d4": {},
+          "e_6a89a3db31696e1ce46432c4": {},
+          "e_6a89a3db31696e1ce46432c1": {},
+          "e_6a89a3db31696e1ce46432bc": {},
+          "e_6a8f2c9ab722fc7ed84e518a": {},
+          "e_6a8ff50931696e1ce49db8ce": {},
+          "e_6a8f2fc26872ca3b6e5675c5": {},
+          "e_6a9006e331696e1ce49e1ae1": {},
+          "e_6a89a3db31696e1ce46432c2": {},
+          "e_6a9bfc185feac1039c891a88": {},
+          "e_6a9d404c53934508874c5cf2": {},
+          "e_6a9d403b53934508874c5cea": {},
+          "e_6a9d4073f36fbb07024374e7": {},
+          "e_6a9f2f2ab2d8e84a44d7630f": {},
+          "e_6a9eb7dd0dfd8d53e7f4cdfd": {},
+          "e_6aa0249daa0ba33804210ff8": {},
+          "e_6a89a3db31696e1ce46432bf": {},
+          "e_6a89a3db31696e1ce46432c0": {},
+          "e_6a89a3db31696e1ce46432c5": {},
+          "e_6a89a3db31696e1ce46432d0": {},
+          "e_6a89a3db31696e1ce46432c9": {},
+          "e_6aa401a4f957a5242c12b39b": {},
+          "e_6aa7f495d4d5060ea2c244e0": {},
+          "e_6aaa456411f9444bde8a0090": {},
+          "e_6aabb78acdf3d95b692f0f12": {},
+          "e_6aa001782c2d172ce9597e72": {},
+          "e_6aad02cc5f977a32330fc03e": {},
+          "e_6aad02ac6a7a1a6dffa63895": {},
+          "e_6aacf9e16a7a1a6dff8e0ec0": {},
+          "e_6aad10225f977a3233106f5a": {},
+          "e_6aae55f96a7a1a6dffbec996": {},
+          "e_6ab10705200bf5533fd0cbc0": {},
+          "e_6aa409b8f957a5242c1314ea": {},
+          "e_6aa409b7aec415589190746d": {},
+          "e_6ab26f74030e8965831fe44c": {},
+          "e_6aba587fb0295a4f8f7fac64": {},
+          "e_6a89a3db31696e1ce46432bd": {},
+          "e_6a89a3db31696e1ce46432be": {},
+          "e_6a89a3db31696e1ce46432c8": {},
+          "e_6a89a3db31696e1ce46432cd": {},
+          "e_6a89a3db31696e1ce46432ce": {},
+          "e_6a89a3db31696e1ce46432d5": {},
+          "axis-no-code_login": {},
+          "e_6aa4fea2f957a5242c22705b": {}
+        },
+        "flags": {
+          "shouldReEvaluateUsingEntityIds": true,
+          "shouldSkipReEvaluationOnServer": true
+        },
+        "type": "application",
+        "locale": {
+          "defaultLocale": "en-US"
+        },
+        "customCode": {
+          "header": "<style>\n    /* Pickers with triggerVariant \"assignee\" render a w-fit trigger that hugs its        \n       text — Assignee at 130px, Subscribers at 58px. Fill the block instead, so                                             \n       they line up with Status, Priority and Due date. Pickers with\n       triggerVariant \"icon\" already render w-full and are left alone. */\n    button[aria-haspopup=\"listbox\"].w-fit {\n      width: 100% !important;\n    }\n  </style>\n           ",
+          "footer": ""
+        },
+        "navigation": {
+          "secondary": [],
+          "defaultPageId": "e_6a89a3db31696e1ce46432d4",
+          "appearance": {
+            "SM": {
+              "navigationBar": {
+                "position": "bottom",
+                "type": "fixed",
+                "navigatorType": "BottomTabsNavigator",
+                "overflowDetails": {
+                  "icon": "Menu01",
+                  "label": "More"
+                }
+              },
+              "secondary": [],
+              "navigationItem": {
+                "selectionVariant": "stroke",
+                "labelVariant": "none"
+              },
+              "styles": {
+                "width": "w-auto",
+                "padding": {
+                  "all": "p-0"
+                },
+                "borderColor": "border-secondary",
+                "borderRadius": {
+                  "all": "rounded-none"
+                },
+                "borderWidth": {
+                  "t": "border-t"
+                },
+                "height": {
+                  "custom": "56px"
+                }
+              },
+              "primary": []
+            },
+            "LG": {
+              "navigationBar": {
+                "position": "start",
+                "type": "fixed",
+                "navigatorType": "Standard",
+                "overflowDetails": {
+                  "icon": "Menu01",
+                  "label": "More"
+                }
+              },
+              "secondary": [],
+              "navigationItem": {
+                "selectionVariant": "stroke",
+                "labelVariant": "none"
+              },
+              "styles": {
+                "padding": {
+                  "t": "pt-lg"
+                },
+                "borderColor": "border-secondary",
+                "borderRadius": {
+                  "all": "rounded-none"
+                },
+                "borderWidth": {
+                  "r": "border-e"
+                },
+                "gap": {
+                  "y": "gap-y-3xl"
+                },
+                "gapSecondary": {
+                  "y": "gap-y-lg"
+                },
+                "width": {
+                  "custom": "56px"
+                },
+                "height": "h-auto"
+              },
+              "primary": []
+            },
+            "XL": {
+              "navigationBar": {
+                "position": "start",
+                "navigatorModuleId": "e_6aa7f495d4d5060ea2c244e0",
+                "type": "fixed",
+                "navigatorType": "Custom",
+                "overflowDetails": {
+                  "icon": "Menu01",
+                  "label": "More"
+                }
+              },
+              "secondary": [],
+              "userReordered": {
+                "secondary": false,
+                "userMenu": false,
+                "primary": false
+              },
+              "navigationItem": {
+                "icon": {
+                  "size": "md",
+                  "colors": {}
+                },
+                "selectionVariant": "stroke",
+                "labelVariant": "expandable",
+                "text": {
+                  "variant": "text-sm",
+                  "weight": "semi-bold",
+                  "colors": {}
+                },
+                "background": {
+                  "colors": {}
+                }
+              },
+              "styles": {
+                "padding": {
+                  "t": "pt-lg"
+                },
+                "borderColor": "border-secondary",
+                "borderRadius": {
+                  "all": "rounded-none"
+                },
+                "borderWidth": {
+                  "r": "border-e"
+                },
+                "gap": {
+                  "y": "gap-y-3xl"
+                },
+                "gapSecondary": {
+                  "y": "gap-y-lg"
+                },
+                "height": "h-auto"
+              },
+              "theme": "inherit",
+              "primary": []
+            },
+            "MD": {
+              "navigationBar": {
+                "position": "start",
+                "type": "fixed",
+                "navigatorType": "Standard",
+                "overflowDetails": {
+                  "icon": "Menu01",
+                  "label": "More"
+                }
+              },
+              "secondary": [],
+              "navigationItem": {
+                "selectionVariant": "stroke",
+                "labelVariant": "none"
+              },
+              "styles": {
+                "padding": {
+                  "t": "pt-lg"
+                },
+                "borderColor": "border-secondary",
+                "borderRadius": {
+                  "all": "rounded-none"
+                },
+                "borderWidth": {
+                  "r": "border-e"
+                },
+                "gap": {
+                  "y": "gap-y-3xl"
+                },
+                "gapSecondary": {
+                  "y": "gap-y-lg"
+                },
+                "width": {
+                  "custom": "56px"
+                },
+                "height": "h-auto"
+              },
+              "primary": []
+            }
+          },
+          "primary": []
+        },
+        "security": {
+          "type": "PRIVATE",
+          "cspData": {
+            "frameAncestors": [
+              {
+                "__id": "row_lp8l8",
+                "key": "https://orbit.uat.unifyapps.com",
+                "value": "Test studio preview"
+              },
+              {
+                "__id": "row_EsfGl",
+                "key": "http://localhost:3000",
+                "value": "Test studio preview"
+              }
+            ]
+          },
+          "cspDetails": {
+            "enforceCSP": true
+          }
+        },
+        "interfacePageIdVsSlugMap": {
+          "e_6a9d4073f36fbb07024374e7": "members",
+          "e_6aad10225f977a3233106f5a": "archive-vinay",
+          "e_6ab26f74030e8965831fe44c": "details-cloneprakul",
+          "e_6a9d404c53934508874c5cf2": "projects",
+          "e_6a9bfc185feac1039c891a88": "statuses-_7p22a",
+          "e_6a9006e331696e1ce49e1ae1": "createorupdatecustomfields",
+          "e_6aa8f9fc35de182697a25eb7": "overview-_rJDmO",
+          "e_6a9ff5e92c2d172ce9589e28": "details-_irOgq",
+          "e_6aba587fb0295a4f8f7fac64": "_d0w3C-_yZH2x",
+          "e_6a89a3db31696e1ce46432cd": "projects",
+          "e_6a89a3db31696e1ce46432ce": "archive",
+          "axis-no-code_login": "login",
+          "e_6aad02ac6a7a1a6dffa63895": "details-_4ICnw",
+          "e_6abcc4191150e67e2e334fe1": "details-_kARnl",
+          "e_6a8f2fc26872ca3b6e5675c5": "page-11",
+          "e_6a8d6e67b722fc7ed8315ae4": "dummypagefordatasources",
+          "e_6aa052dcaa0ba3380425b16f": "profile-_93SF8",
+          "e_6aad02cc5f977a32330fc03e": "overview-_1m5sF",
+          "e_6a9f2f2ab2d8e84a44d7630f": "overview-clone",
+          "e_6a8cc7da22e51f3096205832": "prakul-testing",
+          "e_6aa980e42609de6b9e9a9d05": "issues-_Lhq5e",
+          "e_6a9f003db2d8e84a44d45354": "page-19",
+          "e_6aabb78acdf3d95b692f0f12": "",
+          "e_6ac54aa9e0cef112b62a851e": "mcp",
+          "e_6a8f2c9ab722fc7ed84e518a": "",
+          "e_6aa001782c2d172ce9597e72": "",
+          "e_6a9d403b53934508874c5cea": "issues",
+          "e_6a89a3db31696e1ce46432c0": "custom-fields",
+          "e_6a8b3376b722fc7ed808e981": "views",
+          "e_6a89a3db31696e1ce46432c2": "search",
+          "e_6a89a3db31696e1ce46432c1": "profile",
+          "e_6a89a3db31696e1ce46432c4": "overview",
+          "e_6a89a3db31696e1ce46432c3": "details",
+          "e_6a89a3db31696e1ce46432c5": "teams",
+          "e_6aa401a4f957a5242c12b39b": "details-clone",
+          "e_6a89a3db31696e1ce46432c8": "general",
+          "e_6ab10705200bf5533fd0cbc0": "thisisvinay",
+          "e_6a8c022031696e1ce4763851": "issue-testing-vinay",
+          "e_6a89a3db31696e1ce46432c9": "members",
+          "e_6aa7f495d4d5060ea2c244e0": "_d0w3C",
+          "e_6a95a4a87f23003966a488de": "overview",
+          "e_6a8b0ed022e51f309609819e": "page-4",
+          "e_6a9eb7dd0dfd8d53e7f4cdfd": "",
+          "e_6aa409b8f957a5242c1314ea": "slack",
+          "e_6a89a3db31696e1ce46432d0": "teams",
+          "e_6a89a3db31696e1ce46432d3": "overview",
+          "e_6a89a3db31696e1ce46432d5": "homepage",
+          "e_6a89a3db31696e1ce46432d4": "my",
+          "e_6a8ff50931696e1ce49db8ce": "custom-fields",
+          "e_6aae55f96a7a1a6dffbec996": "issues-_jsMk8",
+          "e_6a8b62ab31696e1ce46c4f80": "project-statuses",
+          "e_6aacf9e16a7a1a6dff8e0ec0": "profile-_xgL7Y",
+          "e_6a89a3db31696e1ce46432bc": "members",
+          "e_6a89a3db31696e1ce46432bb": "new-team",
+          "e_6ab3608604beb12b38919e00": "itrequestform",
+          "e_6a89a3db31696e1ce46432be": "statuses",
+          "e_6a89a3db31696e1ce46432bd": "profile",
+          "e_6aa409b7aec415589190746d": "notifications",
+          "e_6a89a3db31696e1ce46432bf": "members",
+          "e_6aa4fea2f957a5242c22705b": "deleted-items",
+          "e_6a8a0951b722fc7ed800f9e7": "",
+          "e_6aaa456411f9444bde8a0090": "e_6aaa456411f9444bde8a0090"
+        },
+        "mqttTopics": [
+          {
+            "id": "mqttTopic_CLRlP",
+            "topic": "team-updates"
+          },
+          {
+            "id": "mqttTopic_emVyN",
+            "topic": "favorite-updates"
+          },
+          {
+            "id": "mqttTopic_F4lqs",
+            "topic": "issue-updates"
+          },
+          {
+            "id": "mqttTopic_lvFd4",
+            "topic": "project-updates"
+          },
+          {
+            "id": "mqttTopic_nEEs6",
+            "topic": "status-updates"
+          },
+          {
+            "id": "mqttTopic_HHV5R",
+            "topic": "custom-field-updates"
+          },
+          {
+            "id": "mqttTopic_zQIli",
+            "topic": "saved-view-updates"
+          },
+          {
+            "id": "mqttTopic_WjFx3",
+            "topic": "workspace-updates"
+          }
+        ],
+        "paths": {
+          "f_root": {
+            "id": "f_root",
+            "segment": "",
+            "children": [
+              "e_6a89a3db31696e1ce46432d5",
+              "e_6a89a3db31696e1ce46432d0",
+              "f_OD8RF",
+              "e_6a89a3db31696e1ce46432cd",
+              "f_SAHGO",
+              "f_CaBQX",
+              "f_IBqRz",
+              "e_6a89a3db31696e1ce46432c2",
+              "f_2ZpYt",
+              "f_u11Z7",
+              "e_6a89a3db31696e1ce46432bc",
+              "e_6a8b0ed022e51f309609819e",
+              "e_6a8b3376b722fc7ed808e981",
+              "e_6a8c022031696e1ce4763851",
+              "e_6a8cc7da22e51f3096205832",
+              "e_6a8d6e67b722fc7ed8315ae4",
+              "e_6a8f2fc26872ca3b6e5675c5",
+              "e_6a9006e331696e1ce49e1ae1",
+              "e_6a89a3db31696e1ce46432d4",
+              "e_6a9eb7dd0dfd8d53e7f4cdfd",
+              "e_6a9f003db2d8e84a44d45354",
+              "e_6a9f2f2ab2d8e84a44d7630f",
+              "e_6aa052dcaa0ba3380425b16f",
+              "e_6aa401a4f957a5242c12b39b",
+              "e_6aa7f495d4d5060ea2c244e0",
+              "axis-no-code_login",
+              "e_6aa4fea2f957a5242c22705b",
+              "e_6aa8f9fc35de182697a25eb7",
+              "e_6aacf9e16a7a1a6dff8e0ec0",
+              "e_6aae55f96a7a1a6dffbec996",
+              "e_6ab10705200bf5533fd0cbc0",
+              "e_6ab3608604beb12b38919e00",
+              "e_6abcc4191150e67e2e334fe1",
+              "e_6aba587fb0295a4f8f7fac64",
+              "e_6ac54aa9e0cef112b62a851e"
+            ],
+            "path": "/"
+          },
+          "f_OD8RF": {
+            "id": "f_OD8RF",
+            "segment": "teams",
+            "parentId": "f_root",
+            "children": [
+              "f_RU2Xv"
+            ],
+            "path": "/teams"
+          },
+          "f_RU2Xv": {
+            "id": "f_RU2Xv",
+            "segment": ":teamId",
+            "parentId": "f_OD8RF",
+            "children": [
+              "e_6a89a3db31696e1ce46432ce",
+              "e_6a89a3db31696e1ce46432d3",
+              "e_6a9d403b53934508874c5cea",
+              "e_6a9d404c53934508874c5cf2",
+              "e_6a9d4073f36fbb07024374e7",
+              "e_6a9f2f2ab2d8e84a44d7630f",
+              "e_6aa980e42609de6b9e9a9d05",
+              "e_6aad10225f977a3233106f5a",
+              "e_6aae55f96a7a1a6dffbec996"
+            ],
+            "path": "/teams/:teamId",
+            "builderValue": "5741937734"
+          },
+          "f_SAHGO": {
+            "id": "f_SAHGO",
+            "segment": "projects",
+            "parentId": "f_root",
+            "children": [
+              "f_5PQrw"
+            ],
+            "path": "/projects"
+          },
+          "f_5PQrw": {
+            "id": "f_5PQrw",
+            "segment": ":projectId",
+            "parentId": "f_SAHGO",
+            "children": [
+              "e_6a89a3db31696e1ce46432c4",
+              "e_6aa8f9fc35de182697a25eb7",
+              "e_6aad02cc5f977a32330fc03e"
+            ],
+            "path": "/projects/:projectId",
+            "builderValue": "WEBS"
+          },
+          "f_CaBQX": {
+            "id": "f_CaBQX",
+            "segment": "issue",
+            "parentId": "f_root",
+            "children": [
+              "f_jGcLC"
+            ],
+            "path": "/issue"
+          },
+          "f_jGcLC": {
+            "id": "f_jGcLC",
+            "segment": ":issueIdOrIdentifier",
+            "parentId": "f_CaBQX",
+            "children": [
+              "f_iSY2e",
+              "e_6a89a3db31696e1ce46432c3",
+              "e_6aa401a4f957a5242c12b39b",
+              "e_6a9ff5e92c2d172ce9589e28",
+              "e_6aad02ac6a7a1a6dffa63895",
+              "e_6ab26f74030e8965831fe44c",
+              "e_6abcc4191150e67e2e334fe1"
+            ],
+            "path": "/issue/:issueIdOrIdentifier",
+            "builderValue": "SUP-2"
+          },
+          "f_IBqRz": {
+            "id": "f_IBqRz",
+            "segment": "views",
+            "parentId": "f_root",
+            "children": [
+              "f_lj3zN"
+            ],
+            "path": "/views"
+          },
+          "f_lj3zN": {
+            "id": "f_lj3zN",
+            "segment": ":viewId",
+            "parentId": "f_IBqRz",
+            "children": [
+              "e_6a95a4a87f23003966a488de"
+            ],
+            "path": "/views/:viewId",
+            "builderValue": "e_123"
+          },
+          "f_2ZpYt": {
+            "id": "f_2ZpYt",
+            "segment": "settings",
+            "parentId": "f_root",
+            "children": [
+              "e_6a89a3db31696e1ce46432c9",
+              "e_6a89a3db31696e1ce46432c5",
+              "f_pwSR1",
+              "f_Ydg9w",
+              "e_6a89a3db31696e1ce46432bb",
+              "e_6a8b62ab31696e1ce46c4f80",
+              "e_6a8ff50931696e1ce49db8ce",
+              "e_6a9f2dae0dfd8d53e7f8f1e3",
+              "e_6aa04866aa0ba338042534c9",
+              "f_fAJI2",
+              "e_6aa409b7aec415589190746d"
+            ],
+            "path": "/settings"
+          },
+          "f_u11Z7": {
+            "id": "f_u11Z7",
+            "segment": "member",
+            "parentId": "f_root",
+            "children": [
+              "f_we0xB"
+            ],
+            "path": "/member"
+          },
+          "f_we0xB": {
+            "id": "f_we0xB",
+            "segment": ":userId",
+            "parentId": "f_u11Z7",
+            "children": [
+              "e_6a89a3db31696e1ce46432c1"
+            ],
+            "path": "/member/:userId",
+            "builderValue": "e_123"
+          },
+          "f_pwSR1": {
+            "id": "f_pwSR1",
+            "segment": "teams",
+            "parentId": "f_2ZpYt",
+            "children": [
+              "f_IxhAV"
+            ],
+            "path": "/settings/teams"
+          },
+          "f_IxhAV": {
+            "id": "f_IxhAV",
+            "segment": ":teamId",
+            "parentId": "f_pwSR1",
+            "children": [
+              "e_6a89a3db31696e1ce46432c8",
+              "e_6a89a3db31696e1ce46432bf",
+              "e_6a89a3db31696e1ce46432be",
+              "e_6a89a3db31696e1ce46432c0",
+              "e_6a9bfc185feac1039c891a88"
+            ],
+            "path": "/settings/teams/:teamId",
+            "builderValue": "e_123"
+          },
+          "f_Ydg9w": {
+            "id": "f_Ydg9w",
+            "segment": "account",
+            "parentId": "f_2ZpYt",
+            "children": [
+              "e_6a89a3db31696e1ce46432bd",
+              "e_6aa052dcaa0ba3380425b16f",
+              "e_6aacf9e16a7a1a6dff8e0ec0"
+            ],
+            "path": "/settings/account"
+          },
+          "f_iSY2e": {
+            "id": "f_iSY2e",
+            "segment": ":tag",
+            "parentId": "f_jGcLC",
+            "children": [],
+            "path": "/issue/:issueIdOrIdentifier/:tag",
+            "builderValue": "sub-issues"
+          },
+          "f_fAJI2": {
+            "id": "f_fAJI2",
+            "segment": "notifications",
+            "parentId": "f_2ZpYt",
+            "children": [
+              "e_6aa409b8f957a5242c1314ea"
+            ],
+            "path": "/settings/notifications"
+          }
+        },
+        "name": "Axis No Code 🚨 DO NOT TOUCH 🚨",
+        "theme": {
+          "output": "\n      .interface-theme,\n      .interface-theme [data-color-scheme='light'] {\n        \n      }\n    \n        .interface-theme[data-color-scheme='dark'],\n        .interface-theme [data-color-scheme='dark'] {\n          \n        }\n      ",
+          "defaultThemeId": "e_6afdfdkskfjskfgjsgf",
+          "cssVars": {},
+          "customColors": [
+            "#0B0B49FF",
+            "#F0EBE5FF",
+            "#5E6AD2FF",
+            "#FBFAF9FF",
+            "#F0ECE6FF"
+          ]
+        },
+        "provisionApp": false,
+        "integrations": {
+          "appAnalytics": {
+            "enabled": true
+          }
+        },
+        "entityDetailsMap": {
+          "e_6a9d4073f36fbb07024374e7": {
+            "slug": "members",
+            "name": "Members",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6aad10225f977a3233106f5a": {
+            "slug": "archive-vinay",
+            "isPublic": false,
+            "type": "PAGE",
+            "name": "Team Archive - Clone(Vinay)"
+          },
+          "e_6ab26f74030e8965831fe44c": {
+            "slug": "details-cloneprakul",
+            "isPublic": false,
+            "type": "PAGE",
+            "name": "Issue Details - Clone(Prakul))"
+          },
+          "e_6a9d404c53934508874c5cf2": {
+            "slug": "projects",
+            "name": "Projects",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a9bfc185feac1039c891a88": {
+            "slug": "statuses-_7p22a",
+            "name": "Team Settings Statuses - Clone",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a9006e331696e1ce49e1ae1": {
+            "slug": "createorupdatecustomfields",
+            "name": "CreateOrUpdateCustomFields",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6aa8f9fc35de182697a25eb7": {
+            "slug": "overview-_rJDmO",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a9ff5e92c2d172ce9589e28": {
+            "slug": "details-_irOgq",
+            "name": "Issue Details - Clone",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6aba587fb0295a4f8f7fac64": {
+            "slug": "_d0w3C-_yZH2x",
+            "isPublic": false,
+            "type": "MODULE",
+            "name": "SideNav-Live - Clone(vinay)"
+          },
+          "e_6a89a3db31696e1ce46432cd": {
+            "slug": "projects",
+            "name": "Projects",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a89a3db31696e1ce46432ce": {
+            "slug": "archive",
+            "name": "Team Archive",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "axis-no-code_login": {
+            "slug": "login",
+            "name": "Login",
+            "isPublic": true,
+            "type": "PAGE"
+          },
+          "e_6aad02ac6a7a1a6dffa63895": {
+            "slug": "details-_4ICnw",
+            "isPublic": false,
+            "type": "PAGE",
+            "name": "Issue Details - Clone(Vinay)"
+          },
+          "e_6abcc4191150e67e2e334fe1": {
+            "slug": "details-_kARnl",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a8f2fc26872ca3b6e5675c5": {
+            "slug": "page-11",
+            "name": "Page 11",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6aa0249daa0ba33804210ff8": {
+            "slug": "",
+            "isPublic": false,
+            "type": "MODULE",
+            "name": "Issue details module for drawer - Clone"
+          },
+          "e_6a8d6e67b722fc7ed8315ae4": {
+            "slug": "dummypagefordatasources",
+            "name": "DummyPageForDataSources",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6aa052dcaa0ba3380425b16f": {
+            "slug": "profile-_93SF8",
+            "name": "Account Profile - Clone",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6aad02cc5f977a32330fc03e": {
+            "slug": "overview-_1m5sF",
+            "isPublic": false,
+            "type": "PAGE",
+            "name": "Project Details - Clone(Shailesh)"
+          },
+          "e_6a9f2f2ab2d8e84a44d7630f": {
+            "slug": "overview-clone",
+            "name": "Team Details - Clone",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a8cc7da22e51f3096205832": {
+            "slug": "prakul-testing",
+            "name": "Prakul Testing ",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6aa980e42609de6b9e9a9d05": {
+            "slug": "issues-_Lhq5e",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a9f003db2d8e84a44d45354": {
+            "slug": "page-19",
+            "name": "Page 19",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6aabb78acdf3d95b692f0f12": {
+            "type": "MODULE",
+            "slug": "",
+            "name": "Issue status cascade",
+            "isPublic": false
+          },
+          "e_6ac54aa9e0cef112b62a851e": {
+            "slug": "mcp",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a8f2c9ab722fc7ed84e518a": {
+            "slug": "",
+            "isPublic": false,
+            "type": "MODULE",
+            "name": "Issue details module for drawer"
+          },
+          "e_6aa001782c2d172ce9597e72": {
+            "type": "MODULE",
+            "slug": "",
+            "name": "Issue parent picker",
+            "isPublic": false
+          },
+          "e_6a9d403b53934508874c5cea": {
+            "slug": "issues",
+            "name": "Issues",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a89a3db31696e1ce46432c0": {
+            "slug": "custom-fields",
+            "name": "Team Settings Custom Fields",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a8b3376b722fc7ed808e981": {
+            "slug": "views",
+            "name": "Views",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a89a3db31696e1ce46432c2": {
+            "slug": "search",
+            "name": "Search",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a89a3db31696e1ce46432c1": {
+            "slug": "profile",
+            "name": "Member Profile",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a89a3db31696e1ce46432c4": {
+            "slug": "overview",
+            "name": "Project Details",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a89a3db31696e1ce46432c3": {
+            "slug": "details",
+            "name": "Issue Details",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a89a3db31696e1ce46432c5": {
+            "slug": "teams",
+            "name": "Settings Teams",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6aa401a4f957a5242c12b39b": {
+            "slug": "details-clone",
+            "name": "Issue Details - Clone",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a89a3db31696e1ce46432c8": {
+            "slug": "general",
+            "name": "Team Settings General",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6ab10705200bf5533fd0cbc0": {
+            "slug": "thisisvinay",
+            "isPublic": false,
+            "type": "PAGE",
+            "name": "My Issues - Clone"
+          },
+          "e_6a8c022031696e1ce4763851": {
+            "slug": "issue-testing-vinay",
+            "name": "Issue Testing (Vinay)",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a89a3db31696e1ce46432c9": {
+            "slug": "members",
+            "name": "Settings Members",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6aa7f495d4d5060ea2c244e0": {
+            "slug": "_d0w3C",
+            "isPublic": false,
+            "type": "MODULE",
+            "name": "SideNav-Live"
+          },
+          "e_6a95a4a87f23003966a488de": {
+            "slug": "overview",
+            "name": "View Details",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a8b0ed022e51f309609819e": {
+            "slug": "page-4",
+            "name": "Page 4",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a9eb7dd0dfd8d53e7f4cdfd": {
+            "slug": "",
+            "isPublic": false,
+            "type": "MODULE",
+            "name": "Issue details module for drawer - Clone"
+          },
+          "e_6aa409b8f957a5242c1314ea": {
+            "slug": "slack",
+            "name": "Settings Notifications Slack",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a89a3db31696e1ce46432d0": {
+            "slug": "teams",
+            "name": "Teams",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a89a3db31696e1ce46432d3": {
+            "slug": "overview",
+            "name": "Team Details",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a89a3db31696e1ce46432d5": {
+            "slug": "homepage",
+            "name": "Homepage",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a89a3db31696e1ce46432d4": {
+            "slug": "my",
+            "name": "My Issues",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a8ff50931696e1ce49db8ce": {
+            "slug": "custom-fields",
+            "name": "Custom fields",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6aae55f96a7a1a6dffbec996": {
+            "slug": "issues-_jsMk8",
+            "isPublic": false,
+            "type": "PAGE",
+            "name": "Issues - Clone-vinay"
+          },
+          "e_6a8b62ab31696e1ce46c4f80": {
+            "slug": "project-statuses",
+            "name": "Project Statuses",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6aacf9e16a7a1a6dff8e0ec0": {
+            "slug": "profile-_xgL7Y",
+            "isPublic": false,
+            "type": "PAGE",
+            "name": "Account Profile - Clone(Vinay)"
+          },
+          "e_6a89a3db31696e1ce46432bc": {
+            "slug": "members",
+            "name": "Members",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a89a3db31696e1ce46432bb": {
+            "slug": "new-team",
+            "name": "New team",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6ab3608604beb12b38919e00": {
+            "slug": "itrequestform",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a89a3db31696e1ce46432be": {
+            "slug": "statuses",
+            "name": "Team Settings Statuses",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a89a3db31696e1ce46432bd": {
+            "slug": "profile",
+            "name": "Account Profile",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6aa409b7aec415589190746d": {
+            "slug": "notifications",
+            "name": "Settings Notifications",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a89a3db31696e1ce46432bf": {
+            "slug": "members",
+            "name": "Team Settings Members",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6aa4fea2f957a5242c22705b": {
+            "slug": "deleted-items",
+            "name": "Deleted Items",
+            "isPublic": false,
+            "type": "PAGE"
+          },
+          "e_6a8a0951b722fc7ed800f9e7": {
+            "slug": "",
+            "name": "SideNav - deprecated",
+            "isPublic": false,
+            "type": "MODULE"
+          },
+          "e_6aaa456411f9444bde8a0090": {
+            "slug": "e_6aaa456411f9444bde8a0090",
+            "name": "NoAccess",
+            "isPublic": false,
+            "type": "MODULE"
+          }
+        },
+        "realtimeEvents": {
+          "enabled": true
+        }
+      },
+      "standard": false,
+      "tags": [
+        "axisNocode"
+      ],
+      "version": 14
+    }
+  ]
+}

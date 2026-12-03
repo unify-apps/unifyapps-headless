@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "lastTenant": "qa.unifyapps.com",
+  "tenantMcpUrls": {},
+  "tenantStorage": {
+    "qa.unifyapps.com": {
+      "storage": "platform",
+      "missing": [],
+      "checkedAt": "2026-12-03T07:27:01.797Z"
+    }
+  },
+  "tenantBindings": {},
+  "sessions": {},
+  "signIns": {
+    "eb7900": {
+      "cwd": "/sandbox/workspace/eb7900",
+      "tenant": "qa.unifyapps.com",
+      "at": "2026-12-03T07:27:01.822Z"
+    }
+  },
+  "workspaces": {}
+}

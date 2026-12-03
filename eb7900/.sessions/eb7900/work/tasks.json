@@ -1,0 +1,20 @@
+[
+  {
+    "id": "t1",
+    "kind": "page-layout",
+    "entity": { "kind": "page", "name": "Project Details", "id": "e_6a89a3db31696e1ce46432c4" },
+    "title": "Remove the icon element from each project detail tab",
+    "body": "Tenant qa.unifyapps.com. App \"Axis No Code 🚨 DO NOT TOUCH 🚨\" id axis-no-code (no-code, mode config).\nPage \"Project Details\" id e_6a89a3db31696e1ce46432c4. The project tab strip is block b_dQ6Tt (displayName projectTabStrip) and its two tab items are block b_ksKR0 (tabOverview) and block b_i6G7F (tabIssues); each tab item currently holds its label block (b_0nQr3 \"Overview\", b_YnLPE \"Issues\") and any icon element the live page shows beside that label.\nRead the page first with get_page_outlines and get_blocks on page e_6a89a3db31696e1ce46432c4, and take the live page picture, to find the icon element rendered inside each of the two tab items.\nRemove only those icon element(s) from tabOverview (b_ksKR0) and tabIssues (b_i6G7F), so each tab item holds its label and nothing else. Use one page edit that names the version you read (expectedVersions) and touches no other block.\nKeep: the tab order (Overview then Issues); both labels and their active/inactive colour conditional rules; the active-tab bottom border conditional rule on both tab item stacks; all three onClick events on each tab (controlDrawer hide, setURLParameters tab, setLocalStorage axis.lastTab); the strip's own row layout, 28px gap, padding and sticky/border styling; the tab panes b_D1r9s and b_bNgQw and everything inside them; the project icon pickers, the top bar, the delete-project modal and every other page.\nDo not publish the app and do not touch any other app, page or entity.\nIf the read and picture show that neither tab item holds an icon element, make no write at all and report exactly that, with the read-back and the picture.",
+    "proof": "Read back tabOverview (b_ksKR0) and tabIssues (b_i6G7F) with get_blocks/get_page_outlines showing each holds its label only and no icon element, and the rest of the strip byte-for-byte as before; plus the live page picture taken after the change.",
+    "dependsOn": []
+  },
+  {
+    "id": "t2",
+    "kind": "page-review",
+    "entity": { "kind": "page", "name": "Project Details", "id": "e_6a89a3db31696e1ce46432c4" },
+    "title": "Review the project detail tab strip after the icon removal",
+    "body": "Tenant qa.unifyapps.com. App \"Axis No Code 🚨 DO NOT TOUCH 🚨\" id axis-no-code. Page \"Project Details\" id e_6a89a3db31696e1ce46432c4, tab strip b_dQ6Tt with tab items b_ksKR0 (tabOverview) and b_i6G7F (tabIssues).\nRead the page as it stands and compare it with the ticket: EB-7900 asks for the icons to be gone from the project detail tabs, with nothing else on the page changed.\nCheck that each of the two tab items now reads as its label only, that both labels, the tab order, the active-tab colour and border rules, the three onClick events per tab, the two tab panes and the rest of the page are exactly as before the change.\nTake the live page picture of the Project Details page and state what the tab strip shows in it.\nReport per finding, with the block id and the exact field, and say in one line whether the ticket is satisfied on this page; take no write of any kind.",
+    "proof": "The review report with the read-back of both tab items, the page picture, and a one-line verdict on whether EB-7900 is satisfied on this page.",
+    "dependsOn": ["t1"]
+  }
+]
