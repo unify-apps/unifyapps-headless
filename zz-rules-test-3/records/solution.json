@@ -1,0 +1,23 @@
+{
+  "createdTime": 1796290137937,
+  "deleted": false,
+  "entityType": "e_solution",
+  "id": "e_6b113659896707208125ae9e",
+  "lastModifiedBy": 509520,
+  "lastPlatformUpdateBy": 509520,
+  "lastPlatformUpdateOn": 1796291688323,
+  "modifiedTime": 1796291688323,
+  "ownerUserId": 509520,
+  "properties": {
+    "name": "zz-rules-test-3",
+    "description": "A new no-code app named zz-rules-test-3 holds one page, Hello. Whoever opens it sees a heading that says Rules test, one line of text under it, and a button labelled Say hi under the text. It is a small test app: it holds no object, no automation and nothing published, so it proves the build rules hold on a page with no data behind it.",
+    "planId": "e_6b113c686e722b213032d64a",
+    "status": "planning"
+  },
+  "standard": false,
+  "tags": [
+    "Nebula",
+    "UnifyApps Headless"
+  ],
+  "version": 4
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "t1",
+    "title": "Create the no-code app zz-rules-test-3 and store its look",
+    "kind": "app",
+    "entity": { "kind": "app", "name": "zz-rules-test-3", "id": "zz-rules-test-3" },
+    "body": "Read: entity context app --name \"zz-rules-test-3\" --json and get_app_overview for app id zz-rules-test-3. If an app of that name or that id already exists, stop and report instead of creating a second one.\nDone when: the no-code app zz-rules-test-3 exists with the app id zz-rules-test-3, its visibility is PRIVATE, and the App look line this task receives from the plan is stored where the platform reads it and read back.\nApply the write once: create the app with the id the plan fixed, then store the App look line the plan hands to this task - on the theme path with set_app_theme when the tenant serves it, otherwise as the look block in the app header with update_app_settings.\nDo not create an object, an automation, a page, a data source or a published version in this task, and publish nothing.\nRead back: get_app_overview for the app id, and the stored look - get_app_theme with includeCssVars true, or the app header reading back with the app look marker at its start.\nReport ids (the app id), readBack, unverified, notes: the App look line, the path taken, and any best practice exception: line.",
+    "proof": "get_app_overview answers the app zz-rules-test-3 with its id, and the stored app look reads back either from get_app_theme or from the app header starting with the app look marker.",
+    "dependsOn": []
+  },
+  {
+    "id": "t2",
+    "title": "Build the page Hello in zz-rules-test-3",
+    "kind": "page-layout",
+    "entity": { "kind": "page", "name": "Hello", "app": "zz-rules-test-3", "appId": "zz-rules-test-3" },
+    "body": "Read: cache app zz-rules-test-3 and its pages. The app was created by the task this one waits on and holds no page yet; if its id is not zz-rules-test-3, stop and report.\nDone when: the app holds exactly one page, named Hello, at the address /hello, and that page is the app's default page; on it a heading block reading \"Rules test\" sits first, one text block holding the single line \"This page is a static test of the build rules.\" sits under it, and one button labelled \"Say hi\" sits under the text; the page uses no data source, no page variable, no object and no automation.\nApply the write once: create the page at /hello, add those three blocks in that page order, set the page as the app's default page, and take the text sizes, weights, gaps and radius for each block from the app look's own theme tokens.\nKeep the page to those three things: add no other block, card, list, image, header or menu entry, and bind no action to the button, because this plan builds no automation.\nRead back: get_page_outlines and get_blocks for the page (each block by name and in page order), get_page_paths for /hello, and get_navigation for defaultPageId.\nReport ids (the page id and each block id), readBack, unverified, notes: the page's best practice score and each best practice exception: line.",
+    "proof": "get_page_outlines and get_blocks show the heading \"Rules test\", the line of text and the button \"Say hi\" in that order on the page Hello at /hello, and get_navigation answers this page as defaultPageId [visual].",
+    "dependsOn": ["t1"]
+  },
+  {
+    "id": "t3",
+    "title": "Review the page Hello against its job",
+    "kind": "page-review",
+    "entity": { "kind": "page", "name": "Hello", "app": "zz-rules-test-3", "appId": "zz-rules-test-3" },
+    "body": "Read the job and design lines the plan hands to this task, and the two shots the app builder took of the page.\nDone when: you have judged those shots against the job, as the person in it - for whoever checks the build, at a desk, once, asking does the test app show its heading, its line and its button - and said plainly whether the heading reads \"Rules test\", whether one line of text sits under it, and whether a button labelled \"Say hi\" sits under the text, in that order.\nJudge only what the shots show: the words, their order, the button's label, and whether the page holds anything the request did not ask for.\nExpect nothing more of this page: it is one static screen, so no list, no data, no empty state and no error state is missing from it.\nReport ok or not ok with the finding lines, the two shot paths, unverified and notes.",
+    "proof": "The reviewer's two shots show the heading, the line of text and the button in order, and its finding lines say the page matches its job.",
+    "dependsOn": ["t2"]
+  }
+]

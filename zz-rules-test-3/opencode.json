@@ -1,0 +1,109 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "application-builder": {
+      "type": "local",
+      "command": [
+        "node",
+        "/sandbox/workspace/scripts/mcp-bridge.mjs",
+        "/mcp/application-builder"
+      ]
+    },
+    "object": {
+      "type": "local",
+      "command": [
+        "node",
+        "/sandbox/workspace/scripts/mcp-bridge.mjs",
+        "/mcp/object"
+      ]
+    },
+    "automation-code": {
+      "type": "local",
+      "command": [
+        "node",
+        "/sandbox/workspace/scripts/mcp-bridge.mjs",
+        "/mcp/automation-code"
+      ]
+    },
+    "agent-builder": {
+      "type": "local",
+      "command": [
+        "node",
+        "/sandbox/workspace/scripts/mcp-bridge.mjs",
+        "/mcp/agent-builder"
+      ]
+    },
+    "app-testing": {
+      "type": "local",
+      "command": [
+        "node",
+        "/sandbox/workspace/scripts/mcp-bridge.mjs",
+        "/mcp/app-testing"
+      ]
+    },
+    "connection": {
+      "type": "local",
+      "command": [
+        "node",
+        "/sandbox/workspace/scripts/mcp-bridge.mjs",
+        "/mcp/connection"
+      ]
+    },
+    "solution": {
+      "type": "local",
+      "command": [
+        "node",
+        "/sandbox/workspace/scripts/mcp-bridge.mjs",
+        "/mcp/solution"
+      ]
+    },
+    "evaluation": {
+      "type": "local",
+      "command": [
+        "node",
+        "/sandbox/workspace/scripts/mcp-bridge.mjs",
+        "/mcp/evaluation"
+      ]
+    },
+    "api-gateway": {
+      "type": "local",
+      "command": [
+        "node",
+        "/sandbox/workspace/scripts/mcp-bridge.mjs",
+        "/mcp/api-gateway"
+      ]
+    },
+    "connectors-sdk": {
+      "type": "local",
+      "command": [
+        "node",
+        "/sandbox/workspace/scripts/mcp-bridge.mjs",
+        "/mcp/connectors-sdk"
+      ]
+    },
+    "changeset": {
+      "type": "local",
+      "command": [
+        "node",
+        "/sandbox/workspace/scripts/mcp-bridge.mjs",
+        "/mcp/changeset"
+      ]
+    },
+    "code-builder": {
+      "type": "local",
+      "command": [
+        "node",
+        "/sandbox/workspace/scripts/mcp-bridge.mjs",
+        "/mcp/code-builder"
+      ]
+    },
+    "context-graph": {
+      "type": "local",
+      "command": [
+        "node",
+        "/sandbox/workspace/scripts/mcp-bridge.mjs",
+        "/mcp/context-graph"
+      ]
+    }
+  }
+}
