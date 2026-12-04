@@ -1,0 +1,56 @@
+{
+  "objectId": "scheduled_chats",
+  "records": [
+    {
+      "createdTime": 1795528572005,
+      "deleted": false,
+      "entityType": "scheduled_chats",
+      "id": "e_6b05977cb6e61b1cb083816b",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 118420,
+      "lastPlatformUpdateOn": 1795528572005,
+      "modifiedTime": 1795528784059,
+      "ownerUserId": 118420,
+      "properties": {
+        "userId": "118420",
+        "status": "CANCELLED",
+        "title": "Generate",
+        "nextRunAt": 1795528784053,
+        "userEmail": "rohan.mehta@aarti-industries.com",
+        "agentId": "enterprise_search_agent"
+      },
+      "standard": false,
+      "version": 1
+    },
+    {
+      "createdTime": 1795527772754,
+      "deleted": false,
+      "entityType": "scheduled_chats",
+      "id": "e_6b05945c23f1aa1713e3e7df",
+      "lastModifiedBy": -1,
+      "lastPlatformUpdateBy": 118420,
+      "lastPlatformUpdateOn": 1795527772754,
+      "modifiedTime": 1795527999661,
+      "ownerUserId": 118420,
+      "properties": {
+        "userId": "118420",
+        "status": "CANCELLED",
+        "title": "33dcbh plan vs actuals for nov wrt to dispatch",
+        "nextRunAt": 1795527999607,
+        "userEmail": "rohan.mehta@aarti-industries.com",
+        "agentId": "enterprise_search_agent"
+      },
+      "standard": false,
+      "version": 1
+    }
+  ],
+  "total": 2,
+  "query": {
+    "page": {
+      "offset": 0,
+      "limit": 100
+    },
+    "includeTotalHits": true
+  },
+  "note": "Each record is one row: `id` plus the values under `properties`. A field is filtered and sorted by its plain name here and stored as `properties_<name>`, so read the names back off `get_objects` rather than the row."
+}

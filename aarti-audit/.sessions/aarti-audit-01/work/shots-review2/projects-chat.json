@@ -1,0 +1,25 @@
+{
+  "outcome": "passed",
+  "verified": true,
+  "url": "https://aarti-industries.uat.unifyapps.com/p/0/interfaces/sales/preview/projects-chat",
+  "finalUrl": "https://aarti-industries.uat.unifyapps.com/p/0/interfaces/sales/preview/projects-chat",
+  "status": 200,
+  "title": "UnifyApps Platform",
+  "checks": [
+    {
+      "name": "status",
+      "passed": true,
+      "detail": "HTTP 200"
+    }
+  ],
+  "consoleErrors": [
+    "WebSocket connection to 'wss://aarti-industries.uat.unifyapps.com/mqtt' failed: Error in connection establishment: net::ERR_NETWORK_ACCESS_DENIED"
+  ],
+  "pageErrors": [],
+  "cookies": [
+    "_at"
+  ],
+  "screenshot": "/sandbox/workspace/aarti-audit/.sessions/aarti-audit-01/work/shots-review2/projects-chat-1680.png",
+  "reason": null,
+  "seconds": 3.2
+}

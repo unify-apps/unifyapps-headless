@@ -1,0 +1,23 @@
+{
+  "errors": [
+    {
+      "errorCode": "OBJECT_EDIT_REFUSED",
+      "errorPayload": {
+        "tool": "get_records",
+        "message": "the object has no field called fileName, projectId",
+        "issues": [
+          {
+            "path": "fields.fileName",
+            "message": "fields on this object: CompleteDocumentContext, accessibleTo, additionalDetails, aiAgentId, allowedResourceTypesForObject, applicationId, applicationInfo, applicationObjectId, baseKnowledgeId, cursorObject, customMetadata, customProperties, dataCatalogInfo, description, documentVersion, enableHighlight, enabled, enterpriseSearchKnowledge, errorDetails, fileDetails, files, forwardGrabberScheduled, grabbingFrequency, graphId, indexingRuntime, indexingVersion, knowledgeScheduleEnabled, knowledgeSetId, knowledgeType, lastSyncTime, maskFile, name, newIndexingFlowEnabled, publishedObjectDiscoveryConfigId, publishedSourceConfigId, readVersion, realtimeIndexingEnabled, realtimeIndexingSettings, refreshDetails, refreshFrequency, retentionConfig, runTimeConnectionEnabled, settings, skipIndexRBAC, skipSourceRBAC, sourceConfigId, sourceType, status, syncStartedAt, updateVersion, userConnectionEnabled, userDefinedGrabbingSchedule, webhookDownloaderAutomation, webhookInfo, websiteImportInfo",
+            "severity": "error"
+          },
+          {
+            "path": "fields.projectId",
+            "message": "fields on this object: CompleteDocumentContext, accessibleTo, additionalDetails, aiAgentId, allowedResourceTypesForObject, applicationId, applicationInfo, applicationObjectId, baseKnowledgeId, cursorObject, customMetadata, customProperties, dataCatalogInfo, description, documentVersion, enableHighlight, enabled, enterpriseSearchKnowledge, errorDetails, fileDetails, files, forwardGrabberScheduled, grabbingFrequency, graphId, indexingRuntime, indexingVersion, knowledgeScheduleEnabled, knowledgeSetId, knowledgeType, lastSyncTime, maskFile, name, newIndexingFlowEnabled, publishedObjectDiscoveryConfigId, publishedSourceConfigId, readVersion, realtimeIndexingEnabled, realtimeIndexingSettings, refreshDetails, refreshFrequency, retentionConfig, runTimeConnectionEnabled, settings, skipIndexRBAC, skipSourceRBAC, sourceConfigId, sourceType, status, syncStartedAt, updateVersion, userConnectionEnabled, userDefinedGrabbingSchedule, webhookDownloaderAutomation, webhookInfo, websiteImportInfo",
+            "severity": "error"
+          }
+        ]
+      }
+    }
+  ]
+}

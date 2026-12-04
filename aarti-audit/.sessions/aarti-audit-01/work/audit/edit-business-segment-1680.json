@@ -1,0 +1,23 @@
+{
+  "outcome": "passed",
+  "verified": true,
+  "url": "https://aarti-industries.uat.unifyapps.com/p/0/interfaces/sales/preview/edit-business-segment",
+  "finalUrl": "https://aarti-industries.uat.unifyapps.com/p/0/interfaces/sales/preview/edit-business-segment",
+  "status": 200,
+  "title": "UnifyApps Platform",
+  "checks": [
+    {
+      "name": "status",
+      "passed": true,
+      "detail": "HTTP 200"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "cookies": [
+    "_at"
+  ],
+  "screenshot": "/sandbox/workspace/aarti-audit/.sessions/aarti-audit-01/work/audit/edit-business-segment-1680.png",
+  "reason": null,
+  "seconds": 3.1
+}

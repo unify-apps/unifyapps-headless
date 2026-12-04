@@ -1,0 +1,572 @@
+{
+  "objectId": "teams",
+  "records": [
+    {
+      "createdTime": 1796369707186,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b126d2bb245ae675ccbfcb6",
+      "lastModifiedBy": 119378,
+      "lastPlatformUpdateBy": 119378,
+      "lastPlatformUpdateOn": 1796369707186,
+      "modifiedTime": 1796369707186,
+      "ownerUserId": 119378,
+      "properties": {
+        "team_name": "bsnsn - Dynamic User Group (e_6b126d2a1843b729fcbcc16f)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796369707184,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b126d2b898fbe17e1c6ef7e",
+      "lastModifiedBy": 119378,
+      "lastPlatformUpdateBy": 119378,
+      "lastPlatformUpdateOn": 1796369707184,
+      "modifiedTime": 1796369707184,
+      "ownerUserId": 119378,
+      "properties": {
+        "team_name": "bsnsn - Static User Group (e_6b126d2a1843b729fcbcc16f)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796369379456,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b126be3b245ae675ccbe38c",
+      "lastModifiedBy": 115381,
+      "lastPlatformUpdateBy": 115381,
+      "lastPlatformUpdateOn": 1796369379456,
+      "modifiedTime": 1796369379456,
+      "ownerUserId": 115381,
+      "properties": {
+        "team_name": "New projec - Dynamic User Group (e_6b126be3b245ae675ccbe38a)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796369379456,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b126be31843b729fcbca9db",
+      "lastModifiedBy": 115381,
+      "lastPlatformUpdateBy": 115381,
+      "lastPlatformUpdateOn": 1796369379456,
+      "modifiedTime": 1796369379456,
+      "ownerUserId": 115381,
+      "properties": {
+        "team_name": "New projec - Static User Group (e_6b126be3b245ae675ccbe38a)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796365808659,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b125df01843b729fcbbd67f",
+      "lastModifiedBy": 115026,
+      "lastPlatformUpdateBy": 115026,
+      "lastPlatformUpdateOn": 1796365808659,
+      "modifiedTime": 1796365808659,
+      "ownerUserId": 115026,
+      "properties": {
+        "team_name": "hi tshi is new proenct - Dynamic User Group (e_6b125df01843b729fcbbd67b)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796365808631,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b125df01843b729fcbbd67e",
+      "lastModifiedBy": 115026,
+      "lastPlatformUpdateBy": 115026,
+      "lastPlatformUpdateOn": 1796365808631,
+      "modifiedTime": 1796365808631,
+      "ownerUserId": 115026,
+      "properties": {
+        "team_name": "hi tshi is new proenct - Static User Group (e_6b125df01843b729fcbbd67b)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796365236086,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b125bb41843b729fcbbc392",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796365236086,
+      "modifiedTime": 1796365236086,
+      "ownerUserId": 115979,
+      "properties": {
+        "team_name": "new team",
+        "product_managers": [
+          "shivaninewteam"
+        ],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796364181140,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b125795b245ae675ccaaef9",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796364181140,
+      "modifiedTime": 1796364181140,
+      "ownerUserId": 115979,
+      "properties": {
+        "team_name": "hi this is project - Dynamic User Group (e_6b125794898fbe17e1c5a9e6)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796364181059,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b1257951843b729fcbb8101",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796364181059,
+      "modifiedTime": 1796364181059,
+      "ownerUserId": 115979,
+      "properties": {
+        "team_name": "hi this is project - Static User Group (e_6b125794898fbe17e1c5a9e6)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796321505979,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b11b0e1b245ae675cbbe7ea",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796321505979,
+      "modifiedTime": 1796321505979,
+      "ownerUserId": 115979,
+      "properties": {
+        "team_name": "Knowledge gdrive - Dynamic User Group (e_6b11b0e1b245ae675cbbe7e6)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796321505967,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b11b0e1898fbe17e1b84bdf",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796321505967,
+      "modifiedTime": 1796321505967,
+      "ownerUserId": 115979,
+      "properties": {
+        "team_name": "Knowledge gdrive - Static User Group (e_6b11b0e1b245ae675cbbe7e6)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796310220581,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b1184ccb245ae675cb89cd1",
+      "lastModifiedBy": 115026,
+      "lastPlatformUpdateBy": 115026,
+      "lastPlatformUpdateOn": 1796310220581,
+      "modifiedTime": 1796310220581,
+      "ownerUserId": 115026,
+      "properties": {
+        "team_name": "zz-gap-team1",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796300100650,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b115d44898fbe17e1ab559b",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796300100650,
+      "modifiedTime": 1796300100650,
+      "ownerUserId": 115979,
+      "properties": {
+        "team_name": "Project 101 - Static User Group (e_6b115d42b245ae675cb20d05)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796300100351,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b115d441843b729fca3bd8a",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796300100351,
+      "modifiedTime": 1796300100351,
+      "ownerUserId": 115979,
+      "properties": {
+        "team_name": "Project 101 - Dynamic User Group (e_6b115d42b245ae675cb20d05)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796292797131,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b1140bdb245ae675ca724e5",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796292797131,
+      "modifiedTime": 1796292797131,
+      "ownerUserId": 115979,
+      "properties": {
+        "team_name": "Project  - Dynamic User Group (e_6b1140bc1843b729fca05a32)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796292797133,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b1140bd898fbe17e1a75369",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796292797133,
+      "modifiedTime": 1796292797133,
+      "ownerUserId": 115979,
+      "properties": {
+        "team_name": "Project  - Static User Group (e_6b1140bc1843b729fca05a32)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796282108650,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b1116fc1843b729fc8f1e9d",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796282108650,
+      "modifiedTime": 1796282108650,
+      "ownerUserId": 115979,
+      "properties": {
+        "team_name": "P - Static User Group (e_6b1116fc898fbe17e194ad17)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796282108610,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b1116fc1843b729fc8f1e9b",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796282108610,
+      "modifiedTime": 1796282108610,
+      "ownerUserId": 115979,
+      "properties": {
+        "team_name": "P - Dynamic User Group (e_6b1116fc898fbe17e194ad17)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796281668779,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b111544898fbe17e1949a93",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796281668779,
+      "modifiedTime": 1796281668779,
+      "ownerUserId": 115979,
+      "properties": {
+        "team_name": "Project check - Static User Group (e_6b1115441843b729fc8f098a)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796281668778,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b1115441843b729fc8f098b",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796281668778,
+      "modifiedTime": 1796281668778,
+      "ownerUserId": 115979,
+      "properties": {
+        "team_name": "Project check - Dynamic User Group (e_6b1115441843b729fc8f098a)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796278976948,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b110ac01843b729fc8e5754",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796278976948,
+      "modifiedTime": 1796278976948,
+      "ownerUserId": 115979,
+      "properties": {
+        "team_name": "Drive integration  - Dynamic User Group (e_6b110ac0898fbe17e193ecc2)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796278976937,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b110ac01843b729fc8e5753",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796278976937,
+      "modifiedTime": 1796278976937,
+      "ownerUserId": 115979,
+      "properties": {
+        "team_name": "Drive integration  - Static User Group (e_6b110ac0898fbe17e193ecc2)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796231064958,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b104f98dfeb7c2b38fa3388",
+      "lastModifiedBy": 115381,
+      "lastPlatformUpdateBy": 115381,
+      "lastPlatformUpdateOn": 1796231064958,
+      "modifiedTime": 1796231064958,
+      "ownerUserId": 115381,
+      "properties": {
+        "team_name": "Jddj - Static User Group (e_6b104f98dfeb7c2b38fa3383)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796231064958,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b104f98466277122da375fa",
+      "lastModifiedBy": 115381,
+      "lastPlatformUpdateBy": 115381,
+      "lastPlatformUpdateOn": 1796231064958,
+      "modifiedTime": 1796231064958,
+      "ownerUserId": 115381,
+      "properties": {
+        "team_name": "Jddj - Dynamic User Group (e_6b104f98dfeb7c2b38fa3383)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796227434617,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b10416af778261c390dfa2e",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796227434617,
+      "modifiedTime": 1796227434617,
+      "ownerUserId": 115979,
+      "properties": {
+        "team_name": "swqd - Static User Group (e_6b10416a466277122da25c0a)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796227434628,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b10416a466277122da25c0b",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796227434628,
+      "modifiedTime": 1796227434628,
+      "ownerUserId": 115979,
+      "properties": {
+        "team_name": "swqd - Dynamic User Group (e_6b10416a466277122da25c0a)",
+        "product_managers": [],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 0
+    },
+    {
+      "createdTime": 1796215760995,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b1013d0f778261c390b98e8",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796294640116,
+      "modifiedTime": 1796294640116,
+      "ownerUserId": 115026,
+      "properties": {
+        "team_name": "ft5rvgrcfd",
+        "product_managers": [
+          "dmisnfg",
+          "Sales IQ Empty Scheduler"
+        ],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 4
+    },
+    {
+      "createdTime": 1796213793690,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b100c21466277122d9f730a",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796294640167,
+      "modifiedTime": 1796294640167,
+      "ownerUserId": 115979,
+      "properties": {
+        "team_name": "new proejct - Dynamic User Group (e_6b100c21dfeb7c2b38f611b3)",
+        "product_managers": [
+          "dmisnfg",
+          "Sales IQ Empty Scheduler"
+        ],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 4
+    },
+    {
+      "createdTime": 1796202024827,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6b0fde28466277122d970944",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796365197788,
+      "modifiedTime": 1796365197788,
+      "ownerUserId": 115026,
+      "properties": {
+        "team_name": "All User Team",
+        "product_managers": [
+          "dmisnfg",
+          "Sales IQ Empty Scheduler",
+          "shivaninewteam"
+        ],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 7
+    },
+    {
+      "createdTime": 1794481619866,
+      "deleted": false,
+      "entityType": "teams",
+      "id": "e_6af59dd3178a66120f6e89ef",
+      "lastModifiedBy": 115979,
+      "lastPlatformUpdateBy": 115979,
+      "lastPlatformUpdateOn": 1796294640205,
+      "modifiedTime": 1796294640205,
+      "ownerUserId": 117282,
+      "properties": {
+        "team_name": "TEAM1",
+        "product_managers": [
+          "Aafrin Shaikh",
+          "Chetan",
+          "Gandhiji",
+          "dmisnfg",
+          "Sales IQ Empty Scheduler"
+        ],
+        "business_segment": []
+      },
+      "standard": false,
+      "version": 5
+    }
+  ],
+  "total": 30,
+  "query": {
+    "page": {
+      "offset": 0,
+      "limit": 100
+    },
+    "includeTotalHits": true
+  },
+  "note": "Each record is one row: `id` plus the values under `properties`. A field is filtered and sorted by its plain name here and stored as `properties_<name>`, so read the names back off `get_objects` rather than the row."
+}

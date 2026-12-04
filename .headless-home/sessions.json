@@ -1,0 +1,22 @@
+{
+  "version": 5,
+  "lastTenant": "aarti-industries.uat.unifyapps.com",
+  "tenantMcpUrls": {},
+  "tenantStorage": {
+    "aarti-industries.uat.unifyapps.com": {
+      "storage": "platform",
+      "missing": [],
+      "checkedAt": "2026-12-04T08:15:25.645Z"
+    }
+  },
+  "tenantBindings": {},
+  "sessions": {},
+  "signIns": {
+    "aarti-audit-01": {
+      "cwd": "/sandbox/workspace/aarti-audit",
+      "tenant": "aarti-industries.uat.unifyapps.com",
+      "at": "2026-12-04T08:15:25.660Z"
+    }
+  },
+  "workspaces": {}
+}

@@ -1,0 +1,23 @@
+{
+  "outcome": "passed",
+  "verified": true,
+  "url": "https://aarti-industries.uat.unifyapps.com/p/0/interfaces/sales/preview/edit-team",
+  "finalUrl": "https://aarti-industries.uat.unifyapps.com/p/0/interfaces/sales/preview/edit-team",
+  "status": 200,
+  "title": "UnifyApps Platform",
+  "checks": [
+    {
+      "name": "status",
+      "passed": true,
+      "detail": "HTTP 200"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "cookies": [
+    "_at"
+  ],
+  "screenshot": "/sandbox/workspace/aarti-audit/.sessions/aarti-audit-01/work/audit/edit-team-1440.png",
+  "reason": null,
+  "seconds": 4.0
+}
