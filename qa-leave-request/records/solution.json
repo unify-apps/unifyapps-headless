@@ -1,0 +1,21 @@
+{
+  "standard": false,
+  "modifiedTime": 1796395105496,
+  "entityType": "e_solution",
+  "lastModifiedBy": 529240,
+  "lastPlatformUpdateOn": 1796395105496,
+  "version": 0,
+  "tags": [
+    "UnifyApps Headless"
+  ],
+  "deleted": false,
+  "lastPlatformUpdateBy": 529240,
+  "ownerUserId": 529240,
+  "createdTime": 1796395105496,
+  "id": "e_6b12d06199d8f10814343606",
+  "properties": {
+    "name": "qa-leave-request",
+    "description": "",
+    "status": "planning"
+  }
+}

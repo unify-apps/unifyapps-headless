@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "startedAt": "2026-12-04T14:38:30.653Z",
+  "pid": 1181,
+  "solutionId": "e_6b12d06199d8f10814343606",
+  "tenant": "qa.unifyapps.com",
+  "solutionName": "qa-leave-request",
+  "endedAt": "2026-12-04T14:38:30.668Z",
+  "changed": 0,
+  "failed": 0,
+  "error": null,
+  "reason": null
+}

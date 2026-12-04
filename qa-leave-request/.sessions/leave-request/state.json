@@ -1,0 +1,14 @@
+{
+  "claudeSessionId": "leave-request",
+  "tenant": "qa.unifyapps.com",
+  "solutionId": "e_6b12d06199d8f10814343606",
+  "solutionName": "qa-leave-request",
+  "key": "qa-leave-request--qa.unifyapps.com--e_6b12d06199d8f10814343606",
+  "mode": "sonic",
+  "storage": "platform",
+  "openingRequest": null,
+  "userId": "529240",
+  "environment": "qa",
+  "startedAt": "2026-12-04T14:38:30.655Z",
+  "planIds": []
+}

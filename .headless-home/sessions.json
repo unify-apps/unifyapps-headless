@@ -1,0 +1,26 @@
+{
+  "version": 5,
+  "lastTenant": "qa.unifyapps.com",
+  "tenantMcpUrls": {},
+  "tenantStorage": {
+    "qa.unifyapps.com": {
+      "storage": "platform",
+      "missing": [],
+      "checkedAt": "2026-12-04T14:37:38.903Z"
+    }
+  },
+  "tenantBindings": {},
+  "sessions": {
+    "leave-request": {
+      "path": "/sandbox/workspace/qa-leave-request",
+      "cwd": "/sandbox/workspace/qa-leave-request",
+      "tenant": "qa.unifyapps.com",
+      "solutionId": "e_6b12d06199d8f10814343606",
+      "solutionName": "qa-leave-request",
+      "lastUsedAt": "2026-12-04T14:38:30.664Z",
+      "storage": "platform"
+    }
+  },
+  "signIns": {},
+  "workspaces": {}
+}
