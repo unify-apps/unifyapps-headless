@@ -1,0 +1,139 @@
+{
+  "objectId": "obj_9p9bz",
+  "records": [
+    {
+      "createdTime": 1796315093861,
+      "deleted": false,
+      "entityType": "obj_9p9bz",
+      "id": "e_6b1197d5898fbe17e1b6c6c6",
+      "lastModifiedBy": 86093,
+      "lastPlatformUpdateBy": 86093,
+      "lastPlatformUpdateOn": 1796320896876,
+      "modifiedTime": 1796320896876,
+      "ownerUserId": 86093,
+      "properties": {
+        "userid": "radia",
+        "ManagerName": "Radia Perlman",
+        "Email": "radia.perlman@orbit.test",
+        "Username": "radia",
+        "team_ids": [
+          "team_platform_eng"
+        ],
+        "Teams": [
+          "Platform Engineering"
+        ]
+      },
+      "standard": false,
+      "version": 2
+    },
+    {
+      "createdTime": 1796315093861,
+      "deleted": false,
+      "entityType": "obj_9p9bz",
+      "id": "e_6b1197d5898fbe17e1b6c6c5",
+      "lastModifiedBy": 86093,
+      "lastPlatformUpdateBy": 86093,
+      "lastPlatformUpdateOn": 1796320896930,
+      "modifiedTime": 1796320896930,
+      "ownerUserId": 86093,
+      "properties": {
+        "userid": "katherine",
+        "ManagerName": "Katherine Johnson",
+        "Email": "katherine.johnson@orbit.test",
+        "Username": "katherine",
+        "team_ids": [
+          "team_data_science"
+        ],
+        "Teams": [
+          "Data Science"
+        ]
+      },
+      "standard": false,
+      "version": 2
+    },
+    {
+      "createdTime": 1796315093861,
+      "deleted": false,
+      "entityType": "obj_9p9bz",
+      "id": "e_6b1197d5898fbe17e1b6c6c4",
+      "lastModifiedBy": 86093,
+      "lastPlatformUpdateBy": 86093,
+      "lastPlatformUpdateOn": 1796320896903,
+      "modifiedTime": 1796320896903,
+      "ownerUserId": 86093,
+      "properties": {
+        "userid": "alan",
+        "ManagerName": "Alan Turing",
+        "Email": "alan.turing@orbit.test",
+        "Username": "alan",
+        "team_ids": [
+          "team_data_science"
+        ],
+        "Teams": [
+          "Data Science"
+        ]
+      },
+      "standard": false,
+      "version": 2
+    },
+    {
+      "createdTime": 1796315093861,
+      "deleted": false,
+      "entityType": "obj_9p9bz",
+      "id": "e_6b1197d5898fbe17e1b6c6c3",
+      "lastModifiedBy": 86093,
+      "lastPlatformUpdateBy": 86093,
+      "lastPlatformUpdateOn": 1796320896849,
+      "modifiedTime": 1796320896849,
+      "ownerUserId": 86093,
+      "properties": {
+        "userid": "grace",
+        "ManagerName": "Grace Hopper",
+        "Email": "grace.hopper@orbit.test",
+        "Username": "grace",
+        "team_ids": [
+          "team_platform_eng"
+        ],
+        "Teams": [
+          "Platform Engineering"
+        ]
+      },
+      "standard": false,
+      "version": 2
+    },
+    {
+      "createdTime": 1796315093861,
+      "deleted": false,
+      "entityType": "obj_9p9bz",
+      "id": "e_6b1197d5898fbe17e1b6c6c2",
+      "lastModifiedBy": 86093,
+      "lastPlatformUpdateBy": 86093,
+      "lastPlatformUpdateOn": 1796320896819,
+      "modifiedTime": 1796320896819,
+      "ownerUserId": 86093,
+      "properties": {
+        "userid": "ada",
+        "ManagerName": "Ada Lovelace",
+        "Email": "ada.lovelace@orbit.test",
+        "Username": "ada",
+        "team_ids": [
+          "team_platform_eng"
+        ],
+        "Teams": [
+          "Platform Engineering"
+        ]
+      },
+      "standard": false,
+      "version": 2
+    }
+  ],
+  "total": 5,
+  "query": {
+    "page": {
+      "offset": 0,
+      "limit": 20
+    },
+    "includeTotalHits": true
+  },
+  "note": "Each record is one row: `id` plus the values under `properties`. A field is filtered and sorted by its plain name here and stored as `properties_<name>`, so read the names back off `get_objects` rather than the row."
+}

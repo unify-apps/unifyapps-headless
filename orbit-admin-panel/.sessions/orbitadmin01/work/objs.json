@@ -1,0 +1,18 @@
+{
+  "errors": [
+    {
+      "errorCode": "OBJECT_REFUSED",
+      "errorPayload": {
+        "tool": "get_objects",
+        "message": "includeDefinition is gone, so nothing was read. Pass parts: ['definition'] for the stored payload, and add 'fields' to parts for the field list.",
+        "issues": [
+          {
+            "path": "includeDefinition",
+            "message": "use parts: ['definition']",
+            "severity": "error"
+          }
+        ]
+      }
+    }
+  ]
+}

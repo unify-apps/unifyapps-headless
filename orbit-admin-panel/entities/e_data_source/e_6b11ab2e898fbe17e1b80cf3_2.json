@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "key": "e_data_source:e_6b11ab2e898fbe17e1b80cf3",
+  "entityType": "e_data_source",
+  "id": "e_6b11ab2e898fbe17e1b80cf3",
+  "version": 2,
+  "cachedAt": "2026-12-04T02:21:28.022Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796320046975,
+    "deleted": false,
+    "deploymentState": {
+      "deployedAt": 1796329349619,
+      "deployedBy": 86093,
+      "entityVersion": 2,
+      "version": 3
+    },
+    "entityType": "e_data_source",
+    "id": "e_6b11ab2e898fbe17e1b80cf3",
+    "lastModifiedBy": 86093,
+    "lastPlatformUpdateBy": 86093,
+    "lastPlatformUpdateOn": 1796329349630,
+    "modifiedTime": 1796329349630,
+    "ownerUserId": 86093,
+    "properties": {
+      "metadata": {
+        "isManuallyRenamed": true
+      },
+      "dpOn": [
+        {
+          "id": "var_Hyv5t",
+          "p": [
+            "var_Hyv5t['value']"
+          ]
+        }
+      ],
+      "advancedOptions": {
+        "refetchOnWindowFocus": true,
+        "timing": {
+          "runQueryOnPageLoad": false,
+          "runQueryPeriodically": false
+        },
+        "runBehaviour": "manual"
+      },
+      "inputs": {
+        "automationId": "6b119bbb85ee9e01cf2074a3",
+        "version": "-1",
+        "parameters": {
+          "userid": "{{ var_Hyv5t['value'] }}"
+        },
+        "synchronous": true
+      },
+      "name": "deleteManagerCall",
+      "context": {
+        "appName": "callables",
+        "resourceName": "callables_call_automation",
+        "resourceVersion": 3286
+      },
+      "callbacks": {
+        "successEvents": [
+          {
+            "action": {
+              "actionType": "showNotification",
+              "payload": {
+                "title": "User deleted",
+                "type": "success",
+                "autoHideDuration": 4000
+              },
+              "id": "act_7jjon",
+              "runCondition": {
+                "type": "filter",
+                "payload": {
+                  "operator": "AND",
+                  "filters": [
+                    {
+                      "property": "{{ e_6b11ab2e898fbe17e1b80cf3['data']['res'] }}",
+                      "filter": {
+                        "operator": "EQUAL",
+                        "value": "ok"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "evt_s4rzP",
+            "eventType": "onSuccess"
+          },
+          {
+            "action": {
+              "actionType": "controlDataSource",
+              "payload": {
+                "dataSourceId": "e_6b11a9fd898fbe17e1b800e6",
+                "method": "trigger"
+              },
+              "id": "act_d2tU4",
+              "runCondition": {
+                "type": "filter",
+                "payload": {
+                  "operator": "AND",
+                  "filters": [
+                    {
+                      "property": "{{ e_6b11ab2e898fbe17e1b80cf3['data']['res'] }}",
+                      "filter": {
+                        "operator": "EQUAL",
+                        "value": "ok"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "evt_v1884",
+            "eventType": "onSuccess"
+          },
+          {
+            "action": {
+              "actionType": "controlDataSource",
+              "payload": {
+                "dataSourceId": "e_6b11a9fd898fbe17e1b800e4",
+                "method": "trigger"
+              },
+              "id": "act_VLYdK",
+              "runCondition": {
+                "type": "filter",
+                "payload": {
+                  "operator": "AND",
+                  "filters": [
+                    {
+                      "property": "{{ e_6b11ab2e898fbe17e1b80cf3['data']['res'] }}",
+                      "filter": {
+                        "operator": "EQUAL",
+                        "value": "ok"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "evt_wLmZg",
+            "eventType": "onSuccess"
+          },
+          {
+            "action": {
+              "actionType": "showNotification",
+              "payload": {
+                "title": "Could not delete the user",
+                "type": "error",
+                "autoHideDuration": 6000,
+                "description": "{{ e_6b11ab2e898fbe17e1b80cf3['data']['res'] }}"
+              },
+              "id": "act_pc9ue",
+              "runCondition": {
+                "type": "filter",
+                "payload": {
+                  "operator": "AND",
+                  "filters": [
+                    {
+                      "property": "{{ e_6b11ab2e898fbe17e1b80cf3['data']['res'] }}",
+                      "filter": {
+                        "operator": "NOT_EQUAL",
+                        "value": "ok"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "evt_OjQPk",
+            "eventType": "onSuccess"
+          }
+        ],
+        "failureEvents": [
+          {
+            "action": {
+              "actionType": "showNotification",
+              "payload": {
+                "title": "Could not delete the user",
+                "type": "error",
+                "autoHideDuration": 6000,
+                "description": "The service could not be reached."
+              },
+              "id": "act_KXMj2"
+            },
+            "id": "evt_8wcKo",
+            "eventType": "onFailure"
+          }
+        ]
+      },
+      "interfaceId": "orbit-admin-panel",
+      "type": "APPLICATION",
+      "dP": [
+        {
+          "p": "inputs.parameters.userid"
+        }
+      ],
+      "interfacePageId": "e_6b11a39e898fbe17e1b7bce4"
+    },
+    "standard": false,
+    "version": 2
+  }
+}

@@ -1,0 +1,626 @@
+{
+  "schemaVersion": 1,
+  "key": "WORKFLOW_DEFINITION:6b119bc1cd7dfa26defb8c12",
+  "entityType": "WORKFLOW_DEFINITION",
+  "id": "6b119bc1cd7dfa26defb8c12",
+  "version": 0,
+  "cachedAt": "2026-12-04T02:21:28.116Z",
+  "source": "solution-refresh",
+  "ref": {
+    "id": "6b119bc1cd7dfa26defb8c12",
+    "type": "WORKFLOW_DEFINITION",
+    "state": "COMPLETED"
+  },
+  "entity": {
+    "appsUsed": [],
+    "createdTime": 1796316097910,
+    "deleted": false,
+    "deployedVersion": 1,
+    "deploymentState": {
+      "deployedAt": 1796316291708,
+      "deployedBy": 86093,
+      "deployedDefinitionId": "6b119c839c77557887931ff0",
+      "status": "DEPLOYED",
+      "version": 1,
+      "workflowVersion": 0
+    },
+    "description": "Create one team row and add that team's id and name to each named manager.",
+    "edges": [
+      {
+        "fromNodeId": "n_7jsli",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_7bweh",
+        "type": "next"
+      },
+      {
+        "fromNodeId": "n_7bweh",
+        "name": "yes",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_dj0bs",
+        "type": "if"
+      },
+      {
+        "fromNodeId": "n_7bweh",
+        "name": "no",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_colle",
+        "type": "next"
+      },
+      {
+        "fromNodeId": "n_dj0bs",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_colle",
+        "type": "next"
+      },
+      {
+        "fromNodeId": "n_colle",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_1v2e0",
+        "type": "next"
+      },
+      {
+        "fromNodeId": "n_1v2e0",
+        "name": "yes",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_ffx5s",
+        "type": "if"
+      },
+      {
+        "fromNodeId": "n_1v2e0",
+        "name": "no",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_fyl8u",
+        "type": "next"
+      },
+      {
+        "fromNodeId": "n_ffx5s",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_fyl8u",
+        "type": "next"
+      },
+      {
+        "fromNodeId": "n_fyl8u",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_7k410",
+        "type": "next"
+      },
+      {
+        "fromNodeId": "n_7k410",
+        "name": "yes",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_7upiy",
+        "type": "if"
+      },
+      {
+        "fromNodeId": "n_7k410",
+        "name": "no",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_jywxt",
+        "type": "next"
+      },
+      {
+        "fromNodeId": "n_7upiy",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_oyi9d",
+        "type": "next"
+      },
+      {
+        "fromNodeId": "n_oyi9d",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_lrz1b",
+        "type": "loop"
+      },
+      {
+        "fromNodeId": "n_oyi9d",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_jywxt",
+        "type": "next"
+      },
+      {
+        "fromNodeId": "n_lrz1b",
+        "name": "loopback",
+        "priority": 0,
+        "skip": false,
+        "toNodeId": "n_oyi9d",
+        "type": "next"
+      }
+    ],
+    "id": "6b119bc1cd7dfa26defb8c12",
+    "lastModifiedBy": 86093,
+    "lastPlatformUpdateBy": 86093,
+    "lastPlatformUpdateOn": 1796316291709,
+    "lcName": "orbitadmin | new team",
+    "modifiedTime": 1796316291709,
+    "name": "OrbitAdmin | New Team",
+    "nodes": [
+      {
+        "context": {
+          "appName": "callables",
+          "resourceName": "callables_from_automation"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "3589y-1",
+        "id": "n_7jsli",
+        "index": 1,
+        "inputs": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "res": {
+                "type": "string"
+              }
+            }
+          },
+          "setup": {
+            "type": "object",
+            "properties": {
+              "team_name": {
+                "type": "string"
+              },
+              "team_id": {
+                "type": "string"
+              },
+              "manager_userids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "manager_names": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Callable",
+        "title": "Trigger from automation",
+        "trigger": {
+          "type": "CALLABLE"
+        },
+        "type": "START"
+      },
+      {
+        "context": {
+          "appName": "if_else",
+          "resourceName": "if_else_condition",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "3589y-1",
+        "id": "n_7bweh",
+        "index": 2,
+        "inputs": {
+          "filters": [
+            {
+              "property": "{{ n_7jsli.outputs.team_name }}",
+              "filter": {
+                "operator": "MISSING"
+              }
+            },
+            {
+              "property": "{{ n_7jsli.outputs.team_name }}",
+              "filter": {
+                "operator": "EQUAL",
+                "value": "=\"\""
+              }
+            }
+          ],
+          "operator": "OR"
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Condition",
+        "title": "Condition",
+        "type": "IF_ELSE"
+      },
+      {
+        "context": {
+          "appName": "callables",
+          "resourceName": "callables_return_to_automation",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "n_7bweh@3589y-1@y",
+        "id": "n_dj0bs",
+        "index": 3,
+        "inputs": {
+          "result": {
+            "res": "invalid team name"
+          }
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Callable",
+        "title": "Respond to automation",
+        "type": "STOP"
+      },
+      {
+        "context": {
+          "appName": "storage_by_unifyapps",
+          "resourceName": "storage_by_unifyapps_fetch_records",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "3589y-1",
+        "id": "n_colle",
+        "index": 4,
+        "inputs": {
+          "triggerInputCondition": {
+            "operator": "AND",
+            "filters": [
+              {
+                "property": "properties_team_name",
+                "filter": {
+                  "operator": "EQUAL",
+                  "value": "{{ n_7jsli.outputs.team_name }}"
+                }
+              }
+            ]
+          },
+          "shouldSearchInAnalyticsStore": false,
+          "object_type": "obj_bcc2k",
+          "includeRoleMappings": false,
+          "includeCurrentUserPermissions": false,
+          "translationsOption": "DEFAULT",
+          "page": {
+            "paginateBy": "OFFSET",
+            "limit": 1,
+            "offset": 0
+          },
+          "numberOfRecordsToFetch": "MULTIPLE",
+          "readThroughSessionVariables": false,
+          "includeTotalCount": false
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "A name already stored is refused before any write.",
+        "title": "Fetch records",
+        "type": "ACTION"
+      },
+      {
+        "context": {
+          "appName": "if_else",
+          "resourceName": "if_else_condition",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "3589y-1",
+        "id": "n_1v2e0",
+        "index": 5,
+        "inputs": {
+          "filters": [
+            {
+              "property": "{{ n_colle.outputs.objects[0].id }}",
+              "filter": {
+                "operator": "EXISTS"
+              }
+            }
+          ],
+          "operator": "AND"
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Condition",
+        "title": "Condition",
+        "type": "IF_ELSE"
+      },
+      {
+        "context": {
+          "appName": "callables",
+          "resourceName": "callables_return_to_automation",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "n_1v2e0@3589y-1@y",
+        "id": "n_ffx5s",
+        "index": 6,
+        "inputs": {
+          "result": {
+            "res": "team already exists"
+          }
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Callable",
+        "title": "Respond to automation",
+        "type": "STOP"
+      },
+      {
+        "context": {
+          "appName": "storage_by_unifyapps",
+          "resourceName": "storage_by_unifyapps_create_record",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "3589y-1",
+        "id": "n_fyl8u",
+        "index": 7,
+        "inputs": {
+          "useRawPayload": false,
+          "writeThroughSessionVariables": false,
+          "object_type": "obj_bcc2k",
+          "skipIfBlank": false,
+          "inlineRefresh": false,
+          "record": {
+            "team_name": "{{ n_7jsli.outputs.team_name }}",
+            "team_id": "{{ n_7jsli.outputs.team_id }}",
+            "manager_userids": {
+              "ua:type": "mappedArray",
+              "source": "{{ n_7jsli.outputs.manager_userids }}",
+              "items": "{{ n_7jsli.outputs.manager_userids[0] }}"
+            },
+            "product_managers": {
+              "ua:type": "mappedArray",
+              "source": "{{ n_7jsli.outputs.manager_names }}",
+              "items": "{{ n_7jsli.outputs.manager_names[0] }}"
+            }
+          },
+          "skipSchemaValidation": false,
+          "useUuid": false,
+          "batching": false
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Create the team row. team_id is the association id, product_managers the display copy.",
+        "title": "Create record",
+        "type": "ACTION"
+      },
+      {
+        "context": {
+          "appName": "if_else",
+          "resourceName": "if_else_condition",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "3589y-1",
+        "id": "n_7k410",
+        "index": 8,
+        "inputs": {
+          "filters": [
+            {
+              "property": "{{ n_7jsli.outputs.manager_userids[0] }}",
+              "filter": {
+                "operator": "EXISTS"
+              }
+            }
+          ],
+          "operator": "AND"
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Add the new team's id and name to every named manager.",
+        "title": "Condition",
+        "type": "IF_ELSE"
+      },
+      {
+        "context": {
+          "appName": "storage_by_unifyapps",
+          "resourceName": "storage_by_unifyapps_fetch_records",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "n_7k410@3589y-1@y",
+        "id": "n_7upiy",
+        "index": 9,
+        "inputs": {
+          "triggerInputCondition": {
+            "operator": "AND",
+            "filters": [
+              {
+                "property": "properties_userid",
+                "filter": {
+                  "operator": "IN",
+                  "value": "{{ n_7jsli.outputs.manager_userids }}"
+                }
+              }
+            ]
+          },
+          "shouldSearchInAnalyticsStore": false,
+          "object_type": "obj_9p9bz",
+          "includeRoleMappings": false,
+          "includeCurrentUserPermissions": false,
+          "translationsOption": "DEFAULT",
+          "page": {
+            "paginateBy": "OFFSET",
+            "limit": 200,
+            "offset": 0
+          },
+          "numberOfRecordsToFetch": "MULTIPLE",
+          "readThroughSessionVariables": false,
+          "includeTotalCount": false
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Storage by UnifyApps",
+        "title": "Fetch records",
+        "type": "ACTION"
+      },
+      {
+        "context": {
+          "appName": "loop",
+          "resourceName": "loop_for_each",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "n_7k410@3589y-1@y",
+        "id": "n_oyi9d",
+        "index": 10,
+        "inputs": {
+          "listSource": "{{ n_7upiy.outputs.objects }}",
+          "captureIterations": true
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Loop",
+        "title": "For each loop",
+        "type": "LOOP"
+      },
+      {
+        "context": {
+          "appName": "storage_by_unifyapps",
+          "resourceName": "storage_by_unifyapps_update_record_fields_by_id",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "n_oyi9d@n_7k410@3589y-1@y@l",
+        "id": "n_lrz1b",
+        "index": 11,
+        "inputs": {
+          "recordId": "{{ n_oyi9d.outputs.item.id }}",
+          "writeThroughSessionVariables": false,
+          "object_type": "obj_9p9bz",
+          "skipIfBlank": false,
+          "skipPermissionCheck": false,
+          "updateFields": [
+            {
+              "fieldName": "properties.team_ids",
+              "actionType": "ADD_TO_SET",
+              "setValue": "{{ n_7jsli.outputs.team_id }}"
+            },
+            {
+              "fieldName": "properties.Teams",
+              "actionType": "ADD_TO_SET",
+              "setValue": "{{ n_7jsli.outputs.team_name }}"
+            }
+          ],
+          "skipSchemaValidation": true,
+          "unsetIfNull": false
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Storage by UnifyApps",
+        "title": "Update an existing record's fields",
+        "type": "ACTION"
+      },
+      {
+        "context": {
+          "appName": "callables",
+          "resourceName": "callables_return_to_automation",
+          "type": "APPLICATION"
+        },
+        "debug": false,
+        "dirty": false,
+        "fallbackMode": "STOP",
+        "groupId": "3589y-1",
+        "id": "n_jywxt",
+        "index": 12,
+        "inputs": {
+          "result": {
+            "res": "ok"
+          }
+        },
+        "options": {
+          "disableLogging": false,
+          "enabledForReExecution": false,
+          "stepError": "STOP"
+        },
+        "skip": false,
+        "subTitle": "Callable",
+        "title": "Respond to automation",
+        "type": "STOP"
+      }
+    ],
+    "ownerUserId": 86093,
+    "settings": {
+      "enableNodeLevelLogging": true,
+      "enableRunLogging": true,
+      "enableVariableLogging": true,
+      "route": {
+        "default": false,
+        "tierName": "global"
+      }
+    },
+    "standard": false,
+    "tags": [
+      "AI Generated",
+      "UnifyApps Headless"
+    ],
+    "version": 0,
+    "entityType": "WORKFLOW_DEFINITION"
+  }
+}

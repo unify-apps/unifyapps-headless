@@ -1,0 +1,71 @@
+{
+  "objects": [
+    {
+      "id": "obj_9p9bz",
+      "name": "orbit_admin_product_manager",
+      "version": 0,
+      "fields": [
+        "ManagerName",
+        "Email",
+        "Username",
+        "userid",
+        "team_ids",
+        "Teams",
+        "BusinessSegment",
+        "LocalProductGroups",
+        "ExportProductGroups",
+        "SQL",
+        "business_head"
+      ],
+      "required": [],
+      "unmirroredFields": []
+    },
+    {
+      "id": "obj_bcc2k",
+      "name": "orbit_admin_teams",
+      "version": 0,
+      "fields": [
+        "team_name",
+        "team_id",
+        "manager_userids",
+        "product_managers",
+        "business_segment",
+        "product_groups",
+        "LocalProductGroups",
+        "ExportProductGroups",
+        "BusinessHeadName",
+        "BusinessHeadEmail"
+      ],
+      "required": [],
+      "unmirroredFields": []
+    },
+    {
+      "id": "obj_axvok",
+      "name": "orbit_admin_business_segment",
+      "version": 0,
+      "fields": [
+        "Business_Segment",
+        "Product_groups",
+        "LocalProductGroups",
+        "ExportProductGroups",
+        "BusinessHeadName",
+        "BusinessHeadEmail"
+      ],
+      "required": [],
+      "unmirroredFields": []
+    },
+    {
+      "id": "obj_x9sb3",
+      "name": "orbit_admin_product_group",
+      "version": 0,
+      "fields": [
+        "Products"
+      ],
+      "required": [
+        "Products"
+      ],
+      "unmirroredFields": []
+    }
+  ],
+  "missing": []
+}

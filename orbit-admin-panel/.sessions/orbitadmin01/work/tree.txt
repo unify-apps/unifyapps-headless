@@ -1,0 +1,19 @@
+header_id header [Stack] vis=false
+root_id body [Stack] 
+  b_8IOeA adminPage [Stack] 
+    b_cvh0t adminHeading [Stack] 
+      b_FHl8a adminTitle [Typography] 
+      b_JccEb adminSubtitle [Typography] 
+    b_amlOk kpiStrip [Stack] 
+      b_Vsae7 kpiTotalUsers [StatCard] 
+      b_2FvD9 kpiTotalTeams [StatCard] 
+      b_bO2i1 kpiBusinessSegments [StatCard] 
+      b_sK70Y kpiAssignedMemberships [StatCard] 
+    b_sAiS5 adminTabs [Tabs] ev={"onChange":1}
+      tab_users undefined [undefined] 
+      tab_teams undefined [undefined] 
+      tab_segments undefined [undefined] 
+    b_xYb33 userFormModal [Modal] 
+    b_3OBtF teamFormModal [Modal] 
+    b_plXw5 confirmDeleteModal [Modal] 
+footer_id footer [Stack] vis=false

@@ -1,0 +1,15 @@
+{
+  "claudeSessionId": "orbitadmin01",
+  "tenant": "orbit.uat.unifyapps.com",
+  "solutionId": "e_6b11971db245ae675cb9b7e0",
+  "solutionName": "Orbit Admin Panel",
+  "key": "orbit-admin-panel--orbit.uat.unifyapps.com--e_6b11971db245ae675cb9b7e0",
+  "mode": "sonic",
+  "storage": "platform",
+  "openingRequest": null,
+  "userEmail": "shailendra.singh@unifyapps.com",
+  "userId": "40561",
+  "environment": "uat",
+  "startedAt": "2026-12-04T02:21:28.157Z",
+  "planIds": []
+}

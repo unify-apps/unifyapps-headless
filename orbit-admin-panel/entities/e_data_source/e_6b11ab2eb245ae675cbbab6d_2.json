@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "key": "e_data_source:e_6b11ab2eb245ae675cbbab6d",
+  "entityType": "e_data_source",
+  "id": "e_6b11ab2eb245ae675cbbab6d",
+  "version": 2,
+  "cachedAt": "2026-12-04T02:21:28.009Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796320046976,
+    "deleted": false,
+    "deploymentState": {
+      "deployedAt": 1796329349510,
+      "deployedBy": 86093,
+      "entityVersion": 2,
+      "version": 3
+    },
+    "entityType": "e_data_source",
+    "id": "e_6b11ab2eb245ae675cbbab6d",
+    "lastModifiedBy": 86093,
+    "lastPlatformUpdateBy": 86093,
+    "lastPlatformUpdateOn": 1796329349529,
+    "modifiedTime": 1796329349529,
+    "ownerUserId": 86093,
+    "properties": {
+      "metadata": {
+        "isManuallyRenamed": true
+      },
+      "dpOn": [
+        {
+          "id": "var_2K87J",
+          "p": [
+            "var_2K87J['value']"
+          ]
+        },
+        {
+          "id": "b_vs2Cl",
+          "p": [
+            "b_vs2Cl['data']['team_name']",
+            "b_vs2Cl['data']['manager_userids']"
+          ]
+        },
+        {
+          "id": "func_Sj0mq",
+          "p": [
+            "func_Sj0mq['value']"
+          ]
+        }
+      ],
+      "advancedOptions": {
+        "refetchOnWindowFocus": true,
+        "timing": {
+          "runQueryOnPageLoad": false,
+          "runQueryPeriodically": false
+        },
+        "runBehaviour": "manual"
+      },
+      "inputs": {
+        "automationId": "6b119bc285ee9e01cf207537",
+        "version": "-1",
+        "parameters": {
+          "team_id": "{{ var_2K87J['value'] }}",
+          "team_name": "{{ b_vs2Cl['data']['team_name'] }}",
+          "manager_userids": "{{ b_vs2Cl['data']['manager_userids'] }}",
+          "manager_names": "{{ func_Sj0mq['value'] }}"
+        },
+        "synchronous": true
+      },
+      "name": "editTeamCall",
+      "context": {
+        "appName": "callables",
+        "resourceName": "callables_call_automation",
+        "resourceVersion": 3286
+      },
+      "callbacks": {
+        "successEvents": [
+          {
+            "action": {
+              "actionType": "showNotification",
+              "payload": {
+                "title": "Team saved",
+                "type": "success",
+                "autoHideDuration": 4000
+              },
+              "id": "act_7P6Mb",
+              "runCondition": {
+                "type": "filter",
+                "payload": {
+                  "operator": "AND",
+                  "filters": [
+                    {
+                      "property": "{{ e_6b11ab2eb245ae675cbbab6d['data']['res'] }}",
+                      "filter": {
+                        "operator": "EQUAL",
+                        "value": "ok"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "evt_xlI86",
+            "eventType": "onSuccess"
+          },
+          {
+            "action": {
+              "actionType": "controlDataSource",
+              "payload": {
+                "dataSourceId": "e_6b11a9fd898fbe17e1b800e4",
+                "method": "trigger"
+              },
+              "id": "act_Q0cl6",
+              "runCondition": {
+                "type": "filter",
+                "payload": {
+                  "operator": "AND",
+                  "filters": [
+                    {
+                      "property": "{{ e_6b11ab2eb245ae675cbbab6d['data']['res'] }}",
+                      "filter": {
+                        "operator": "EQUAL",
+                        "value": "ok"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "evt_NKDfz",
+            "eventType": "onSuccess"
+          },
+          {
+            "action": {
+              "actionType": "controlDataSource",
+              "payload": {
+                "dataSourceId": "e_6b11a9fd898fbe17e1b800e6",
+                "method": "trigger"
+              },
+              "id": "act_oP6f3",
+              "runCondition": {
+                "type": "filter",
+                "payload": {
+                  "operator": "AND",
+                  "filters": [
+                    {
+                      "property": "{{ e_6b11ab2eb245ae675cbbab6d['data']['res'] }}",
+                      "filter": {
+                        "operator": "EQUAL",
+                        "value": "ok"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "evt_0ONUW",
+            "eventType": "onSuccess"
+          },
+          {
+            "action": {
+              "actionType": "controlModal",
+              "payload": {
+                "modalId": "b_3OBtF",
+                "operation": "hide"
+              },
+              "id": "act_wOpp1",
+              "runCondition": {
+                "type": "filter",
+                "payload": {
+                  "operator": "AND",
+                  "filters": [
+                    {
+                      "property": "{{ e_6b11ab2eb245ae675cbbab6d['data']['res'] }}",
+                      "filter": {
+                        "operator": "EQUAL",
+                        "value": "ok"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "evt_LzXgD",
+            "eventType": "onSuccess"
+          },
+          {
+            "action": {
+              "actionType": "showNotification",
+              "payload": {
+                "title": "Could not save the team",
+                "type": "error",
+                "autoHideDuration": 6000,
+                "description": "{{ e_6b11ab2eb245ae675cbbab6d['data']['res'] }}"
+              },
+              "id": "act_U7W4f",
+              "runCondition": {
+                "type": "filter",
+                "payload": {
+                  "operator": "AND",
+                  "filters": [
+                    {
+                      "property": "{{ e_6b11ab2eb245ae675cbbab6d['data']['res'] }}",
+                      "filter": {
+                        "operator": "NOT_EQUAL",
+                        "value": "ok"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "evt_THgY5",
+            "eventType": "onSuccess"
+          }
+        ],
+        "failureEvents": [
+          {
+            "action": {
+              "actionType": "showNotification",
+              "payload": {
+                "title": "Could not save the team",
+                "type": "error",
+                "autoHideDuration": 6000,
+                "description": "The service could not be reached."
+              },
+              "id": "act_61kzO"
+            },
+            "id": "evt_r1m6P",
+            "eventType": "onFailure"
+          }
+        ]
+      },
+      "interfaceId": "orbit-admin-panel",
+      "type": "APPLICATION",
+      "dP": [
+        {
+          "p": "inputs.parameters.team_id"
+        },
+        {
+          "p": "inputs.parameters.team_name"
+        },
+        {
+          "p": "inputs.parameters.manager_userids"
+        },
+        {
+          "p": "inputs.parameters.manager_names"
+        }
+      ],
+      "interfacePageId": "e_6b11a39e898fbe17e1b7bce4"
+    },
+    "standard": false,
+    "version": 2
+  }
+}

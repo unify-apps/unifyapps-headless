@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "key": "e_i18n_namespace:e_6b11a762898fbe17e1b7df35",
+  "entityType": "e_i18n_namespace",
+  "id": "e_6b11a762898fbe17e1b7df35",
+  "version": 3,
+  "cachedAt": "2026-12-04T02:21:28.058Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796319074218,
+    "deleted": false,
+    "deploymentState": {
+      "deployedAt": 1796329350262,
+      "deployedBy": 86093,
+      "entityVersion": 3,
+      "version": 3
+    },
+    "entityType": "e_i18n_namespace",
+    "id": "e_6b11a762898fbe17e1b7df35",
+    "lastModifiedBy": 86093,
+    "lastPlatformUpdateBy": 86093,
+    "lastPlatformUpdateOn": 1796329350277,
+    "modifiedTime": 1796329350277,
+    "ownerUserId": 86093,
+    "properties": {
+      "devices": {},
+      "translations": {
+        "b_3rRM5['component']['content']['value']": {
+          "value": "Could not load teams. Try again in a moment."
+        },
+        "b_gb1cy['component']['content']['rowActions']['1']['label']": {
+          "value": "Delete"
+        },
+        "b_68sOT['component']['content']['value']": {
+          "value": "This removes the record for good. This cannot be undone."
+        },
+        "b_gb1cy['component']['content']['columns']['2']['addOns']['fallbackValue']": {
+          "value": "No manager"
+        },
+        "b_NQWBv['component']['content']['value']": {
+          "value": "Create or edit team"
+        },
+        "b_hLk7t['component']['content']['columns']['3']['addOns']['fallbackValue']": {
+          "value": "No team"
+        },
+        "b_vs2Cl['component']['content']['schema']['schema']['properties']['manager_userids']['items']['oneOf']['0']['title']": {
+          "value": "Ada Lovelace"
+        },
+        "b_vqPzr['component']['content']['value']": {
+          "value": "Team details"
+        },
+        "b_GBEk1['component']['content']['columns']['1']['addOns']['fallbackValue']": {
+          "value": "No product group"
+        },
+        "b_hLk7t['component']['content']['columns']['2']['label']": {
+          "value": "Username"
+        },
+        "b_L5bIZ['component']['content']['value']": {
+          "value": "No business segments configured yet"
+        },
+        "b_vs2Cl['component']['content']['schema']['layout']['team_name']['ui:placeholder']": {
+          "value": "Platform Engineering"
+        },
+        "b_G1vbd['component']['content']['schema']['schema']['properties']['name']['title']": {
+          "value": "Name"
+        },
+        "b_vs2Cl['component']['content']['schema']['layout']['manager_userids']['ui:placeholder']": {
+          "value": "Choose one or more managers"
+        },
+        "b_G1vbd['component']['content']['schema']['schema']['properties']['username']['title']": {
+          "value": "Username"
+        },
+        "b_vs2Cl['component']['content']['schema']['schema']['properties']['manager_userids']['items']['oneOf']['3']['title']": {
+          "value": "Katherine Johnson"
+        },
+        "b_G1vbd['component']['content']['schema']['schema']['properties']['team_ids']['items']['oneOf']['0']['title']": {
+          "value": "Platform Engineering"
+        },
+        "b_NJ7KP['component']['content']['value']": {
+          "value": "No teams yet"
+        },
+        "b_gb1cy['component']['content']['columns']['2']['label']": {
+          "value": "Managers"
+        },
+        "b_G1vbd['component']['content']['schema']['schema']['properties']['team_ids']['title']": {
+          "value": "Teams"
+        },
+        "b_q0rRj['component']['content']['value']": {
+          "value": "Save user"
+        },
+        "b_qrzQ3['component']['content']['value']": {
+          "value": "All teams"
+        },
+        "b_vs2Cl['component']['content']['schema']['schema']['properties']['team_name']['title']": {
+          "value": "Team name"
+        },
+        "b_Cc99z['component']['content']['value']": {
+          "value": "New team"
+        },
+        "b_bOfdS['component']['content']['value']": {
+          "value": "All users"
+        },
+        "b_dckQC['component']['content']['placeholder']": {
+          "value": "Search teams by name"
+        },
+        "b_sAiS5['component']['content']['items']['0']['label']": {
+          "value": "Users"
+        },
+        "b_GBEk1['component']['content']['columns']['1']['label']": {
+          "value": "Product groups"
+        },
+        "b_vs2Cl['component']['content']['schema']['schema']['properties']['manager_userids']['items']['oneOf']['2']['title']": {
+          "value": "Alan Turing"
+        },
+        "b_T3qqW['component']['content']['value']": {
+          "value": "User details"
+        },
+        "b_gb1cy['component']['content']['columns']['1']['label']": {
+          "value": "Members"
+        },
+        "b_G1vbd['component']['content']['schema']['schema']['properties']['team_ids']['items']['oneOf']['1']['title']": {
+          "value": "Data Science"
+        },
+        "b_Mi0Ex['component']['content']['value']": {
+          "value": "Create or edit user"
+        },
+        "b_GBEk1['component']['content']['columns']['0']['label']": {
+          "value": "Business segment"
+        },
+        "b_gb1cy['component']['content']['columns']['0']['label']": {
+          "value": "Team"
+        },
+        "b_vs2Cl['component']['content']['schema']['schema']['properties']['manager_userids']['items']['oneOf']['1']['title']": {
+          "value": "Grace Hopper"
+        },
+        "b_nLmWz['component']['content']['value']": {
+          "value": "Cancel"
+        },
+        "b_G1vbd['component']['content']['schema']['layout']['name']['ui:placeholder']": {
+          "value": "Ada Lovelace"
+        },
+        "b_sAiS5['component']['content']['items']['1']['label']": {
+          "value": "Teams"
+        },
+        "b_SUkUF['component']['content']['value']": {
+          "value": "Save team"
+        },
+        "b_TULT8['component']['content']['placeholder']": {
+          "value": "Search users by name, email or username"
+        },
+        "b_G1vbd['component']['content']['schema']['layout']['username']['ui:placeholder']": {
+          "value": "ada"
+        },
+        "b_gb1cy['component']['content']['rowActions']['0']['label']": {
+          "value": "Edit"
+        },
+        "b_G1vbd['component']['content']['schema']['layout']['team_ids']['ui:placeholder']": {
+          "value": "Choose one or more teams"
+        },
+        "b_ynwSu['component']['content']['value']": {
+          "value": "Cancel"
+        },
+        "b_jDWcR['events']['1']['action']['payload']['title']": {
+          "value": "Delete is not wired yet. The delete automation arrives with the page's bind step."
+        },
+        "b_hLk7t['component']['content']['columns']['3']['label']": {
+          "value": "Teams"
+        },
+        "b_gb1cy['component']['content']['columns']['1']['value']": {
+          "value": "{{ (b_gb1cy['context']['currentRow']['product_managers'] || [])['length'] }}"
+        },
+        "b_SJJ3k['component']['content']['value']": {
+          "value": "New team"
+        },
+        "b_IoD0Q['component']['content']['value']": {
+          "value": "No users yet"
+        },
+        "b_GRoKv['component']['content']['value']": {
+          "value": "Could not load business segments. Try again in a moment."
+        },
+        "b_hLk7t['component']['content']['rowActions']['0']['label']": {
+          "value": "Edit"
+        },
+        "b_OaM3d['component']['content']['value']": {
+          "value": "New user"
+        },
+        "b_QDgjy['component']['content']['value']": {
+          "value": "Delete this row?"
+        },
+        "b_UCUql['component']['content']['value']": {
+          "value": "Keep row"
+        },
+        "b_hLk7t['component']['content']['columns']['0']['label']": {
+          "value": "Name"
+        },
+        "b_vs2Cl['component']['content']['schema']['schema']['properties']['manager_userids']['items']['oneOf']['4']['title']": {
+          "value": "Radia Perlman"
+        },
+        "b_JccEb['component']['content']['value']": {
+          "value": "Users, teams and the business segments they belong to."
+        },
+        "b_hLk7t['component']['content']['columns']['1']['label']": {
+          "value": "Email"
+        },
+        "b_G1vbd['component']['content']['schema']['layout']['email']['ui:placeholder']": {
+          "value": "name@orbit.test"
+        },
+        "b_sAiS5['component']['content']['items']['2']['label']": {
+          "value": "Business Segments"
+        },
+        "b_RsIpH['component']['content']['value']": {
+          "value": "Could not load users. Try again in a moment."
+        },
+        "b_uynqu['component']['content']['value']": {
+          "value": "All business segments"
+        },
+        "b_0gy3P['component']['content']['value']": {
+          "value": "New user"
+        },
+        "b_G1vbd['component']['content']['schema']['schema']['properties']['email']['title']": {
+          "value": "Email"
+        },
+        "b_vs2Cl['component']['content']['schema']['schema']['properties']['manager_userids']['title']": {
+          "value": "Managers"
+        },
+        "b_hLk7t['component']['content']['rowActions']['1']['label']": {
+          "value": "Delete"
+        },
+        "b_FHl8a['component']['content']['value']": {
+          "value": "Admin"
+        },
+        "b_jDWcR['component']['content']['value']": {
+          "value": "Delete row"
+        }
+      },
+      "interfaceComponentId": "e_6b11a39e898fbe17e1b7bce4",
+      "interfaceId": "orbit-admin-panel",
+      "locale": "en-US"
+    },
+    "standard": false,
+    "version": 3
+  }
+}

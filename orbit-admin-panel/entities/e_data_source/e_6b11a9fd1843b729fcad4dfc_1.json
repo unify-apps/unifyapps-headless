@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "key": "e_data_source:e_6b11a9fd1843b729fcad4dfc",
+  "entityType": "e_data_source",
+  "id": "e_6b11a9fd1843b729fcad4dfc",
+  "version": 1,
+  "cachedAt": "2026-12-04T02:21:28.054Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796319741044,
+    "deleted": false,
+    "deploymentState": {
+      "deployedAt": 1796329350210,
+      "deployedBy": 86093,
+      "entityVersion": 1,
+      "version": 3
+    },
+    "entityType": "e_data_source",
+    "id": "e_6b11a9fd1843b729fcad4dfc",
+    "lastModifiedBy": 86093,
+    "lastPlatformUpdateBy": 86093,
+    "lastPlatformUpdateOn": 1796329350234,
+    "modifiedTime": 1796329350234,
+    "ownerUserId": 86093,
+    "properties": {
+      "metadata": {
+        "isManuallyRenamed": true
+      },
+      "dpOn": [],
+      "advancedOptions": {
+        "refetchOnWindowFocus": true,
+        "timing": {
+          "runQueryOnPageLoad": false,
+          "runQueryPeriodically": false
+        },
+        "runBehaviour": "automatic"
+      },
+      "inputs": {
+        "numberOfRecordsToFetch": "MULTIPLE",
+        "object_type": "obj_9p9bz",
+        "page": {
+          "limit": 200
+        }
+      },
+      "name": "managerPickerOptions",
+      "context": {
+        "appName": "storage_by_unifyapps",
+        "resourceName": "storage_by_unifyapps_fetch_records",
+        "resourceVersion": 16570
+      },
+      "interfaceId": "orbit-admin-panel",
+      "type": "APPLICATION",
+      "interfacePageId": "e_6b11a39e898fbe17e1b7bce4"
+    },
+    "standard": false,
+    "version": 1
+  }
+}

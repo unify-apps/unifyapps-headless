@@ -1,0 +1,106 @@
+page e_6b11a39e898fbe17e1b7bce4 · version 182 · validated 2026-12-04T02:21:28.063Z · cache hit
+104 of 104 blocks
+  Stack header [header_id] (hidden)
+  Stack footer [footer_id] (hidden)
+  Stack body [root_id]
+    Stack adminPage [b_8IOeA]
+      Stack adminHeading [b_cvh0t]
+        Typography adminTitle [b_FHl8a]
+        Typography adminSubtitle [b_JccEb]
+      Stack kpiStrip [b_amlOk]
+        StatCard kpiTotalUsers [b_Vsae7]
+        StatCard kpiTotalTeams [b_2FvD9]
+        StatCard kpiBusinessSegments [b_bO2i1]
+        StatCard kpiAssignedMemberships [b_sK70Y]
+      Tabs adminTabs [b_sAiS5] ds:e_6b11a9fd898fbe17e1b800e6,e_6b11a9fd898fbe17e1b800e4,e_6b11a9fd898fbe17e1b800e3
+        Card usersCard [b_EgeXT]
+          Stack usersCardHeaderStack [b_JlwIv]
+            Typography usersCardTitle [b_bOfdS]
+          Stack usersCardBody [b_6xZ85]
+            Stack usersToolbar [b_oQwKz]
+              Stack usersToolbarLeft [b_K1U3O]
+                TextInput usersSearchInput [b_TULT8]
+                SingleSelect usersTeamFilter [b_UtNJF]
+              Stack usersToolbarRight [b_gmxgS]
+                Button usersClearFilters [b_09VnE]
+                Button newUserButton [b_0gy3P]
+            Table usersTable [b_hLk7t] ds:e_6b11a9fd898fbe17e1b800e6
+              Stack userRowActions [b_hwuWj]
+                Button userRowEditButton [b_g8RPk]
+                Button userRowDeleteButton [b_oDzpn]
+            Stack usersEmptyState [b_HTT6S] ds:e_6b11a9fd898fbe17e1b800e6
+              Typography usersEmptyText [b_IoD0Q]
+              Button usersEmptyNewButton [b_OaM3d]
+            Stack usersLoadingState [b_xRedk] ds:e_6b11a9fd898fbe17e1b800e6
+              Loader usersSkeleton [b_gkbvq]
+            Stack usersErrorState [b_3MDMR] ds:e_6b11a9fd898fbe17e1b800e6
+              Typography usersErrorText [b_RsIpH]
+        Card teamsCard [b_gHfjZ]
+          Stack teamsCardHeaderStack [b_Fo3D3]
+            Typography teamsCardTitle [b_qrzQ3]
+          Stack teamsCardBody [b_1U0yg]
+            Stack teamsToolbar [b_u4LPG]
+              Stack teamsToolbarLeft [b_SpaCO]
+                TextInput teamsSearchInput [b_dckQC]
+                SingleSelect teamsMemberFilter [b_hYl1f]
+              Stack teamsToolbarRight [b_j1sKk]
+                Button teamsClearFilters [b_KsKED]
+                Button newTeamButton [b_SJJ3k]
+            Table teamsTable [b_gb1cy] ds:e_6b11a9fd898fbe17e1b800e4
+              Stack teamRowActions [b_SNTNs]
+                Button teamRowEditButton [b_wbIru]
+                Button teamRowDeleteButton [b_cblA8]
+            Stack teamsEmptyState [b_NnIqk] ds:e_6b11a9fd898fbe17e1b800e4
+              Typography teamsEmptyText [b_NJ7KP]
+              Button teamsEmptyNewButton [b_Cc99z]
+            Stack teamsLoadingState [b_wLSim] ds:e_6b11a9fd898fbe17e1b800e4
+              Loader teamsSkeleton [b_zkkPR]
+            Stack teamsErrorState [b_eBjzD] ds:e_6b11a9fd898fbe17e1b800e4
+              Typography teamsErrorText [b_3rRM5]
+        Card segmentsCard [b_eLmit]
+          Stack segmentsCardHeaderStack [b_6zEmd]
+            Typography segmentsCardTitle [b_uynqu]
+          Stack segmentsCardBody [b_wHubl]
+            Stack segmentsToolbar [b_9Q6BH]
+              TextInput segmentsSearchInput [b_PNZpE]
+              Stack segmentsToolbarRight [b_4K5sS]
+                Button segmentsClearFilters [b_H1M9g]
+                SingleSelect segmentsGroupFilter [b_A58DZ]
+            Table segmentsTable [b_GBEk1] ds:e_6b11a9fd898fbe17e1b800e3
+            Stack segmentsEmptyState [b_4AlIc] ds:e_6b11a9fd898fbe17e1b800e3
+              Typography segmentsEmptyText [b_L5bIZ]
+            Stack segmentsLoadingState [b_6bJfl] ds:e_6b11a9fd898fbe17e1b800e3
+              Loader segmentsSkeleton [b_inCZ9]
+            Stack segmentsErrorState [b_3je0t] ds:e_6b11a9fd898fbe17e1b800e3
+              Typography segmentsErrorText [b_GRoKv]
+      Modal userFormModal [b_xYb33]
+        Stack userModalHeader [b_nbckm]
+          Typography userModalTitle [b_Mi0Ex]
+          IconButton userModalCloseButton [b_QWDdx]
+        Stack userModalBody [b_bNFbo]
+          Form userForm [b_G1vbd] ds:e_6b11a9fdb245ae675cbb9d7b
+            Stack userFormHeader [b_HwtzV]
+              Typography userFormTitle [b_T3qqW]
+            Stack userFormFooter [b_2REdQ]
+              Button userFormCancelButton [b_ynwSu]
+              Button userFormSubmitButton [b_q0rRj]
+      Modal teamFormModal [b_3OBtF]
+        Stack teamModalHeader [b_yHoHa]
+          Typography teamModalTitle [b_NQWBv]
+          IconButton teamModalCloseButton [b_JCwyX]
+        Stack teamModalBody [b_pDur1]
+          Form teamForm [b_vs2Cl] ds:e_6b11a9fd1843b729fcad4dfc
+            Stack teamFormHeader [b_GQj70]
+              Typography teamFormTitle [b_vqPzr]
+            Stack teamFormFooter [b_s2FpC]
+              Button teamFormCancelButton [b_nLmWz]
+              Button teamFormSubmitButton [b_SUkUF]
+      Modal confirmDeleteModal [b_plXw5]
+        Stack confirmModalHeader [b_Rodpf]
+          Typography confirmModalTitle [b_QDgjy]
+          IconButton confirmModalCloseButton [b_yDDM5]
+        Stack confirmModalBody [b_A9URD]
+          Typography confirmDeleteText [b_68sOT]
+        Stack confirmDeleteActions [b_QOBzh]
+          Button confirmDeleteCancelButton [b_UCUql]
+          Button confirmDeleteButton [b_jDWcR] ds:e_6b11ab2e898fbe17e1b80cf3,e_6b11ab2e1843b729fcad5b32
