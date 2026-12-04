@@ -1,0 +1,26 @@
+{
+  "version": 5,
+  "lastTenant": "orbit.uat.unifyapps.com",
+  "tenantMcpUrls": {},
+  "tenantStorage": {
+    "orbit.uat.unifyapps.com": {
+      "storage": "platform",
+      "missing": [],
+      "checkedAt": "2026-12-04T03:55:31.865Z"
+    }
+  },
+  "tenantBindings": {},
+  "sessions": {
+    "orbit-gap-check": {
+      "path": "/sandbox/workspace/orbit-admin-panel-review",
+      "cwd": "/sandbox/workspace/orbit-admin-panel-review",
+      "tenant": "orbit.uat.unifyapps.com",
+      "solutionId": "e_6b11971db245ae675cb9b7e0",
+      "solutionName": "Orbit Admin Panel",
+      "lastUsedAt": "2026-12-04T03:55:44.018Z",
+      "storage": "platform"
+    }
+  },
+  "signIns": {},
+  "workspaces": {}
+}

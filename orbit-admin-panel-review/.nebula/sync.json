@@ -1,0 +1,13 @@
+{
+  "status": "ok",
+  "startedAt": "2026-12-04T03:55:43.785Z",
+  "pid": 507,
+  "solutionId": "e_6b11971db245ae675cb9b7e0",
+  "tenant": "orbit.uat.unifyapps.com",
+  "solutionName": "Orbit Admin Panel",
+  "endedAt": "2026-12-04T03:55:44.022Z",
+  "changed": 22,
+  "failed": 0,
+  "error": null,
+  "reason": null
+}

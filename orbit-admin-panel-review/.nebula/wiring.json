@@ -1,0 +1,98 @@
+{
+  "entities": [
+    {
+      "kind": "app",
+      "id": "orbit-admin-panel",
+      "name": null,
+      "version": null,
+      "stale": true
+    },
+    {
+      "kind": "automation",
+      "id": "6b119babc8068e63610ac950",
+      "name": null,
+      "version": null,
+      "stale": true
+    },
+    {
+      "kind": "automation",
+      "id": "6b119bc1cd7dfa26defb8c12",
+      "name": null,
+      "version": null,
+      "stale": true
+    },
+    {
+      "kind": "object",
+      "id": "obj_9p9bz",
+      "name": null,
+      "version": null,
+      "stale": true
+    },
+    {
+      "kind": "object",
+      "id": "obj_bcc2k",
+      "name": null,
+      "version": null,
+      "stale": true
+    },
+    {
+      "kind": "object",
+      "id": "obj_axvok",
+      "name": null,
+      "version": null,
+      "stale": true
+    },
+    {
+      "kind": "object",
+      "id": "obj_x9sb3",
+      "name": null,
+      "version": null,
+      "stale": true
+    }
+  ],
+  "edges": [],
+  "unknown": [
+    {
+      "kind": "app",
+      "id": "orbit-admin-panel",
+      "name": null,
+      "reason": "interface-not-cached"
+    },
+    {
+      "kind": "automation",
+      "id": "6b119babc8068e63610ac950",
+      "name": null,
+      "reason": "entity-not-cached"
+    },
+    {
+      "kind": "automation",
+      "id": "6b119bc1cd7dfa26defb8c12",
+      "name": null,
+      "reason": "entity-not-cached"
+    },
+    {
+      "kind": "object",
+      "id": "obj_9p9bz",
+      "name": null,
+      "reason": "entity-not-cached"
+    },
+    {
+      "kind": "object",
+      "id": "obj_bcc2k",
+      "name": null,
+      "reason": "entity-not-cached"
+    },
+    {
+      "kind": "object",
+      "id": "obj_axvok",
+      "name": null,
+      "reason": "entity-not-cached"
+    },
+    {
+      "kind": "object",
+      "id": "obj_x9sb3",
+      "name": null,
+      "reason": "entity-not-cached"
+    }
+  ]
+}

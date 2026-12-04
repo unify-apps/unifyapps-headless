@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "key": "e_component:e_global_orbit-admin-panel",
+  "entityType": "e_component",
+  "id": "e_global_orbit-admin-panel",
+  "version": 1,
+  "cachedAt": "2026-12-04T03:55:43.868Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796315229321,
+    "deleted": false,
+    "deploymentState": {
+      "deployedAt": 1796329348792,
+      "deployedBy": 86093,
+      "entityVersion": 1,
+      "version": 3
+    },
+    "entityType": "e_component",
+    "id": "e_global_orbit-admin-panel",
+    "lastModifiedBy": 86093,
+    "lastPlatformUpdateBy": 86093,
+    "lastPlatformUpdateOn": 1796329348805,
+    "modifiedTime": 1796329348805,
+    "ownerUserId": 86093,
+    "properties": {
+      "layout": {
+        "body": "root_id",
+        "header": "header_id",
+        "footer": "footer_id"
+      },
+      "interfaceType": "application",
+      "componentType": "PAGE",
+      "metadata": {
+        "_version": 2
+      },
+      "blocks": {
+        "header_id": {
+          "additional": {
+            "isRootBlock": true
+          },
+          "id": "header_id",
+          "displayName": "header",
+          "dataSourceIds": [],
+          "dpOn": [],
+          "component": {
+            "appearance": {
+              "direction": "row",
+              "alignItems": "stretch",
+              "justifyContent": "flex-start",
+              "reverseOrder": false,
+              "styles": {
+                "width": "w-full",
+                "flexWrap": "flex-nowrap",
+                "gap": {
+                  "all": "gap-xl"
+                },
+                "padding": {
+                  "all": "p-xl"
+                }
+              },
+              "theme": "inherit"
+            },
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "__PLACEHOLDER__"
+              ]
+            }
+          },
+          "visibility": {
+            "value": false
+          }
+        },
+        "root_id": {
+          "dataSourceIds": [],
+          "dpOn": [],
+          "additional": {
+            "isRootBlock": true
+          },
+          "id": "root_id",
+          "displayName": "body",
+          "component": {
+            "appearance": {
+              "direction": "column",
+              "alignItems": "stretch",
+              "justifyContent": "flex-start",
+              "wrapContent": false,
+              "reverseOrder": false,
+              "styles": {
+                "height": "h-full",
+                "width": "w-full",
+                "flexWrap": "flex-nowrap",
+                "gap": {
+                  "all": "gap-md"
+                },
+                "backgroundColor": "bg-workspace",
+                "padding": {
+                  "all": "p-xl"
+                }
+              },
+              "theme": "inherit"
+            },
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "__PLACEHOLDER__"
+              ]
+            }
+          },
+          "visibility": {
+            "value": true
+          }
+        },
+        "footer_id": {
+          "dataSourceIds": [],
+          "dpOn": [],
+          "additional": {
+            "isRootBlock": true
+          },
+          "id": "footer_id",
+          "displayName": "footer",
+          "component": {
+            "appearance": {
+              "direction": "row",
+              "alignItems": "stretch",
+              "justifyContent": "flex-start",
+              "reverseOrder": false,
+              "styles": {
+                "width": "w-full",
+                "flexWrap": "flex-nowrap",
+                "gap": {
+                  "all": "gap-md"
+                },
+                "padding": {
+                  "all": "p-xl"
+                }
+              },
+              "theme": "inherit"
+            },
+            "componentType": "Stack",
+            "content": {
+              "blockIds": [
+                "__PLACEHOLDER__"
+              ]
+            }
+          },
+          "visibility": {
+            "value": false
+          }
+        }
+      },
+      "flags": {
+        "shouldUseBuiltDependencies": true
+      },
+      "name": "global-page-of-orbit-admin-panel",
+      "interfaceId": "orbit-admin-panel",
+      "dataSources": {},
+      "slug": "global-page-of-orbit-admin-panel",
+      "pageVariables": {
+        "var_lvB9u": {
+          "id": "var_lvB9u",
+          "createdTime": 1796318228362,
+          "name": "selectedTab",
+          "initialValue": "tab_users",
+          "type": "string"
+        }
+      }
+    },
+    "standard": false,
+    "version": 1
+  }
+}

@@ -1,0 +1,67 @@
+# UnifyApps Headless. Written by /ua:setup; edits are replaced on the next run.
+# Codex loads a project config only for a project you have marked trusted.
+
+[mcp_servers.application-builder]
+command = "node"
+args = ["/sandbox/workspace/scripts/mcp-bridge.mjs", "/mcp/application-builder"]
+startup_timeout_sec = 30
+
+[mcp_servers.object]
+command = "node"
+args = ["/sandbox/workspace/scripts/mcp-bridge.mjs", "/mcp/object"]
+startup_timeout_sec = 30
+
+[mcp_servers.automation-code]
+command = "node"
+args = ["/sandbox/workspace/scripts/mcp-bridge.mjs", "/mcp/automation-code"]
+startup_timeout_sec = 30
+
+[mcp_servers.agent-builder]
+command = "node"
+args = ["/sandbox/workspace/scripts/mcp-bridge.mjs", "/mcp/agent-builder"]
+startup_timeout_sec = 30
+
+[mcp_servers.app-testing]
+command = "node"
+args = ["/sandbox/workspace/scripts/mcp-bridge.mjs", "/mcp/app-testing"]
+startup_timeout_sec = 30
+
+[mcp_servers.connection]
+command = "node"
+args = ["/sandbox/workspace/scripts/mcp-bridge.mjs", "/mcp/connection"]
+startup_timeout_sec = 30
+
+[mcp_servers.solution]
+command = "node"
+args = ["/sandbox/workspace/scripts/mcp-bridge.mjs", "/mcp/solution"]
+startup_timeout_sec = 30
+
+[mcp_servers.evaluation]
+command = "node"
+args = ["/sandbox/workspace/scripts/mcp-bridge.mjs", "/mcp/evaluation"]
+startup_timeout_sec = 30
+
+[mcp_servers.api-gateway]
+command = "node"
+args = ["/sandbox/workspace/scripts/mcp-bridge.mjs", "/mcp/api-gateway"]
+startup_timeout_sec = 30
+
+[mcp_servers.connectors-sdk]
+command = "node"
+args = ["/sandbox/workspace/scripts/mcp-bridge.mjs", "/mcp/connectors-sdk"]
+startup_timeout_sec = 30
+
+[mcp_servers.changeset]
+command = "node"
+args = ["/sandbox/workspace/scripts/mcp-bridge.mjs", "/mcp/changeset"]
+startup_timeout_sec = 30
+
+[mcp_servers.code-builder]
+command = "node"
+args = ["/sandbox/workspace/scripts/mcp-bridge.mjs", "/mcp/code-builder"]
+startup_timeout_sec = 30
+
+[mcp_servers.context-graph]
+command = "node"
+args = ["/sandbox/workspace/scripts/mcp-bridge.mjs", "/mcp/context-graph"]
+startup_timeout_sec = 30

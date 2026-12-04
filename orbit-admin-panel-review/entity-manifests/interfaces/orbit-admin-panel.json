@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "interfaceId": "orbit-admin-panel",
+  "validatedAt": "2026-12-04T03:55:43.930Z",
+  "retiredKeys": [],
+  "members": [
+    {
+      "key": "e_interface:orbit-admin-panel",
+      "entityType": "e_interface",
+      "id": "orbit-admin-panel",
+      "parentKey": null
+    },
+    {
+      "key": "e_component:e_global_orbit-admin-panel",
+      "entityType": "e_component",
+      "id": "e_global_orbit-admin-panel",
+      "parentKey": "e_interface:orbit-admin-panel"
+    },
+    {
+      "key": "e_component:e_6b11a39e898fbe17e1b7bce4",
+      "entityType": "e_component",
+      "id": "e_6b11a39e898fbe17e1b7bce4",
+      "parentKey": "e_interface:orbit-admin-panel"
+    },
+    {
+      "key": "e_data_source:e_6b11ab2eb245ae675cbbab6d",
+      "entityType": "e_data_source",
+      "id": "e_6b11ab2eb245ae675cbbab6d",
+      "parentKey": "e_component:e_6b11a39e898fbe17e1b7bce4"
+    },
+    {
+      "key": "e_data_source:e_6b11ab2eb245ae675cbbab6b",
+      "entityType": "e_data_source",
+      "id": "e_6b11ab2eb245ae675cbbab6b",
+      "parentKey": "e_component:e_6b11a39e898fbe17e1b7bce4"
+    },
+    {
+      "key": "e_data_source:e_6b11ab2e898fbe17e1b80cf5",
+      "entityType": "e_data_source",
+      "id": "e_6b11ab2e898fbe17e1b80cf5",
+      "parentKey": "e_component:e_6b11a39e898fbe17e1b7bce4"
+    },
+    {
+      "key": "e_data_source:e_6b11ab2e898fbe17e1b80cf3",
+      "entityType": "e_data_source",
+      "id": "e_6b11ab2e898fbe17e1b80cf3",
+      "parentKey": "e_component:e_6b11a39e898fbe17e1b7bce4"
+    },
+    {
+      "key": "e_data_source:e_6b11ab2e1843b729fcad5b32",
+      "entityType": "e_data_source",
+      "id": "e_6b11ab2e1843b729fcad5b32",
+      "parentKey": "e_component:e_6b11a39e898fbe17e1b7bce4"
+    },
+    {
+      "key": "e_data_source:e_6b11ab2e1843b729fcad5b30",
+      "entityType": "e_data_source",
+      "id": "e_6b11ab2e1843b729fcad5b30",
+      "parentKey": "e_component:e_6b11a39e898fbe17e1b7bce4"
+    },
+    {
+      "key": "e_data_source:e_6b11a9fdb245ae675cbb9d7d",
+      "entityType": "e_data_source",
+      "id": "e_6b11a9fdb245ae675cbb9d7d",
+      "parentKey": "e_component:e_6b11a39e898fbe17e1b7bce4"
+    },
+    {
+      "key": "e_data_source:e_6b11a9fdb245ae675cbb9d7b",
+      "entityType": "e_data_source",
+      "id": "e_6b11a9fdb245ae675cbb9d7b",
+      "parentKey": "e_component:e_6b11a39e898fbe17e1b7bce4"
+    },
+    {
+      "key": "e_data_source:e_6b11a9fd898fbe17e1b800e6",
+      "entityType": "e_data_source",
+      "id": "e_6b11a9fd898fbe17e1b800e6",
+      "parentKey": "e_component:e_6b11a39e898fbe17e1b7bce4"
+    },
+    {
+      "key": "e_data_source:e_6b11a9fd898fbe17e1b800e4",
+      "entityType": "e_data_source",
+      "id": "e_6b11a9fd898fbe17e1b800e4",
+      "parentKey": "e_component:e_6b11a39e898fbe17e1b7bce4"
+    },
+    {
+      "key": "e_data_source:e_6b11a9fd898fbe17e1b800e3",
+      "entityType": "e_data_source",
+      "id": "e_6b11a9fd898fbe17e1b800e3",
+      "parentKey": "e_component:e_6b11a39e898fbe17e1b7bce4"
+    },
+    {
+      "key": "e_data_source:e_6b11a9fd1843b729fcad4dfc",
+      "entityType": "e_data_source",
+      "id": "e_6b11a9fd1843b729fcad4dfc",
+      "parentKey": "e_component:e_6b11a39e898fbe17e1b7bce4"
+    },
+    {
+      "key": "e_i18n_namespace:e_6b11a762898fbe17e1b7df35",
+      "entityType": "e_i18n_namespace",
+      "id": "e_6b11a762898fbe17e1b7df35",
+      "parentKey": "e_interface:orbit-admin-panel"
+    }
+  ]
+}

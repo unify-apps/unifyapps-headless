@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "key": "e_data_source:e_6b11ab2eb245ae675cbbab6b",
+  "entityType": "e_data_source",
+  "id": "e_6b11ab2eb245ae675cbbab6b",
+  "version": 2,
+  "cachedAt": "2026-12-04T03:55:43.883Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796320046974,
+    "deleted": false,
+    "deploymentState": {
+      "deployedAt": 1796329349555,
+      "deployedBy": 86093,
+      "entityVersion": 2,
+      "version": 3
+    },
+    "entityType": "e_data_source",
+    "id": "e_6b11ab2eb245ae675cbbab6b",
+    "lastModifiedBy": 86093,
+    "lastPlatformUpdateBy": 86093,
+    "lastPlatformUpdateOn": 1796329349563,
+    "modifiedTime": 1796329349563,
+    "ownerUserId": 86093,
+    "properties": {
+      "metadata": {
+        "isManuallyRenamed": true
+      },
+      "dpOn": [
+        {
+          "id": "var_xpA1r",
+          "p": [
+            "var_xpA1r['value']"
+          ]
+        },
+        {
+          "id": "b_G1vbd",
+          "p": [
+            "b_G1vbd['data']['name']",
+            "b_G1vbd['data']['email']",
+            "b_G1vbd['data']['username']",
+            "b_G1vbd['data']['team_ids']"
+          ]
+        },
+        {
+          "id": "func_JfwuM",
+          "p": [
+            "func_JfwuM['value']"
+          ]
+        }
+      ],
+      "advancedOptions": {
+        "refetchOnWindowFocus": true,
+        "timing": {
+          "runQueryOnPageLoad": false,
+          "runQueryPeriodically": false
+        },
+        "runBehaviour": "manual"
+      },
+      "inputs": {
+        "automationId": "6b119bba9c7755788792fb5a",
+        "version": "-1",
+        "parameters": {
+          "userid": "{{ var_xpA1r['value'] }}",
+          "manager_name": "{{ b_G1vbd['data']['name'] }}",
+          "email": "{{ b_G1vbd['data']['email'] }}",
+          "username": "{{ b_G1vbd['data']['username'] }}",
+          "team_ids": "{{ b_G1vbd['data']['team_ids'] }}",
+          "team_names": "{{ func_JfwuM['value'] }}"
+        },
+        "synchronous": true
+      },
+      "name": "editManagerCall",
+      "context": {
+        "appName": "callables",
+        "resourceName": "callables_call_automation",
+        "resourceVersion": 3286
+      },
+      "callbacks": {
+        "successEvents": [
+          {
+            "action": {
+              "actionType": "showNotification",
+              "payload": {
+                "title": "User saved",
+                "type": "success",
+                "autoHideDuration": 4000
+              },
+              "id": "act_R5I2w",
+              "runCondition": {
+                "type": "filter",
+                "payload": {
+                  "operator": "AND",
+                  "filters": [
+                    {
+                      "property": "{{ e_6b11ab2eb245ae675cbbab6b['data']['res'] }}",
+                      "filter": {
+                        "operator": "EQUAL",
+                        "value": "ok"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "evt_kOknP",
+            "eventType": "onSuccess"
+          },
+          {
+            "action": {
+              "actionType": "controlDataSource",
+              "payload": {
+                "dataSourceId": "e_6b11a9fd898fbe17e1b800e6",
+                "method": "trigger"
+              },
+              "id": "act_jiOMG",
+              "runCondition": {
+                "type": "filter",
+                "payload": {
+                  "operator": "AND",
+                  "filters": [
+                    {
+                      "property": "{{ e_6b11ab2eb245ae675cbbab6b['data']['res'] }}",
+                      "filter": {
+                        "operator": "EQUAL",
+                        "value": "ok"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "evt_2jZCv",
+            "eventType": "onSuccess"
+          },
+          {
+            "action": {
+              "actionType": "controlDataSource",
+              "payload": {
+                "dataSourceId": "e_6b11a9fd898fbe17e1b800e4",
+                "method": "trigger"
+              },
+              "id": "act_T0GkS",
+              "runCondition": {
+                "type": "filter",
+                "payload": {
+                  "operator": "AND",
+                  "filters": [
+                    {
+                      "property": "{{ e_6b11ab2eb245ae675cbbab6b['data']['res'] }}",
+                      "filter": {
+                        "operator": "EQUAL",
+                        "value": "ok"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "evt_vcvM2",
+            "eventType": "onSuccess"
+          },
+          {
+            "action": {
+              "actionType": "controlModal",
+              "payload": {
+                "modalId": "b_xYb33",
+                "operation": "hide"
+              },
+              "id": "act_0iLEZ",
+              "runCondition": {
+                "type": "filter",
+                "payload": {
+                  "operator": "AND",
+                  "filters": [
+                    {
+                      "property": "{{ e_6b11ab2eb245ae675cbbab6b['data']['res'] }}",
+                      "filter": {
+                        "operator": "EQUAL",
+                        "value": "ok"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "evt_VUYld",
+            "eventType": "onSuccess"
+          },
+          {
+            "action": {
+              "actionType": "showNotification",
+              "payload": {
+                "title": "Could not save the user",
+                "type": "error",
+                "autoHideDuration": 6000,
+                "description": "{{ e_6b11ab2eb245ae675cbbab6b['data']['res'] }}"
+              },
+              "id": "act_XDkLJ",
+              "runCondition": {
+                "type": "filter",
+                "payload": {
+                  "operator": "AND",
+                  "filters": [
+                    {
+                      "property": "{{ e_6b11ab2eb245ae675cbbab6b['data']['res'] }}",
+                      "filter": {
+                        "operator": "NOT_EQUAL",
+                        "value": "ok"
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            "id": "evt_VmQKk",
+            "eventType": "onSuccess"
+          }
+        ],
+        "failureEvents": [
+          {
+            "action": {
+              "actionType": "showNotification",
+              "payload": {
+                "title": "Could not save the user",
+                "type": "error",
+                "autoHideDuration": 6000,
+                "description": "The service could not be reached."
+              },
+              "id": "act_ezc3H"
+            },
+            "id": "evt_Tgltn",
+            "eventType": "onFailure"
+          }
+        ]
+      },
+      "interfaceId": "orbit-admin-panel",
+      "type": "APPLICATION",
+      "dP": [
+        {
+          "p": "inputs.parameters.userid"
+        },
+        {
+          "p": "inputs.parameters.manager_name"
+        },
+        {
+          "p": "inputs.parameters.email"
+        },
+        {
+          "p": "inputs.parameters.username"
+        },
+        {
+          "p": "inputs.parameters.team_ids"
+        },
+        {
+          "p": "inputs.parameters.team_names"
+        }
+      ],
+      "interfacePageId": "e_6b11a39e898fbe17e1b7bce4"
+    },
+    "standard": false,
+    "version": 2
+  }
+}

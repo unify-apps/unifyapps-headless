@@ -1,0 +1,23 @@
+{
+  "createdTime": 1796314909286,
+  "deleted": false,
+  "entityType": "e_solution",
+  "id": "e_6b11971db245ae675cb9b7e0",
+  "lastModifiedBy": 86093,
+  "lastPlatformUpdateBy": 86093,
+  "lastPlatformUpdateOn": 1796315000696,
+  "modifiedTime": 1796315000696,
+  "ownerUserId": 86093,
+  "properties": {
+    "name": "Orbit Admin Panel",
+    "description": "An admin opens a standalone Admin Panel app on orbit.uat.unifyapps.com and manages users, teams and their associations in one place. They can create, edit and delete a user or a team, and every action tells them plainly whether it worked. The app is independent: it has its own objects and its own automations, and nothing on aarti-industries or on Orbit's existing sales-iq-agent is touched.",
+    "planId": "e_6b119778898fbe17e1b6c40a",
+    "status": "planning"
+  },
+  "standard": false,
+  "tags": [
+    "Nebula",
+    "UnifyApps Headless"
+  ],
+  "version": 3
+}

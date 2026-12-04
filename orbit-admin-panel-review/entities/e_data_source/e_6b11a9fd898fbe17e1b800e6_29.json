@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "key": "e_data_source:e_6b11a9fd898fbe17e1b800e6",
+  "entityType": "e_data_source",
+  "id": "e_6b11a9fd898fbe17e1b800e6",
+  "version": 29,
+  "cachedAt": "2026-12-04T03:55:43.911Z",
+  "source": "solution-refresh",
+  "entity": {
+    "createdTime": 1796319741044,
+    "deleted": false,
+    "deploymentState": {
+      "deployedAt": 1796329349892,
+      "deployedBy": 86093,
+      "entityVersion": 29,
+      "version": 3
+    },
+    "entityType": "e_data_source",
+    "id": "e_6b11a9fd898fbe17e1b800e6",
+    "lastModifiedBy": 86093,
+    "lastPlatformUpdateBy": 86093,
+    "lastPlatformUpdateOn": 1796329349914,
+    "modifiedTime": 1796329349914,
+    "ownerUserId": 86093,
+    "properties": {
+      "metadata": {
+        "isManuallyRenamed": true
+      },
+      "dpOn": [],
+      "advancedOptions": {
+        "refetchOnWindowFocus": true,
+        "timing": {
+          "runQueryOnPageLoad": true,
+          "runQueryPeriodically": false
+        },
+        "runBehaviour": "automatic"
+      },
+      "inputs": {
+        "numberOfRecordsToFetch": "MULTIPLE",
+        "object_type": "obj_9p9bz",
+        "page": {
+          "limit": 200
+        }
+      },
+      "name": "usersRows",
+      "context": {
+        "appName": "storage_by_unifyapps",
+        "resourceName": "storage_by_unifyapps_fetch_records",
+        "resourceVersion": 16570
+      },
+      "options": {
+        "cacheConfig": {}
+      },
+      "interfaceId": "orbit-admin-panel",
+      "type": "APPLICATION",
+      "interfacePageId": "e_6b11a39e898fbe17e1b7bce4"
+    },
+    "standard": false,
+    "version": 29
+  }
+}
