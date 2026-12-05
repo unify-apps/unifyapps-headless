@@ -119,13 +119,16 @@ const done = (extra = {}) => {
 
 const verificationUnavailable = (verification) => {
   const detail = verification.status ? `HTTP ${verification.status}` : verification.reason ?? "unknown error";
-  console.error(`UnifyApps Headless could not verify the saved session for ${host} (${detail}). The cookie was not changed and a new login was not started. Retry when the tenant is reachable.`);
+  console.error(verification.message
+    ? `${verification.message} The cookie was not changed and a new login was not started.`
+    : `UnifyApps Headless could not verify the saved session for ${host} (${detail}). The cookie was not changed and a new login was not started. Retry when the tenant is reachable.`);
   console.log(JSON.stringify({
     ok: false,
     host,
     verificationUnavailable: true,
     ...(verification.status ? { status: verification.status } : {}),
     ...(verification.reason ? { reason: verification.reason } : {}),
+    ...(verification.message ? { message: verification.message } : {}),
   }));
   process.exit(1);
 };
