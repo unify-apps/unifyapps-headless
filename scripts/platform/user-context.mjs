@@ -165,7 +165,11 @@ export async function verifyCookie(host, cookie, { extraCookies } = {}) {
   if (!cookie) return { state: 'invalid' };
   let answer;
   try { answer = await askTenant(normalizeTenant(host), { cookie, extraCookies }); }
-  catch (error) { return { state: 'indeterminate', reason: error?.details?.reason ?? 'network' }; }
+  catch (error) {
+    // A refused certificate carries what to do; sign-in shows it as it is.
+    const said = error?.details?.reason === 'certificate' ? { message: error.message } : {};
+    return { state: 'indeterminate', reason: error?.details?.reason ?? 'network', ...said };
+  }
   if (answer.status === 401) return { state: 'invalid', status: answer.status };
   if (!answer.ok) return { state: 'indeterminate', status: answer.status };
   const { email, userId } = identityOf(answer.body);

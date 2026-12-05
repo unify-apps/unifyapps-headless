@@ -2,6 +2,20 @@
 
 Notable changes to UnifyApps Headless.
 
+## Unreleased
+
+- Sign-in works behind a company network that inspects HTTPS through a security
+  proxy. Such a network re-signs HTTPS with the company's own
+  certificate, which Windows trusts but Node's built-in list does not, so every
+  tenant call failed with `SELF_SIGNED_CERT_IN_CHAIN` and setup said only that it
+  could not reach the tenant. The plugin now trusts the computer's certificates
+  beside Node's own before its first tenant call, as `node --use-system-ca` does
+  (Node 22.19 or later). A certificate Node still refuses now says what to do:
+  on an older Node, update Node to 22.19 or later or set
+  `NODE_OPTIONS=--use-system-ca`; when the computer's certificates were added
+  and it is still refused, ask IT to add the company's certificate to the
+  computer.
+
 ## 0.0.12
 
 Maintenance release.
