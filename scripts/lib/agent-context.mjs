@@ -27,7 +27,7 @@ const TOOLS = {
   codex: '- mcp__plugin_ua_SERVER__TOOL is the tool mcp__SERVER__TOOL here.',
   antigravity: '- mcp__plugin_ua_SERVER__TOOL is the tool TOOL of the SERVER MCP server.',
   kiro: '- mcp__plugin_ua_SERVER__TOOL is the tool TOOL of the ua-SERVER MCP server. ToolSearch means loading that tool by its name.',
-  copilot: '- mcp__plugin_ua_SERVER__TOOL is the tool TOOL of the SERVER MCP server. A tenant server lists its tools once this folder is signed in; when they are still missing after setup, start a new chat rather than retrying.',
+  copilot: '- mcp__plugin_ua_SERVER__TOOL is the tool TOOL of the SERVER MCP server. A tenant server lists its tools once this folder is signed in; when they are still missing after setup, start a new chat rather than retrying, and if that does not help, load the check-plugin skill.',
 };
 
 const NAMES = { gemini: 'Gemini CLI', codex: 'Codex', antigravity: 'Antigravity', kiro: 'Kiro', copilot: 'GitHub Copilot' };
