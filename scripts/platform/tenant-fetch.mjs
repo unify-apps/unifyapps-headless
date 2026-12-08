@@ -29,19 +29,23 @@ export const USER_AGENT = `UnifyAppsHeadless/${version}`;
 // takes about 25 ms). setDefaultCACertificates needs Node 22.19 or later; an
 // older Node keeps its own list. Answers what happened: 'added', 'skipped' (no
 // setDefaultCACertificates) or 'failed' (the store could not be read), which
-// the error below uses to say what to do.
+// the error below uses to say what to do. It never throws, on any Node: a Node
+// without these functions (22.8 has neither) or a `tls` it cannot read answers
+// 'skipped', and the tenant call goes on with Node's own list as before.
 const trusted = new WeakMap();
 export function trustSystemCertificates(api = tls) {
-  if (trusted.has(api)) return trusted.get(api);
-  let result = 'skipped';
-  if (typeof api.setDefaultCACertificates === 'function') {
-    try {
-      api.setDefaultCACertificates([...api.getCACertificates('default'), ...api.getCACertificates('system')]);
-      result = 'added';
-    } catch { result = 'failed'; /* keep Node's own list */ }
-  }
-  trusted.set(api, result);
-  return result;
+  try {
+    if (trusted.has(api)) return trusted.get(api);
+    let result = 'skipped';
+    if (typeof api.setDefaultCACertificates === 'function') {
+      try {
+        api.setDefaultCACertificates([...api.getCACertificates('default'), ...api.getCACertificates('system')]);
+        result = 'added';
+      } catch { result = 'failed'; /* keep Node's own list */ }
+    }
+    trusted.set(api, result);
+    return result;
+  } catch { return 'skipped'; }
 }
 
 // The codes Node gives a certificate chain it does not trust.
@@ -50,13 +54,17 @@ const UNTRUSTED_CERTIFICATE = new Set(['SELF_SIGNED_CERT_IN_CHAIN', 'UNABLE_TO_G
 
 /** A refused certificate, said as what to do; any other error as it is. When
  * the computer's certificates were added, Node and the computer both refuse it,
- * so only the computer's owner can fix it; otherwise a newer Node or the flag does. */
+ * so only the computer's owner can fix it; otherwise a newer Node does, or a
+ * certificate file named in NODE_EXTRA_CA_CERTS, which every Node reads.
+ * The message never names NODE_OPTIONS=--use-system-ca: a Node before 22.15
+ * refuses to start with it, and some agents read it as "the computer's
+ * certificates only" and drop their own list. */
 export function certificateError(error, host, trust = trustSystemCertificates()) {
   const code = error?.cause?.code;
   if (!UNTRUSTED_CERTIFICATE.has(code)) return error;
   const what = trust === 'added'
     ? `This computer does not trust that certificate either. A company network that inspects HTTPS re-signs it with its own certificate: ask your IT team to add the company's certificate to this computer, then restart the agent.`
-    : `A company network that inspects HTTPS re-signs it with its own certificate, and this Node cannot read the computer's certificates. Update Node to 22.19 or later, or set NODE_OPTIONS=--use-system-ca (Node 22.15 or later); then restart the agent and try again.`;
+    : `A company network that inspects HTTPS re-signs it with its own certificate, and this Node cannot read the computer's certificates. Update Node to 22.19 or later, or set NODE_EXTRA_CA_CERTS to a file that holds the company's certificate (your IT team has it); then restart the agent and try again.`;
   return new UaError('PLATFORM_UNREACHABLE', `${host} answered with a certificate Node does not trust (${code}). ${what}`,
     { host, reason: 'certificate' });
 }
