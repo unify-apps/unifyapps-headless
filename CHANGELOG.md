@@ -2,6 +2,20 @@
 
 Notable changes to UnifyApps Headless.
 
+## Unreleased
+
+- A certificate that Node refuses no longer suggests
+  `NODE_OPTIONS=--use-system-ca`. A Node before 22.15 does not know that flag
+  and refuses to start with it, so setting it stopped every UnifyApps Headless
+  server and hook, and some agents read it as "the computer's certificates
+  only". If you set it for UnifyApps Headless, remove it. On a Node before
+  22.19 the message now says to update Node to 22.19 or later, or to set
+  `NODE_EXTRA_CA_CERTS` to a file that holds the company's certificate, which
+  every Node reads.
+- The step that trusts the computer's certificates can no longer fail on any
+  Node: where Node cannot read them (22.18 and earlier) it is skipped and the
+  tenant call goes on as before.
+
 ## 0.0.13
 
 - Sign-in works behind a company network that inspects HTTPS through a security

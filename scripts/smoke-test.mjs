@@ -1131,6 +1131,34 @@ try {
   record(name, wrong.length === 0, wrong.map((item) => JSON.stringify(item)).join('\n        '));
 }
 
+// A refused company certificate says what to do without the flag that stops a
+// Node before 22.15 from starting, and the trust step never throws, whatever
+// Node gives it.
+{
+  const name = 'a refused certificate never suggests NODE_OPTIONS, and the trust step never throws';
+  const problems = [];
+  try {
+    const { certificateError, trustSystemCertificates } = await import(pathToFileURL(path.join(root, 'scripts/platform/tenant-fetch.mjs')).href);
+    const unreadable = Object.defineProperty({}, 'setDefaultCACertificates', { get() { throw new Error('unreadable'); } });
+    const shapes = [['no functions (Node 22.8)', {}, 'skipped'], ['no getCACertificates', { setDefaultCACertificates() {} }, 'failed'], ['no tls', null, 'skipped'], ['unreadable tls', unreadable, 'skipped']];
+    for (const [label, api, want] of shapes) {
+      const got = trustSystemCertificates(api);
+      if (got !== want) problems.push(`trustSystemCertificates(${label}) answered ${got}, not ${want}`);
+    }
+    const refused = Object.assign(new TypeError('fetch failed'), { cause: { code: 'SELF_SIGNED_CERT_IN_CHAIN' } });
+    for (const trust of ['skipped', 'failed', 'added']) {
+      const said = certificateError(refused, 'smoke.invalid', trust);
+      if (said.code !== 'PLATFORM_UNREACHABLE') problems.push(`${trust}: code ${said.code}`);
+      if (/NODE_OPTIONS|use-system-ca/u.test(said.message)) problems.push(`${trust}: the message names the flag`);
+      if ((trust === 'added') === /NODE_EXTRA_CA_CERTS/u.test(said.message)) problems.push(`${trust}: wrong advice: ${said.message}`);
+    }
+    for (const error of [undefined, null, 'fetch failed', new Error('x'), { cause: null }]) {
+      if (certificateError(error, 'smoke.invalid', 'skipped') !== error) problems.push('an error that is no refused certificate was changed');
+    }
+  } catch (error) { problems.push(error.message); }
+  record(name, problems.length === 0, problems.join('\n        '));
+}
+
 const failed = results.filter((result) => !result.ok);
 process.stdout.write(`\n${results.length - failed.length}/${results.length} checks passed\n`);
 process.exit(failed.length ? 1 : 0);
