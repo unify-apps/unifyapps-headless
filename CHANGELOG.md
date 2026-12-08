@@ -2,7 +2,7 @@
 
 Notable changes to UnifyApps Headless.
 
-## Unreleased
+## 0.0.13
 
 - Sign-in works behind a company network that inspects HTTPS through a security
   proxy. Such a network re-signs HTTPS with the company's own
