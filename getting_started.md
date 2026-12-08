@@ -28,3 +28,15 @@ To update, run the installer again, then restart your agents. UnifyApps Headless
 A Claude session that starts in a solution folder syncs the folder in the background and records the result in `.nebula/sync.json`. Restart your agent after a reinstall so the new skills, hooks and MCP servers load.
 
 For a local checkout with runtimes already available, run `node scripts/install-local.mjs`. For release validation from the checkout, run `npm test`, `npm run validate`, and `npm run package:zip`. The ZIP contains the plugin manifest, the MCP server launchers, skills, agents, hooks and scripts. Local tenant data and generated folders are excluded.
+
+## It does not connect
+
+Paste this to your agent:
+
+> UnifyApps Headless does not connect. Use its check-plugin skill to test every step, tell me each problem and who can fix it, and help me fix mine one at a time. Run the check again after each fix.
+
+When the agent cannot, on Windows run this in PowerShell and send the result to UnifyApps:
+
+```powershell
+irm https://github.com/unify-apps/unifyapps-headless/releases/latest/download/check-plugin.ps1 | iex
+```
