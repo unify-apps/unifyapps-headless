@@ -58,7 +58,7 @@ export function antigravityDrift(root = ROOT) {
   }).map(([file]) => file);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--check')) {
     const stale = antigravityDrift();
     if (stale.length) { console.error(`${stale.join(', ')} out of date: run node scripts/release/antigravity-manifest.mjs`); process.exit(1); }

@@ -158,7 +158,7 @@ export function selfTest(root = ROOT) {
   return { shells, problems };
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--check')) {
     if (!copilotHooksAreCurrent()) { console.error(`${HOOKS_FILE} is out of date: run node scripts/release/copilot-hooks.mjs`); process.exit(1); }
   } else if (process.argv.includes('--selftest')) {

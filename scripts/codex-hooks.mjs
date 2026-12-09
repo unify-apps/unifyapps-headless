@@ -198,4 +198,4 @@ async function main() {
   if (output) process.stdout.write(`${JSON.stringify(output)}\n`);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) await main();

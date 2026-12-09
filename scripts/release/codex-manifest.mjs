@@ -80,7 +80,7 @@ export function codexManifestIsCurrent(root = ROOT) {
   try { return fs.readFileSync(path.join(root, CODEX_MANIFEST), 'utf8') === codexManifestText(root); } catch { return false; }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--check')) {
     if (!codexManifestIsCurrent()) { console.error(`${CODEX_MANIFEST} is out of date: run node scripts/release/codex-manifest.mjs`); process.exit(1); }
   } else writeCodexManifest();
