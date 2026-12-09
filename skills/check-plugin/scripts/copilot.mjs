@@ -32,6 +32,8 @@ export async function copilotStep({ works, skip, fails, trustSystemCertificates 
     trustSystemCertificates();
     await fetch('https://api.github.com/zen', { headers: { 'user-agent': 'check-plugin' }, signal: AbortSignal.timeout(15_000) });
   } catch (error) {
+    // Copilot itself trusts this computer's certificates; only our Node does not, and the network step says so.
+    if (/CERT|SELF_SIGNED|SIGNATURE/u.test(error?.cause?.code ?? '')) return skip('Node does not trust the certificate this network gives, so GitHub could not be asked.');
     return fails('GITHUB_BLOCKED', `Node cannot reach https://api.github.com (${error?.cause?.code ?? error.name}). Copilot reads the company's MCP policy there, and blocks every MCP server when it cannot.`, 'IT', 'Allow https://api.github.com.');
   }
   const error = inLogs(START_ERROR);

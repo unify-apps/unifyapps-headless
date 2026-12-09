@@ -1,4 +1,4 @@
-description = "Checks that UnifyApps Headless works on this computer and in this app, and finds why it does not: Node, the plugin's files, each MCP server's start, the guard, the app's own policy, the network, the s"
+description = "Checks that UnifyApps Headless works on this computer and in this app, and finds why it does not: Node, the plugin's files, each MCP server's start, the guard, the app's own policy, a browser, the net"
 prompt = """
 Run the UnifyApps Headless `check-plugin` skill: read `skills/check-plugin/SKILL.md` in the UnifyApps Headless folder that this session's start note names, and follow it.
 
