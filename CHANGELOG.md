@@ -11,6 +11,20 @@ Notable changes to UnifyApps Headless.
 - Builder agents can no longer write the files that steer a coding agent in a
   later session, such as `AGENTS.md`, `GEMINI.md`, `.kiro`, `.cursor` or
   `.windsurf`, or a `Makefile`.
+- A solution in a workspace builds there. Every tool call from its folder names
+  the workspace (`x-ua-project-id`), so a new automation, AI agent, evaluation
+  dataset, metric or experiment, context graph, and Test Studio suite or plan
+  lands in that workspace instead of Global. These are no longer refused in a
+  workspace solution; a connection, a custom connector and an API policy still
+  are, because the platform cannot place them yet.
+- A new automation is linked to the solution and kept in its workspace again:
+  the platform's automation tools now answer `{ success, response }`, and that
+  answer was read as nothing created.
+- A solution created in a workspace goes through `create_solution`, so it is
+  checked for the Headless permission like every other create.
+- A refused tool names the permission the platform checks, `NEBULA_MCP_TOOLS`
+  ("Nebula" in Settings > Governance > Roles), not the old `AGENT_LLM_TOOLS`,
+  and is still recognised as a refusal when the platform says more after it.
 
 ## 0.0.14
 
