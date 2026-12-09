@@ -2,7 +2,7 @@
 
 Notable changes to UnifyApps Headless.
 
-## Unreleased
+## 0.0.14
 
 - A browser needs no npm. Playwright ships with the plugin, so page checks and
   browser tests work where a company blocks the npm registry. When Chrome for
