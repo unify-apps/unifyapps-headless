@@ -348,6 +348,8 @@ export function denyReason(input) {
 async function main() {
   let text = '';
   for await (const chunk of process.stdin) text += chunk;
+  // A byte-order mark before the JSON (Windows PowerShell 5.1 pipes one) is not part of it.
+  text = text.replace(/^\uFEFF/u, '');
   let input = null, reason;
   try {
     input = JSON.parse(text);

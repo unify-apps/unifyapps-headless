@@ -64,6 +64,9 @@ const powershellForm = ({ script, rest }) => [
   '$h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME \'.unifyapps-solutions\' }',
   // node.exe is the private Node on Windows; bin/node where pwsh runs elsewhere.
   '$n = "$h/runtime/node/node.exe"; if (-not (Test-Path $n)) { $n = "$h/runtime/node/bin/node" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }',
+  // UTF-8 with no byte-order mark: Windows PowerShell 5.1 otherwise starts the
+  // piped payload with \uFEFF, which JSON.parse refuses.
+  '$OutputEncoding = New-Object System.Text.UTF8Encoding $false',
   `$input | & $n "$r/${script}"${rest}; exit 0`,
 ].join('; ');
 
@@ -120,11 +123,23 @@ export function selfTest(root = ROOT) {
   if (process.platform === 'win32') fs.copyFileSync(process.execPath, nodeFile);
   else fs.symlinkSync(fs.realpathSync(process.execPath), nodeFile);
   fs.mkdirSync(noNode);
+  // The private Node on its own, before any shell: if this fails, every case that needs it fails too.
+  const direct = spawnSync(nodeFile, ['-e', 'process.stdout.write(String(require("fs").readFileSync(0)))'], { input: 'direct-ok', encoding: 'utf8', timeout: 60_000 });
+  if (direct.stdout !== 'direct-ok') problems.push(`the private Node does not run by itself: ${direct.error?.code ?? `exit ${direct.status}`}, printed "${direct.stdout}" ${String(direct.stderr ?? '').trim().slice(0, 400)}`);
   // A PATH with the system's own folders and no Node.
   const bare = process.platform === 'win32'
     ? [path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32'), path.join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0')].join(';')
     : '/usr/bin:/bin';
 
+  // The machine's own environment with Node taken off PATH, as Copilot gives a
+  // hook. A bare environment is no test: on Windows, Node started from
+  // PowerShell with only a handful of variables prints nothing and never exits.
+  // Every spelling of PATH (Windows' is often `Path`) is dropped first, so the
+  // child gets exactly one.
+  const hookEnv = (set) => {
+    const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(path|ua_home|claude_plugin_root|npm_config_script_shell)$/iu.test(key)));
+    return { ...env, ...set };
+  };
   const runners = [];
   const bash = process.platform === 'win32' ? null : '/bin/bash';
   if (bash && fs.existsSync(bash)) runners.push(['bash', (form) => [bash, ['-c', form.bash]]]);
@@ -148,13 +163,17 @@ export function selfTest(root = ROOT) {
       const pluginRoot = name.startsWith('runs the real guard') ? fs.realpathSync(root) : plugin;
       const result = spawnSync(exe, args.map((arg) => arg.replaceAll(plugin, pluginRoot)), {
         input, encoding: 'utf8', timeout: 60_000,
-        env: { PATH: bare, HOME: probe, USERPROFILE: probe, UA_HOME: uaHome, SystemRoot: process.env.SystemRoot ?? '' },
+        env: hookEnv({ PATH: bare, HOME: probe, USERPROFILE: probe, UA_HOME: uaHome }),
       });
       const out = String(result.stdout ?? '').trim();
-      if (result.status !== 0 || !ok(out)) problems.push(`${label}: ${name}: exit ${result.status}, printed "${out.slice(0, 160)}" ${String(result.stderr ?? '').trim().split('\n')[0] ?? ''}`);
+      if (result.status !== 0 || !ok(out)) problems.push(`${label}: ${name}: ${result.error?.code === 'ETIMEDOUT' ? 'timed out after 60s' : `exit ${result.status}`}, printed "${out.slice(0, 160)}" ${String(result.stderr ?? '').trim().replace(/\s+/gu, ' ').slice(0, 600)}`);
     }
   }
-  fs.rmSync(probe, { recursive: true, force: true });
+  // Best effort: on Windows a Node a timed-out hook left running still holds
+  // node.exe open, and the results matter more than the temporary folder.
+  try { fs.rmSync(probe, { recursive: true, force: true, maxRetries: 5, retryDelay: 500 }); } catch (error) {
+    process.stderr.write(`copilot-hooks: left ${probe} behind (${error.code ?? error.message})\n`);
+  }
   return { shells, problems };
 }
 
