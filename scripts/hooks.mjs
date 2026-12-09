@@ -30,7 +30,10 @@ const scriptsFolder = path.dirname(fileURLToPath(import.meta.url));
 const runtimeScript = path.join(scriptsFolder, 'runtime.sh');
 const sessionSyncScript = path.join(scriptsFolder, 'session-sync.mjs');
 const SYNC_NOT_STARTED = 'UnifyApps Headless could not start the session sync.';
-const SYNC_SOURCES = new Set(['startup', 'clear', 'resume']);
+// GitHub Copilot calls a session that just started `new` where Claude Code says
+// `startup`. Without it a new Copilot session never opened the folder's
+// solution: its tenant tools listed nothing and the CLI answered NOT_STARTED.
+const SYNC_SOURCES = new Set(['startup', 'new', 'clear', 'resume']);
 const validId = (value) => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,200}$/.test(value);
 const validTranscriptPath = (value) => typeof value === 'string' && path.isAbsolute(value) && !/[\r\n\0]/u.test(value);
 const shellQuote = (value) => `'${String(value).replace(/'/gu, "'\\''")}'`;

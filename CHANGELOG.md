@@ -2,6 +2,13 @@
 
 Notable changes to UnifyApps Headless.
 
+## Unreleased
+
+- GitHub Copilot: a new session opens the folder's solution again, so its
+  tenant tools list and the CLI no longer answers `NOT_STARTED`. Copilot names
+  a session that just started `new` where Claude Code says `startup`, and the
+  SessionStart hook opened the solution only for `startup`, on every system.
+
 ## 0.0.13
 
 - Sign-in works behind a company network that inspects HTTPS through a security

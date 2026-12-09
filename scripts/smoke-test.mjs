@@ -212,6 +212,41 @@ try {
   record('under Copilot, setup and the tenant tools share one session, whatever folder Copilot starts them in', false, error.message);
 }
 
+// 5e. Copilot starts a session with `source: "new"`, where Claude Code says
+// `startup`, and the SessionStart hook opened the folder's solution only for
+// `startup`: a new Copilot session had no tenant tools. The payload below is
+// the one Copilot CLI 1.0.119 sends.
+try {
+  const probe = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ua-copilot-start-')));
+  const [ua, folder] = ['ua', 'work'].map((name) => { const dir = path.join(probe, name); fs.mkdirSync(dir); return dir; });
+  const sid = '81965f65-43d0-40ce-9908-64adabd20756';
+  const base = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(CLAUDE|CODEX_|COPILOT_)/u.test(key)));
+  const url = (file) => JSON.stringify(pathToFileURL(path.join(root, 'scripts', file)).href);
+  // Stands in for session-sync.mjs, which opens the solution: it only says it was started.
+  const fakeSync = path.join(probe, 'fake-sync.mjs');
+  fs.writeFileSync(fakeSync, "import fs from 'node:fs'; fs.writeFileSync(process.env.UA_SMOKE_MARKER, 'started');\n");
+  const started = (source) => {
+    const marker = path.join(probe, `started-${source}`);
+    const event = { hook_event_name: 'SessionStart', session_id: sid, timestamp: '2026-12-08T19:24:49.626Z', cwd: folder, source, initial_prompt: 'hi' };
+    spawnSync(process.execPath, ['--input-type=module', '-e', `
+      const r = await import(${url('folder/session-registry.mjs')});
+      r.registerSession({ sessionId: ${JSON.stringify(sid)}, cwd: ${JSON.stringify(folder)}, tenant: 'smoke.invalid', solutionId: 'e_0123456789abcdef01234567', solutionName: 'smoke' });
+      const { sessionSyncLines } = await import(${url('hooks.mjs')});
+      await sessionSyncLines(${JSON.stringify(event)}, { waitMs: 300, script: ${JSON.stringify(fakeSync)} });`],
+    { cwd: folder, encoding: 'utf8', env: { ...base, UA_HOME: ua, UA_FAKE: '1', UA_SESSION_SYNC_TEST: '1', UA_SMOKE_MARKER: marker } });
+    for (let i = 0; i < 50 && !fs.existsSync(marker); i++) spawnSync(process.execPath, ['-e', 'setTimeout(() => {}, 100)']);
+    return fs.existsSync(marker);
+  };
+  const problems = [];
+  if (!started('new')) problems.push('a new Copilot session (source "new") did not open the solution');
+  if (!started('startup')) problems.push('a new Claude Code session (source "startup") did not open the solution');
+  if (started('compact')) problems.push('a compaction opened the solution again');
+  fs.rmSync(probe, { recursive: true, force: true });
+  record('a new Copilot session opens the folder\'s solution, as a new Claude Code session does', problems.length === 0, problems.join('\n        '));
+} catch (error) {
+  record('a new Copilot session opens the folder\'s solution, as a new Claude Code session does', false, error.message);
+}
+
 // 6. Every skill folder the plugin manifest lists has a readable SKILL.md with
 // the two fields the Agent Skills format requires, and a name that matches its
 // folder. A skill short of either is skipped silently at load time.
