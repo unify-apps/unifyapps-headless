@@ -8,7 +8,8 @@
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/tool-guard.mjs\"",
             "bash": "r=\"${CLAUDE_PLUGIN_ROOT}\"; [ -n \"$r\" ] || r=$CLAUDE_PLUGIN_ROOT; [ -n \"$r\" ] || exit 0; h=$UA_HOME; [ -n \"$h\" ] || h=$HOME/.unifyapps-solutions; n=$h/runtime/node/bin/node; [ -x \"$n\" ] || n=$(command -v node) || exit 0; \"$n\" \"$r/scripts/tool-guard.mjs\"; exit 0",
             "powershell": "$r = \"${CLAUDE_PLUGIN_ROOT}\"; if (-not $r) { $r = $env:CLAUDE_PLUGIN_ROOT }; if (-not $r) { exit 0 }; $h = $env:UA_HOME; if (-not $h) { $h = Join-Path $HOME '.unifyapps-solutions' }; $n = \"$h/runtime/node/node.exe\"; if (-not (Test-Path $n)) { $n = \"$h/runtime/node/bin/node\" }; if (-not (Test-Path $n)) { $n = (Get-Command node -ErrorAction SilentlyContinue).Source }; if (-not $n) { exit 0 }; $input | & $n \"$r/scripts/tool-guard.mjs\"; exit 0",
-            "timeout": 10
+            "timeout": 30,
+            "onFailure": "block"
           }
         ],
         "matcher": "Bash|PowerShell|Write|Edit|MultiEdit|NotebookEdit|Read|Grep|Glob|Skill|Task|Agent|mcp__plugin_ua_.*|mcp__argent__.*"
