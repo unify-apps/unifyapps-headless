@@ -4,6 +4,13 @@ Notable changes to UnifyApps Headless.
 
 ## Unreleased
 
+- Installing for Claude Code now names the permission rules and adds them only
+  when you type yes. Enter is no. A server you have not allowed yet is always
+  asked about, `--yes` still adds them, and with no terminal nothing is added.
+- When the safety guard cannot start, or does not answer within 30 seconds,
+  Claude Code 2.1.295 or later refuses the call instead of letting it through.
+- `SECURITY.md` says what the guard does and does not limit, which coding
+  agents run it, and how to run builders in Claude Code's sandbox.
 - A file made public now waits for your yes. Uploading an app icon, a splash
   image or a test file makes a link anyone can download, so the plugin asks
   first and names the file, its size and type. A changed file asks again. The
