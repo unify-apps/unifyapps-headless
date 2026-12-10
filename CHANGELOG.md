@@ -2,6 +2,16 @@
 
 Notable changes to UnifyApps Headless.
 
+## Unreleased
+
+- A file made public now waits for your yes. Uploading an app icon, a splash
+  image or a test file makes a link anyone can download, so the plugin asks
+  first and names the file, its size and type. A changed file asks again. The
+  icon and splash screen ask once for all their files.
+- Builder agents can no longer write the files that steer a coding agent in a
+  later session, such as `AGENTS.md`, `GEMINI.md`, `.kiro`, `.cursor` or
+  `.windsurf`, or a `Makefile`.
+
 ## 0.0.14
 
 - A browser needs no npm. Playwright ships with the plugin, so page checks and
