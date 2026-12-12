@@ -86,7 +86,8 @@ offers. Sending one it does not know is refused, and guessing wastes the call.
 
 - **`apply_role_edits {roleId, name, description, appId, dryRun}`** — creates a
   role with no `roleId`, edits one with it. **Name and description only.** A role
-  created here grants nothing until one of the four tools below runs. Pass
+  created here starts with every connector and `VIEW` on every business object,
+  so the four tools below narrow it rather than fill it. Pass
   `appId` to scope the role to a single app. The reply holds the stored role and
   `readBack`.
 
@@ -150,9 +151,11 @@ connector sets its whole set of triggers and actions. So a call meaning "also
 allow editing" that names only `EDIT` takes away whatever else was there. Read
 the role first and send the full list you want to end up with.
 
-**A new role grants nothing.** `apply_role_edits` writes a name and a
-description. A role that looks created but denies everything is usually a role
-nobody granted anything on yet.
+**A new role starts with ALL objects and connectors.** Set each to `SPECIFIED`
+to limit it. `apply_role_edits` writes a name and a description and nothing
+else, so the tenant's create defaults stand: every connector enabled, and `VIEW`
+on every business object. A role that looks created therefore grants more than
+anyone granted — read it back and narrow both tabs before handing it out.
 
 **The two entity-type modes overwrite each other.** A call with `mode: 'all'`
 clears the per-object grants, and `mode: 'specified'` leaves the shared mode
@@ -166,7 +169,10 @@ and `appNames` first.
 
 **A role can be scoped to one app.** A role created with `appId` is not a
 tenant-wide role. Someone wondering why a role does nothing outside one app is
-usually looking at that.
+usually looking at that. **An app's users get app-scoped roles**: create each
+with `appId` and narrow it to what that app's personas need. A tenant-wide role
+is the wrong shape for them — it reaches every app on the tenant, not the one
+they were made for.
 
 ## What no tool does
 
@@ -190,7 +196,10 @@ Say plainly that these are not available, and do not look for another way.
   types, both entity-type modes, and connector enablement moving between its
   values and back: all checked on a real record, with the stored role read back
   after each write.
-- `apply_role_edits` creating a role that holds no permissions at all: checked.
+- `apply_role_edits` creating a role: the tenant's create defaults give it every
+  connector enabled and `VIEW` on every business object, so a new role holds no
+  fewer permissions than that. Checked against the tenant's own code and its
+  default-enablement test, not against a record.
 - A connector grant naming a trigger or action that does not exist *(unverified)*
   — the behaviour described above comes from the tool not checking those names,
   not from a record that was seen.

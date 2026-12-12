@@ -32,6 +32,10 @@ Notable changes to UnifyApps Headless.
 - A refused tool names the permission the platform checks, `NEBULA_MCP_TOOLS`
   ("Nebula" in Settings > Governance > Roles), not the old `AGENT_LLM_TOOLS`,
   and is still recognised as a refusal when the platform says more after it.
+- `governance-roles` no longer says a new role grants nothing. A new role starts
+  with every connector enabled and `VIEW` on every business object, so the skill
+  now says to set each to `SPECIFIED`, and that an app's users get app-scoped
+  roles. It said the opposite, and roles came out tenant-wide.
 
 ## 0.0.14
 
