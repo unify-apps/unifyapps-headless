@@ -4,6 +4,33 @@ Notable changes to UnifyApps Headless.
 
 ## Unreleased
 
+- Five front doors take every ask: `/ua:build-loop`, `/ua:repair-loop`,
+  `/ua:scope-loop`, `/ua:test-loop` and `/ua:review-loop`. Each one reads
+  what you asked, splits it into pieces and gives each piece to the loop that
+  fits. The specific loops no longer have their own `/ua:` commands.
+- Every loop now runs on one shared engine, `loop-kit`. A build or fix run
+  cannot say it is done until its checks have passed.
+- New object loops: build and fix objects, their fields and their records
+  through `/ua:build-loop` and `/ua:repair-loop`.
+- Data Pipelines can be built, mapped, deployed and checked, with a new data
+  builder agent and the `data-pipeline` server.
+- Context graphs can have an ontology model: its entities, fields and
+  relationships.
+- Setup finds a solution by who built it, and tells same-named solutions
+  apart, through the new read-only `solution-builder` server.
+- A code app can be a mobile (Expo) app. Two code builders can work on one app
+  at once, each in its own checkout.
+- One builder holds each page for the whole session, so a later fix goes to
+  the builder that already knows the page.
+- A tenant module that is turned off is named in the refusal, and a check the
+  tenant could not finish asks you to try again in a minute.
+- Pausing or resuming a deployed automation happens only when you ask.
+- Scope runs write their tickets as files for your own tracker.
+- Gemini CLI's `/ua:` commands match the new front doors.
+- Decks, presentations and demo videos are no longer made here: `content-loop`,
+  the three `demo-` loops, `demo-kit` and `demo-video-judge` are removed. An ask
+  for one is answered in one line.
+- Publish can name the version to release, such as `0.1.0`.
 - Installing for Claude Code now names the permission rules and adds them only
   when you type yes. Enter is no. A server you have not allowed yet is always
   asked about, `--yes` still adds them, and with no terminal nothing is added.
@@ -29,6 +56,11 @@ Notable changes to UnifyApps Headless.
   answer was read as nothing created.
 - A solution created in a workspace goes through `create_solution`, so it is
   checked for the Headless permission like every other create.
+- `/ua:check-plugin` tries the programs and websites the plugin uses, and saves
+  and reads back a made-up value in the computer's sign-in store. A missing
+  one fails only when the plugin cannot work without it.
+- `/ua:check-plugin` names a guard too slow to answer, a sign-in store it
+  cannot read, and a missing hook script, each with what to do.
 - A refused tool names the permission the platform checks, `NEBULA_MCP_TOOLS`
   ("Nebula" in Settings > Governance > Roles), not the old `AGENT_LLM_TOOLS`,
   and is still recognised as a refusal when the platform says more after it.

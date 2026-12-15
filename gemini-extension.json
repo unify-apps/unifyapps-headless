@@ -93,6 +93,20 @@
         "${extensionPath}${/}scripts${/}mcp-bridge.mjs",
         "/mcp/context-graph"
       ]
+    },
+    "data-pipeline": {
+      "command": "node",
+      "args": [
+        "${extensionPath}${/}scripts${/}mcp-bridge.mjs",
+        "/mcp/data-pipeline"
+      ]
+    },
+    "solution-builder": {
+      "command": "node",
+      "args": [
+        "${extensionPath}${/}scripts${/}mcp-bridge.mjs",
+        "/mcp/solution-builder"
+      ]
     }
   }
 }
