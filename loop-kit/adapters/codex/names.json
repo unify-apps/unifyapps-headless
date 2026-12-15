@@ -1,0 +1,9 @@
+{
+  "plugin-root": "${PLUGIN_ROOT}",
+  "adapter": "loop-kit/adapters/codex",
+  "ask-tool": "request_user_input",
+  "tool-loader": "tool_search (a query that names the tools)",
+  "tool-prefix": {
+    "object": "mcp__object__"
+  }
+}

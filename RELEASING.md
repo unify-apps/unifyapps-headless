@@ -12,6 +12,7 @@ Actions, **publish**, Run workflow, on `main`:
 | `channel: beta` | The next patch's next `-beta.N`, as a pre-release. Only someone who names its tag gets it. |
 | `force_update` | Stable only. Every older copy stops calling the tenant until it updates. |
 | `message` | One line shown with the update notice, such as what the release fixes. |
+| `version` | Optional. The version to publish, such as `0.1.0`, when the next patch is not the right step. It must be above every published version. |
 
 The workflow (`.github/workflows/publish.yml`) runs `scripts/release/publish.mjs`, which:
 

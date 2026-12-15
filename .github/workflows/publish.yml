@@ -39,6 +39,10 @@ on:
         description: One line people see with the update notice (optional)
         type: string
         required: false
+      version:
+        description: The version to publish, such as 0.1.0 (optional; else the next patch)
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -110,11 +114,13 @@ jobs:
           CHANNEL: ${{ inputs.channel }}
           FORCE: ${{ inputs.force_update }}
           MESSAGE: ${{ inputs.message }}
+          VERSION: ${{ inputs.version }}
           PREVIOUS_MIN: ${{ steps.previous.outputs.min }}
         run: |
           args=(prepare --channel "$CHANNEL" --previous-min "$PREVIOUS_MIN")
           [ "$FORCE" = "true" ] && args+=(--force)
           [ -n "$MESSAGE" ] && args+=(--message "$MESSAGE")
+          [ -n "$VERSION" ] && args+=(--version "$VERSION")
           out=$(node scripts/release/publish.mjs "${args[@]}")
           echo "$out"
           echo "tag=$(node -e "console.log(JSON.parse(process.argv[1]).tag)" "$out")" >> "$GITHUB_OUTPUT"
@@ -184,11 +190,13 @@ jobs:
           CHANNEL: ${{ inputs.channel }}
           FORCE: ${{ inputs.force_update }}
           MESSAGE: ${{ inputs.message }}
+          VERSION: ${{ inputs.version }}
           PREVIOUS_MIN: ${{ steps.previous.outputs.min }}
         run: |
           args=(prepare --channel "$CHANNEL" --previous-min "$PREVIOUS_MIN")
           [ "$FORCE" = "true" ] && args+=(--force)
           [ -n "$MESSAGE" ] && args+=(--message "$MESSAGE")
+          [ -n "$VERSION" ] && args+=(--version "$VERSION")
           out=$(node scripts/release/publish.mjs "${args[@]}")
           echo "$out"
           echo "tag=$(node -e "console.log(JSON.parse(process.argv[1]).tag)" "$out")" >> "$GITHUB_OUTPUT"

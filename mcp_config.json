@@ -130,6 +130,26 @@
         "UA_AGENT": "antigravity"
       }
     },
+    "data-pipeline": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/mcp-bridge.mjs",
+        "/mcp/data-pipeline"
+      ],
+      "env": {
+        "UA_AGENT": "antigravity"
+      }
+    },
+    "solution-builder": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/mcp-bridge.mjs",
+        "/mcp/solution-builder"
+      ],
+      "env": {
+        "UA_AGENT": "antigravity"
+      }
+    },
     "playwright": {
       "command": "node",
       "args": [
