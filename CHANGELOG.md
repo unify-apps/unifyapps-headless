@@ -2,7 +2,7 @@
 
 Notable changes to UnifyApps Headless.
 
-## Unreleased
+## 0.1.0
 
 - Five front doors take every ask: `/ua:build-loop`, `/ua:repair-loop`,
   `/ua:scope-loop`, `/ua:test-loop` and `/ua:review-loop`. Each one reads
