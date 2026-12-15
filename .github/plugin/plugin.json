@@ -106,6 +106,20 @@
         "/mcp/context-graph"
       ]
     },
+    "data-pipeline": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/mcp-bridge.mjs",
+        "/mcp/data-pipeline"
+      ]
+    },
+    "solution-builder": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/mcp-bridge.mjs",
+        "/mcp/solution-builder"
+      ]
+    },
     "playwright": {
       "command": "node",
       "args": [

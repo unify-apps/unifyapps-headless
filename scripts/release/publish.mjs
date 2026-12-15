@@ -25,11 +25,14 @@ import { writeMcpJson } from './mcp-json.mjs';
 
 const ROOT = path.resolve(fileURLToPath(new URL('../..', import.meta.url)));
 
-export function nextVersion({ channel, tags, current }) {
+export function nextVersion({ channel, tags, current, version = '' }) {
   const stable = tags.map((tag) => tag.replace(/^v/u, '')).filter((v) => parseVersion(v) && !parseVersion(v).pre);
   const base = [current.replace(/-.*$/u, ''), ...stable].sort(compareVersions).pop();
   const { major, minor, patch } = parseVersion(base);
-  const next = `${major}.${minor}.${patch + 1}`;
+  // --version names the next version, such as 0.1.0 after 0.0.14; else it is the next patch.
+  if (version && (!parseVersion(version) || parseVersion(version).pre)) throw new Error(`--version is not a version like 0.1.0: ${version}`);
+  if (version && compareVersions(version, base) <= 0) throw new Error(`--version ${version} is not above ${base}, the newest version.`);
+  const next = version || `${major}.${minor}.${patch + 1}`;
   if (channel === 'stable') return next;
   const betas = tags.map((tag) => new RegExp(`^v${next.replaceAll('.', '\\.')}-beta\\.(\\d+)$`, 'u').exec(tag)?.[1]).filter(Boolean).map(Number);
   return `${next}-beta.${Math.max(0, ...betas) + 1}`;
@@ -43,13 +46,14 @@ export function nameUnreleased(text, version) {
 }
 
 function args(argv) {
-  const out = { channel: 'stable', force: false, message: '', previousMin: '0.0.0', dryRun: false };
+  const out = { channel: 'stable', force: false, message: '', previousMin: '0.0.0', version: '', dryRun: false };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--force') out.force = true;
     else if (arg === '--dry-run') out.dryRun = true;
     else if (arg === '--channel') out.channel = argv[++i];
     else if (arg === '--message') out.message = argv[++i] ?? '';
+    else if (arg === '--version') out.version = argv[++i] ?? '';
     else if (arg === '--previous-min') out.previousMin = argv[++i] || '0.0.0';
     else throw new Error(`Unknown option: ${arg}`);
   }
@@ -61,7 +65,7 @@ function args(argv) {
 
 export function prepare(root, options, tags = execFileSync('git', ['tag', '-l', 'v*'], { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean)) {
   const current = readVersions(root)['package.json'];
-  const version = nextVersion({ channel: options.channel, tags, current });
+  const version = nextVersion({ channel: options.channel, tags, current, version: options.version });
   const tag = `v${version}`;
   const prerelease = options.channel === 'beta';
   const minRequiredVersion = options.force ? version : options.previousMin;
