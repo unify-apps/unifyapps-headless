@@ -290,7 +290,7 @@ const tooLarge = (msg, tenant, limit = '15 MB, more than Claude Code takes in on
 // `publish_app` reads the app (up to 20 s), waits up to 60 s for the deploy,
 // reads it back (20 s) and reads the live addresses (20 s): 120 at most, then
 // it answers `published` or `outcomeUnknown`. Cut at 60, the bridge lost that
-// answer: 4 of 24 publishes in one late-November folder, while the ones that
+// answer: 4 of 24 publishes in one test, while the ones that
 // answered took 0 to 47 s. One cut publish landed 67 s after it was sent;
 // another app went live 118 s after the first send (52 s after a blind resend). A UAT app of 150 pages with 75 KB of page code each published in
 // 4 to 6 s. So it gets 150, and `publish-wait.mjs` reads on after an unknown.

@@ -1,7 +1,7 @@
 // What the bridge does around a `publish_app` that does not say it landed.
 // A deploy of a big app can still be running when the tool stops waiting: the
 // tool then answers `outcomeUnknown`, or the bridge's own deadline runs out
-// first. In one late-November folder, 3 of 4 such publishes were sent again at
+// first. In one test, 3 of 4 such publishes were sent again at
 // once. One landed 67 s after it was sent; another app went live 118 s after
 // the first send, 52 s after the resend, and the record cannot say which. So
 // the bridge reads the app itself, with `publish_app {dryRun: true}`, until the

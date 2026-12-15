@@ -154,7 +154,7 @@ export const VERSIONED_UPDATES = Object.freeze({
 
 // Where to read the version, for a tool whose own input description does not say.
 // `publish_app` was sent with no version, or with `version` in place of
-// `expectedVersion`, in 2 of 24 publishes of one late-November folder.
+// `expectedVersion`, in some publishes.
 const WHERE_TO_READ = Object.freeze({
   publish_app: 'Pass `expectedVersion`: the `entityVersion` that `publish_app {host, appId, dryRun: true}` answers, read right before the publish. Any page save moves it, so a version read earlier is often too old. ',
 });

@@ -405,7 +405,7 @@ export async function run(command, args, flags, ctx) {
   if (command === 'resolve') {
     const tenant = tenantFrom(flags);
     const owner = typeof flags.owner === 'string' && flags.owner.trim() ? flags.owner.trim() : null;
-    // With --owner the name may be left out: "the one Shreya built" names no solution.
+    // With --owner the name may be left out: "the one my teammate built" names no solution.
     const text = owner && !args[0] ? '' : required(args[0], 'Solution URL, ID or name');
     const match = /^https?:\/\/([^/]+)\/p\/[^/]+\/solutions\/([^/?#]+)/i.exec(text);
     let data;
@@ -500,7 +500,7 @@ export async function run(command, args, flags, ctx) {
     // alongside the storage check and never throws, so neither waits on the other.
     const identityRead = fetchUserIdentity(host);
     // The environment the tenant names itself, or null when it did not answer, and
-    // whether it is a UAT one (`uat`, `uat-uae`, `uat-us-east-1`, any case): setup
+    // whether it is a UAT one (`uat`, or `uat-` and a region, any case): setup
     // offers the auto-mode "UAT test tenant" line only when `isUat` is true.
     const environmentAfterIdentity = async () => {
       await identityRead;
