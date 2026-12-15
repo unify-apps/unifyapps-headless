@@ -237,14 +237,17 @@ Every install gets the newest release, never unreleased work. When a release is 
 |---|---|---|
 | **Objects and records** | New objects, fields, indexes and records, designed from how the data is used | `fde-agent` |
 | **Automations** | Written as TypeScript, validated, test-run and deployed | `automation-agent` |
-| **Apps** | Web and mobile pages: blocks, data sources, events and styling, checked in the browser | `app-agent` |
+| **Apps** | Web and mobile pages: blocks, data sources, events and styling, each proved by reading its saved config back. A web page is also looked at in a browser when its look is part of the task; a mobile page is checked on a simulator or phone by the mobile loops, or when you ask | `app-agent` |
 | **AI agents** | Instructions, model, tools, skills and knowledge (documents, websites, app and data catalog sources, and knowledge sets several agents share), then a test run and publish | `agent-builder` |
-| **Code apps** | React apps whose source Code Builder keeps in git: edited and built in a local checkout, then pushed for the engine to build and commit. Plan tasks `code-app` and `code-publish`, one app per agent. | `code-app-agent` |
+| **Code apps** | React web apps or Expo phone apps whose source Code Builder keeps in git: edited and built in a local checkout, then pushed for the engine to build and commit. Plan tasks `code-app` and `code-publish`, one app per agent. | `code-app-agent` |
+| **Data Pipelines** | Pipelines, their source objects and schema mappings, deploys, pauses, restarts and events | `data-agent` |
 | **Context graphs** | Sources, nodes, edges, ingestion, and a read-only Q&A assistant | `graph-agent` + `agent-builder` |
 | **UI tests** | Test cases written in a real browser and sent to Test Studio; helpers write the tests, several at once. For a code app PR, only the cases its changed files reach are run, on the PR's preview | `app-test-author` and `app-test-affected` skills, `test-author-agent` |
 | **Changesets** | Assets moved to another environment, or exported to a file, with every dependency found and reviewed first; the destination approves and deploys on its own Inbound page | `changeset-manager` skill, in the main session |
 
-Connections are read only. UnifyApps Headless uses them but does not create them.
+Builder agents only read connections. When a change needs a new or changed connection, UnifyApps Headless makes it in the chat itself; for an OAuth connection it gives you a link to open, and the connection is made when you approve there.
+
+The mobile loops run iOS simulators, so they need a Mac.
 
 ## License
 
