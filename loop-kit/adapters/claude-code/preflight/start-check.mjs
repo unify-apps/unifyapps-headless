@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 // The start check as Claude Code runs it: loop-kit/preflight/start-check.mjs does the checks, and this file gives it
-// what only Claude Code knows. The four functions below are copies of the ones in
-// skills/native-loops/loop-preflight/scripts/start-check.mjs; the twin test keeps them the same.
+// what only Claude Code knows.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

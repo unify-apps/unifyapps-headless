@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/stages/build.md, kept the same until every loop reads this one. -->
 # Stage: build
 
 ## Contents
@@ -71,7 +70,7 @@ instead, which uses this stage's plan shapes.
 
 ## Build it
 
-Load `ua:loop-test-data` whenever a task writes test rows: a test makes its
+Read [test data](../../app/test-data/test-data.md) whenever a task writes test rows: a test makes its
 own rows, and a row that stays is left in a final state the app ignores
 (ended, closed), never open, live or paused, with every row left behind listed
 in the report ([test data](../../../skills/ua-change/references/task-kinds.md#facts-every-body-follows)).

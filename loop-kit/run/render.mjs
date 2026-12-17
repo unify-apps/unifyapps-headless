@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/render.mjs. The twin test keeps both the same until every caller uses this one.
 // Deterministic report rendering: a fixed template plus one JSON block. The same data
 // always gives the same bytes: keys sorted, numbers normalised (3 decimals at most,
 // -0 → 0, NaN and Infinity → null), no clock read anywhere.

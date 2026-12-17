@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/finish.mjs. The twin test keeps both the same until every caller uses this one.
 // The finish gate, `loops run finish`: a build or fix run may say done only when every check its stop
 // fact names has a result. A stage written only in a skill gets skipped in real runs, so this script,
 // not the loop's text, decides. What must be checked comes from what the loop cannot skip writing: the

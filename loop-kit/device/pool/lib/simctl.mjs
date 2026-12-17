@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/native-device-pool/scripts/lib/simctl.mjs. The twin test keeps both the same until every caller uses this one.
 // Thin wrappers over `xcrun simctl`, plus app-bundle detection. With
 // LOOPS_FAKE_SIMCTL=1 every call goes to a fake whose state lives in
 // <LOOPS_HOME>/fake-simctl.json, so tests and their spawned processes agree.

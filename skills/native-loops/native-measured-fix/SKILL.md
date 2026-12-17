@@ -6,7 +6,7 @@ user-invocable: false
 
 # Native fix verify
 
-One fix at a time. Never publish; every write is a draft save through a UnifyApps Headless builder, per [shared rules](../loop-orchestrator/references/rules.md#ua-ownership).
+One fix at a time. Never publish; every write is a draft save through a UnifyApps Headless builder, per [shared rules](../../../loop-kit/rules/rules.md#unifyapps-headless-ownership).
 
 | Situation | Read | Acceptance |
 | --- | --- | --- |
@@ -14,4 +14,4 @@ One fix at a time. Never publish; every write is a draft save through a UnifyApp
 | A check failed, or both passed | [Keep or undo](references/procedure.md#8-keep-or-undo) | Kept, or undo read back value by value against the backup |
 | Report the result | [Receipt](references/receipt.md) | One record per fix with before/after counts and KNOWN/GUESS |
 
-The fix stage of the UnifyApps Headless loops calls this once per perf or behaviour fix it must prove on a device ([loop orchestrator](../loop-orchestrator/SKILL.md)); fixes come from the performance check, [native-logic-review](../native-logic-review/SKILL.md), a ticket or the person.
+The fix stage of the UnifyApps Headless loops calls this once per perf or behaviour fix it must prove on a device ([loop orchestrator](../../../loop-kit/rules/stage-runs.md)); fixes come from the performance check, [native-logic-review](../native-logic-review/SKILL.md), a ticket or the person.

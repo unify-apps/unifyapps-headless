@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/output.mjs. The twin test keeps both the same until every caller uses this one.
 // Exit codes, errors, flag parsing and printing shared by every command.
 import { parseArgs } from 'node:util';
 

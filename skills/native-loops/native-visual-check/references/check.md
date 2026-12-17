@@ -1,6 +1,6 @@
 # One pass of the visual check: measure, compare, judge, brief
 
-`S="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-visual-check/scripts"`; `<run>` the run folder; `<pass>` is `<run>/visual/pass-<n>`. The board under `<run>/board/` holds `spec.json`, `screenshot.png` (or `figma/screenshot.png`) and `crops/` from [native-design-spec](../../native-design-spec/SKILL.md). The device comes from `device-pool reserve` and the device protocol of [native-device-pool](../../native-device-pool/SKILL.md): boot, connect, the app on Draft (or Published when the run says so), the signed-in precondition, the fresh-config proof. Write down the version the device showed; every evidence row of this pass carries it. Sign-in, LogBox and the one-time Open tap are the protocol's job, never a script's.
+`S="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-visual-check/scripts"`; `<run>` the run folder; `<pass>` is `<run>/visual/pass-<n>`. The board under `<run>/board/` holds `spec.json`, `screenshot.png` (or `figma/screenshot.png`) and `crops/` from [native-design-spec](../../native-design-spec/SKILL.md). The device comes from `device-pool reserve` and the device protocol of [native-device-pool](../../../../loop-kit/device/pool/pool.md): boot, connect, the app on Draft (or Published when the run says so), the signed-in precondition, the fresh-config proof. Write down the version the device showed; every evidence row of this pass carries it. Sign-in, LogBox and the one-time Open tap are the protocol's job, never a script's.
 
 ## 1. Measure
 
@@ -56,7 +56,7 @@ Then AskUserQuestion "Pass n found k gaps on <page>. What next?" with these opti
 3. **Stop, I'll fix by hand** → exit `stopped`; the plan stays resumable.
 4. **Change tolerance or ignore rows** → rerun `gap-table.mjs` with `--tolerance <pt>` or `--accept "<row>:<words>"` (no re-measure), print the approval text again.
 
-Inside a UnifyApps Headless loop run the orchestrator holds this approval, never a test runner: a test runner of the test-and-fix stage stops after step 3 and returns the open rows as issues ([formats](../../loop-orchestrator/references/formats.md)); the orchestrator reopens them for the fix stage while gaps remain and n < max, and brings the page to the person at max ([approvals](../../loop-orchestrator/references/approvals.md)). Outside a run, ask as above.
+Inside a UnifyApps Headless loop run the orchestrator holds this approval, never a test runner: a test runner of the test-and-fix stage stops after step 3 and returns the open rows as issues ([formats](../../../../loop-kit/rules/formats.md)); the orchestrator reopens them for the fix stage while gaps remain and n < max, and brings the page to the person at max ([approvals](../../../../loop-kit/rules/approvals.md)). Outside a run, ask as above.
 
 ## 5. Fix brief
 

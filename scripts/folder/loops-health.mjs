@@ -10,7 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const pluginRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const loopsCli = path.join(pluginRoot, 'skills', 'native-loops', 'loop-orchestrator', 'scripts', 'loops.mjs');
+const loopsCli = path.join(pluginRoot, 'loop-kit', 'loops.mjs');
 const MAX_INTERFACES = 50;
 const TIMEOUT_MS = 2500;
 

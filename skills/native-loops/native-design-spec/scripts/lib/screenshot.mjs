@@ -6,7 +6,7 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:f
 import os from 'node:os';
 import path from 'node:path';
 import { hasSips, isPng, readIhdr } from './png.mjs';
-import { decodePngFile, resize, writePngFile } from '../../../native-visual-check/scripts/lib/png.mjs';
+import { decodePngFile, resize, writePngFile } from '../../../../../loop-kit/app/png.mjs';
 
 export const IMAGE_EXT = /\.(png|jpe?g|heic|webp|gif|tiff?|bmp)$/i;
 

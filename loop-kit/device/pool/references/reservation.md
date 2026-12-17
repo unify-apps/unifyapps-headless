@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/native-device-pool/references/reservation.md, kept the same until every loop reads this one. -->
 # The reservation
 
 One simulator per session, held as one file `$LOOPS_HOME/reservations/<udid>.json` that only this session may renew or release. Below, `S="${CLAUDE_PLUGIN_ROOT}/loop-kit/device/pool"`.

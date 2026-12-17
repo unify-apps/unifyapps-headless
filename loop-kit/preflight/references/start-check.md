@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-preflight/references/start-check.md, kept the same until every loop reads this one. -->
 # The start check
 
 Once per run, at kickoff, before the loop's first builder, browser or device step. It proves the run can finish here, so a stale plugin, a lapsed sign-in, a Mac that sleeps, plan mode or test data nobody can reach stops the run before it spends anything. Never mid-run: a builder report that says `fetch failed`, `AUTH_EXPIRED` or an HTTP 5xx goes to [health](health.md).

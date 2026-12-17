@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Folds the person's Figma exports into a run's board: CSS all layers, PNG @1x, SVG (rasterised when big), PDF.
 import { statSync } from 'node:fs';
-import { installErrorLines, parseArgs, need } from './lib/args.mjs';
+import { installErrorLines, parseArgs, need } from '../../../../loop-kit/app/design-store/args.mjs';
 import { importExports, listExportFiles } from './lib/imports.mjs';
 
 installErrorLines();

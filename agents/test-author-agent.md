@@ -28,7 +28,7 @@ which names the files and folders that are yours: `browserFolder`,
 ## What you can read
 
 Already loaded: `ua-safety`. Everything else you may read is
-below: 14 files, about 63,600 words. Before your first tool call, pick every row
+below: 14 files, about 64,400 words. Before your first tool call, pick every row
 your tasks need and read them all in one batch of parallel Read calls. For a file
 over 1,500 words, read its `## Contents` list first, then only the sections you need.
 Load a skill (a `SKILL.md` row) with the Skill tool.
@@ -39,16 +39,16 @@ Load a skill (a `SKILL.md` row) with the Skill tool.
 | `loops/app-test-heal-loop/references/setup.md` | 300 | `ua:app-test-heal-loop setup for <app URL>` runs these steps, once per app and again when a sign-in has expired. |
 | `loops/app-test-heal-loop/SKILL.md` | 4,800 | Heals and re-authors the Test Studio test cases of a UnifyApps app whose last run failed, without a person in the loop — one helper per red case replays it live as… |
 | `loops/app-test-triage-loop/references/taxonomy.md` | 2,800 | Applied by `app-test-author/scripts/loop.mjs` (`classify`, `history`, `annotate`) and, for the residue, by the analysing agent. |
-| `skills/app-test-author/references/api-requests.md` | 2,400 | a scenario or the person's own prompt describes a step that calls an API, however it's phrased — a pasted `curl` command, an API path, "call the API", "api req", "req… |
+| `skills/app-test-author/references/api-requests.md` | 2,800 | a scenario or the person's own prompt describes a step that calls an API, however it's phrased — a pasted `curl` command, an API path, "call the API", "api req", "req… |
 | `skills/app-test-author/references/durability.md` | 1,800 | with the rulebook, and before an update job: the shapes that went red on the next run — a model's reply, shared account state, counts and names on shared lists,… |
-| `skills/app-test-author/references/heal.md` | 2,500 | a heal run: fixing test cases whose last execution failed on a locator; the unattended form is the `app-test-heal-loop` skill, and the run analysis that feeds it is… |
-| `skills/app-test-author/references/local-adaptations.md` | 10,200 | before Phase 1; tool mapping, dialect detection, user id, self-provisioning, readiness pair, walk discipline, Phase 1 rubric and coverage rule, failure table |
+| `skills/app-test-author/references/heal.md` | 2,600 | a heal run: fixing test cases whose last execution failed on a locator; the unattended form is the `app-test-heal-loop` skill, and the run analysis that feeds it is… |
+| `skills/app-test-author/references/local-adaptations.md` | 10,300 | before Phase 1; tool mapping, dialect detection, user id, self-provisioning, readiness pair, walk discipline, Phase 1 rubric and coverage rule, failure table |
 | `skills/app-test-author/references/local-rules.md` | 21,500 | at the start of Phase 2; the rulebook: step grammar, locator vocabulary, assertions, safety |
 | `skills/app-test-author/references/multi-user.md` | 900 | a scenario involves more than one person: `user` on a step, each user's browser, and seeing another user's change |
 | `skills/app-test-author/references/network-rules.md` | 2,800 | a scenario is about the network: a call that fails, is slow, gets a set answer or goes out changed (a network rule), or a user going offline (`go_offline` /… |
 | `skills/app-test-author/references/parallel-authoring.md` | 3,700 | right after the sign-in: the saved sign-in, the run file, dispatch, reports and questions, the end-of-run clean-up |
 | `skills/app-test-author/references/platform-tool-modes.md` | 2,000 | a test-user, update, auto-heal, reconcile or suite/plan-management run |
-| `skills/app-test-author/references/platform-tools.md` | 5,000 | before the first app-testing MCP call and the first submission of a session; the tools table, case reads and the element write pipeline |
+| `skills/app-test-author/references/platform-tools.md` | 5,100 | before the first app-testing MCP call and the first submission of a session; the tools table, case reads and the element write pipeline |
 <!-- /gen:contents -->
 
 ## Limits
@@ -97,8 +97,11 @@ Read tool:
   `api_request` step — a scenario or the person's prompt describes a step
   that calls an API, however it's phrased (a `curl` command, "call the API",
   "api req", "req api", "hit this endpoint", or anything else meaning the
-  same — never gated on matching one exact keyword or phrase), or a value to
-  save and reuse from one.
+  same — never gated on matching one exact keyword or phrase), a value to
+  save and reuse from one, or a call to poll with `until` until a field of
+  its reply reaches an expected value. A test made only of `api_request`
+  steps and `stored_value` assertions runs page-free (`requiresBrowser: false`),
+  with no browser page to walk: author those steps without a page walk.
 
 They bind in full, except where this file differs, and this file wins there.
 Skip the test-user sign-in and the platform-tool modes: the main session owns

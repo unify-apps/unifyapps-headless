@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-test-data/references/cleanup.md, kept the same until every loop reads this one. -->
 # Clean up seeded data
 
 Only when the person asks. Deletes follow [shared rules](../../../rules/rules.md#unifyapps-headless-ownership).

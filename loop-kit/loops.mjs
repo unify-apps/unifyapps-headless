@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/* loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/loops.mjs. The twin test keeps both the same until every caller uses this one. */
 // CLI for the native fix, build, scope, create-test and run-test loops and their helpers.
 // Node 22+, no dependencies. It wraps the native-* block
 // scripts (native-device-pool's device-pool for the pool and the device queue) and UnifyApps Headless's own CLI

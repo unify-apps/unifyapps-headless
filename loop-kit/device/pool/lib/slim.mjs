@@ -1,7 +1,6 @@
-// loop-kit's copy of skills/native-loops/native-device-pool/scripts/lib/slim.mjs. The twin test keeps both the same until every caller uses this one.
 // Slim pool simulators: the background services in slim-services.mjs stay off, so each simulator
 // with the Preview app takes about 1.4 GB instead of 3.4–5.2 GB and a laptop holds about twice
-// as many (loop-orchestrator's capacity.mjs sizes the pool for it).
+// as many (loop-kit's capacity.mjs sizes the pool for it).
 //
 // The list goes into the store launchd_sim reads at start (sim-store.mjs) while the simulator is
 // shut down, so it boots slim with no launchctl call and no extra reboot. The store keeps it across

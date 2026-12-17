@@ -1,5 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-feature-recipes/SKILL.md, kept the same until every loop reads this one. -->
-
 # Feature recipes
 
 A recipe is a reference note for one common feature. It tells the build

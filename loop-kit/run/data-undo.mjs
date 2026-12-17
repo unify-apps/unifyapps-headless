@@ -1,8 +1,7 @@
 #!/usr/bin/env node
-// loop-kit's copy of skills/native-loops/loop-test-data/scripts/data-undo.mjs. The twin test keeps both the same until every caller uses this one.
 // The undo log of a run's data changes: one JSON line per change, written BEFORE the change, so a job that
 // dies halfway leaves everything needed to put the record back. Append-only; a restore is one more line.
-// Node 22, no packages. Format and rules: skills/native-loops/loop-test-data/references/undo-log.md.
+// Node 22, no packages. Format and rules: loop-kit/app/test-data/references/undo-log.md.
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';

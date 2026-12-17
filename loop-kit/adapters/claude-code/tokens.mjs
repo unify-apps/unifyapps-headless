@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/tokens.mjs. The twin test keeps both the same until every caller uses this one.
 // Token use of a session, summed from Claude Code's transcripts — only when asked.
 //   <projects>/<cwd slug>/<session>.jsonl                 the main session
 //   <projects>/<cwd slug>/<session>/subagents/*.jsonl     each subagent, with <name>.meta.json

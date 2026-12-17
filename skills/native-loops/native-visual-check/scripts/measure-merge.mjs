@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { MEASURED_SCHEMA, box, readJson, writeJson } from './lib/schemas.mjs';
 import { deriveOffsets, toPageElements, elementKey, axKind, axText } from './lib/page-offset.mjs';
-import { decodePngFile, readIhdrFile, rowLuminance } from './lib/png.mjs';
+import { decodePngFile, readIhdrFile, rowLuminance } from '../../../../loop-kit/app/png.mjs';
 import { mergeAxIntoNative, parseDescribe } from './lib/ax-describe.mjs';
 import { classifyOverlays } from './lib/overlays.mjs';
 

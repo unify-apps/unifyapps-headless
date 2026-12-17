@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/share.mjs. The twin test keeps both the same until every caller uses this one.
 // `log share`: a short anonymised summary of a run for the person's /ua:give-feedback
 // remarks. give-feedback already uploads the redacted session transcripts (every brief and
 // report), so this adds only the shape of the run: goal, stage timings, agents per type, skill

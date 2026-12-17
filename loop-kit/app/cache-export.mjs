@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/cache-export.mjs. The twin test keeps both the same until every caller uses this one.
 // `cache-export`: the page reads a test runner needs, written into the run folder before the
 // orchestrator queues a device check, because a test runner never calls UnifyApps Headless.
 //

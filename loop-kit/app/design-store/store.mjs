@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/native-design-spec/scripts/lib/store.mjs. The twin test keeps both the same until every caller uses this one.
 // The solution design store: <solution>/design/<app-id>/ with design.md (the index), sources/ (files as given),
 // screens/<screen>.png (one reference per screen and state) and specs/<screen>.json (+ .region-map.json).
 // A screen is a page in one state: `home` (idle) or `home--empty`. design.md is for people and agents to read;

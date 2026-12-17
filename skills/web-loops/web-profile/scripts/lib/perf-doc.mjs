@@ -1,10 +1,10 @@
 // perf.json for a WEB run: schema loops.perf/1 with "platform": "web", the metric table
-// the orchestrator's perf-json.mjs keeps as WEB_METRICS, checked by its checkPerf, rendered
+// loop-kit/app/perf/perf-json.mjs keeps as WEB_METRICS, checked by its checkPerf, rendered
 // by the orchestrator's `loops perf render`. Built from the *.web-step.json files of a run folder;
 // also turns the metrics past their thresholds into issue findings. Node 22, no dependencies.
 import fs from 'node:fs';
 import path from 'node:path';
-import { SCHEMA, WEB_METRICS, checkPerf, verdictFor } from '../../../../native-loops/loop-orchestrator/scripts/lib/perf-json.mjs';
+import { SCHEMA, WEB_METRICS, checkPerf, verdictFor } from '../../../../../loop-kit/app/perf/perf-json.mjs';
 import { STEP_SCHEMA } from './step.mjs';
 
 export { WEB_METRICS, checkPerf };

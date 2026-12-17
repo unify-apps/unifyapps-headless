@@ -1,5 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-route-map/SKILL.md, kept the same until every loop reads this one. -->
-
 # Native route map
 
 Build the app's navigation graph from page config and list the routes into one page. Reads only. UnifyApps Headless reads follow [shared rules](../../rules/rules.md#unifyapps-headless-ownership); `ua` below is UnifyApps Headless's own CLI, `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`.

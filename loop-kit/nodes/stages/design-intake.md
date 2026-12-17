@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/stages/design-intake.md, kept the same until every loop reads this one. -->
 # Stage: design intake
 
 Takes the design the person gives (Figma frames, an HTML prototype,

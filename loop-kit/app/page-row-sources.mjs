@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// loop-kit's copy of skills/native-loops/loop-test-data/scripts/page-row-sources.mjs. The twin test keeps both the same until every caller uses this one.
 // Lists what a page reads and writes, and which page input picks the rows, from UnifyApps Headless page configs.
 // Reads files only. Never calls the tenant.
 import { readFileSync, writeFileSync } from 'node:fs';

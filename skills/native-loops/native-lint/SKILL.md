@@ -6,7 +6,7 @@ user-invocable: false
 
 # Native lint
 
-Three checks that refuse, rewrite or warn before a write is spent. Each reads files or the UnifyApps Headless cache; none writes to a tenant. UnifyApps Headless reads follow [shared rules](../loop-orchestrator/references/rules.md#ua-ownership). The scripts run UnifyApps Headless's own CLI from the plugin they ship in, from the solution folder.
+Three checks that refuse, rewrite or warn before a write is spent. Each reads files or the UnifyApps Headless cache; none writes to a tenant. UnifyApps Headless reads follow [shared rules](../../../loop-kit/rules/rules.md#unifyapps-headless-ownership). The scripts run UnifyApps Headless's own CLI from the plugin they ship in, from the solution folder.
 
 | Situation | Read | Acceptance |
 | --- | --- | --- |

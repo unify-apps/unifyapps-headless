@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/design-store.md, kept the same until every loop reads this one. -->
 # The design store
 
 The approved design of an app, MOBILE or WEB, lives in the solution folder,

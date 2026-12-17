@@ -1,7 +1,7 @@
 // The loop runs a session started, read from the solution folder's `.nebula/loops/runs/`. `plan finish`
 // uses it so a plan a build or fix loop ran cannot close before that run's finish gate passed; `plan report`
 // and `plan revise` use it to print the live count of the run that runs the plan.
-// The loops CLI writes these files (skills/native-loops/loop-orchestrator/scripts/lib/runs.mjs and
+// The loops CLI writes these files (loop-kit/run/runs.mjs and
 // run-log.mjs); this reads them itself, because code in scripts/ does not import the skills' code.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -47,7 +47,7 @@ export function loopRunsNotPassed(home, sessionId) {
   });
 }
 
-const LOOPS_CLI = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'skills', 'native-loops', 'loop-orchestrator', 'scripts', 'loops.mjs');
+const LOOPS_CLI = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'loop-kit', 'loops.mjs');
 const BOARD_TIMEOUT_MS = 60_000;
 
 /**

@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/stages/test-and-fix.md, kept the same until every loop reads this one. -->
 # Stage: test-and-fix
 
 ## Contents
@@ -270,7 +269,7 @@ shot, slide off, Up, shot; one composite per page; each pair `changed` or
 
 As the [performance check](audit-perf.md) § Device says: the open twice, counts
 first: first paint, requests and native hangs. For a performance fix, follow
-[controlled comparisons](../../../skills/native-loops/loop-orchestrator/references/comparisons.md):
+[controlled comparisons](../../rules/comparisons.md):
 the same step, proven variants and matched conditions, with every required
 correctness check completed. The footer names both:
 `requests 9 → 4 · first paint 1.4 s → 0.9 s (repeat)`.

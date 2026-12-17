@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { box } from './schemas.mjs';
-import { decodePngFile, encodePng, resize, crop, composeSideBySide, readIhdrFile, samplePixel, hexOf } from './png.mjs';
+import { decodePngFile, encodePng, resize, crop, composeSideBySide, readIhdrFile, samplePixel, hexOf } from '../../../../../loop-kit/app/png.mjs';
 
 const CSS_PER_PT = 1.5;
 const MAX_TALL = 1200;

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "loops.perf/1",
   "title": "perf.json: every measurement of one performance check",
-  "description": "Checked by skills/native-loops/loop-orchestrator/scripts/lib/perf-json.mjs (references/perf-json.md is the full description). A WEB run's file is built by skills/web-loops/web-profile/scripts/profile.mjs build, which writes \"platform\": \"web\" and answers to perf-json.mjs WEB_METRICS. Rendered by `loops.mjs perf render <perf.json>`. Every path is relative to the run folder. A metric with no sample is listed in `unmeasured`, never guessed.",
+  "description": "Checked by loop-kit/app/perf/perf-json.mjs (loop-kit/app/perf/perf-json.md is the full description). A WEB run's file is built by skills/web-loops/web-profile/scripts/profile.mjs build, which writes \"platform\": \"web\" and answers to perf-json.mjs WEB_METRICS. Rendered by `loops.mjs perf render <perf.json>`. Every path is relative to the run folder. A metric with no sample is listed in `unmeasured`, never guessed.",
   "type": "object",
   "required": ["schema", "runId", "generatedAt", "scope", "app", "pages", "device", "mode", "verdict", "metrics", "steps", "network", "frames", "memory", "assets", "rerenders", "lists", "cpu", "findings", "notes", "unmeasured"],
   "$defs": {

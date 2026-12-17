@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/stages/audit-responsive.md, kept the same until every loop reads this one. -->
 # Check: responsive (WEB only)
 
 Does the page hold together at both widths it is used at: nothing wider than

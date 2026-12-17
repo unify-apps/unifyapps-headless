@@ -16,13 +16,13 @@ skills they use, and writes the solution's loops profile.
 
 ## Run it
 
-1. Load `ua:loop-orchestrator` and follow it for this skill (goal
+1. Read [stage runs](../../../loop-kit/rules/stage-runs.md) and follow it for this skill (goal
    `setup`): the platform, the run folder and the run log come from there. A
    missing health item never stops this skill: fixing it is the job.
    On a WEB app (`loops platform` answers it), say
    "This is a WEB app. Nothing to set up: the web loops install their own browser." and stop.
 2. Then the steps below, in order.
-3. Finish as the orchestrator's § Finish says, with the outputs below.
+3. Finish as [stage runs § Finish](../../../loop-kit/rules/stage-runs.md#finish) says, with the outputs below.
 
 ## When
 
@@ -44,7 +44,7 @@ never updates UnifyApps Headless, and never touches `.gitignore`.
    **baguette** (it needs Xcode 26 and macOS 15 or later; checked against an
    iOS 18 simulator, and used as the viewer and farm only when its input does
    not work there), the Preview app, ports 3001 and 8421, the open-file table, and the laptop's size with the pool and agent
-   limit it suggests ([limits](../loop-orchestrator/references/limits.md)).
+   limit it suggests ([limits](../../../loop-kit/rules/limits.md)).
    For the Figma row, which only the model can check, call
    `mcp__claude_ai_Figma__whoami` or `mcp__figma__whoami` once (or run the `setup-toolchain` workflow,
    which probes every row in parallel with `loops doctor --only <check> --json`
@@ -90,7 +90,7 @@ never updates UnifyApps Headless, and never touches `.gitignore`.
    (`ask`, `draft-only`), the max passes (3, 5, 8; default 4) with the test
    users as free text (`withData=<user>; empty=<user>`, names only, never a
    password). Write it with `loop-preflight`'s
-   [profile](../loop-preflight/references/profile.md) script to
+   [profile](../../../loop-kit/preflight/references/profile.md) script to
    `<solution>/.nebula/loops/profile.json`; show it back.
 2. **One memory line**, so every teammate's session finds the profile:
    `ua memory remember notes "Loops profile: app <name> (<id>); design <source>; max passes <n>; publish <policy>; test users <withData>, <empty>"`.

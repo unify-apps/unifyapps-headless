@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/workflows/setup-toolchain.js. The twin test keeps both the same until every caller uses this one.
 export const meta = {
   name: 'setup-toolchain',
   description: 'Probe every tool the loops need on this laptop, one agent per check, and list the fixes to approve. Installs nothing.',
@@ -14,7 +13,7 @@ export const meta = {
 // `afterInstalls` is only passed through so the run after the installs has different args: an identical
 // script with identical args would be answered from the resume cache instead of probing again.
 const { cwd, afterInstalls, pluginRoot } = args ?? {}
-if (!pluginRoot) throw new Error('args.pluginRoot is required: the UnifyApps Headless plugin folder that holds loop-kit/loops.mjs; was skills/native-loops/loop-orchestrator')
+if (!pluginRoot) throw new Error('args.pluginRoot is required: the UnifyApps Headless plugin folder that holds loop-kit/loops.mjs')
 if (!cwd) throw new Error('args.cwd is required: the solution folder the setup runs in')
 
 const CHECKS = [

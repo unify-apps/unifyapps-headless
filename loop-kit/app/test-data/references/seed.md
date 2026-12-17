@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-test-data/references/seed.md, kept the same until every loop reads this one. -->
 # Seed a test record
 
 Writes go through `ua:fde-agent` only, as [shared rules](../../../rules/rules.md#unifyapps-headless-ownership) say. Every id goes in the [manifest](../../../rules/rules.md#safety).

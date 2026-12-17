@@ -1,5 +1,5 @@
 // Regions are the top-level parts of the frame the visual check measures one at a time.
-import { slug } from '../args.mjs';
+import { slug } from '../../../../../../loop-kit/app/design-store/args.mjs';
 
 export const DEFAULT_EXCLUDE = 'status ?bar|home ?indicator|dynamic island|notch';
 

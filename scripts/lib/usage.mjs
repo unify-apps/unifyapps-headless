@@ -596,7 +596,7 @@ const HELP = {
     args: [{ name: '<ai-agent>', description: 'Its id or its name.' }],
     flags: { change: 'output, input, field-rename, field-delete, delete or logic. Without it, every user is listed as affected.' },
     required: ['<ai-agent>'],
-    notes: ['A stale or uncached page or automation, and every AI agent, is listed as unknown rather than left out. The same wiring is in .nebula/solution-map.md.'],
+    notes: ['A stale or uncached page or automation is listed as unknown rather than left out, and so is an AI agent whose cached record was not read or whose record lets it call another agent as a tool. The same wiring is in .nebula/solution-map.md.'],
   },
   'entity link': {
     summary: 'Print the platform link for one entity, or with --refs the links and the entity table of several, for a build done outside a plan. An app, code-app or page also gets its preview link, the live view to open in the Claude desktop browser pane.',

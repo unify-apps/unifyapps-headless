@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/native-device-pool/references/pool.md, kept the same until every loop reads this one. -->
 # The simulator pool
 
 Goal: `N` simulators named `ua-sim-01` … `ua-sim-<NN>`, all on one iOS runtime, each with the Preview app installed, booted headless, recorded in `$LOOPS_HOME/pool.json`. Below, `S="${CLAUDE_PLUGIN_ROOT}/loop-kit/device/pool"`; every command also takes `--json`, and prints JSON on its own when stdout is not a terminal.

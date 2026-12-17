@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/stages/test-author.md, kept the same until every loop reads this one. -->
 # Stage: test-author
 
 Keep test creation and execution separate. The test loops are WEB only: on a

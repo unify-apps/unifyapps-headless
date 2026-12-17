@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/issues.mjs. The twin test keeps both the same until every caller uses this one.
 // Issue logs in the shared Markdown format (references/formats.md "Issue log"): a header of
 // "- Key: value" lines, then one table per page (a "Cross-page (app shell)" table first). The
 // columns, in this order (the first nine are required, the others optional):

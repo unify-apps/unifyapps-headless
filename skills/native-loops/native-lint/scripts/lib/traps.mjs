@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loopsHome } from '../../../native-device-pool/scripts/lib/home.mjs';
+import { loopsHome } from '../../../../../loop-kit/device/pool/lib/home.mjs';
 
 const ID_PREFIX = /^(?:b|evt|act|var|func|fd|e|nav|ds|f|q|t)_/u;
 const SNAKE = /^[a-z0-9]+(?:_[a-z0-9]+)+$/u;

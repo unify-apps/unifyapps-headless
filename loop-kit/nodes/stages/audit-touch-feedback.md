@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/stages/audit-touch-feedback.md, kept the same until every loop reads this one. -->
 # Check: touch feedback (MOBILE) · interaction (WEB)
 
 ## Contents

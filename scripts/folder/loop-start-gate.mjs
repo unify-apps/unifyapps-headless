@@ -9,11 +9,11 @@ import { UA_HOME, atomicFile, sessionIdPattern } from '../lib/session-paths.mjs'
 
 const folder = () => path.join(UA_HOME, 'session', 'start-check');
 const recordFile = (sessionId) => path.join(folder(), `${sessionId}.json`);
-const START_CHECK = 'node "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/loop-preflight/scripts/start-check.mjs"';
+const START_CHECK = 'node "${CLAUDE_PLUGIN_ROOT}/loop-kit/adapters/claude-code/preflight/start-check.mjs"';
 // A person typing /ua:<x>-loop, or Claude loading it with the Skill tool.
 const LOOP_LOAD = /<command-name>\/ua:([a-z0-9-]+-loop)<\/command-name>|"name":"Skill","input":\{"skill":"\/?ua:([a-z0-9-]+-loop)"/u;
 // The scripts that drive a browser or a device for a loop. The loops call the device pool through device-pool.mjs.
-const BROWSER_OR_DEVICE = /(?:app-verify\/scripts\/browser|app-test-discover-loop\/scripts\/walk|web-browser\/scripts\/measure-blocks)\.mjs|native-device-pool\/scripts\/device-pool\.(?:mjs|sh)|loop-kit\/device\/pool\/device-pool\.(?:mjs|sh)/u;
+const BROWSER_OR_DEVICE = /(?:app-verify\/scripts\/browser|app-test-discover-loop\/scripts\/walk|web-browser\/scripts\/measure-blocks)\.mjs|loop-kit\/device\/pool\/device-pool\.(?:mjs|sh)/u;
 // Installing the browser opens no page and reaches no tenant, so an install alone is never held. Every other browser call in the same command still is.
 const BROWSER_INSTALL = /app-verify\/scripts\/browser\.mjs["']?\s+--install(?=[\s;&|]|$)/gu;
 
@@ -102,6 +102,6 @@ export function startCheckDenyReason(input, { lastLoop = lastLoopLoaded, records
     if (fresh && answer.status === 'ok') return null;
     const run = `${START_CHECK} run --loop ${loaded.loop}`;
     if (fresh) return `The start check for ${loaded.loop} answered "${answer.line}". Do that step, then run it again: ${run}. Nothing in this loop runs until it answers START ok.`;
-    return `${loaded.loop} has not run its start check yet. Run it now, once, before any builder, browser or device step: ${run}, with --run <the run folder> when it already exists (skills/native-loops/loop-preflight/references/start-check.md). A START stop line ends the run with its one step; a warning is said once and the run goes on.`;
+    return `${loaded.loop} has not run its start check yet. Run it now, once, before any builder, browser or device step: ${run}, with --run <the run folder> when it already exists (loop-kit/preflight/references/start-check.md). A START stop line ends the run with its one step; a warning is said once and the run goes on.`;
   } catch { return null; }
 }
