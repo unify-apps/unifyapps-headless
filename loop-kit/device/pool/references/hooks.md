@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/native-device-pool/references/hooks.md, kept the same until every loop reads this one. -->
 # The guard hooks
 
 ## Contents

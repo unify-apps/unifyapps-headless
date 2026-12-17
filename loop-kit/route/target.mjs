@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/target.mjs. The twin test keeps both the same until every caller uses this one.
 // What an ask is about, and which loop runs it. The generic commands (/ua:scope-loop, build-loop,
 // repair-loop, test-loop, review-loop) sort the words after the command into a ticket, a design link,
 // an entity or plain words (classifyRef), resolve an entity against the cache (decideTarget with

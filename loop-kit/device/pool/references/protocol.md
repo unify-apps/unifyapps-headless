@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/native-device-pool/references/protocol.md, kept the same until every loop reads this one. -->
 # Device-step protocol
 
 What a loop does in every device phase, in this order. Steps 1 and 8 are the reservation; 2 to 6 are preconditions the history showed were skipped (Home behind sign-in, a stale tree after a save, a device check on the wrong app version); 7 is the work. Argent tool names are the MCP names; a builder without the MCP runs the same tools as `argent run <tool> --args '<json>'` from Bash with its own reservation; the [Bash guard](hooks.md#the-bash-guard-argent-run-and-friends) applies the same rules to those calls, so name the reserved udid in `--args` or `--udid`. Below, `S="${CLAUDE_PLUGIN_ROOT}/loop-kit/device/pool"`.

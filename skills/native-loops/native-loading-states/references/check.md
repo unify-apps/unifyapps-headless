@@ -10,7 +10,7 @@
 - The fix task
 
 A test runner serves one `loading` request per page and pass, on its own
-reserved simulator, after the [protocol](../../native-device-pool/references/protocol.md)
+reserved simulator, after the [protocol](../../../../loop-kit/device/pool/references/protocol.md)
 steps 2–6 put the app's draft on screen. It writes into
 `R/loading/<pageId>/pass-<n>/`. It looks at one composite per page and taps
 only to reach the page.
@@ -86,7 +86,7 @@ orchestrator's doctor check installs it.
    whose frames fall inside the band; with the run's `cache/<pageId>/outline.json`,
    give the region's block name and id when one matches.
 4. **One issue per confirmed finding** in `issues/loading-<pageId>-<n>.md`,
-   the issue log shape ([formats](../../loop-orchestrator/references/formats.md) § Issue log):
+   the issue log shape ([formats](../../../../loop-kit/rules/formats.md) § Issue log):
    id `UI<n>-<nn>` (n the pass), check `ui`, severity `major`, kind `state`,
    device `device`, owner `page`, and:
 

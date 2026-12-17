@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/native-device-pool/scripts/lib/state.mjs. The twin test keeps both the same until every caller uses this one.
 // Machine-wide state for the loops: one folder of small JSON files, no daemon.
 // Every reservation, lock, page lock and waiter ticket is one file in the same
 // envelope, so one reaper and one staleness rule cover all of them.

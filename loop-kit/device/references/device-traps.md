@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/device-traps.md, kept the same until every loop reads this one. -->
 # Device-proven traps
 
 What a MOBILE page does on the phone that its config, the builder's read-back

@@ -18,7 +18,11 @@ run_, step 4).
 **A suite and a plan are genuinely different entities, one level apart, not
 a rename of each other:** a **suite** groups test **cases** (`testCaseIds`);
 a **plan** groups **suites** (`testSuiteIds`) and adds scheduling
-(`scheduleConfig`, `executionStrategy`). Membership always points down — a
+(`scheduleConfig`, `executionStrategy`). A suite whose `caseSelectionMode`
+is `FILTERED` holds no ids: its `caseFilter` is matched against the app's
+cases each time a run starts. A plan checks its filtered suites when it is
+triggered (a plan whose suites all match nothing is refused) and matches
+each one again when that suite's turn comes. Membership always points down — a
 suite lists the cases in it, a plan lists the suites in it — never the
 reverse: a test case has no writable suite field of its own (see
 `platform-tools.md`, _Which fields are safe to `set`_).
@@ -49,13 +53,20 @@ same in the interactive run and the create loop:
   `interfaceId`, `name`, `testCaseIds`: [the case id]). One that exists
   and does not hold the case: `update_test_suite` (`url`, `id`,
   `expectedVersion`: the row's `version`, `addTestCaseIds`: [the case id]). One that already holds it: nothing.
+  The `fetch_test_suites` row does not say whether a suite is filtered, so
+  read one that exists with `get_test_suite` first. One whose
+  `caseSelectionMode` is `FILTERED`: nothing, since its filter decides its
+  cases; report that the case joins it only if it matches the filter. If
+  `update_test_suite` refuses with "takes its cases from its filter", the
+  suite became filtered since that read: the same.
 - **The plan is the app's.** Its name is `<app name> · Regression`, one per
   app. Find it with `fetch_test_plans` the same way. None:
   `create_test_plan` (`url`, `interfaceId`, `name`, `testSuiteIds`:
   [the suite id]), with no schedule, so creating it runs nothing. One that
   exists and does not hold the suite: `update_test_plan` (`url`, `id`,
   `expectedVersion`: the row's `version`, `addTestSuiteIds`: [the suite id]). One that holds it: nothing.
-- **Read back before it counts.** `get_test_suite` must list the case and
+- **Read back before it counts.** `get_test_suite` must list the case (a
+  filtered suite lists none, so it is not checked) and
   `get_test_plan` must list the suite; a read-back that does not is
   reported with the case, never retried in a loop.
 - **Two matches for one name** (two suites named alike) is a finding: the

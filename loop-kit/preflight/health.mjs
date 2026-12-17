@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// loop-kit's copy of skills/native-loops/loop-preflight/scripts/health.mjs. The twin test keeps both the same until every caller uses this one.
 // One cheap read through the UnifyApps Headless CLI before a builder attempt is spent: is the folder set up, is the
 // sign-in alive, does the tenant (or the local bridge) answer. Reads only; never writes to the tenant.
 import path from 'node:path';

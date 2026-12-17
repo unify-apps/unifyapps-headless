@@ -10,7 +10,7 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { box, readJson, writeJson } from './lib/schemas.mjs';
 import { elementKey } from './lib/page-offset.mjs';
-import { decodePngFile, differingRowFraction } from './lib/png.mjs';
+import { decodePngFile, differingRowFraction } from '../../../../loop-kit/app/png.mjs';
 import { mergeAxIntoNative, parseDescribe } from './lib/ax-describe.mjs';
 import { classifyOverlays, contentExtent, findOpenedSheet, isBannerLabel } from './lib/overlays.mjs';
 import { loadArgentLib, makeClient, idle, describeWithRecovery, readAx } from './lib/argent-client.mjs';

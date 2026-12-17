@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-route-map/references/build.md, kept the same until every loop reads this one. -->
 # Build the routes
 
 You find every way into a page by reading config, not by tapping around. The output is a routes JSON file a device step walks, one tap per hop. Reads only; no tenant write, no device.

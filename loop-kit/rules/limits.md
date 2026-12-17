@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/limits.md, kept the same until every loop reads this one. -->
 # Limits
 
 Every limit a run keeps, where it comes from, and why. A run reads its

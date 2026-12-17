@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-feature-recipes/references/usage-tracking.md, kept the same until every loop reads this one. -->
 # Recipe: usage tracking
 
 ## Contents

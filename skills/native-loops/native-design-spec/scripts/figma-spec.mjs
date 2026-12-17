@@ -3,7 +3,7 @@
 // spec.json: every element's expected device values, each with the source it came from.
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
-import { installErrorLines, parseArgs, need, readJson, readJsonIfExists, writeJsonAtomic } from './lib/args.mjs';
+import { installErrorLines, parseArgs, need, readJson, readJsonIfExists, writeJsonAtomic } from '../../../../loop-kit/app/design-store/args.mjs';
 import { parseXml } from './lib/xml.mjs';
 import { parseCssExport, parseDesignContext } from './lib/css.mjs';
 import { parseSvgExport } from './lib/svg.mjs';

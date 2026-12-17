@@ -431,7 +431,7 @@ try {
   }
   for (const name of opencodeBuilders) if (config.agent?.[name]?.mode !== 'subagent') problems.push(`builder ${name} missing`);
   if (!config.command?.['ua:setup']?.template?.includes('`setup` skill')) problems.push('no /ua:setup command');
-  if (config.command?.['ua:loop-orchestrator']) problems.push('a skill marked user-invocable: false became a command');
+  if (config.command?.['ua:native-lint']) problems.push('a skill marked user-invocable: false became a command');
   if (Object.values(config.command ?? {}).some((command) => /^["']/u.test(command.description))) problems.push('a command description keeps its YAML quotes');
   if (!config.skills?.paths?.length || !config.skills.paths.every((dir) => fs.existsSync(dir))) problems.push('skill folders missing');
   // OpenCode applies the last rule whose key matches, the agent's after the config's.
@@ -531,7 +531,7 @@ try {
   if (!state.skills.get('setup')?.content) problems.push('the setup skill has no content');
   for (const skill of state.skills.values()) if (!fs.existsSync(skill.path) || /^["']/u.test(skill.description ?? '')) problems.push(`skill ${skill.id} has no SKILL.md at ${skill.path}, or a quoted description`);
   if (!state.commands.has('ua:setup')) problems.push('no /ua:setup command');
-  if (state.commands.has('ua:loop-orchestrator')) problems.push('a skill marked user-invocable: false became a command');
+  if (state.commands.has('ua:native-lint')) problems.push('a skill marked user-invocable: false became a command');
   await state.commands.get('ua:setup')?.execute({ sessionID: 's1', prompt: { text: 'switch solution' }, delivery: 'steer' });
   const sent = state.prompts[0];
   if (sent?.sessionID !== 's1' || sent.delivery !== 'steer' || !sent.text.includes('`setup` skill') || !sent.text.endsWith('switch solution')) problems.push(`/ua:setup sent ${JSON.stringify(sent)}`);

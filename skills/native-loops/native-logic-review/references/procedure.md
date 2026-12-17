@@ -1,10 +1,10 @@
 # Procedure
 
-One page, one run. Work from the solution folder (where UnifyApps Headless is set up for the app's tenant). Below, `R="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-logic-review/scripts"` and `L="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-lint/scripts"`. `UnifyApps Headless` commands below are UnifyApps Headless's own CLI (`node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`). Write every file to `OUT`: inside a UnifyApps Headless loop run, `<run>/findings/logic/<pageId>/` of the run folder ([shared rules § Run folder](../../loop-orchestrator/references/rules.md#run-folder)); on its own, `<solution folder>/.nebula/loops/reviews/<pageId>-<version>/`.
+One page, one run. Work from the solution folder (where UnifyApps Headless is set up for the app's tenant). Below, `R="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-logic-review/scripts"` and `L="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-lint/scripts"`. `ua` commands below are UnifyApps Headless's own CLI (`node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`). Write every file to `OUT`: inside a UnifyApps Headless loop run, `<run>/findings/logic/<pageId>/` of the run folder ([shared rules § Run folder](../../../../loop-kit/rules/rules.md#run-folder)); on its own, `<solution folder>/.nebula/loops/reviews/<pageId>-<version>/`.
 
 ## 1. Preflight
 
-Run [loop-preflight](../../loop-preflight/SKILL.md) `check`. Read `.nebula/loops/profile.json`. Stop when `app.type` is not `MOBILE`; on a WEB app, say "This is a WEB app. Use /ua:repair-loop <app>; its find-issues way in runs the logic check." and stop.
+Run [loop-preflight](../../../../loop-kit/preflight/preflight.md) `check`. Read `.nebula/loops/profile.json`. Stop when `app.type` is not `MOBILE`; on a WEB app, say "This is a WEB app. Use /ua:repair-loop <app>; its find-issues way in runs the logic check." and stop.
 
 ## 2. Pin the version
 
@@ -33,4 +33,4 @@ Follow [verify](verify.md). It decides `simulator` or `mcp-only` and proves the 
 
 ## 7. Report
 
-Write `review.json` and `review.md` per [report](report.md). Inside `native-audit` (and the fix loop's quick audit) the logic check stops here: each finding becomes one issue on the board ([formats](../../loop-orchestrator/references/formats.md)), and fixing is the `fix` goal. On its own, show the person the table and ask which findings to fix, as one multi-select question, the blocking ones pre-marked as recommended. Fix nothing they did not pick. Each picked fix goes through [native-measured-fix](../../native-measured-fix/SKILL.md), one fix per call. Never publish.
+Write `review.json` and `review.md` per [report](report.md). Inside `native-audit` (and the fix loop's quick audit) the logic check stops here: each finding becomes one issue on the board ([formats](../../../../loop-kit/rules/formats.md)), and fixing is the `fix` goal. On its own, show the person the table and ask which findings to fix, as one multi-select question, the blocking ones pre-marked as recommended. Fix nothing they did not pick. Each picked fix goes through [native-measured-fix](../../native-measured-fix/SKILL.md), one fix per call. Never publish.

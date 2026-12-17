@@ -1,7 +1,7 @@
 ---
 user-invocable: false
 name: governance-assignment
-description: "Gives a role to a person or a team on a UnifyApps tenant, tenant-wide or for one app, and reads what they hold before changing it (the role assignment on the Users and Teams editors). Covers the one fact that makes this dangerous — an assignment replaces every role the person or team held in that scope, so a call naming one role takes the rest away — how the dry run is the only moment the roles about to be taken away can still be seen, why two assignments at the same time mean last one wins, and the difference between a tenant-wide grant and an app-scoped one. Also holds the walkthrough that joins a new person, a team, a role and its permissions into working access. Load it for any ask to give someone a role, change or take away the roles they hold, or work out why a person with the right role still cannot do something."
+description: "Gives a role to a person or a team on a UnifyApps tenant, tenant-wide or for one app, and reads what they hold before changing it (the role assignment on the Users and Teams editors). Covers the one fact that makes this dangerous — an assignment replaces every role the person or team held in that scope, so a call naming one role takes the rest away — how the dry run is the only moment the roles about to be taken away can still be seen, why two assignments at the same time mean last one wins, and the difference between a tenant-wide grant and an app-scoped one. Also covers how an automation running as an app user checks whether that user holds a role, which the platform's role lookup refuses. Also holds the walkthrough that joins a new person, a team, a role and its permissions into working access. Load it for any ask to give someone a role, change or take away the roles they hold, or work out why a person with the right role still cannot do something."
 ---
 
 ## What an assignment is
@@ -119,6 +119,32 @@ old list back, which is why `previousRoleIds` matters: once the call has
 answered, that list is the only record of what was there. Keep it before moving
 on.
 
+## Checking a role at run time
+
+An automation inside an app runs as whoever opened the app, and an **app user**
+is not a full platform user. The built-in **Fetch users roles** node
+(`standard_entities_fetch_users_roles`) is refused for that caller, even when the
+roles asked for are the caller's own, so an automation cannot decide anything
+from a role lookup. Which permission would let an app user read its own roles is
+not known.
+
+The check that works reads team membership instead of roles. Put the people who
+should pass in a team, and have the automation compare the run's own user
+against that team:
+
+1. **Make a team** for the people the automation should let through, and put
+   them on it — `governance-people`.
+2. **Give the team the role**, not each person, so the access and the check
+   agree — the assignment above.
+3. **In the automation, read the caller's teams.** `USER.staticUserGroups` is on
+   the run's user with no lookup — the teams the caller is on — and
+   `USER.dynamicUserGroups` holds the ones the rules put them on. Pass when
+   either holds the team's id.
+
+Compare the id, not the name: a team name is not unique. Nothing else about the
+check belongs here: how an automation reads `USER` and branches on it is
+`automation-runtime`.
+
 ## Traps that answer 200 and do the wrong thing
 
 Only the ones the tools cannot stop for you.
@@ -171,3 +197,6 @@ Say plainly that these are not available, and do not look for another way.
   reported, but no app-scoped assignment has been seen taking effect for a
   person signing in.
 - Assigning by role **name** rather than id *(unverified)*.
+- A run-time check reading the caller's teams off `USER` instead of a role
+  lookup *(unverified)*: the fields are there for every run, but no automation
+  has been seen deciding from them.

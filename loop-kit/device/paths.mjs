@@ -1,6 +1,5 @@
 // The device layer's paths: everything loop-kit/run/paths.mjs gives, plus the device pool's scripts, the iOS runtime,
-// and LOOPS_HOME after the one-time move from ~/.agentic-loops, which the device pool owns. Copied from the loop
-// orchestrator's lib/paths.mjs (BLOCKS points at loop-kit/device/pool instead of native-device-pool).
+// and LOOPS_HOME after the one-time move from ~/.agentic-loops, which the device pool owns.
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -19,7 +18,7 @@ export const BLOCKS = {
 
 /**
  * LOOPS_HOME, after the one-time move from ~/.agentic-loops. The move belongs to
- * native-device-pool (lib/home.mjs); it runs here first because this CLI may be the first
+ * the device pool (pool/lib/home.mjs); it runs here first because this CLI may be the first
  * thing to write into the new folder, and a folder that exists blocks the move.
  */
 export async function loopsHome(env = process.env) {
@@ -31,7 +30,7 @@ export async function loopsHome(env = process.env) {
       const mod = await import(pathToFileURL(BLOCKS.home).href);
       if (typeof mod.migrateLegacyHome === 'function') mod.migrateLegacyHome({ from: legacy, to: target });
     } catch {
-      // native-device-pool is not beside us: the next device-pool call moves it
+      // the device pool did not load: its next call moves it
     }
   }
   return target;

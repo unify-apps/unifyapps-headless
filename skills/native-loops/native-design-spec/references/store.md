@@ -9,7 +9,7 @@
 - [From the store to a run](#from-the-store-to-a-run)
 - [Figma frames into the store](#figma-frames-into-the-store)
 
-The design store's rules (what approved means, captured once, no real data in references) are in the loops' [design store](../../loop-orchestrator/references/design-store.md). This page is how `store.mjs` keeps it. Below, `S="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-design-spec/scripts"`; every command takes `--app <appId>`, `--solution <dir>` (default: the current folder) and `--json`, and answers `--help`.
+The design store's rules (what approved means, captured once, no real data in references) are in the loops' [design store](../../../../loop-kit/app/references/design-store.md). This page is how `store.mjs` keeps it. Below, `S="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-design-spec/scripts"`; every command takes `--app <appId>`, `--solution <dir>` (default: the current folder) and `--json`, and answers `--help`.
 
 ## Layout
 

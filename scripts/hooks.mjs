@@ -17,7 +17,7 @@ import { readChatTasks, readLiveSessions, readPlans } from './folder/solution-wo
 import { GUIDE_NAME, UA_CLI, pluginVersion, writeSolutionGuide } from './folder/solution-guide.mjs';
 import { buildSessionSnapshot, pendingSaveLine } from './lib/session-snapshot.mjs';
 import { loopsHealthLine } from './folder/loops-health.mjs';
-import { approveDelete, dropDelete, pendingSummaryShown, recordFailedYes } from './folder/delete-yes.mjs';
+import { approveDelete, dropDelete, isWaitingDelete, pendingSummaryShown, recordFailedYes } from './folder/delete-yes.mjs';
 import { recordClaudeProcess } from './folder/claude-process.mjs';
 import { clientHost, UNIFYAPPS_HOST } from './lib/client-host.mjs';
 import { ledgerLine } from './lib/ledger.mjs';
@@ -243,18 +243,20 @@ export function recordApprovals(event) {
   if (!answers || typeof answers !== 'object') return;
   for (const [question, answer] of Object.entries(answers)) {
     // One question may name several deletes, so a cleanup is one question.
-    // A yes counts for all of them or for none: every id named must be
-    // waiting and have its own summary in the question, so a list with one
-    // hidden delete approves nothing. A "no" drops every id named.
+    // A yes counts for all the waiting ones or for none: each must have its
+    // own summary in the question, so a list with one hidden delete approves
+    // nothing. An id named that no longer waits (its call already went
+    // through) is passed over. A "no" drops every id named.
     const ids = [...new Set([...question.matchAll(/\((d_[0-9a-f]{6})\)/gu)].map((match) => match[1]))];
     if (!ids.length) continue;
     // A "yes" that hid a summary approves nothing; the mismatch is recorded on
     // each pending id, not silently dropped, so the next refusal can say a yes
     // was seen but did not count.
     try {
-      if (!/^yes/iu.test(String(answer ?? '').trim())) for (const id of ids) dropDelete(id);
-      else if (ids.every((id) => pendingSummaryShown(id, question))) for (const id of ids) approveDelete(id, question);
-      else for (const id of ids) recordFailedYes(id);
+      if (!/^yes/iu.test(String(answer ?? '').trim())) { for (const id of ids) dropDelete(id); continue; }
+      const waiting = ids.filter(isWaitingDelete);
+      if (waiting.every((id) => pendingSummaryShown(id, question))) for (const id of waiting) approveDelete(id, question);
+      else for (const id of waiting) recordFailedYes(id);
     } catch { /* a missed yes only asks again */ }
   }
 }

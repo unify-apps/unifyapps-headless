@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/native-device-pool/scripts/lib/argent.mjs. The twin test keeps both the same until every caller uses this one.
 // Run one argent tool from Node: `argent run <tool> --args '<json>'`, JSON back.
 // Builders without the argent MCP drive the device this way from Bash, and the
 // protocol scripts use the same call, so tool names stay the MCP names.

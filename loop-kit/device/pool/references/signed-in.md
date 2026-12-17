@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/native-device-pool/references/signed-in.md, kept the same until every loop reads this one. -->
 # Signed in: one sign-in, copied to the pool
 
 An agent cannot type a password, and a new simulator is signed out. So a

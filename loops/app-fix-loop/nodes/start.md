@@ -23,7 +23,7 @@ signed in, and how many browsers the checks may run at once. The front door's st
 4. Signed in: `node "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" R/<piece>/runners/web-1/browser open-page "https://<host>/p/0/interfaces/<appId>/preview/<path of any page>"`,
    then `node "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" R/<piece>/runners/web-1/browser close`.
    A code app opens its engine preview route instead (`https://<host>/agent-api/preview/b/<appId>/main`).
-5. `node "${CLAUDE_PLUGIN_ROOT}/skills/web-loops/web-browser/scripts/capacity.mjs" --json`: `browsers` is how many
+5. `node "${CLAUDE_PLUGIN_ROOT}/loop-kit/device/browser-capacity.mjs" --json`: `browsers` is how many
    test runners the checks may start.
 6. The app's PRD, when `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" prd list`
    names one: `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs" prd get <app> --part prd`

@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/capacity.mjs. The twin test keeps both the same until every caller uses this one.
 // How many simulators and agents this laptop runs at once.
 //
 //   pool   = min(floor((RAM_GB - 10) / GB), floor(perfCores / CORES), MAX), at least 1

@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/native-device-pool/scripts/cmd/status.mjs. The twin test keeps both the same until every caller uses this one.
 // `status` and `config`.
 import { getPath, listRecords, parseValue, readJson, setPath, stalenessReason, statePaths, writeConfig } from '../lib/state.mjs';
 import { liveReservations, liveSessions, readPool } from './context.mjs';

@@ -9,7 +9,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { figmaCallsOf, installErrorLines, parseArgs, need, num, readJson, readJsonIfExists, writeJsonAtomic } from './lib/args.mjs';
+import { figmaCallsOf, installErrorLines, parseArgs, need, num, readJson, readJsonIfExists, writeJsonAtomic } from '../../../../loop-kit/app/design-store/args.mjs';
 import { buildSpec, mergeRegionMap } from './lib/spec/build.mjs';
 import { formatSummary, summarize } from './lib/spec/summary.mjs';
 import { HTML_EXCLUDE, measureToSources, readMeasure } from './lib/html-measure.mjs';
@@ -19,7 +19,7 @@ import * as cache from './lib/cache.mjs';
 import {
   addSource, specFile, ensureStore, findEntry, isWeb, loadStore, parseWidths, platformOf, regionMapFile, screenEntry, screenFile, screenKey, screenOf,
   storeDir, WEB_WIDTHS, webWidthOfPicture, widthsOf, writeIndex,
-} from './lib/store.mjs';
+} from '../../../../loop-kit/app/design-store/store.mjs';
 
 const HELP = `store — the solution design store <solution>/design/<app-id>/ (design.md, sources/, screens/, specs/).
 

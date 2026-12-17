@@ -62,14 +62,14 @@ its full name too.
 ## What you can read
 
 Already loaded: `agent-builder`, `ua-safety`, `ua-secure-by-default`. Everything else you may read is
-below: 21 files, about 42,000 words. Before your first tool call, pick every row
+below: 21 files, about 42,100 words. Before your first tool call, pick every row
 your tasks need and read them all in one batch of parallel Read calls. For a file
 over 1,500 words, read its `## Contents` list first, then only the sections you need.
 Load a skill (a `SKILL.md` row) with the Skill tool.
 
 | File | Words | Read it when |
 |---|---|---|
-| `skills/agent-builder/references/writing-good-agents.md` | 5,000 | before writing or changing an agent's instructions, tasks or tool descriptions |
+| `skills/agent-builder/references/writing-good-agents.md` | 5,100 | before writing or changing an agent's instructions, tasks or tool descriptions |
 | `skills/agent-knowledge/references/diagnosis.md` | 400 | an agent answers "not in my knowledge", answers wrong, or a source does not finish |
 | `skills/agent-knowledge/references/sets.md` | 500 | creating, changing, publishing or deleting a knowledge set, or giving it to agents |
 | `skills/agent-knowledge/references/sources.md` | 800 | adding or changing a source: each kind's inputs, what the screens fill in, and which change re-indexes |

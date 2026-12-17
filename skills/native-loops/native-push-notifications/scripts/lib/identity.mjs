@@ -1,7 +1,7 @@
 // What the person gives before anything reaches the tenant: the bundle identifier, the
 // notification colour and the notification icon. Pure, no tenant.
 import fs from 'node:fs';
-import { readIhdr } from '../../../native-visual-check/scripts/lib/png.mjs';
+import { readIhdr } from '../../../../../loop-kit/app/png.mjs';
 
 // The bundle identifier grammar the platform checks, rule for rule. One value becomes both the
 // iOS bundle id and the Android package name, so Android's stricter rules apply. It is permanent

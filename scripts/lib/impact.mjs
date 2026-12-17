@@ -18,6 +18,13 @@ export const CERTAINTY = Object.freeze({ FOUND: 'found', NO_CHANGE: 'no-change',
 
 const CALLER_KINDS = new Set([ENTITY_KINDS.APP, ENTITY_KINDS.PAGE, ENTITY_KINDS.AUTOMATION, ENTITY_KINDS.AGENT]);
 
+// An agent's tools are automations and objects (read by get_agent, absent from
+// the cache), so a cached agent can only be an unchecked caller of one of
+// those — unless its own record turns agents-as-tools or multi-agent on, in
+// which case it may also call another agent. Every agent would otherwise be
+// listed as an unknown caller of every other agent on every change.
+const AGENT_TOOL_TARGET_KINDS = new Set([ENTITY_KINDS.AUTOMATION, ENTITY_KINDS.OBJECT]);
+
 function verdict(edge, change, targetKind) {
   const uses = `${edge.via} ${edge.from.part ?? ''}`.trim();
   if (change === CHANGE_KINDS.LOGIC) return [CERTAINTY.NO_CHANGE, `${uses}; only the logic inside changes, its inputs and outputs stay the same`];
@@ -56,6 +63,11 @@ export function impactOf(wiring, { kind, id }, change = null) {
   if (kind === ENTITY_KINDS.AUTOMATION || kind === ENTITY_KINDS.OBJECT || kind === ENTITY_KINDS.AGENT) {
     for (const item of wiring.unknown) {
       if (!CALLER_KINDS.has(item.kind) || (item.kind === kind && item.id === id)) continue;
+      // An agent whose cached record was read and carries neither switch on
+      // cannot call another agent, so it is not a caller of this one. An agent
+      // whose record was not read (`callsAgents` absent) or carries no such
+      // switch is kept: a copy the cache could not check is never dropped.
+      if (item.kind === ENTITY_KINDS.AGENT && !AGENT_TOOL_TARGET_KINDS.has(kind) && item.callsAgents === false) continue;
       add(item, null, `not checked: ${item.reason}`, CERTAINTY.UNKNOWN);
     }
   }

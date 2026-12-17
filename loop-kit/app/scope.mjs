@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/scope.mjs. The twin test keeps both the same until every caller uses this one.
 // The scope loop's tickets: the check that a slicing of the app plan covers the
 // PRD, and the Markdown body of each ticket. The PRD's format and outline come from
 // UnifyApps Headless's own scripts/lib/prd.mjs, so the loop and `prd check` read one shape.

@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-route-map/references/config-fields.md, kept the same until every loop reads this one. -->
 # Config fields and edge cases
 
 ## Fields the script reads

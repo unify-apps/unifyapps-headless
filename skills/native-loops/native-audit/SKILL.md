@@ -16,13 +16,13 @@ whose quick audit runs these same checks.
 
 ## Run it
 
-1. Load `ua:loop-orchestrator` and follow it for this skill (goal
+1. Read [stage runs](../../../loop-kit/rules/stage-runs.md) and follow it for this skill (goal
    `audit`): the platform, health, resume, the run folder, the impact analysis,
    the device queue, the board and the run log come from there.
    On a WEB app (`loops platform` answers it), say
    "This is a WEB app. Use /ua:repair-loop <app>; its find-issues way in runs the audit." and stop.
 2. Then the steps below, in order.
-3. Finish as the orchestrator's § Finish says, with the outputs below.
+3. Finish as [stage runs § Finish](../../../loop-kit/rules/stage-runs.md#finish) says, with the outputs below.
 
 ## When
 
@@ -65,16 +65,16 @@ scope ─► design intake (only for ui, when the store is missing)
 ```
 
 The six checks, the check agent and its brief, and the merge into the ranked
-board are in [audit checks](../loop-orchestrator/references/audit-checks.md);
+board are in [audit checks](../../../loop-kit/app/references/audit-checks.md);
 each check has its own stage file:
-[ui](../loop-orchestrator/references/stages/audit-ui.md),
-[touch-feedback](../loop-orchestrator/references/stages/audit-touch-feedback.md),
-[perf](../loop-orchestrator/references/stages/audit-perf.md),
-[security](../loop-orchestrator/references/stages/audit-security.md),
-[data](../loop-orchestrator/references/stages/audit-data.md),
-[logic](../loop-orchestrator/references/stages/audit-logic.md). The design
-intake is [design intake](../loop-orchestrator/references/stages/design-intake.md);
-the test runners are [test-and-fix](../loop-orchestrator/references/stages/test-and-fix.md).
+[ui](../../../loop-kit/nodes/stages/audit-ui.md),
+[touch-feedback](../../../loop-kit/nodes/stages/audit-touch-feedback.md),
+[perf](../../../loop-kit/nodes/stages/audit-perf.md),
+[security](../../../loop-kit/nodes/stages/audit-security.md),
+[data](../../../loop-kit/nodes/stages/audit-data.md),
+[logic](../../../loop-kit/nodes/stages/audit-logic.md). The design
+intake is [design intake](../../../loop-kit/nodes/stages/design-intake.md);
+the test runners are [test-and-fix](../../../loop-kit/nodes/stages/test-and-fix.md).
 
 ## Stop fact, outputs, approvals
 

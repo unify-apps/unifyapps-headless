@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/native-device-pool/scripts/cmd/locks.mjs. The twin test keeps both the same until every caller uses this one.
 // Named locks (publish-<appId>) and page locks (<tenant>/<appId>/<pageId>):
 // the same envelope and staleness rule as a reservation, keyed by name instead
 // of by device.

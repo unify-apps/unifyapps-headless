@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/queue.mjs. The twin test keeps both the same until every caller uses this one.
 // The device queue: native-device-pool's device-pool queue, under the loops' kinds.
 //   retest          re-measure the issues a fix job says it fixed (needs --issues)
 //   replay          replay the recorded steps of reproduced issues (the steps column: an argent flow

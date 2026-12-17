@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/native-device-pool/scripts/cmd/pool.mjs. The twin test keeps both the same until every caller uses this one.
 // The simulator pool: ua-sim-NN devices with the Preview app installed, and
 // the one record of which app build they carry.
 import crypto from 'node:crypto';
@@ -176,7 +175,7 @@ function rememberApp(home, config, app) {
 
 // How many simulators: --count, else config.pool.size (an older config's
 // pool.count too), else the pool that already exists, else the laptop default
-// of skills/native-loops/loop-orchestrator/scripts/lib/capacity.mjs when it is installed beside us.
+// of loop-kit/run/capacity.mjs when it is installed beside us.
 async function laptopDefault() {
   try {
     const capacity = await import(new URL('../../../run/capacity.mjs', import.meta.url).href);

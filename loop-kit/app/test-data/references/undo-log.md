@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-test-data/references/undo-log.md, kept the same until every loop reads this one. -->
 # Undo log: every data change is written down before it is made
 
 A device check or a test run that saves changes stored data. A job can die

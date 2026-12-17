@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-preflight/references/health.md, kept the same until every loop reads this one. -->
 # loop-kit/preflight/health.mjs
 
 One cheap read before a builder attempt is spent. `node "$S/health.mjs" --help` lists every option.

@@ -308,6 +308,7 @@ Every time you change an agent, before you publish:
 3. **Remove names of anything that is gone.** If you removed a tool, a skill or a document, search the instructions for its name.
 4. **Pay for what you added.** If you added a rule, see whether one can merge or go.
 5. **Run the test set** on every model the agent uses, and read the trace for anything that surprised you.
+6. **For a tool description, publish and then read a fresh trace.** Publish refreshes the agent's tool descriptions, and that refresh can lag: a rewritten description can take many minutes to reach the agent, while another tool changed in the same publish arrives at once. So after you publish, open a **new** conversation on the published agent and `read_trace` it; `toolDescriptions[<the tool's name>]` must carry the new words before you call the change done or report it as fixed. Still the old words, and the publish refreshed nothing.
 
 ## A worked example
 

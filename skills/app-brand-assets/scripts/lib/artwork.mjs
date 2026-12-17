@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { decodePng } from '../../../native-loops/native-visual-check/scripts/lib/png.mjs';
+import { decodePng } from '../../../../loop-kit/app/png.mjs';
 import { blank, rgbToHex } from './raster.mjs';
 
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47]);

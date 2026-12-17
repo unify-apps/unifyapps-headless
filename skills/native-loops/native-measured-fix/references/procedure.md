@@ -1,12 +1,12 @@
 # Apply and verify one fix
 
-A fix is kept only when the page still does the same thing and the targeted step got better. Anything else is undone. Writes, read-backs and drafts follow [shared rules](../../loop-orchestrator/references/rules.md#ua-ownership).
+A fix is kept only when the page still does the same thing and the targeted step got better. Anything else is undone. Writes, read-backs and drafts follow [shared rules](../../../../loop-kit/rules/rules.md#unifyapps-headless-ownership).
 
-`UnifyApps Headless` below is UnifyApps Headless's own CLI, `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`, run from the solution folder.
+`ua` below is UnifyApps Headless's own CLI, `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`, run from the solution folder.
 
-You need a UnifyApps Headless folder, a reserved simulator with the Preview app ([native-device-pool](../../native-device-pool/SKILL.md)), a test record ([loop-test-data](../../loop-test-data/SKILL.md)), and the fix: what to change, on which blocks, variables or data sources, and the step it should improve. The fix comes from the performance check, [native-logic-review](../../native-logic-review/SKILL.md), a ticket, or the person.
+You need a UnifyApps Headless folder, a reserved simulator with the Preview app ([native-device-pool](../../../../loop-kit/device/pool/pool.md)), a test record ([loop-test-data](../../../../loop-kit/app/test-data/test-data.md)), and the fix: what to change, on which blocks, variables or data sources, and the step it should improve. The fix comes from the performance check, [native-logic-review](../../native-logic-review/SKILL.md), a ticket, or the person.
 
-Before the trial, follow [controlled comparisons](../../loop-orchestrator/references/comparisons.md).
+Before the trial, follow [controlled comparisons](../../../../loop-kit/rules/comparisons.md).
 Record its acceptance threshold and required checks. Verify the fixture can
 perform them before collecting the baseline.
 
@@ -15,8 +15,8 @@ perform them before collecting the baseline.
 Read fresh copies of everything the fix touches, and save them in the run folder:
 
 ```bash
-UnifyApps Headless cache blocks <page> --app-id <app> --id <block ids> --refresh --json > backup-blocks.json
-UnifyApps Headless entity context page <page> --app-id <app> --json > backup-page.json
+ua cache blocks <page> --app-id <app> --id <block ids> --refresh --json > backup-blocks.json
+ua entity context page <page> --app-id <app> --json > backup-page.json
 ```
 
 `backup-page.json` holds the page's `properties.pageVariables`, `properties.pageFunctions`, `properties.dataSources` and the page's own data sources. Note the page `version` in `backup-blocks.json`.
@@ -27,7 +27,7 @@ Before any write, check the backup files exist, are not empty, and hold every id
 
 ## 2. Take the "before" snapshot
 
-Open the page on the device with the test record, walking a route from [loop-route-map](../../loop-route-map/SKILL.md) with taps from the screen tree. Record:
+Open the page on the device with the test record, walking a route from [loop-route-map](../../../../loop-kit/app/route-map/route-map.md) with taps from the screen tree. Record:
 
 - **Rows**: the row count of each list, and on each tab.
 - **Values**: the key values on screen (totals, labels, statuses), from the screen tree, not a screenshot.
@@ -35,11 +35,11 @@ Open the page on the device with the test record, walking a route from [loop-rou
 - **Save payload**: find the save action. `ua cache events <page> --app-id <app> --name <save button>` shows its chain to the data source. `ua cache ds <page> --app-id <app>` shows that source's parameters and what they read (`depends on`). Write down each binding and the value it has now. The app's values are not readable from outside, so save on a seeded row only (from the test-data manifest) with `native-network-logs` capturing, and keep the request body.
 
 Prove the baseline version with the device-step protocol's fresh-config proof
-([protocol](../../native-device-pool/references/protocol.md) step 6). An
+([protocol](../../../../loop-kit/device/pool/references/protocol.md) step 6). An
 unproven baseline cannot support a comparison.
 
 Then measure the targeted step as the performance check does
-([audit-perf](../../loop-orchestrator/references/stages/audit-perf.md) § Device:
+([audit-perf](../../../../loop-kit/nodes/stages/audit-perf.md) § Device:
 first paint, requests and native hangs). That is the "before" count.
 
 ## 3. Brief the builder
@@ -52,8 +52,8 @@ Send the fix to the builder that owns it, the way `ua:ua-change` says (§ The br
 ## 4. Read back live
 
 ```bash
-UnifyApps Headless cache blocks <page> --app-id <app> --id <block ids> --refresh --json
-UnifyApps Headless cache diff <page> --app-id <app> --versions <new version>,<version from step 1>
+ua cache blocks <page> --app-id <app> --id <block ids> --refresh --json
+ua cache diff <page> --app-id <app> --versions <new version>,<version from step 1>
 ```
 
 The `--refresh` reads in step 1 and here each keep a cached copy of the page, so the diff compares the version before the fix with the version after it.

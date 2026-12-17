@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/run-log.mjs. The twin test keeps both the same until every caller uses this one.
 // The run log: <solution>/.nebula/loops/runs/<run-id>/run-log.jsonl, one redacted JSON event per
 // line, appended during a run (cheap: no report, no token sum until asked).
 //

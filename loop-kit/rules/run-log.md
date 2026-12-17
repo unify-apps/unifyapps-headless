@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/run-log.md, kept the same until every loop reads this one. -->
 # Run log
 
 ## Contents

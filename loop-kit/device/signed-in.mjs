@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/signed-in.mjs. The twin test keeps both the same until every caller uses this one.
 // Which pool simulator is the signed-in one (profile preferredDevice.udid), and the pool commands that
 // copy its state to the others. Reads files only; never signs in and never stores a password.
 import path from 'node:path';

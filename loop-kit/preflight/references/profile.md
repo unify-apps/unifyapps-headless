@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-preflight/references/profile.md, kept the same until every loop reads this one. -->
 # loop-kit/preflight/profile.mjs
 
 The solution folder's `.nebula/loops/profile.json`: everything a UnifyApps Headless loop run needs to know about the app, the design file, the device and the policies, written once by `native-setup` and read by every loop and skill. A profile an older loops plugin left in `<solution>/.agentic-loops/profile.json` is moved here the first time any command reads it (only when no new profile exists). `node "$S/profile.mjs" --help` lists every command.

@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/native-device-pool/references/profiles.md, kept the same until every loop reads this one. -->
 # Device profile: release
 
 The pool runs one profile, `release`: the UnifyApps Preview app's simulator build with `main.jsbundle` embedded (`kind: release-embedded`). `device-pool reserve` reports it, and a pool whose app is a development build (`kind: debug-metro`, no bundle inside) is refused.

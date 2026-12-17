@@ -3,9 +3,9 @@
 // One capture serves every run of the same frame; a rate limit is remembered so nobody retries within a day.
 import { existsSync, mkdirSync, readdirSync, statSync, copyFileSync, rmSync, symlinkSync, lstatSync, readlinkSync, cpSync } from 'node:fs';
 import path from 'node:path';
-import { readJsonIfExists, writeJsonAtomic, writeFileAtomic } from './args.mjs';
+import { readJsonIfExists, writeJsonAtomic, writeFileAtomic } from '../../../../../loop-kit/app/design-store/args.mjs';
 import { readIhdr } from './png.mjs';
-import { loopsHome as resolveLoopsHome } from '../../../native-device-pool/scripts/lib/home.mjs';
+import { loopsHome as resolveLoopsHome } from '../../../../../loop-kit/device/pool/lib/home.mjs';
 
 export const KINDS = { metadata: 'metadata.xml', screenshot: 'screenshot.png', 'design-context': 'design-context.md', asset: 'assets', export: 'exports' };
 export const RATE_LIMIT_HOURS = 24;

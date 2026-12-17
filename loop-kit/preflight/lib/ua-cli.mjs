@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-preflight/scripts/lib/ua-cli.mjs. The twin test keeps both the same until every caller uses this one.
 // UnifyApps Headless's own CLI, run from the plugin these scripts ship in. The loops are part of UnifyApps Headless, so
 // there is no plugin to find and no version to compare: the CLI next to this file is the one.
 import fs from 'node:fs';

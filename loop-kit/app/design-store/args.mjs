@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/native-design-spec/scripts/lib/args.mjs. The twin test keeps both the same until every caller uses this one.
 // Shared helpers for the native-design-spec scripts. No npm dependencies.
 import { mkdirSync, renameSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';

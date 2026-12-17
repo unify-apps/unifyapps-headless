@@ -2,6 +2,28 @@
 
 Notable changes to UnifyApps Headless.
 
+## Unreleased
+
+- A mobile code app can be released from chat. The release skill used to
+  refuse a code app because it is never published, and it offered icon,
+  splash and push settings that never reach a code app build.
+- A mobile code app builder pushes once per task, after the local checks
+  pass, instead of pushing to find errors the local checks already show.
+- A yes to a delete still counts when you answer more than 30 minutes after
+  the question, and a repeated question now says why it has a new id.
+- `impact` no longer lists every other AI agent as unknown when one agent
+  changes.
+- After a tool description changes, the agent builder confirms the change on
+  the published agent in a fresh chat, since the refresh can lag.
+- Role checks in an automation that runs as an app user are explained, with
+  the way that works for app users.
+- An API step in a UI test can wait for a result with `until`.
+- A firewall in front of your tenant that refuses a call, or a call refused
+  while you are still signed in, is no longer reported as "Signed out".
+- The loops' old helper skills and the device-pool skill are gone. The loop
+  engine, `loop-kit`, holds the only copy, so nothing changes in how a loop
+  runs.
+
 ## 0.1.0
 
 - Five front doors take every ask: `/ua:build-loop`, `/ua:repair-loop`,

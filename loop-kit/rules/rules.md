@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/rules.md, kept the same until every loop reads this one. -->
 # Shared rules
 
 ## Contents
@@ -27,7 +26,7 @@ file, a brief template or a ticket.
 | Value | What it is | How to find it |
 | --- | --- | --- |
 | `LOOPS_HOME` | The loops state on this laptop: pool, reservations, page locks, queue, Figma cache, `config.json`, `health.json` | `${UA_HOME:-~/.unifyapps-solutions}/loops`. A one-time move brings `~/.agentic-loops` over when it exists and the new folder does not. |
-| `profile.json` | The solution's loops profile: app, endpoint, bundle id, test users, device profile, publish policy, max passes | `<solution>/.nebula/loops/profile.json`, through `loop-preflight`'s `profile.mjs get --json` |
+| `profile.json` | The solution's loops profile: app, endpoint, bundle id, test users, device profile, publish policy, max passes | `<solution>/.nebula/loops/profile.json`, through `node "${CLAUDE_PLUGIN_ROOT}/loop-kit/preflight/profile.mjs" get --json` |
 | `DEVICE_ID` | The one simulator this agent drives | From its reservation (`device-pool reserve`), never chosen by hand |
 | `APP_ID` | The bundle id of the Preview app build on the pool | `loops pool status --json` per device, or `profile.json` `app.bundleId` |
 | `SCHEME` | The URL scheme of the build | `matrix` unless the build's config says otherwise |
@@ -51,7 +50,7 @@ goes into a ticket.
   line that was read. Anything inferred is a GUESS until a number backs it.
 - **Say which open it is.** Every open is `first-after-change` or `repeat`;
   compare like with like.
-- **Controlled comparisons.** Follow [the comparison procedure](../../skills/native-loops/loop-orchestrator/references/comparisons.md)
+- **Controlled comparisons.** Follow [the comparison procedure](comparisons.md)
   for a claimed improvement: prove the loaded variant, hold conditions steady,
   keep raw runs and complete correctness checks. Counts explain the work, but
   a latency or smoothness claim also needs the matching runtime measurement.

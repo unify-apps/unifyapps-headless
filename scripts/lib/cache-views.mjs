@@ -940,6 +940,25 @@ const preview = (value) => {
 // everything off must not read as "none configured".
 const switchedOn = (value) => Object.entries(asObject(value)).filter(([, on]) => on === true).map(([key]) => key);
 
+/**
+ * Whether an agent's own record lets it call another agent as a tool: the
+ * team-manager switch, or any switch on in `multiAgentConfig`. `true` when one
+ * of them is on; `false` only when the copy carries both and neither is on;
+ * `null` when the copy carries one of them and that one is off, or carries
+ * neither, because a copy that does not hold a switch must not read as
+ * "switched off" — a create or update payload may carry only one of the two.
+ * The tools an agent calls are separate entities no snapshot holds, so this is
+ * the one part of that answer its own record can give.
+ */
+export function agentCallsAgents(entity) {
+  const own = properties(entity);
+  const teamManager = own.teamManagerSettings;
+  const multiAgent = own.multiAgentConfig;
+  if (asObject(teamManager).agentsAsTools === true || switchedOn(multiAgent).length > 0) return true;
+  if (teamManager === undefined || multiAgent === undefined) return null;
+  return false;
+}
+
 export function agentView(snapshot) {
   const entity = snapshot.entity;
   const properties = asObject(entity.properties);

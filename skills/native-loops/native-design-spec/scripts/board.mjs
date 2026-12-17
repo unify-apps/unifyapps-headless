@@ -3,7 +3,7 @@
 // call comes next, and cuts one crop per region for judging and for builders.
 import { existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
-import { figmaCallsOf, installErrorLines, parseArgs, need, readJson, readJsonIfExists, writeJsonAtomic, slug } from './lib/args.mjs';
+import { figmaCallsOf, installErrorLines, parseArgs, need, readJson, readJsonIfExists, writeJsonAtomic, slug } from '../../../../loop-kit/app/design-store/args.mjs';
 import * as cache from './lib/cache.mjs';
 import { importExports, listExportFiles } from './lib/imports.mjs';
 import { readIhdr, cropPng, hasSips, loadPngjs } from './lib/png.mjs';

@@ -1,5 +1,5 @@
 // Every visible node with a size becomes an element: kind, key, parent, previous sibling, flow and box.
-import { slug } from '../args.mjs';
+import { slug } from '../../../../../../loop-kit/app/design-store/args.mjs';
 import { isShapeTag } from './positions.mjs';
 import { flowOf } from './regions.mjs';
 
