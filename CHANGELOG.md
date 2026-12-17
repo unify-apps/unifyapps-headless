@@ -2,6 +2,13 @@
 
 Notable changes to UnifyApps Headless.
 
+## Unreleased
+
+- A call the tenant's firewall blocks no longer says you are signed out. A 401 or
+  403 from the load balancer in front of the tenant now says the firewall refused
+  it and the sign-in is fine, and any other refusal says "Signed out" only when
+  the sign-in has really ended.
+
 ## 0.1.0
 
 - Five front doors take every ask: `/ua:build-loop`, `/ua:repair-loop`,
