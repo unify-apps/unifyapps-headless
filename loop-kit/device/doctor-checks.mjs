@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/doctor-checks.mjs. The twin test keeps both the same until every caller uses this one.
 // The full, fresh check: every probe of the source doctor.sh plus the iOS runtime,
 // baguette, the loop ports with their holders, and laptop capacity. Refreshes the
 // health cache with what it saw. On WEB (platform 'WEB') the checks are WEB_CHECKS:

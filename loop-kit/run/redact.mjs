@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/redact.mjs. The twin test keeps both the same until every caller uses this one.
 // Redaction for run log events. Builds on UnifyApps Headless's redactor (scripts/lib/redact-secrets.mjs:
 // passwords, tokens, keys, Bearer and Basic values, cookies, _at, JWTs, cloud keys) and adds
 // what the loops see: the _rt refresh cookie, OTPs and PINs typed into a device, and every

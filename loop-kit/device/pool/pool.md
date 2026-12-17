@@ -1,5 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/native-device-pool/SKILL.md, kept the same until every loop reads this one. -->
-
 # Native device
 
 One machine, many sessions, a pool of simulators. A session holds one simulator at a time, through a reservation it makes at the start of a device phase and releases at the end. Everything lives under `LOOPS_HOME` (default `~/.unifyapps-solutions/loops`, or `$UA_HOME/loops`; a legacy `~/.agentic-loops` is moved there once, the first time a script runs). The plugin's hooks keep sessions off each other's devices. Shared rules are in [rules](../../rules/rules.md#device-reservation-and-profiles).

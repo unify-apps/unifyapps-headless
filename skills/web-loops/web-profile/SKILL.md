@@ -11,7 +11,7 @@ the builder preview route in a WEB test runner's browser
 ([web-browser](../web-browser/SKILL.md)). Every number comes from the page's
 own performance timeline, read through `eval`; the orchestrator renders its
 `perf.json` (`loops perf render`), from the metric
-table [perf-json](../../native-loops/loop-orchestrator/references/perf-json.md)
+table [perf-json](../../../loop-kit/app/perf/perf-json.md)
 keeps for `platform: web`.
 
 ## Where it runs
@@ -50,7 +50,7 @@ node "$P" findings --perf <dir>/perf.json --out <dir>/findings.json --check perf
   a record the run seeded (`ZZ_LOOP_…`), never on a real one, and never
   deletes or submits.
 - **build** writes `perf.json` from the step files (the median of a step's
-  runs, the worst step per metric) and checks it with `perf-json.mjs`'s
+  runs, the worst step per metric) and checks it with `loop-kit/app/perf/perf-json.mjs`'s
   `checkPerf`; exit 1 when the check finds a problem.
 - **findings** turns each metric past its pass threshold into an issue of the
   `perf` check (warn minor, fail major; ids `PF<group>-<nn>`) with the `rank`,
@@ -84,4 +84,4 @@ taken: tracing is refused in a signed-in browser, and long tasks stand in.
 | File | Read it when |
 | --- | --- |
 | [references/metrics.md](references/metrics.md) | reading a metric, a threshold or a finding, or a number looks wrong |
-| [perf-json](../../native-loops/loop-orchestrator/references/perf-json.md) | reading or checking `perf.json` |
+| [perf-json](../../../loop-kit/app/perf/perf-json.md) | reading or checking `perf.json` |

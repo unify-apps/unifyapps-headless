@@ -425,9 +425,21 @@ export function deleteGateText() {
  * yes. The `(d_…)` id in the question is how the AskUserQuestion hook finds
  * the call to approve, so the router and the builders copy it as is.
  */
-export const confirmRequiredText = (id, summary, { failedYes = false } = {}) =>
+export const confirmRequiredText = (id, summary, { failedYes = false, unusedYes = null } = {}) =>
   `CONFIRM_REQUIRED (${id}): ${summary}. A delete cannot be undone. Ask the person with AskUserQuestion: put "${summary} (${id})" in the question text, exactly as written here, offer "Yes, go ahead" first and "No" second. Several deletes may share one question: list each one's "summary (id)" exactly, and a yes approves all of them only when every one is shown; a no drops them all. A builder agent reports this as needs_confirmation with this line. After a yes, make the exact same call again.`
-  + (failedYes ? ' A yes was recorded for this id but the question did not quote the summary exactly, so it did not count — ask again with the text below, word for word.' : '');
+  + (failedYes ? ' A yes was recorded for this id but the question did not quote the summary exactly, so it did not count — ask again with the text below, word for word.' : '')
+  + unusedYesText(unusedYes);
+
+const SAVED_CODE = "the automation's saved code";
+/** Why an earlier yes did not cover this call (`unusedYesFor` in delete-yes.mjs), said after the refusal. */
+function unusedYesText(unused) {
+  if (unused?.why === 'late') return ` The yes for ${unused.id} was not used within 30 minutes, so it ended. This is a new request: ask again, and make the call right after the yes.`;
+  if (unused?.why !== 'changed' || !unused.args?.length) return '';
+  const names = unused.args.map((name) => (name === 'savedCode' ? SAVED_CODE : `\`${name}\``));
+  return ` The yes for ${unused.id} covers a different call: this one differs in ${names.join(', ')}.`
+    + (unused.args.includes('savedCode') ? ' The code was saved again after that yes, so this run needs its own yes.' : '')
+    + ` That yes still covers the call it was given for.`;
+}
 
 /**
  * The `{ id, summary, question }` of a `confirmRequiredText` refusal inside `text`, or null.
@@ -441,8 +453,29 @@ export function confirmRequiredOf(text) {
 
 const detail = (details, ...keys) => keys.map((key) => String(details?.[key] ?? "").trim());
 
+/**
+ * Whether a 401 or 403 came from a firewall in front of the tenant (an AWS WAF on its
+ * load balancer, a CDN) rather than from UnifyApps. The platform and llm-tools answer
+ * in JSON; a firewall answers with its own HTML page, often naming its load balancer in
+ * `server`. This is checked before a refusal is called a sign-out.
+ */
+export function isFirewallRefusal({ status, server, contentType, body } = {}) {
+  if (status !== 401 && status !== 403) return false;
+  if (/\b(awselb|cloudfront|akamai|cloudflare)/iu.test(String(server ?? ""))) return true;
+  if (/\btext\/html\b/iu.test(String(contentType ?? ""))) return true;
+  return /^\s*</u.test(String(body ?? ""));
+}
+
 export function errorMessage(code, details = {}) {
   if (code === "AUTH_EXPIRED") return `Signed out of ${detail(details, "host")[0]}. Sign in again to continue.`;
+  if (code === "TENANT_FIREWALL") {
+    const [host, tool, status] = detail(details, "host", "tool", "status");
+    return `${host}'s firewall refused ${tool || "the call"} (HTTP ${status || 403} from its load balancer) before it reached UnifyApps. The sign-in is fine, so do not sign in again. A firewall rule matched the request: its size, or text in it such as a ../ path, a URL with an IP address, or HTML like onclick=. The tenant's infra team can see which rule; give them the tool and the time.`;
+  }
+  if (code === "REQUEST_REFUSED") {
+    const [host, tool, status] = detail(details, "host", "tool", "status");
+    return `${host} refused ${tool || "the call"} with HTTP ${status || 403}, though the sign-in still answers, so do not sign in again.`;
+  }
   if (code === "SIGN_IN_READ_FAILED") {
     const [host, store, reason] = detail(details, "host", "store", "reason");
     const name = store || "the secret store";

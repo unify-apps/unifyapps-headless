@@ -1,4 +1,4 @@
-// Issues in the orchestrator's one shape (loop-orchestrator's references/formats.md § Issue
+// Issues in the loops' one shape (loop-kit/rules/formats.md § Issue
 // log): JSON with the keys below, and the Markdown issue log `loops issues lint|merge|split`
 // read. Pure, except writeOutputs.
 import fs from 'node:fs';

@@ -24,7 +24,7 @@ calls come from browser.mjs `calls`, kept from the step's start on.
 
 Lower is better for every one; `pass` when the value is at most the first
 threshold, `warn` up to the second, else `fail`. The table is `WEB_METRICS`
-in the orchestrator's `perf-json.mjs`; a run passes its own with
+in `loop-kit/app/perf/perf-json.mjs`; a run passes its own with
 `build --thresholds <file>`.
 
 | Metric | Unit | Pass ≤ | Warn ≤ | Steps | Read as |

@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/native-device-pool/scripts/lib/sim-store.mjs. The twin test keeps both the same until every caller uses this one.
 // The disable list a simulator's launchd_sim reads when the simulator starts. It is a file on the
 // Mac, outside the simulator's data folder, keyed by udid:
 //   /private/var/tmp/com.apple.CoreSimulator.SimDevice.<udid>/disabled.plist

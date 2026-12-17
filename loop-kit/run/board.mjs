@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/board.mjs. The twin test keeps both the same until every caller uses this one.
 // The orchestrator board, from <run>/board.json (formats.md "Board"):
 //   { goal, platform, scope, publish, platformQueue, limits, finished,
 //     jobs: [{ job, pages, issuesOpen, state, agent, attempt, since, lastFile, requestIds }] }

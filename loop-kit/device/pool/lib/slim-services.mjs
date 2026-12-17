@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/native-device-pool/scripts/lib/slim-services.mjs. The twin test keeps both the same until every caller uses this one.
 // The background services a pool simulator does not need, turned off by lib/slim.mjs. With them
 // off, an iOS 18.6 simulator running the Preview app settles at about 1.4 GB and 66 processes
 // instead of 3.4–5.2 GB and 180–260, and uses about half the CPU while an agent drives it.

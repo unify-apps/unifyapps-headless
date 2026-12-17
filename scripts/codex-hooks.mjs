@@ -84,7 +84,7 @@ async function preToolUse(events) {
   const tool = String(first?.tool_name ?? '');
   if (tool.startsWith('mcp__argent__') || (tool === 'Bash' && /argent/u.test(String(first?.tool_input?.command ?? '')))) {
     try {
-      const { deviceHook } = await import('../skills/native-loops/native-device-pool/scripts/plugin-hook.mjs');
+      const { deviceHook } = await import('../loop-kit/adapters/claude-code/device-pool-hook.mjs');
       const text = await deviceHook(tool === 'Bash' ? 'pretool-bash' : 'pre-tool', first);
       if (text) return JSON.parse(text);
     } catch { /* the pool guard is advice for the pool; it never blocks a session by failing */ }

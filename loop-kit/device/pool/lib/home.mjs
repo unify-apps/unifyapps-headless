@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/native-device-pool/scripts/lib/home.mjs. The twin test keeps both the same until every caller uses this one.
 // Where the loops keep machine-wide state (LOOPS_HOME): the simulator pool,
 // reservations, page locks, named locks, the device queue, the Figma cache
 // and config.json.

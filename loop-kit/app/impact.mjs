@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/impact.mjs. The twin test keeps both the same until every caller uses this one.
 // Impact analysis: which pages a change reaches, from the UnifyApps Headless cache (`loops impact`).
 //
 // Pages share modules (a Module block holds `content.moduleId`) and card pages (a page

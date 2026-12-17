@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/stages/audit-logic.md, kept the same until every loop reads this one. -->
 # Check: logic
 
 Is the page built right: does every interaction do what it says once, is any

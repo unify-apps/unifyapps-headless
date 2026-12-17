@@ -25,7 +25,7 @@ export async function loadArgentLib(runnerPath = process.env.LOOPS_FAKE_ARGENT |
     return { ...lib, fake: true };
   }
   const here = path.dirname(fileURLToPath(import.meta.url));
-  const sibling = path.resolve(here, '../../../native-device-pool/scripts/lib/argent.mjs');
+  const sibling = path.resolve(here, '../../../../../loop-kit/device/pool/lib/argent.mjs');
   if (fs.existsSync(sibling)) {
     try { const lib = await import(pathToFileURL(sibling).href); if (typeof lib.runArgent === 'function') return lib; } catch { /* fall through to the local copy */ }
   }

@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/perf-json.mjs. The twin test keeps both the same until every caller uses this one.
 // perf.json (schema loops.perf/1): the metric tables, the verdict rule and the check of the file.
 // web-profile's profile.mjs builds a WEB run's file; `loops.mjs perf render` checks it with
 // checkPerf and turns it into perf-report.html. Node 22, no dependencies.

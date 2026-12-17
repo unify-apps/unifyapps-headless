@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-run-metrics/references/receipt-metrics.md, kept the same until every loop reads this one. -->
 # Receipt metrics
 
 `node "${CLAUDE_PLUGIN_ROOT}/loop-kit/device/metrics.mjs" collect --run <run folder> [--plan <planId> --solution-dir <folder>] [--argent-log ~/.argent/mcp-calls.log] [--json]`

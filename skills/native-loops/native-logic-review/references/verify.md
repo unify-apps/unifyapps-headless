@@ -1,6 +1,6 @@
 # Verify
 
-Every finding that depends on how the page behaves is proven before it is reported. First decide the path. Below, `S="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-device-pool/scripts"`.
+Every finding that depends on how the page behaves is proven before it is reported. First decide the path. Below, `S="${CLAUDE_PLUGIN_ROOT}/loop-kit/device/pool"`.
 
 ## 1. Is there a Preview build?
 
@@ -9,7 +9,7 @@ Run `node "$S/device-pool.mjs" pool status --json`.
 | What it shows | Path |
 | --- | --- |
 | At least one `ua-sim-<nn>` device with the app `installed` | `simulator` |
-| No pool, but a booted simulator carries the app: `xcrun simctl get_app_container <udid> <bundle id> app` exits 0 for a Preview variant (`com.unifyapps.matrix`, `.preview`, `.internal` or `.development`) | `simulator`: run `pool init` so the device can be reserved ([pool](../../native-device-pool/references/pool.md)) |
+| No pool, but a booted simulator carries the app: `xcrun simctl get_app_container <udid> <bundle id> app` exits 0 for a Preview variant (`com.unifyapps.matrix`, `.preview`, `.internal` or `.development`) | `simulator`: run `pool init` so the device can be reserved ([pool](../../../../loop-kit/device/pool/references/pool.md)) |
 | No app anywhere | Ask the person once for the UnifyApps Preview app's simulator build and install it (`loops preview install --app <path>` or `--url <url>`, about 200 MB per simulator). Installed → `simulator`. No build → `mcp-only` |
 | No app and no URL | `mcp-only`. Say in one line that the device check was skipped because no Preview build is installed, and that `native-setup` installs one |
 
@@ -17,7 +17,7 @@ Write the path and the reason into `review.json`.
 
 ## 2. Simulator path
 
-Follow the [device-step protocol](../../native-device-pool/references/protocol.md), steps 1–8: reserve, boot, connect, open the app by deep link, signed in, fresh config, actions, release. The page under review must be on the device at the version pinned in step 2 of the procedure; the protocol's refetch proof is the check.
+Follow the [device-step protocol](../../../../loop-kit/device/pool/references/protocol.md), steps 1–8: reserve, boot, connect, open the app by deep link, signed in, fresh config, actions, release. The page under review must be on the device at the version pinned in step 2 of the procedure; the protocol's refetch proof is the check.
 
 Then for each item on the device list:
 
@@ -47,4 +47,4 @@ No device, so prove what the platform can show through the UnifyApps Headless te
 
 ## Evidence row
 
-Use the row from the [protocol](../../native-device-pool/references/protocol.md#evidence-row). On the `mcp-only` path the last two columns are `version (draft vN)` and `mcp read <tool>` instead of a refetch proof.
+Use the row from the [protocol](../../../../loop-kit/device/pool/references/protocol.md#evidence-row). On the `mcp-only` path the last two columns are `version (draft vN)` and `mcp read <tool>` instead of a refetch proof.

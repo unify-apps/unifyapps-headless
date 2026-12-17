@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/formats.md, kept the same until every loop reads this one. -->
 # Files the stages hand to each other
 
 ## Contents
@@ -382,7 +381,7 @@ makes every command that redraws the board fail, naming the job.
 revise` (for the run whose `plans` holds that plan) and `loops run finish` end their output with one
 table under the line `Live count (put it in chat as printed):` (never pipe or cut that output): how many jobs are in each
 column. Each state counts in one column (`LIVE_COLUMN_OF_STATE` in
-`scripts/lib/board.mjs`, which a test holds to this list):
+`loop-kit/run/board.mjs`, which a test holds to this list):
 
 - `done`: `passed`, `accepted`
 - `in retest`: `queued for test`, `testing`

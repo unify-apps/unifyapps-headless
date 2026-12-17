@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/native-device-pool/scripts/lib/hooks.mjs. The twin test keeps both the same until every caller uses this one.
 // Claude Code hooks: the guards around argent calls and the session lifecycle.
 // File reads only, never simctl. Every handler fails open (no output) on an
 // internal error, except the stop-all check, which needs no state and runs
@@ -363,8 +362,8 @@ const shellQuote = (value) => `'${String(value).replace(/'/g, "'\\''")}'`;
 
 export function pluginRoot() {
   if (process.env.CLAUDE_PLUGIN_ROOT) return process.env.CLAUDE_PLUGIN_ROOT;
-  // scripts/lib → scripts → native-device-pool → skills → plugin root
-  return path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..', '..');
+  // lib → pool → device → loop-kit → plugin root
+  return path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
 }
 
 export async function statusLine({ home, config, sessionId }) {

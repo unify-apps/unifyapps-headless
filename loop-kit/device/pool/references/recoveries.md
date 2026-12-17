@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/native-device-pool/references/recoveries.md, kept the same until every loop reads this one. -->
 # Recoveries
 
 Each one runs once, on the session's own device, then the step is retried once. A second failure ends the phase with the recovery named in the report. `S="${CLAUDE_PLUGIN_ROOT}/loop-kit/device/pool"`.

@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/preview.mjs. The twin test keeps both the same until every caller uses this one.
 // The UnifyApps Preview app for the pool: a simulator build the person gives, as a local .app or
 // archive, or as a URL. Then installed on every pool simulator (device-pool pool install, which runs
 // `xcrun simctl install` and records the build in pool.json).

@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/platform.mjs. The twin test keeps both the same until every caller uses this one.
 // Which platform an app runs on: MOBILE or WEB, from the manifest type in the UnifyApps Headless cache
 // (`cache app <app> --json` → app.type). Every loop reads it first; it picks the device layer
 // (simulators for MOBILE, browsers for WEB) and the blocks registry.json names per platform.

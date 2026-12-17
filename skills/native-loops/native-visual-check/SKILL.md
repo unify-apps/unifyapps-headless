@@ -6,7 +6,7 @@ user-invocable: false
 
 # Native visual check
 
-One pass of the visual check is measure → compare → judge the visual rows → fix brief. It needs a device reservation from [native-device-pool](../native-device-pool/SKILL.md) (the `release` profile) and the page's `spec.json` from [native-design-spec](../native-design-spec/SKILL.md) (the run's `board/`, filled from the solution's design store). Measurement screenshots never enter the context and a pass looks at one composite and at most two crops ([rules § Evidence](../loop-orchestrator/references/rules.md#evidence)). Every fix is a draft save through a UnifyApps Headless builder ([rules § UnifyApps Headless ownership](../loop-orchestrator/references/rules.md#ua-ownership)).
+One pass of the visual check is measure → compare → judge the visual rows → fix brief. It needs a device reservation from [native-device-pool](../../../loop-kit/device/pool/pool.md) (the `release` profile) and the page's `spec.json` from [native-design-spec](../native-design-spec/SKILL.md) (the run's `board/`, filled from the solution's design store). Measurement screenshots never enter the context and a pass looks at one composite and at most two crops ([rules § Evidence](../../../loop-kit/rules/rules.md#evidence)). Every fix is a draft save through a UnifyApps Headless builder ([rules § UnifyApps Headless ownership](../../../loop-kit/rules/rules.md#unifyapps-headless-ownership)).
 
 | Situation | Read | Acceptance |
 | --- | --- | --- |
@@ -18,4 +18,4 @@ One pass of the visual check is measure → compare → judge the visual rows �
 
 Scripts under `scripts/` (Node 22, no packages; `S="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-visual-check/scripts"`): `measure.mjs` (two dumps per viewport, `--runner` for a scripted argent), `measure-merge.mjs`, `gap-table.mjs`, `fix-brief.mjs`; each answers `--help` and `--json` and exits non-zero on a failed stage.
 
-Next: the fix stage of the UnifyApps Headless loops sends the fix task through UnifyApps Headless ([loop orchestrator](../loop-orchestrator/SKILL.md)); the next pass measures again.
+Next: the fix stage of the UnifyApps Headless loops sends the fix task through UnifyApps Headless ([loop orchestrator](../../../loop-kit/rules/stage-runs.md)); the next pass measures again.

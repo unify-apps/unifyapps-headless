@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/sweep.mjs. The twin test keeps both the same until every caller uses this one.
 // The same-bug sweep (references/stages/sweep.md). When a fix passes, the loop looks for the same
 // fault on the solution's other pages, modules and automations and writes `issues/sweep-<job>-<n>.md`:
 // a `- Swept for:` header line naming the issues it swept for, then one issue row per match, each row's

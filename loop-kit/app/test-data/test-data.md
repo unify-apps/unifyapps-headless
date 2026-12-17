@@ -1,5 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-test-data/SKILL.md, kept the same until every loop reads this one. -->
-
 # Native test data
 
 A slow page is often slow only with many rows. Test with the biggest real record, or seed one big enough, and list everything you make. UnifyApps Headless and manifest rules are in [shared rules](../../rules/rules.md#unifyapps-headless-ownership); `ua` below is UnifyApps Headless's own CLI, `node "${CLAUDE_PLUGIN_ROOT}/scripts/ua.mjs"`.

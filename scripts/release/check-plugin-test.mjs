@@ -97,7 +97,7 @@ try {
     let check = CHECK;
     if (plugin) {
       const copy = path.join(base, `plugin-${i}`);
-      for (const part of ['.github/plugin', '.claude-plugin', 'scripts', 'skills/check-plugin', 'skills/native-loops/native-device-pool/scripts', 'hooks', 'package.json']) fs.cpSync(path.join(ROOT, part), path.join(copy, part), { recursive: true });
+      for (const part of ['.github/plugin', '.claude-plugin', 'scripts', 'skills/check-plugin', 'loop-kit', 'hooks', 'package.json']) fs.cpSync(path.join(ROOT, part), path.join(copy, part), { recursive: true });
       plugin(copy);
       check = path.join(copy, 'skills/check-plugin/scripts/check-plugin.mjs');
     }

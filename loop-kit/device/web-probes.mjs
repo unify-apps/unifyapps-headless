@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/web-probes.mjs. The twin test keeps both the same until every caller uses this one.
 // The WEB probes: what a WEB app's loops need on this laptop. A WEB device is a browser, so
 // there is no simulator, Xcode, iOS runtime, Rosetta, argent, baguette, pool or Preview app to
 // check; only Node, a browser (Playwright's Chrome for Testing, else the Chrome or Edge

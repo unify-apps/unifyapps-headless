@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/setup.mjs. The twin test keeps both the same until every caller uses this one.
 // Install what doctor found missing. Without --yes it only lists each install with its
 // consent line and exits 3 (the session asks the person, then runs setup --yes, or
 // setup --yes --only <ids>). Steps only the person can do are listed, never run.

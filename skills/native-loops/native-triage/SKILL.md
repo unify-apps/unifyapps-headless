@@ -17,13 +17,13 @@ layer and one owner each, then (on a yes) hands the issues owned here to
 
 ## Run it
 
-1. Load `ua:loop-orchestrator` and follow it for this skill (goal
+1. Read [stage runs](../../../loop-kit/rules/stage-runs.md) and follow it for this skill (goal
    `triage`): the platform, health, resume, the run folder, the impact
    analysis, the device queue, the board and the run log come from there.
    On a WEB app (`loops platform` answers it), say
    "This is a WEB app. Use /ua:repair-loop with the list; its find-issues way in triages it." and stop.
 2. Then the steps below, in order.
-3. Finish as the orchestrator's § Finish says, with the outputs below.
+3. Finish as [stage runs § Finish](../../../loop-kit/rules/stage-runs.md#finish) says, with the outputs below.
 
 ## When
 
@@ -34,7 +34,7 @@ ticket link or CSV about an app.
 ## Inputs
 
 - One or more lists
-  ([triage stage](../loop-orchestrator/references/stages/triage.md) § Load the lists).
+  ([triage stage](../../../loop-kit/nodes/stages/triage.md) § Load the lists).
 - Optionally the endpoint of a moved copy, for a read-only look on the
   simulators.
 - The rules from the run settings: statuses in scope, the status after a verified
@@ -60,8 +60,8 @@ load the lists ─► (optional) test runners look at the copy, read-only, publi
   ─► triage table ─► fix approval ─► fix with the issues owned here
 ```
 
-[Triage stage](../loop-orchestrator/references/stages/triage.md); the copy's
-look uses [test-and-fix](../loop-orchestrator/references/stages/test-and-fix.md)'s
+[Triage stage](../../../loop-kit/nodes/stages/triage.md); the copy's
+look uses [test-and-fix](../../../loop-kit/nodes/stages/test-and-fix.md)'s
 test runner with the copy's rules.
 
 ## Stop fact

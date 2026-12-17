@@ -1,8 +1,7 @@
 // What an object piece owes at the finish of a graph run with checks on: loop-kit's finish gate
 // (loop-kit/run/finish.mjs) runs finishProblems below for every object-build-loop piece that chose `prove`; the
-// graph's dataChecks says the loop owes it. Copied from the loop orchestrator's lib/finish-data.mjs and the
-// dataProblems rule and objectAccepts of its lib/finish.mjs; the twin test keeps the two the same until the
-// orchestrator's copy is gone.
+// graph's dataChecks says the loop owes it. Its rules came from the loop orchestrator's finish gate,
+// which is gone; this file is their only home.
 //
 // The finish gate of an object piece of a build run (object-build-loop, with checks on): `loops run finish`
 // refuses while an item has no proof. An object piece builds no page, so it is not held to the page checks in

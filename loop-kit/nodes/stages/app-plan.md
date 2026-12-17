@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/stages/app-plan.md, kept the same until every loop reads this one. -->
 # Stage: app-plan
 
 The scope loop's second stage: the whole app planned once, before it is cut

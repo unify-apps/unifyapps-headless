@@ -1,7 +1,7 @@
 ---
 user-invocable: false
 name: native-release
-description: Builds and releases a MOBILE app from chat — a test APK, an AAB, an iOS build, a release to Google Play or the App Store, or an over-the-air update — and guides a person through release management the first time. It always offers the app icon, splash screen and push notifications first, then confirms the build and asks, in order and with the reason for each, only for what it is missing (app name and bundle identifier, signing keys auto-generated or the team's own, a store account existing or new, the App Store app id for iOS, a sent store release before an update), starts the build and follows it to a download link. Use when the person asks for an APK, AAB, IPA, a build, a release, Google Play, the App Store, TestFlight, an over-the-air or OTA update, signing keys or a keystore, or to set up release management.
+description: Builds and releases a MOBILE app from chat, a no-code app or a mobile code app (a Code Builder phone app) — a test APK, an AAB, an iOS build, a release to Google Play or the App Store, or an over-the-air update — and guides a person through release management the first time. It always offers the app icon, splash screen and push notifications first, then confirms the build and asks, in order and with the reason for each, only for what it is missing (app name and bundle identifier, signing keys auto-generated or the team's own, a store account existing or new, the App Store app id for iOS, a sent store release before an update), starts the build and follows it to a download link. Use when the person asks for an APK, AAB, IPA, a build, a release, Google Play, the App Store, TestFlight, an over-the-air or OTA update, signing keys or a keystore, or to set up release management.
 ---
 
 # Builds and releases of a mobile app
@@ -35,7 +35,25 @@ Work in `.sessions/<sessionId>/drafts/release/` (the work folder below).
 | Over-the-air update `update-android`, `update-ios` | an earlier store release on that platform that was sent, plus a message |
 
 Only one build runs per platform at a time. Why each need is there, in words to say:
-release-guide.md § Why each step.
+release-guide.md § Why each step. A mobile code app needs no publish: § A mobile code app.
+
+## A mobile code app
+
+`status` answers `codeApp: true` for a phone app made in Code Builder, as code. It is released
+the same way, with these differences:
+
+- **It is never published.** Every build and over-the-air update carries the latest commit on the
+  app's default branch. A change the code app agent is still holding, or one saved in the Code tab
+  and not committed, is not in it: finish and commit the change first. Never offer to publish.
+- **The icon, splash screen and notifications are in the app's own code**, so `extras` is null and
+  step 3 is skipped. Say so in one line; a change to them is a change to the app's code, made and
+  committed before the build.
+- **The app name must be saved.** A no-code app falls back to its own name; a code app's build has
+  nothing to fall back to, so step 5 always asks for the name when none is saved.
+- **A release to both stores builds one commit**, even when a commit lands between the two.
+- **An over-the-air update** reaches phones only when the app has over-the-air updates in its code.
+  An app made before Code Builder's template had them fails with "This app was created before
+  over-the-air updates were added to the template": it needs a new store release from a newer app.
 
 ## Steps
 
@@ -48,7 +66,8 @@ step).
 2. **What it has.** Run `status --app-id <id>`. When `firstBuild` is true, open with the three
    lines in release-guide.md § The first build. `code: "TOOLS_MISSING"` means this tenant cannot
    build from chat yet: give the person the `message` and stop.
-3. **Icon, splash screen and push notifications, always first.** Whatever the person asked for (set
+3. **Icon, splash screen and push notifications, always first** (not for a mobile code app:
+   § A mobile code app). Whatever the person asked for (set
    up release management, a test file, a store release), ask before anything else, with
    AskUserQuestion, `multiSelect`, all three every time: "Brand assets (app icon)", "Splash screen",
    "Push notifications", plus "None, go to the build". Mark each with its state from `extras`
@@ -170,7 +189,7 @@ step).
 | `NOT_MOBILE` | This app is a web app; only a mobile app gets builds. Ask which mobile app is meant, or say a web app goes live by publishing it. |
 | `GOAL_UNKNOWN` | Show the menu again (step 4) and use one of its goals. |
 | `TOOLS_MISSING` | Give the `message` (the builder steps) and stop. |
-| `PUBLISH_NEEDED` | A build carries the published version, and this app has never been published. Offer to publish it. |
+| `PUBLISH_NEEDED` | A build carries the published version, and this app has never been published. Offer to publish it. A mobile code app never answers this. |
 | `IDENTITY_MISSING`, `IDENTITY_INVALID` | Ask for the app name and bundle identifier (step 5); read out every rule the `message` lists. |
 | `IDENTITY_CONFLICT` | Use the stored value. To change it, read out what a change clears (the `message`), offer `download-keys` for both platforms first, and point to the builder's Releases tab. |
 | `BUILD_RUNNING` | Say which build is running; offer to follow it (`watch --build-id <buildId>`) or cancel it. |

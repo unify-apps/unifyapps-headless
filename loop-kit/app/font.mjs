@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/font.mjs. The twin test keeps both the same until every caller uses this one.
 // A 5×7 pixel font with descenders, enough to label the shot sheets (`loops shots compose`) with no
 // dependency: printable ASCII, the middle dot and arrows the loops write, accents folded away.
 // Each glyph is its rows top to bottom, five bits each (16 = the left column); rows 7 and 8 sit

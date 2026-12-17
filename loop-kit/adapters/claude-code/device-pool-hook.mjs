@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// loop-kit's copy of skills/native-loops/native-device-pool/scripts/plugin-hook.mjs. The twin test keeps both the same until every caller uses this one.
 // The simulator-pool hooks as the UnifyApps Headless plugin runs them. `hooks/hooks.json`
 // starts this file for SessionStart, SessionEnd, Stop and PostToolUse on argent's
 // MCP tools, and `scripts/tool-guard.mjs` calls `deviceHook` for PreToolUse

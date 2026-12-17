@@ -22,7 +22,7 @@ For both baseline and changed runs, record:
 
 - Build, app and page configuration version, and proof of the loaded
   variant: the device-step protocol's fresh-config proof on MOBILE
-  ([protocol](../../native-device-pool/references/protocol.md) step 6), open-page's
+  ([protocol](../device/pool/references/protocol.md) step 6), open-page's
   `loadedAt` after the read-back on WEB. A successful save or a navigation
   back to the page is not proof.
 - Device, build mode, test user and fixture, row count and selected state.

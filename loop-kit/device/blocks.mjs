@@ -11,7 +11,7 @@ export { blockError, ua };
 /** device-pool <args> --json with LOOPS_HOME set. { status, json, stdout, stderr }. */
 export function devicePool(args, { home, json = true, session, timeout = 30 * 60_000, showProgress = false } = {}) {
   const script = process.env.LOOPS_DEVICE_POOL || BLOCKS.devicePool;
-  if (!fs.existsSync(script)) throw missing(`device-pool is not at ${script} (the native-device-pool skill is missing from this plugin)`);
+  if (!fs.existsSync(script)) throw missing(`device-pool is not at ${script} (loop-kit's device pool is missing from this plugin)`);
   const full = [...args, ...(session ? ['--session', session] : []), ...(json ? ['--json'] : [])];
   const result = spawnSync(process.execPath, [script, ...full], {
     encoding: 'utf8', timeout, maxBuffer: 64 << 20,

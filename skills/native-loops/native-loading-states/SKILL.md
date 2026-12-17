@@ -28,4 +28,4 @@ Script (Node 22, no packages; ffmpeg for a recording):
 It answers `--json` and exits 1 on a blank band or a shift.
 
 Next: the build stage queues a `loading` request per page beside its visual
-check ([build](../loop-orchestrator/references/stages/build.md) § After the build).
+check ([build](../../../loop-kit/nodes/stages/build.md) § After the build).

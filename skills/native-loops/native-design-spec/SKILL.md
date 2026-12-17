@@ -6,7 +6,7 @@ user-invocable: false
 
 # Loop design
 
-The design of a MOBILE app lives once in the solution folder, in the design store `<solution>/design/<app-id>/`: `design.md` (the index: screen, state, page, source, version, reference, spec, notes), `sources/` (everything as given), `screens/<screen>.png` (the reference at device size) and `specs/<screen>.json` (the design spec the UI check measures against). The design is scaled to the phone (402 pt, 4 pt grid, safe top 62: [scaling](references/scaling.md)). The store's rules are in the loops' [design store](../loop-orchestrator/references/design-store.md); shared rules for design sources are in [rules](../loop-orchestrator/references/rules.md#design-sources).
+The design of a MOBILE app lives once in the solution folder, in the design store `<solution>/design/<app-id>/`: `design.md` (the index: screen, state, page, source, version, reference, spec, notes), `sources/` (everything as given), `screens/<screen>.png` (the reference at device size) and `specs/<screen>.json` (the design spec the UI check measures against). The design is scaled to the phone (402 pt, 4 pt grid, safe top 62: [scaling](references/scaling.md)). The store's rules are in the loops' [design store](../../../loop-kit/app/references/design-store.md); shared rules for design sources are in [rules](../../../loop-kit/rules/rules.md#design-sources).
 
 A run reads its own board, `<run>/board/`: the spec, its region map, the reference and the region crops. Figma frames are cached once per frame in `LOOPS_HOME/figma-cache/<fileKey>/<nodeId>/` and linked into the board. Below, `S="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-design-spec/scripts"`. Scripts need Node 22 and no packages; crops and picture conversion use macOS `sips`.
 

@@ -17,7 +17,7 @@ the approvals. It runs **only when the person asks**, never at the end of a run.
 
 ## Run it
 
-1. Load `ua:loop-orchestrator` and follow it for this skill (goal
+1. Read [stage runs](../../../loop-kit/rules/stage-runs.md) and follow it for this skill (goal
    `report`): the run folders and the run log come from there; no health
    check, no device and no tenant write. When the run's app is WEB (the
    platform in its `board.json`), say
@@ -45,11 +45,11 @@ only on the person's yes.
 1. `loops log tokens <run>`: input, output and cache tokens per agent, agent
    type and stage, summed from Claude Code's transcripts of the session and
    its subagents (the only place tokens are summed); `tokens.json`.
-2. `node "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/loop-run-metrics/scripts/metrics.mjs" collect --run <run>`:
+2. `node "${CLAUDE_PLUGIN_ROOT}/loop-kit/device/metrics.mjs" collect --run <run>`:
    passes, waits, refusals, environment failures, questions and device calls;
    `metrics.json`.
 3. `loops log report <run>`: `report.html` from the fixed template
-   `skills/native-loops/loop-orchestrator/templates/run-report.html`. The data fills the
+   `loop-kit/templates/run-report.html`. The data fills the
    template; the session writes no HTML, so the same run log always gives the
    same report.
 4. Open it for the person as a file link, and say three facts from it in chat:
@@ -62,7 +62,7 @@ only on the person's yes.
    skill says.
 
 The run log's events and what the report sums are in
-[run log](../loop-orchestrator/references/run-log.md).
+[run log](../../../loop-kit/rules/run-log.md).
 
 ## Stop fact
 

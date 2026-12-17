@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/workflows/data-layer-check.js. The twin test keeps both the same until every caller uses this one.
 export const meta = {
   name: 'data-layer-check',
   description: 'One workflow_test run per outcome for each callable a page uses, through ua:automation-agent; a verdict per outcome, read from the STOP node',

@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/audit-checks.md, kept the same until every loop reads this one. -->
 # Audit checks
 
 How the audit stage runs, for `native-audit` and for the

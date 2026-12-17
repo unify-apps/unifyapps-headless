@@ -1,5 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-run-metrics/SKILL.md, kept the same until every loop reads this one. -->
-
 # Native metrics
 
 A run that cannot be measured cannot be improved. `collect` fills `receipt.json.metrics` once per run; `analyze` renders the ledgers across runs. Both read only. The run-analytics report (tokens per stage and agent, skill and loop calls, issue flow) is `native-report`, rendered from the run's run log only when the person asks; this block is the receipt and the cross-run ledger it can quote.

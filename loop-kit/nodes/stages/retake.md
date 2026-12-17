@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/stages/retake.md, kept the same until every loop reads this one. -->
 # Stage: retake (only on request)
 
 Retakes every "before" screenshot one for one on the published app, same

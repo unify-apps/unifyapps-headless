@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/self-review.md, kept the same until every loop reads this one. -->
 # Self-review: every loop run ends by saying what in the loop should improve
 
 A loop is text, briefs, scripts and tools. When a run is slower or wrong

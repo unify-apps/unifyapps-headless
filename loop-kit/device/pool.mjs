@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/pool.mjs. The twin test keeps both the same until every caller uses this one.
 // The simulator pool, over native-device-pool's device-pool: create it at the laptop's size on the
 // pinned iOS runtime, show it, grow it, adopt a simulator, and start the baguette farm view.
 import fs from 'node:fs';

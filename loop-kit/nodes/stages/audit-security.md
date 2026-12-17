@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/stages/audit-security.md, kept the same until every loop reads this one. -->
 # Check: security
 
 Can one user see or change another user's data, or a secret, through these

@@ -3,10 +3,9 @@
 // no task left open, and every test change is undone, kept or offered to the person. With checks on, each piece's
 // loop adds what its pieces owe, in its own scripts/finish-check.mjs: the gate names no kind of thing.
 //
-// Copied from the loop orchestrator's lib/finish.mjs (buildRunProblems, buildRunFinishProblems, finishRun). The page
-// rules moved to loops/app-build-loop/scripts/finish-check.mjs and the data rules to
-// loops/object-build-loop/scripts/finish-check.mjs; the twin test proves the two gates give the same answer. A run
-// that is not a graph run (an orchestrator stage run) still finishes with the orchestrator's gate.
+// The page rules live in loops/app-build-loop/scripts/finish-check.mjs and the data rules in
+// loops/object-build-loop/scripts/finish-check.mjs. A run that is not a graph run (a stage run) finishes with the
+// stage gate in loop-kit/app/stage-finish.mjs, which passes the others here.
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';

@@ -16,7 +16,7 @@ One file per performance check of a page: every measurement of the check in one 
 ## Check
 
 ```bash
-node "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/loop-orchestrator/scripts/lib/perf-json.mjs" check "$RUN/perf.json" --run "$RUN"
+node "${CLAUDE_PLUGIN_ROOT}/loop-kit/app/perf/perf-json.mjs" check "$RUN/perf.json" --run "$RUN"
 ```
 
 A WEB run's `perf.json` (`"platform": "web"`) is built by web-profile's `profile.mjs build` into the check's folder (`R/perf/<pageId>/`, the `$RUN` above) and checked by this `check`.

@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/stages/audit-data.md, kept the same until every loop reads this one. -->
 # Check: data
 
 Does every data region get the right data, in every state, for every account

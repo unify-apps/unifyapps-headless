@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/native-device-pool/scripts/cmd/queue.mjs. The twin test keeps both the same until every caller uses this one.
 // The device queue. A run that reaches a device phase while every simulator is reserved
 // leaves one request here and carries on with the work that needs no device. Whoever gets a
 // simulator next serves it: the run itself when its background wait returns, or a test runner

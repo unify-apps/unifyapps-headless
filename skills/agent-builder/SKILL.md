@@ -169,6 +169,8 @@ how to test.
 
 So: after `add_tools`, run one `send_test_message` and `read_trace`, and look at `modelCalls[].toolsOffered`. That is the real proof of what the model was handed.
 
+`toolsOffered` names the tools and nothing more: one name per model call. The words of each tool are in `toolDescriptions`, one entry per tool name for the whole reply. So a change to a **description** is read there — `toolDescriptions[<the tool's name>]` — and `toolsOffered` can never show it.
+
 `add_tools` sets the two fields that are easy to miss — `enabled: true` (left out, a tool saves switched OFF with no error) and `topicId: "GLOBAL"` (required, never declared in the schema, used by 73.9% of live tools).
 
 When a tool is never called, or called at the wrong moment, the fix is almost always its **description** — that is what the model reads to decide. Change it with `update_tools` and test again.
@@ -268,6 +270,8 @@ There are only 7 on the whole tenant, so each one is somebody's real integration
 ## Publishing
 
 `publish_agent` makes the draft live for everyone using that agent, so **ask the person first** and pass `confirmed: true` only after they say yes. A UnifyApps Headless builder gets this yes in its task message under `Answer from the person`, and does not ask again. The platform automation answers the bare string `"success"` and nothing else, so the tool re-reads the agent and reports the published version.
+
+**A description change is not done until a fresh conversation shows it.** Publishing refreshes the agent's tool descriptions, and that refresh is not always immediate: a rewritten tool description can take many minutes to reach the agent, even in brand-new chats, while another tool changed in the same publish arrives at once. So after `publish_agent`, open a **new** conversation on the published agent — not the draft test message you ran before, and a new `caseId` rather than that one — and `read_trace` it. `toolDescriptions[<the tool's name>]` must show the new text. Still the old text, and the publish has refreshed nothing: say so, read it again in a few minutes, and never report the change as done.
 
 `needsPublish` compares the agent's own version against the deployed one. Not against `deploymentState.version`, which counts deployments — on a real agent those read 126 and 4.
 
