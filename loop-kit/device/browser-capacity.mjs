@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// loop-kit's copy of skills/web-loops/web-browser/scripts/capacity.mjs. The twin test keeps both the same until every caller uses this one.
 // How many WEB test runners (one Chrome for Testing browser each) this laptop runs at once: about one
 // per GB of free memory, capped. The cap is --cap, else `capacity.browsers` in LOOPS_HOME/config.json,
 // else 6. Node 22, no dependencies.

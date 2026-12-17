@@ -1,6 +1,6 @@
 # API request steps (`api_request`)
 
-Loaded the moment a scenario, or the person's own prompt, describes a step that calls an API — however it says so: a pasted `curl …` command, a plain description ("POST to /api/v1/apps with this body", a URL plus some headers), "call the API", "api req", "req api", "hit this endpoint", or any other phrasing meaning the same thing. This is never gated on matching one exact keyword or phrase — judge what the step actually asks for, not the words it happened to use. Also loaded for a request to verify a value a call returned. A scenario that never calls an API directly never loads this file, and its steps carry no `api_request`.
+Loaded the moment a scenario, or the person's own prompt, describes a step that calls an API — however it says so: a pasted `curl …` command, a plain description ("POST to /api/v1/apps with this body", a URL plus some headers), "call the API", "api req", "req api", "hit this endpoint", or any other phrasing meaning the same thing. This is never gated on matching one exact keyword or phrase — judge what the step actually asks for, not the words it happened to use. Also loaded for a request to verify a value a call returned, or to poll a call until its reply reaches a value (`until`). A scenario that never calls an API directly never loads this file, and its steps carry no `api_request`.
 
 ## Contents
 - Turning the person's prompt into the step
@@ -12,6 +12,7 @@ Loaded the moment a scenario, or the person's own prompt, describes a step that 
 - Reusing a saved value anywhere later
 - Verifying a saved value — the `stored_value` assertion
 - Asserting an exact HTTP status — `expectStatus`
+- Polling until the reply satisfies a condition — `until`
 - What never to author
 - Worked example
 
@@ -42,12 +43,13 @@ A command the tool refuses comes back `isError: true` (not curl, no URL, an opti
   "headers": [{ "key": "X-Trace-Id", "value": "<<var>>" }], // optional, ordered
   "body": "{\"name\": \"<<var>>\"}",  // optional — JSON text, a STRING, never an object
   "expectStatus": 401,     // optional — the exact status the call must answer with (Asserting an exact HTTP status)
+  "until": { "path": "runStatus", "expected": "COMPLETED", "timeout": 12 }, // optional — poll until the reply's field equals expected (Polling — until)
   "saves": [{ "into": "appId", "path": "entity.id" }],      // optional
   "user": "u_reviewer"     // optional, exactly like every other step (multi-user.md)
 }
 ```
 
-There is no separate `url` key — the address is the step's ordinary `value` field, same as every other step. Never author `label`, `candidates`, `timeout` or `checks` on this step: a label is derived from `method` + `value`, candidates do not apply (there is no element), there is no per-step timeout (the request itself is fixed at 30 seconds), and `checks` was tried on the platform side and removed (_What never to author_, below).
+There is no separate `url` key — the address is the step's ordinary `value` field, same as every other step. Never author `label`, `candidates`, `timeout` or `checks` on this step: a label is derived from `method` + `value`, candidates do not apply (there is no element), there is no per-step `timeout` field (the request itself is fixed at 30 seconds; a poll's time limit lives inside `until`, below), and `checks` was tried on the platform side and removed (_What never to author_, below).
 
 **HARD RULE — never execute the call yourself to author or "verify" it.** Unlike `execute_js`/`execute_js_verify` (which the rulebook MANDATES be dry-run live in the browser before shipping, `local-rules.md`, _Capture & runtime variables_), an `api_request` step is purely declarative and gets **no** author-time execution of any kind — not a `Bash` `curl`, not a `browser_evaluate` `fetch`, not a request made "just to see the response shape." It runs exactly once, inside the compiled test, when `deliver_steps`'s green gate runs it live — that run IS the verification. Hitting the endpoint yourself first is also a boundaries violation on its own terms (SKILL.md, _Boundaries_: outside the UI, only four specific non-UI requests are sanctioned, and an arbitrary API call is never one of them). A prompt phrased as an imperative ("call this API", "hit this endpoint") is still an instruction to **author the step**, never an instruction to run it now — read it the same way you'd read "click Save": as the action to put IN the test, not an action to take outside it. Calling `parse_curl` is not an exception to any of this: it never makes the request, it only tokenizes the text you hand it into `method`/`url`/`headers`/`body` — a pure offline transform, the same category as `extract_elements` or `generate_element_candidates`, not a live call.
 
@@ -129,6 +131,26 @@ A scenario that is itself about a call being **refused** — a 401 with no sessi
 - It asserts the status only. A status the scenario does not name is still a failure, and no header (`www-authenticate` included) can be asserted: the failure message quotes it, nothing saves it.
 
 **Never set it to make a red pass.** `expectStatus` states a status the scenario's own description says the call answers with; a step the scenario expects to succeed and which answers 403 is a finding, not a step to re-aim. The first-run engine ignores the field until the environment's Test Studio kit carries it — an authored `expectStatus` on a tenant whose kit predates it changes nothing there, and the step fails as it did before.
+
+## Polling until the reply satisfies a condition — `until`
+
+A scenario whose call is **not done when it first answers** — an automation run still `RUNNING`, a record still `PENDING` — authors `until` on the `api_request` step: the step sends the request again until the reply's field equals the expected text, and fails when the poll runs out of time:
+
+```jsonc
+{ "action": "api_request", "method": "GET", "value": "/api/v1/runs/<<runId>>",
+  "until": { "path": "runStatus", "expected": "COMPLETED", "timeout": 12 },
+  "saves": [{ "into": "runStatus", "path": "runStatus" }] }
+```
+
+- **`path`** — dot/bracket path into the parsed JSON reply, the same syntax as `saves[].path` (a flat top-level field is its bare key name). Required.
+- **`expected`** — the exact text the field at `path` must equal; `<<token>>` substitution applies. Required. The comparison is exact text equality, like `stored_value` — there is no `match` option, so a non-equality or JSON-schema check does not map to it.
+- **`timeout`** — optional, whole seconds (default 30): how long the poll may run. The timeout lives here, inside `until` — there is no `timeout` field on the step itself, and the request's own 30-second limit is separate from it.
+- **`intervals`** — optional, a list of milliseconds to wait between attempts (e.g. `[1000, 2000]`); leave it out for the default spacing.
+
+- **Set** → the step passes once the field at `path` equals `expected`, and the reply that satisfied it is the one `saves` reads — never an earlier attempt. The status rules are unchanged on every attempt: a non-2xx reply fails the step unless `expectStatus` names it.
+- **Unset** → unchanged: the request is sent once, exactly as before.
+- **A poll that never satisfies the condition fails the step** after its `timeout`, naming the path, the expected text and what the reply last held. Never raise the timeout to make a red pass: `until` states a wait the scenario's own description asks for, and a value that never comes is a finding, not a step to re-aim.
+- **The compiled spec** is Playwright's `expect(async () => { … }).toPass({ intervals, timeout })` — no helper code. A tenant whose Test Studio compiler predates the field ignores it: the step runs once as it did before, so report the missing compiler, never author a wait step around it.
 
 ## What never to author
 

@@ -50,7 +50,8 @@ export function goalNeeds(readiness, goal) {
   const identity = readiness?.identity ?? {};
   const needs = [];
   if (state.buildRunning) needs.push(`build-running-${p}`);
-  if (!readiness?.published) needs.push('publish');
+  // A mobile code app is never published: its builds carry the latest commit on its default branch.
+  if (!readiness?.published && readiness?.codeApp !== true) needs.push('publish');
   // Every build, the test APK too, needs the app name and bundle identifier, as the builder's Releases
   // tab does. Readiness always reports a name (a default one when none is saved), so the bundle id and
   // the record decide.

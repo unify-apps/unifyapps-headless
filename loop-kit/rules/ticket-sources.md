@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/ticket-sources.md, kept the same until every loop reads this one. -->
 # Ticket sources: reading a ticket, a board, its screenshots and videos, and the build QA tested
 
 ## Contents

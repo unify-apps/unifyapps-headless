@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-feature-recipes/references/realtime-push.md, kept the same until every loop reads this one. -->
 # Recipe: realtime push
 
 ## Contents

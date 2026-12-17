@@ -37,6 +37,11 @@ the app's own `build` script, `bun scripts/build.mjs`, which also bundles for iO
 Android and runs the app's checks. Never run it locally: read the errors a failed push
 hands back and fix those.
 
+That build takes several minutes on the engine, against seconds for the checks above, and the
+branch stays held while it runs. So never push to find an error the local checks can show: push
+once, when the whole task passes them. A failed push lists its type, lint, bundle and check
+errors together: fix every one before you push again.
+
 Never edit the template's own files. The engine writes some of them on every build, and
 the engine's skills describe the rest as they are:
 

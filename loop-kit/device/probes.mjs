@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/probes.mjs. The twin test keeps both the same until every caller uses this one.
 // One probe per tool. Each returns a row in doctor.sh's shape (the source loops'
 // setup table), plus `ok` and `group`:
 //   { tool, group, present, ok, optional, version, detail, fixCommand, fixKind, data }

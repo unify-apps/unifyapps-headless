@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/stages/audit-a11y.md, kept the same until every loop reads this one. -->
 # Check: a11y (WEB only)
 
 Can every person use the page: a screen reader names each control, each

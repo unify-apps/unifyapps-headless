@@ -55,6 +55,7 @@ const VERSION_RULE = 'A version is up to three numbers of up to three digits eac
 const MISSING_TOOLS = /Invalid enum value|unknown tool|no tool named|tool .*not found/iu;
 const TOOLS_MISSING = "This tenant's UnifyApps cannot make this build from chat yet. Make it in the app builder: Releases > New release.";
 const NOT_MOBILE = 'Builds and store releases are for mobile apps; this app is a web app.';
+const CODE_APP_SOURCE = 'This is a mobile code app: the build carries the latest commit on its default branch. A change still held, or saved in the Code tab and not committed, is not in it.';
 const STORE = { android: 'Google Play', ios: 'App Store Connect' };
 const SIGNING_WORD = { android: 'Android', ios: 'iOS' };
 
@@ -101,15 +102,25 @@ function asResult(error) {
   return { ok: false, code: error.code, message: redact(error.message), ...error.extra };
 }
 
-/** What the app has and what it can get. Answers a result; never throws for a refusal. */
+/** The icon, splash screen and push setup a no-code app's build bundles. */
+async function readExtras(tools, appId) {
+  // Push setup has tools of its own; a tenant without them still builds.
+  const push = await pushStatus({ tools, appId }).catch(() => null);
+  const pushKnown = Boolean(push && push.ok !== false && push.firebase);
+  const splash = (await tools.app.call('get_app_settings', { appId, panel: 'splashScreen' }))?.panels?.splashScreen?.values ?? {};
+  const brand = (await tools.app.call('get_app_settings', { appId, panel: 'brandAssets' }))?.panels?.brandAssets?.values ?? {};
+  return { ...extrasState({ brandAssets: brand, splashScreen: splash, pushConfigured: pushKnown && push.firebase.configured }),
+    ...(pushKnown ? {} : { pushNotifications: 'unknown' }) };
+}
+
+/**
+ * What the app has and what it can get. Answers a result; never throws for a refusal. `extras` is
+ * null for a mobile code app: its icon, splash screen and notifications are in its own code.
+ */
 export async function status({ tools, appId }) {
   try {
     const readiness = await readReadiness(tools, appId);
-    // Push setup has tools of its own; a tenant without them still builds.
-    const push = await pushStatus({ tools, appId }).catch(() => null);
-    const pushKnown = Boolean(push && push.ok !== false && push.firebase);
-    const splash = (await tools.app.call('get_app_settings', { appId, panel: 'splashScreen' }))?.panels?.splashScreen?.values ?? {};
-    const brand = (await tools.app.call('get_app_settings', { appId, panel: 'brandAssets' }))?.panels?.brandAssets?.values ?? {};
+    const codeApp = readiness.codeApp === true;
     const accounts = {};
     for (const p of ['android', 'ios']) {
       const bound = readiness.platforms?.[p]?.storeAccount?.id;
@@ -119,9 +130,8 @@ export async function status({ tools, appId }) {
     const builds = (await tools.app.call('app_release', { appId, action: 'list', limit: 10 }))?.releases ?? [];
     const identity = readiness.identity ?? {};
     return {
-      ok: true, appId,
-      extras: { ...extrasState({ brandAssets: brand, splashScreen: splash, pushConfigured: pushKnown && push.firebase.configured }),
-        ...(pushKnown ? {} : { pushNotifications: 'unknown' }) },
+      ok: true, appId, codeApp,
+      extras: codeApp ? null : await readExtras(tools, appId),
       identity: { appName: identity.appName ?? '', bundleIdentifier: identity.bundleIdentifier ?? '', issues: bundleIdIssues(identity.bundleIdentifier).map(issueSentence) },
       published: readiness.published, unpublishedChanges: readiness.unpublishedChanges,
       platforms: readiness.platforms, nextVersion: readiness.nextVersion, updateTargets: readiness.updateTargets,
@@ -136,7 +146,7 @@ export async function status({ tools, appId }) {
  * What identity to write. `stored` is the app's build info record as saved (readiness reports a
  * default name made from the app's own name when none is saved, which is not a stored name).
  */
-function checkIdentity(stored, given, { suggestedName }) {
+function checkIdentity(stored, given, { suggestedName, codeApp }) {
   const write = {};
   for (const [field, flag] of [['appName', given.appName], ['bundleIdentifier', given.bundleId]]) {
     const current = String(stored?.[field] ?? '').trim();
@@ -149,6 +159,10 @@ function checkIdentity(stored, given, { suggestedName }) {
   if (!String(stored?.bundleIdentifier ?? '').trim() && !write.bundleIdentifier) {
     const missing = [...(String(stored?.appName ?? '').trim() || write.appName ? [] : ['appName']), 'bundleIdentifier'];
     throw failure('IDENTITY_MISSING', 'This build needs the app name and the bundle identifier (reverse-domain, at least three parts, such as com.yourcompany.appname). The bundle identifier is permanent once the app is in a store.', { missing, suggestedName });
+  }
+  // A code app's build has no app record to take a name from, so the name must be saved.
+  if (codeApp && !String(stored?.appName ?? '').trim() && !write.appName) {
+    throw failure('IDENTITY_MISSING', 'This build needs the app name: a code app takes it only from what is saved for its releases.', { missing: ['appName'], suggestedName });
   }
   // The builder's App details dialog: a store name is at most 30 characters.
   if (write.appName && write.appName.length > APP_NAME_MAX) throw failure('IDENTITY_INVALID', `App name can be up to ${APP_NAME_MAX} characters, the stores' limit; this one has ${write.appName.length}. Shorten it.`);
@@ -231,13 +245,15 @@ async function releaseSteps({ tools, appId, goal, workDir, apply, answers: a, sl
     throw failure('BUILD_RUNNING', `An ${SIGNING_WORD[p]} build (version ${st.buildRunning.appVersion}) is still running, and only one runs per platform at a time. Follow it with watch --build-id ${st.buildRunning.buildId}, or cancel it first.`,
       { buildId: st.buildRunning.buildId, appVersion: st.buildRunning.appVersion });
   }
-  if (!r.published) throw failure('PUBLISH_NEEDED', 'This app has never been published, and a build carries the published version. Offer to publish it, then run this again.');
-  const offerPublish = r.unpublishedChanges === true;
+  const codeApp = r.codeApp === true;
+  if (!r.published && !codeApp) throw failure('PUBLISH_NEEDED', 'This app has never been published, and a build carries the published version. Offer to publish it, then run this again.');
+  const offerPublish = !codeApp && r.unpublishedChanges === true;
   if (offerPublish) notes.push('The app has changes that are not published yet. A build carries the published version, so offer to publish first.');
+  if (codeApp) notes.push(CODE_APP_SOURCE);
 
   // 1. Identity: every build needs the app name and bundle identifier, the test APK too.
   const stored = (await tools.app.call('get_app_build_info', { appId }))?.buildInfo ?? {};
-  const identityWrite = checkIdentity(stored, a, { suggestedName: r.identity?.appName ?? '' });
+  const identityWrite = checkIdentity(stored, a, { suggestedName: r.identity?.appName ?? '', codeApp });
   const appName = String(identityWrite.appName || r.identity?.appName || '').trim();
   if (identityWrite.appName && identityWrite.appName.length > APP_NAME_SHOWN) {
     notes.push(`The app name "${identityWrite.appName}" is over ${APP_NAME_SHOWN} characters, so a phone may cut it off under the icon. It is allowed; offer a shorter one.`);
@@ -360,7 +376,7 @@ async function releaseSteps({ tools, appId, goal, workDir, apply, answers: a, sl
   steps.push(`Start the build: ${goalLabel(goal)}, version ${version}, named "${name}".`);
 
   const checklist = [
-    { step: 'publish', done: Boolean(r.published) },
+    ...(codeApp ? [] : [{ step: 'publish', done: Boolean(r.published) }]),
     { step: 'identity', done: !goalNeeds(r, goal).includes('identity') },
     ...(needsAccount ? [{ step: 'store account', done: Boolean(st.storeAccount) }] : []),
     ...(p === 'ios' && kind !== 'update' ? [{ step: 'App Store app id', done: Boolean(String(st.ascAppId ?? '').trim()) }] : []),

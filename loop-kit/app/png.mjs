@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/native-visual-check/scripts/lib/png.mjs. The twin test keeps both the same until every caller uses this one.
 // A PNG reader and writer with no dependencies: enough for simulator screenshots
 // (8-bit RGB or RGBA, not interlaced) and for the small images the report composes.
 // A vendored pngjs under native-design-spec is used when it is there, so palette

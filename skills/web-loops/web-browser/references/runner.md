@@ -15,12 +15,12 @@ device: a WEB test runner holds a browser folder, not a simulator, so it
 reserves nothing, needs no pool and starts in seconds. Below, `B` is
 `node "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser>`,
 `W` is `${CLAUDE_PLUGIN_ROOT}/skills/web-loops/web-browser/scripts`, and `device-pool` is
-`node "${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-device-pool/scripts/device-pool.mjs"`,
+`node "${CLAUDE_PLUGIN_ROOT}/loop-kit/device/pool/device-pool.mjs"`,
 whose `queue` commands need no simulator.
 
 ## How many test runners
 
-`node "$W/capacity.mjs" --json` answers `{ freeGb, browsers, cap, capFrom }`:
+`node "${CLAUDE_PLUGIN_ROOT}/loop-kit/device/browser-capacity.mjs" --json` answers `{ freeGb, browsers, cap, capFrom }`:
 about one browser per GB of free memory (on macOS free, inactive, speculative
 and purgeable pages from `vm_stat`), at least one, at most the cap. The cap
 is `--cap`, else `capacity.browsers` in `LOOPS_HOME/config.json`, else 6. The
@@ -67,7 +67,7 @@ than browser.mjs."
    other kinds to the folders their rows name.
 4. **Write evidence rows** into `R/evidence.md`, as a MOBILE test runner
    does: one row per finding, with the version shown and `web runner <n>` in
-   its `by` column ([rules](../../../native-loops/loop-orchestrator/references/rules.md) § Evidence).
+   its `by` column ([rules](../../../../loop-kit/rules/rules.md) § Evidence).
    Append each row in one write (`>>`), which needs no lock.
 5. **Report.** `device-pool queue done <id> --result <file or folder> --summary "<footer line>" --shown "draft (preview route)"`,
    the result its row names;
@@ -86,13 +86,13 @@ than browser.mjs."
 | `interaction` | `interaction.mjs` at each width, `--check interaction --group <g> --start <s>` | `issues-<width>.json`, `issues.md`; the footer counts by severity |
 | `visual-check` | [web-visual-check](../../web-visual-check/SKILL.md): `measure.mjs` then `gap-table.mjs --group <g> --start <s>` against `design/<app-id>/specs/<screen>@<width>.json`, per width with a spec | `R/visual/<pageId>/pass-<n>/<width>/`: `measured.json`, `gaps.json`, issues; the check passes with zero `off` or `missing` at every width |
 | `performance` | [web-profile](../../web-profile/SKILL.md): `profile.mjs open` (2 runs), the steps the request names, `build`, `findings --group <g> --start <s>` | `R/perf/<pageId>/`: `steps/` (the step files), `perf.json`, `findings.json` |
-| `retest` | for each issue of the request's issue log, the check that wrote it, at the width it names: W1–W6 interaction, W7–W11 a11y, W12–W15 responsive, a design spec issue the visual check, a perf metric issue web-profile; then the after side of every shot (`loops shots list --run <R>`) whose `before` shows an issue of the request: `B page-shot <width>` at the design width, which saves `<browser>/page-<width>.png` (at 375 the variant pick through `open.mjs --width 375`, then `B fit-page` and `B screenshot --filename=page-375.png`, saved in the browser folder too), copied to `R/shots/<shot id>/after.png`, then `loops shots add --side after` with its `--status`, `--version "draft (preview route)"` and `--by "web runner <n>"` ([test-and-fix](../../../native-loops/loop-orchestrator/references/stages/test-and-fix.md) § After shots) | `issues/retest-<job>-<n>.md`, every issue's `status` set; `R/shots/<shot id>/after.png` |
+| `retest` | for each issue of the request's issue log, the check that wrote it, at the width it names: W1–W6 interaction, W7–W11 a11y, W12–W15 responsive, a design spec issue the visual check, a perf metric issue web-profile; then the after side of every shot (`loops shots list --run <R>`) whose `before` shows an issue of the request: `B page-shot <width>` at the design width, which saves `<browser>/page-<width>.png` (at 375 the variant pick through `open.mjs --width 375`, then `B fit-page` and `B screenshot --filename=page-375.png`, saved in the browser folder too), copied to `R/shots/<shot id>/after.png`, then `loops shots add --side after` with its `--status`, `--version "draft (preview route)"` and `--by "web runner <n>"` ([test-and-fix](../../../../loop-kit/nodes/stages/test-and-fix.md) § After shots) | `issues/retest-<job>-<n>.md`, every issue's `status` set; `R/shots/<shot id>/after.png` |
 | `replay` | for each issue with a `steps` cell, its steps file (`R/repro/<issue id>/steps.md`): `open.mjs` on its preview path at its width, each step as a browser.mjs command (`click`, `fill`, `reload`, `wait-for`) with a ref from a fresh `B snapshot`, the `Expect:` line read from the snapshot, `Repeat: 5` five times; the `Data:` record read-only with `mcp__plugin_ua_object__get_records` (`limit` at most 5) or `record: not checked (no object tool)`; then `B page-shot <width>` beside the reproduction's `start.png` for regressions | `issues/retest-<job>-<n>.md` and `R/repro/<issue id>/replay-<n>/` (shots, `calls.json`) |
 | `a11y` | `a11y.mjs` at each width, `--group <g> --start <s>` (issues of the `a11y` check, `AY<g>-<nn>`) | `issues-<width>.json`, `issues.md` |
 | `acceptance` | the steps file the request names (`R/accept/<feature>/<n>/steps.md`): `open.mjs` on its preview path at its width, each step as a browser.mjs command with a ref from a fresh `B snapshot`, the `Expect:` line read from the snapshot, then each `Effects:` line read-only: a `record` line with `mcp__plugin_ua_object__get_records` (`limit` at most 5) or `not checked (no object tool)`, a `run` line `not checked (main session)` with the end time of its step | `R/accept/<feature>/<n>/run-<k>/`: `result.md`, `steps.json`, shots; the footer `passed a · failed b · not checked c` |
 | `realtime` | device 2 is this browser, opened on the `Watcher:` page (else the request's page); device 1 is a second folder, `R/runners/web-<n>-writer/browser/`, which does the steps as an `acceptance` does; then a fresh `B snapshot` of device 2 every 2 s, or `B wait-for`, until each `Watch:` line shows or its seconds pass, never touching device 2; `B close` in the writer's folder after | the same folder, with one `watch` row per `Watch:` line |
 | `responsive` | `responsive.mjs --widths <widths> --group <g> --start <s>` from one open (issues of the `responsive` check, `RS<g>-<nn>`) | `issues.json`, `issues.md`, the navigation per width |
-| `capture` | screenshots only, judging nothing ([test-and-fix](../../../native-loops/loop-orchestrator/references/stages/test-and-fix.md) § Kind `capture`): for `--side before`, the state of each issue of the request's issue log; for `--side after`, the page as built. Each shot waits for the data (at most 20 s), then `B page-shot <width>` of the preview at the design width, which saves `<browser>/page-<width>.png`, or at 375 `B fit-page` then `B screenshot --filename=<file>` after `open.mjs --width 375`, which saves `<browser>/<file>`; the file is copied to `R/shots/<shot id>/<side>.png`, then `loops shots add` with that file, `--version "draft (preview route)"` and `--by "web runner <n>"` | `R/shots/<shot id>/`; the footer `shots <n> · not reached <m>` |
+| `capture` | screenshots only, judging nothing ([test-and-fix](../../../../loop-kit/nodes/stages/test-and-fix.md) § Kind `capture`): for `--side before`, the state of each issue of the request's issue log; for `--side after`, the page as built. Each shot waits for the data (at most 20 s), then `B page-shot <width>` of the preview at the design width, which saves `<browser>/page-<width>.png`, or at 375 `B fit-page` then `B screenshot --filename=<file>` after `open.mjs --width 375`, which saves `<browser>/<file>`; the file is copied to `R/shots/<shot id>/<side>.png`, then `loops shots add` with that file, `--version "draft (preview route)"` and `--by "web runner <n>"` | `R/shots/<shot id>/`; the footer `shots <n> · not reached <m>` |
 
 An `Expect:` line the snapshot cannot show (a colour, a style, the value in
 a field) is read with one `B eval` on its element instead.
@@ -117,7 +117,7 @@ is also the `--summary`: `verified a · still open b · regressed c · new d · 
 ## The result
 
 A test runner ends with one reply under 20 lines, the test runner reply of the
-orchestrator's [formats](../../../native-loops/loop-orchestrator/references/formats.md):
+orchestrator's [formats](../../../../loop-kit/rules/formats.md):
 
 ```
 Runner web-<n> (browser) · served <n> · failed <f> · still queued <q> · browser closed

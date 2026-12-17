@@ -106,15 +106,15 @@ names), `--check`, `--code`, `--group`, `--start` (issue ids
 | `a11y.mjs` | the accessibility snapshot and the DOM | W7 accessible names · W8 form labels · W9 contrast · W10 heading order · W11 ARIA | check `a11y`, `AY` |
 | `responsive.mjs` | each `--widths` (default `1440,375`; `all` adds 1366) from one open | W12 overflow · W13 cut text · W14 text over text · W15 navigation per width | check `responsive`, `RS` |
 
-Issues are the orchestrator's issue shape ([formats](../../native-loops/loop-orchestrator/references/formats.md)
+Issues are the orchestrator's issue shape ([formats](../../../loop-kit/rules/formats.md)
 § Issue log) with `device` = `device` and `status` = `open`; a finding
 inside the app but outside the page root (the app's navigation or header) is
 `app shell`, and the builder preview's own toolbar, outside the app, is left
 out. Each prints one JSON line with its counts and `loadedAt`, when the page
 was opened. What
 each rule measures, its severity and what it cannot see are in
-[checks](references/checks.md). `capacity.mjs` says how many browsers this
-laptop runs at once.
+[checks](references/checks.md). `${CLAUDE_PLUGIN_ROOT}/loop-kit/device/browser-capacity.mjs`
+says how many browsers this laptop runs at once.
 
 `measure-blocks.mjs` is not a check: it answers questions about named parts
 (boxes, computed styles, parents, gaps, the rule that wins, CSS variables,

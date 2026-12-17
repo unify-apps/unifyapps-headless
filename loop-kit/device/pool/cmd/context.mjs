@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/native-device-pool/scripts/cmd/context.mjs. The twin test keeps both the same until every caller uses this one.
 // Shared runtime context: the session id, session records, the owner pid,
 // pool access and live reservations. Commands and hooks import
 // from here so there is one answer to "which session is this" and "who holds

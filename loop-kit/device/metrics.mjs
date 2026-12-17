@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// loop-kit's copy of skills/native-loops/loop-run-metrics/scripts/metrics.mjs. The twin test keeps both the same until every caller uses this one.
 // Fill a run's receipt metrics from the files the run left behind, and render the
 // ledgers across runs. Reads only; every number names the file it came from.
 import fs from 'node:fs';

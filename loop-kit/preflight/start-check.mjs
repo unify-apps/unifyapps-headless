@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-preflight/scripts/start-check.mjs. The twin test keeps both the same until every caller uses this one.
 // What only a harness knows (the session id, its permission mode, the process that runs the session) comes in as
 // `harness`, from the adapter's start-check.mjs, which is the one a loop runs.
 // Once at a loop's kickoff, before its first builder, browser or device step: proves the run can finish

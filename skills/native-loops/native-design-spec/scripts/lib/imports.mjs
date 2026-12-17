@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, copyFileSync, statSync, openSync, readSync, closeSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
-import { slug, readJsonIfExists, writeJsonAtomic } from './args.mjs';
+import { slug, readJsonIfExists, writeJsonAtomic } from '../../../../../loop-kit/app/design-store/args.mjs';
 import { readIhdr } from './png.mjs';
 
 export const RASTERISE_ABOVE = 1024 * 1024;

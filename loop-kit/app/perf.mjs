@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/perf.mjs. The twin test keeps both the same until every caller uses this one.
 // `perf render`: perf.json → perf-report.html from templates/perf-report.html.
 //
 // perf.json is schema `loops.perf/1`, checked by perf/perf-json.mjs (templates/perf.schema.json

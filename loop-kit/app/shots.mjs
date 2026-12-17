@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/shots.mjs. The twin test keeps both the same until every caller uses this one.
 // The shots a fix or build run keeps to show the person what changed, and the sheets made from them.
 //
 //   R/shots/<shot id>/shot.json     one screen of one page: its state, the issues it shows, each side

@@ -1,5 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/SKILL.md, kept the same until every loop reads this one. -->
-
 Load `ua:ua-safety` before your first tenant read and follow its router part.
 
 # Loop orchestrator
@@ -69,8 +67,9 @@ every loop and skill:
   the simulator pool and the reservations (MOBILE), and the device queue (both platforms).
 - `B` is `node "${CLAUDE_PLUGIN_ROOT}/skills/app-verify/scripts/browser.mjs" <browser folder>`, UnifyApps Headless's own browser (WEB).
 - `W` is `${CLAUDE_PLUGIN_ROOT}/skills/web-loops/web-browser/scripts` (WEB).
-- A block's script is `${CLAUDE_PLUGIN_ROOT}/skills/native-loops/<block>/scripts/<file>`
-  (`loop-*`, `native-*`), or `${CLAUDE_PLUGIN_ROOT}/skills/web-loops/<block>/scripts/<file>` (`web-*`).
+- A block's script is `${CLAUDE_PLUGIN_ROOT}/skills/<native-loops|web-loops>/<block>/scripts/<file>`. The `loop-*`
+  blocks and the device pool are in `${CLAUDE_PLUGIN_ROOT}/loop-kit/`: `preflight/`, `app/test-data/` with
+  `run/data-undo.mjs`, `device/metrics.mjs`, and `device/pool/` (`device-pool` above).
 - `R` is the run folder, `<solution>/.nebula/loops/runs/<run-id>/`.
 
 ## Platform: MOBILE or WEB

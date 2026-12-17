@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/workflows/design-board.js. The twin test keeps both the same until every caller uses this one.
 export const meta = {
   name: 'design-board',
   description: 'Capture several Figma frames into the loops Figma cache and the solution design store through fresh-context ua:design-capture agents, one frame at a time when the seat is rate-limited',

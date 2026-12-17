@@ -1,6 +1,6 @@
 # Build the board
 
-One board per page and run, captured once, within the limit on Figma calls. Below, `S="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-design-spec/scripts"` and `RUN` is the run folder ([rules](../../loop-orchestrator/references/rules.md#run-folder)). Every script prints `--help`. A page whose design is already in the solution's design store needs no capture: `store.mjs link-run` fills the board from it ([store](store.md#from-the-store-to-a-run)).
+One board per page and run, captured once, within the limit on Figma calls. Below, `S="${CLAUDE_PLUGIN_ROOT}/skills/native-loops/native-design-spec/scripts"` and `RUN` is the run folder ([rules](../../../../loop-kit/rules/rules.md#run-folder)). Every script prints `--help`. A page whose design is already in the solution's design store needs no capture: `store.mjs link-run` fills the board from it ([store](store.md#from-the-store-to-a-run)).
 
 ## What you need
 

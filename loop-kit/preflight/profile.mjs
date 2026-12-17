@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// loop-kit's copy of skills/native-loops/loop-preflight/scripts/profile.mjs. The twin test keeps both the same until every caller uses this one.
 // The per-solution profile the loops read: the app, its Figma file, the device and scaling rule, the
 // visual check pass limit, the publish policy and the test users. The app is a MOBILE app on a simulator (402 pt phone,
 // the design scaled to it, a deep link into the Preview app). It lives in <solution>/.nebula/loops/profile.json (a profile

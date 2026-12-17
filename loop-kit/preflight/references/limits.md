@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-preflight/references/limits.md, kept the same until every loop reads this one. -->
 # Limits
 
 Every limit a run keeps, where it is set, and the evidence it comes from (the first native app builds). A run that hits one says which, in its report and in `receipt.json`; it never silently stops early.

@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-test-data/references/find-record.md, kept the same until every loop reads this one. -->
 # Find the biggest record
 
 A "record" here is one value of the page input that picks the rows, such as one case number. Its "rows" are the rows the page's data sources fetch for that value. UnifyApps Headless reads follow [shared rules](../../../rules/rules.md#unifyapps-headless-ownership).

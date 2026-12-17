@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/signals.mjs. The twin test keeps both the same until every caller uses this one.
 // The self-review signals of a loop run: what in the loop's own text, scripts or tools made the run slower or
 // wrong (references/self-review.md). `add` records one in the run folder the moment the loop knows; `finish`
 // appends the run's signals to the solution's ledger, counts each over the runs on this plugin version, and says

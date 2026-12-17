@@ -16,7 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { writePngFile } from '../../native-loops/native-visual-check/scripts/lib/png.mjs';
+import { writePngFile } from '../../../loop-kit/app/png.mjs';
 import { analyse, greyscale, inksOf, lift, maxRadius, readImage, recolour, silhouette } from './lib/artwork.mjs';
 import { blank, circleMask, contrast, fill, fitInto, hexToRgb, masked, over, place, ring, rgbToHex, roundedSquareMask, strokeRect, text } from './lib/raster.mjs';
 import { ANDROID_SAFE_RADIUS, ANDROID_VISIBLE_RADIUS, CANVAS, DEFAULT_COLOURS, FILES, FIT, SPLASH_IMAGE_WIDTH, SPLASH_VISIBLE_RADIUS, fitScale } from './lib/specs.mjs';

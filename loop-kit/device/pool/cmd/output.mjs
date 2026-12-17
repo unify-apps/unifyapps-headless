@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/native-device-pool/scripts/cmd/output.mjs. The twin test keeps both the same until every caller uses this one.
 // Output and error conventions shared by every device-pool command.
 export const EXIT = { OK: 0, ERROR: 1, USAGE: 2, BUSY: 3, REFUSED: 4 };
 

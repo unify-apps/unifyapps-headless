@@ -1,6 +1,5 @@
 {
   "schema_version": 5,
-  "orchestrator": "loop-orchestrator",
   "skill": "loop-kit/rules/stage-runs.md",
   "platforms": [
     "MOBILE",

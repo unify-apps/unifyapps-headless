@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/health.mjs. The twin test keeps both the same until every caller uses this one.
 // The fast loops health check, cached in LOOPS_HOME/health.json.
 //
 // Groups and their time to live:

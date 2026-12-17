@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-feature-recipes/references/analytics-dashboard.md, kept the same until every loop reads this one. -->
 # Recipe: analytics dashboard
 
 ## Contents

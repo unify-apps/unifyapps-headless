@@ -9,7 +9,7 @@
  * status, reason, entity }], objects: [...], agents: [...] }`, where `status`
  * is the cache's `hit`, `miss` or `stale`.
  */
-import { calledAutomationId, eventView } from './cache-views.mjs';
+import { agentCallsAgents, calledAutomationId, eventView } from './cache-views.mjs';
 
 export const ENTITY_KINDS = Object.freeze({ APP: 'app', PAGE: 'page', AUTOMATION: 'automation', OBJECT: 'object', AGENT: 'ai-agent' });
 
@@ -82,8 +82,14 @@ export function buildWiring(snapshot = {}) {
   for (const agent of agents) {
     remember(ENTITY_KINDS.AGENT, agent);
     // The tools an agent calls are separate entities that only get_agent reads,
-    // so an agent may call an automation or read an object the cache cannot show.
-    if (agent.status === HIT) unknown.push({ kind: ENTITY_KINDS.AGENT, id: agent.id, name: agent.name ?? null, reason: 'its tools are not in the cache (get_agent)' });
+    // so an agent may call an automation, read an object, or — when its own
+    // record turns agents-as-tools or multi-agent on — call another agent the
+    // cache cannot show. `callsAgents` carries that one answer from the record,
+    // so a reader can tell a plain agent from one that may call other agents. A
+    // copy the cache could not read carries no answer at all and is never
+    // dropped by a reader.
+    if (agent.status === HIT) unknown.push({ kind: ENTITY_KINDS.AGENT, id: agent.id, name: agent.name ?? null,
+      callsAgents: agentCallsAgents(agent.entity), reason: 'its tools are not in the cache (get_agent)' });
   }
   const target = (kind, id) => ({ kind, id, name: names.get(`${kind}:${id}`) ?? null });
 

@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// loop-kit's copy of skills/native-loops/native-device-pool/scripts/device-pool.mjs. The twin test keeps both the same until every caller uses this one.
 // The device pool: simulators, one reservation per session, page locks, named
 // locks, the device queue and the guard hooks, over LOOPS_HOME (default <UA_HOME>/loops, ~/.unifyapps-solutions/loops).
 // Zero dependencies, Node 22+.

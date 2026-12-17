@@ -26,7 +26,7 @@ layers:
 | `app/` | the pages a change reaches (`impact.mjs`), issue lists (`issues.mjs`), the same-bug sweep (`sweep.mjs`), the cache copy the checks read (`cache-export.mjs`), the ticket slicing of a scope (`scope.mjs`), the device queue (`queue.mjs`), the shot sheets (`shots.mjs`, `font.mjs`, `png.mjs`), the perf report (`perf.mjs`, `perf/`), page routes and the records a page shows (`page-routes.mjs`, `page-row-sources.mjs`), the design store (`design-store/`), the finish gate of a stage run (`stage-finish.mjs`), and the texts app loops read: audit checks, builder brief and design store (`references/`), test data (`test-data/`), the route map (`route-map/`) and feature recipes (`recipes/`) |
 | `adapters/claude-code/` | the session id (`session.mjs`), token use (`tokens.mjs`), the three workflows the Workflow tool runs (`workflows/`), the start check a loop runs (`preflight/start-check.mjs`: the session id, the permission mode from Claude Code's transcript and the Claude Code process, handed to `loop-kit/preflight/start-check.mjs`), the device pool's hook (`device-pool-hook.mjs`), and the names the shared texts are filled in with (`names.json`) |
 | `adapters/codex/` | only Codex's names for the shared texts (`names.json`). It has no session, token, workflow, preflight or hook part yet, so a front door does not run on Codex. `plugin-root` (`${PLUGIN_ROOT}`) and the plugin's MCP server names are not yet checked in a live Codex run, and `request_user_input` asks at most 3 questions of 2 or 3 options, in Plan mode unless Codex turns it on for Default mode |
-| `loops.mjs` | the `loops` command on these layers, every command the loop orchestrator's has; `--help` lists each |
+| `loops.mjs` | the `loops` command on these layers; `--help` lists each command |
 
 `engine/steps.mjs` is the command the main session runs to see where a build run is. It keeps no state and writes
 nothing: a step is done when its proof file `<run>/<piece>/proofs/<step>.json` holds a proof of the right shape (see
@@ -92,21 +92,16 @@ the tenant.
   harness. A placeholder no `names.json` fills stops the copy. The copied texts in `rules/`, `nodes/stages/` and the
   packs keep their originals' words until the originals go.
 
-## Copies, until the loops switch
+## Where the loops' shared parts came from
 
-Everything here but `engine/`, `run/finish.mjs`, `adapters/claude-code/session.mjs` and the adapters' start-check entries is a copy of what loops use
-from the loop orchestrator and the shared helpers (`loop-preflight`, `loop-test-data`, `loop-route-map`,
-`loop-run-metrics`, `loop-feature-recipes`, `native-device-pool`), and of the few scripts the orchestrator takes from
-other helpers (web-browser's browser count, native-visual-check's PNG reader, the perf JSON check,
-native-design-spec's design store). loop-kit's own
-engine uses them; no loop does yet, and the loops still run the originals. Tests keep each copy the same as its
-original until every caller uses loop-kit's; then the original goes. A change to either one is made to both. What
-differs on purpose:
+The loop orchestrator, the shared `loop-*` helpers (preflight, test data, route map, run metrics, feature recipes),
+the device pool (`native-device-pool`) and the scripts loop-kit took from other helpers (web-browser's browser count,
+native-visual-check's PNG reader, the perf JSON check, native-design-spec's design store) live here now, and
+callers read loop-kit's. What changed on the way:
 
-- Imports, plugin paths and a text's links point at loop-kit's copies, and so do `registry.json`'s paths. A helper's
-  `SKILL.md` becomes a plain text named after its folder (`device/pool/pool.md`), without the skill's frontmatter. A
-  text still names a helper by its skill name (`loop-preflight`, `native-device-pool`) where it links to loop-kit's
-  copy; those names go when the originals do.
+- A helper's `SKILL.md` became a plain text named after its folder (`device/pool/pool.md`), without the skill's
+  frontmatter. A text still names a helper by its old skill name (`loop-preflight`, `native-device-pool`) where it
+  links to loop-kit's text, and `registry.json` lists the blocks by those names.
 - The session id comes from the adapter (`adapters/claude-code/session.mjs`), not from the harness's variable.
 - `run/paths.mjs` reads the plugin's version from `package.json`; the one-time move from `~/.agentic-loops` is in
   `device/paths.mjs`.

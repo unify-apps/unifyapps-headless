@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-run-metrics/references/analyze.md, kept the same until every loop reads this one. -->
 # Analyze the runs
 
 `node "${CLAUDE_PLUGIN_ROOT}/loop-kit/device/metrics.mjs" analyze [--runs <folder>] [--solution-dir <folder>] [--since 2026-10-01] [--json]`

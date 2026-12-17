@@ -9,7 +9,7 @@ import { attachSources } from './match.mjs';
 import { styleExpectations, detectCapTrim } from './style.mjs';
 import { geometryExpectations } from './geometry.mjs';
 import { summarize, regionMap } from './summary.mjs';
-import { parseRatio, num } from '../args.mjs';
+import { parseRatio, num } from '../../../../../../loop-kit/app/design-store/args.mjs';
 
 // expect.<key> -> the record property it was read from, for per-property source labels.
 const PROP_OF = { radius: 'borderRadius', fill: 'fill', color: 'color', fontSize: 'fontSize', lineHeight: 'lineHeight', fontWeight: 'fontWeight', fontFamily: 'fontFamily', letterSpacing: 'letterSpacing', textCase: 'textTransform', shadow: 'shadow', blur: 'filterBlur', backdropBlur: 'backdropBlur', opacity: 'opacity', border: 'border', gradient: 'gradient', image: 'image', text: 'text' };

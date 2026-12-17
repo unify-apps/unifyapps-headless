@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// loop-kit's copy of skills/native-loops/loop-route-map/scripts/page-routes.mjs. The twin test keeps both the same until every caller uses this one.
 // Turns page configs read through UnifyApps Headless into a navigation graph and the routes to one page.
 // Reads files only. Never calls the tenant.
 import { readFileSync, readdirSync, writeFileSync, statSync } from 'node:fs';

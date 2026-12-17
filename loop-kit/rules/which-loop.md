@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/which-loop.md, kept the same until every loop reads this one. -->
 # Which loop: what the ask is about
 
 Every front door (`/ua:build-loop`, `repair-loop`, `scope-loop`, `test-loop`,

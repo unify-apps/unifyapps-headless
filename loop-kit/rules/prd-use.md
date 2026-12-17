@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/prd-use.md, kept the same until every loop reads this one. -->
 # The app's PRD in the loops
 
 ## Contents

@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
-import { decodePngFile, resize, composeSideBySide, fillRect, writePngFile } from '../../native-visual-check/scripts/lib/png.mjs';
+import { decodePngFile, resize, composeSideBySide, fillRect, writePngFile } from '../../../../loop-kit/app/png.mjs';
 
 const HELP = `loading-check — find blank bands and layout shifts in a recording of a page opening.
 

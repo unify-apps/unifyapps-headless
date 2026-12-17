@@ -197,4 +197,13 @@ function canonical(value, top = true) {
  * else. Some delete tools carry no host (`delete_connection {connectionId}`),
  * so the tenant is part of the key: a yes on one tenant never matches another.
  */
+/**
+ * One short hash per top-level argument the key covers, so a later refusal can
+ * name which arguments differ from an approved call without keeping their values.
+ */
+export function argHashes(args) {
+  const top = canonical(args ?? {});
+  return Object.fromEntries(Object.entries(top).map(([name, value]) => [name, crypto.createHash('sha256').update(JSON.stringify(value) ?? '').digest('hex').slice(0, 16)]));
+}
+
 export const callKey = (name, args, tenant = '') => crypto.createHash('sha256').update(`${String(tenant).toLowerCase()}\n${name}\n${JSON.stringify(canonical(args ?? {}))}`).digest('hex');

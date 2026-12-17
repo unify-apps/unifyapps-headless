@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/loop-orchestrator/scripts/lib/runs.mjs. The twin test keeps both the same until every caller uses this one.
 // The run folder's own commands: `run start` (always writes board.json), `run job-state`, `run resume`,
 // and the board check that warns on a run folder with no board.json.
 import fs from 'node:fs';

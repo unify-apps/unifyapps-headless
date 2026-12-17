@@ -386,7 +386,7 @@ async function main() {
   const tool = String(input?.tool_name ?? '');
   if (tool.startsWith('mcp__argent__') || (tool === 'Bash' && /argent/u.test(String(input?.tool_input?.command ?? '')))) {
     try {
-      const { deviceHook } = await import(new URL('../skills/native-loops/native-device-pool/scripts/plugin-hook.mjs', import.meta.url).href);
+      const { deviceHook } = await import(new URL('../loop-kit/adapters/claude-code/device-pool-hook.mjs', import.meta.url).href);
       const output = await deviceHook(tool === 'Bash' ? 'pretool-bash' : 'pre-tool', input);
       if (output) fs.writeSync(1, output);
     } catch { /* the pool guard is advice for the pool; it never blocks a session by failing */ }

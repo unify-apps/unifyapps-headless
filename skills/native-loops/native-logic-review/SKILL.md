@@ -6,7 +6,7 @@ user-invocable: false
 
 # Native review
 
-A critical second look at one page that is already built. It finds what is wrong, what is extra and what can go, and proves each finding before it reports it. It writes nothing to the tenant. In `native-audit` (and the fix loop's quick audit) it is the logic check and its findings become issues; on its own, fixes go through [native-measured-fix](../native-measured-fix/SKILL.md), one at a time, after the person picks them. Shared rules are in [shared rules](../loop-orchestrator/references/rules.md).
+A critical second look at one page that is already built. It finds what is wrong, what is extra and what can go, and proves each finding before it reports it. It writes nothing to the tenant. In `native-audit` (and the fix loop's quick audit) it is the logic check and its findings become issues; on its own, fixes go through [native-measured-fix](../native-measured-fix/SKILL.md), one at a time, after the person picks them. Shared rules are in [shared rules](../../../loop-kit/rules/rules.md).
 
 | Situation | Read | Acceptance |
 | --- | --- | --- |

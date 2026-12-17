@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/native-device-pool/scripts/cmd/reservation.mjs. The twin test keeps both the same until every caller uses this one.
 // reserve / renew / release / reap / who: one simulator per session, held as
 // one reservation file whose name is the device udid.
 import path from 'node:path';

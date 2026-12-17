@@ -35,6 +35,6 @@ too. Without `--targets` the check is as before.
 1. Snapshot right after the plan's read of the page, before `plan start` or `plan revise` sends a batch.
 2. Check after every batch report and before any check that trusts the page (visual check, page lint, read-backs).
 3. `foreign-edit`: stop, show `who`, ask once (inside a UnifyApps Headless loop run the orchestrator re-reads and continues only when `changedBlocks` is disjoint from the batch's block ids; else the row goes back to the person). `reverted`: re-verify every done task of the plan on this page by a live read-back before anything else, then continue from the first task that no longer holds.
-4. The page lock in [native-device-pool](../../native-device-pool/SKILL.md) tells other sessions a loop owns the page; drift tells this session when they wrote anyway.
+4. The page lock in [native-device-pool](../../../../loop-kit/device/pool/pool.md) tells other sessions a loop owns the page; drift tells this session when they wrote anyway.
 
 Unconfirmed: a block's stored `v` counter is part of the hash, so a save that rewrites a block byte-for-byte still shows as changed; `plan get` task `startedAt`/`endedAt` are assumed ISO strings (a task without them counts as the plan's when its status is done or running).

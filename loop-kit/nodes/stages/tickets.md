@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/loop-orchestrator/references/stages/tickets.md, kept the same until every loop reads this one. -->
 # Stage: tickets
 
 ## Contents

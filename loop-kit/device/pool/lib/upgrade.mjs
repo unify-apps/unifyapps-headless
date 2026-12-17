@@ -1,4 +1,3 @@
-// loop-kit's copy of skills/native-loops/native-device-pool/scripts/lib/upgrade.mjs. The twin test keeps both the same until every caller uses this one.
 // Brings one pool simulator to what this version wants: its ua-sim-NN name (names.mjs), and slim,
 // or stock when config pool.slim is false (slim.mjs). A pool made by an earlier version gets both
 // this way, one simulator at a time, without anyone running a command for it.

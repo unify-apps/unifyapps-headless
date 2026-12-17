@@ -1,4 +1,3 @@
-<!-- loop-kit's copy of skills/native-loops/native-device-pool/references/queue.md, kept the same until every loop reads this one. -->
 # The device queue
 
 A run that reaches a device phase while every simulator is reserved does not wait for one. It writes one request to `$LOOPS_HOME/verify-queue/<id>.json`, carries on with the stages that need no device, and is woken when the request is done or a simulator frees up. Whoever gets a simulator next serves the request: the run itself, or a test runner of the loop orchestrator's test-and-fix stage, which holds one simulator and drains the queue (one test runner per pool simulator; see [the loops](../../../rules/stage-runs.md)). Below, `S="${CLAUDE_PLUGIN_ROOT}/loop-kit/device/pool"`.
