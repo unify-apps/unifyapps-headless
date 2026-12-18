@@ -57,7 +57,7 @@ concurrency:
 
 jobs:
   verify:
-    runs-on: medium-runner-arm64-static
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     outputs:
@@ -136,7 +136,7 @@ jobs:
 
   publish:
     needs: verify
-    runs-on: medium-runner-arm64-static
+    runs-on: ubuntu-latest
     environment: release
     permissions:
       contents: write
