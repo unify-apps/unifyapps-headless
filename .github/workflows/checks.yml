@@ -11,7 +11,7 @@ permissions:
 jobs:
   smoke:
     name: smoke suite
-    runs-on: medium-runner-arm64-static
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -103,7 +103,7 @@ jobs:
 
   playwright-copy:
     name: official playwright
-    runs-on: medium-runner-arm64-static
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -114,7 +114,7 @@ jobs:
 
   manifest:
     name: plugin manifest
-    runs-on: medium-runner-arm64-static
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -126,7 +126,7 @@ jobs:
 
   secrets:
     name: secret scan
-    runs-on: medium-runner-arm64-static
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
         with:
@@ -170,7 +170,7 @@ jobs:
 
   dependencies:
     name: dependency audit
-    runs-on: medium-runner-arm64-static
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -185,7 +185,7 @@ jobs:
 
   sbom:
     name: software bill of materials
-    runs-on: medium-runner-arm64-static
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
