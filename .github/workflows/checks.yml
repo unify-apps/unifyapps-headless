@@ -170,9 +170,12 @@ jobs:
             hits=$(git grep -I -l -i -F -e "$term" $commits -- 2>/dev/null | sort -u)
             [ -n "$hits" ] || continue
             status=1
+            # Current files and history reported apart, so a fix that cleans
+            # the tree shows as such while the history still fails the job.
+            tree=$(git grep -I -l -i -F -e "$term" HEAD -- 2>/dev/null | sed 's/^[^:]*://' | sort -u | tr '\n' ' ')
             files=$(printf '%s\n' "$hits" | sed 's/^[^:]*://' | sort -u | tr '\n' ' ')
             first=$(git rev-list --reverse --all | grep -F -f <(printf '%s\n' "$hits" | sed 's/:.*//' | sort -u) | head -1)
-            echo "::error::an internal term appears in this repository (tree or history). files: ${files}oldest commit: ${first}"
+            echo "::error::an internal term appears in this repository. current files: ${tree:-none }| history: ${files}| oldest commit: ${first}"
           done <<< "$INTERNAL_TERMS"
           exit $status
 
