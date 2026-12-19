@@ -23,7 +23,7 @@ to the solution folder, before the live critic walks the app.
 ## If it fails
 
 - The app is not one of this solution's (`/ua:setup` never opened it), or is a Code Builder app: there is no config
-  review. Write `{ "skipped": true, "why": "<that reason>" }` and go on to the brief.
+  review (a Code Builder app has the code review instead). Write `{ "skipped": true, "why": "<that reason>" }` and go on to the brief.
 - The review stops on a sign-in code: do what the solution guide says, then this step again.
 
 ## Know this
