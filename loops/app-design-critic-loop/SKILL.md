@@ -10,8 +10,8 @@ user-invocable: false
 One piece of a `/ua:review-loop` run: a finished WEB app (no-code or Code
 Builder) judged page by page as a demanding user and a senior designer would,
 at the design width and at 375, in the loops' own browser, with the config
-review of a no-code app first and one ticket per root cause after one
-yes. The front door runs it: it finds the app, writes the scope and says the
+review of a no-code app, or the code review of a Code Builder app, first and
+one ticket per root cause after one yes. The front door runs it: it finds the app, writes the scope and says the
 closing summary. This loop's steps are in [graph.json](graph.json), each with
 its how-to in [nodes/](nodes/); the front door's steps command names the next
 one. Who the critic is, what it sees and its rules are in

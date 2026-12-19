@@ -4,6 +4,11 @@ Notable changes to UnifyApps Headless.
 
 ## Unreleased
 
+- `/ua:review-loop` reviews a Code Builder app's code, not only its screens.
+  The design critic loop gets a code-review step beside the config review: it
+  reads the rules Code Builder's own builder writes code by and checks the
+  app's source against them and the app's own rules, with no fix. Skipped for
+  a no-code app, a deployed address, or `--experience-only`.
 - A mobile code app can be released from chat. The release skill used to
   refuse a code app because it is never published, and it offered icon,
   splash and push settings that never reach a code app build.

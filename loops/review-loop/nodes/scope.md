@@ -44,7 +44,7 @@ write the run in `R/scope.json` with `"frontDoor": "review-loop"`. The router is
 ## Know this
 
 - Each critic asks its own questions in its brief step; the front door asks only which app, when it must.
-- `--experience-only` skips the config review, and `--no-tickets` the tickets: each is a call with that reason.
+- `--experience-only` skips the config review and the code review, and `--no-tickets` the tickets: each is a call with that reason.
 - When you had to ask what the ask was about, add
   `node "${CLAUDE_PLUGIN_ROOT}/loop-kit/loops.mjs" signals add --run "R" --key router-miss --stage route --reason "<what was missing>"`.
 
