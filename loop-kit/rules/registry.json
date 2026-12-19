@@ -1001,7 +1001,7 @@
       "name": "test-author",
       "reference": "../nodes/stages/test-author.md",
       "replaces": [
-        "mobile-testpilot cases and tests"
+        "Mobilewright cases and tests"
       ],
       "blocks": {
         "common": [
