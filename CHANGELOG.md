@@ -4,6 +4,16 @@ Notable changes to UnifyApps Headless.
 
 ## Unreleased
 
+- `/ua:ua-security-review` checks the security of a page, automation, object,
+  role, API, connector, AI agent or code app, a whole app, or a whole solution,
+  and writes a report with a verdict per part (Following, Misconfigured,
+  Vulnerable or Not checked), why, and the fix. It changes nothing until you
+  say yes to a fix.
+- Builders follow 41 more security best practices: API sign-in, keys, rate
+  limits and CORS, tokens and sign-in providers, role and team grants,
+  certificate checks, run logging, cache keys, file link expiry, content
+  security policy, code apps and exports. The code app builder now follows the
+  security rules too.
 - A mobile code app can be released from chat. The release skill used to
   refuse a code app because it is never published, and it offered icon,
   splash and push settings that never reach a code app build.
