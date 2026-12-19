@@ -152,6 +152,11 @@ jobs:
       # published; GitHub masks it in the log. Matching is case-insensitive
       # and covers the tree and every commit. A fork or a repository without
       # the secret skips the check.
+      #
+      # On a hit the step names the commits and files, never the term: a file
+      # path is already public, and the term is what the secret protects.
+      # Without the location a failure cannot be fixed by anyone who does not
+      # remember the list, and the list cannot be read back from GitHub.
       - name: no internal references
         if: always()
         env:
@@ -159,12 +164,18 @@ jobs:
         run: |
           if [ -z "$INTERNAL_TERMS" ]; then echo "INTERNAL_TERMS is not set; skipped."; exit 0; fi
           status=0
+          commits=$(git rev-list --all)
           while IFS= read -r term; do
             [ -n "$term" ] || continue
-            if git grep -I -q -i -F -e "$term" $(git rev-list --all) -- 2>/dev/null; then
-              echo "::error::an internal term appears in this repository (tree or history)"
-              status=1
-            fi
+            hits=$(git grep -I -l -i -F -e "$term" $commits -- 2>/dev/null | sort -u)
+            [ -n "$hits" ] || continue
+            status=1
+            # Current files and history reported apart, so a fix that cleans
+            # the tree shows as such while the history still fails the job.
+            tree=$(git grep -I -l -i -F -e "$term" HEAD -- 2>/dev/null | sed 's/^[^:]*://' | sort -u | tr '\n' ' ')
+            files=$(printf '%s\n' "$hits" | sed 's/^[^:]*://' | sort -u | tr '\n' ' ')
+            first=$(git rev-list --reverse --all | grep -F -f <(printf '%s\n' "$hits" | sed 's/:.*//' | sort -u) | head -1)
+            echo "::error::an internal term appears in this repository. current files: ${tree:-none }| history: ${files}| oldest commit: ${first}"
           done <<< "$INTERNAL_TERMS"
           exit $status
 
