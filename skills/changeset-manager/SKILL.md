@@ -314,35 +314,43 @@ password is not an answer: the question is still asked.
    stop after step 6, as before. Every bridge call below is
    `trigger_workflow_run` on that `workflowId` with `runType: "workflow"`.
    - Read the push first: `get_records` on `cs_push_job` with this
-     `changesetId`, newest first. A job exists (the export automation
-     pushes a clean export itself): report its status, target and
-     `commitUrl`. Still queued or running: say so and offer to check
+     `changesetId`, newest first. A job exists: report its status, target
+     and `commitUrl`. Still queued or running: say so and offer to check
      again; never wait in a loop.
-   - No job: get the target with `{action: "lastTarget"}`. Its
-     `report.usable` is not true (no `targetId`, or the target cannot take
-     pushes): say `Not pushed to GitHub: no usable GitHub target. Set one
-     up in GitHub Bridge → GitHub Targets, then ask me to push it.` with the
-     bridge's `message`, and stop. Never pick or create a target yourself.
-   - No job, and the scan passed: push it now, without asking:
-     `{action: "push", changesetId, targetId}`. Never pass
-     `confirmRePush`: the bridge refuses a second push of the same export,
-     which is how a push the automation already queued stays single.
-   - No job, and the scan is blocked: `get_changeset` gives the findings.
-     Show each as the asset, path, rule, severity and masked preview,
-     never the matched text, and name the target `lastTarget` answers.
-     With `findingsUnavailable`, say so and stop: no push on findings
+   - The scan is blocked: `get_changeset` gives the findings. Show each as
+     the asset, path, rule, severity and masked preview, never the matched
+     text. With `findingsUnavailable`, say so and stop: no push on findings
      nobody has seen. Then one AskUserQuestion, copied verbatim (rule 3):
      ```
      header:   GitHub push
      question: The secret scan found possible secrets, so this export was not pushed to GitHub. Push it anyway?
      options:
        - label: Push anyway
-         description: Push it to the GitHub target; it is recorded as Overridden under your name.
+         description: Push it to a GitHub target you pick next; it is recorded as Overridden under your name.
        - label: Don't push
          description: Leave it off GitHub; it stays in Outbound.
      ```
-     - `Push anyway`: `{action: "push", changesetId, targetId, confirmOverride: true}`.
-     - `Don't push`: stop.
+     `Don't push`: stop. `Push anyway`: go on exactly as for a passed
+     scan, with `confirmOverride: true` on the push. Nothing else changes:
+     no reason, no second question, no download.
+   - **Pick the target, every time.** Never take the last one used, and
+     never pick or create one yourself. `get_records` on `cs_github_target`
+     and keep the ones whose `setupStatus` is `READY` and whose `direction`
+     is `OUTBOUND` or `BOTH`. None: say `Not pushed to GitHub: no usable
+     GitHub target. Set one up in GitHub Bridge → GitHub Targets, then ask
+     me to push it.` and stop. Otherwise one AskUserQuestion, header
+     `GitHub target`, question `Which GitHub target should this export go
+     to?`, one option per target (at most 4, most recently used first),
+     label the target's name, description `<owner>/<repo>, branch
+     <branch>`. With more than 4, list the rest in the question so the
+     person can type one. A typed answer that names no listed target is
+     asked again, never guessed.
+   - Push to the chosen target, without another question:
+     `{action: "push", changesetId, targetId, runConnectionId}`, with
+     `runConnectionId` the target's `connectionId`, plus
+     `confirmOverride: true` after `Push anyway`. Never pass
+     `confirmRePush`: the bridge refuses a second push of the same export,
+     so a repeated push stays single.
    - The push answers a `jobId`: read it with `{action: "jobStatus", jobId}`
      and report the status and `commitUrl`. A failure: show the bridge's
      `message` or `lastError` as it came.
