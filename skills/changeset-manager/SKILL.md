@@ -293,8 +293,8 @@ password is not an answer: the question is still asked.
    `changeset.version` the password save answered; the bridge moved the
    record to it. Later calls for the same export leave it out.
 6. Report:
-   - `via: platform`: `Exported. Download it from Settings → Change Sets →
-     Outbound → <name> → Export.` with the `entity link changeset <id>` link.
+   - `via: platform`: `Exported. It is in Settings → Change Sets →
+     Outbound → <name>.` with the `entity link changeset <id>` link.
    - `via: automation`: say the tenant's export automation built it. The
      tool never passes that automation's own answer on, and decides
      `exported` from the read-back alone; an `exported: false` with
@@ -303,7 +303,45 @@ password is not an answer: the question is still asked.
    - a generated password: show it once, on its own line in a code span,
      with: `Save it now: you need it to import the file, and it cannot be
      read back.`
-   Then stop. UnifyApps Headless never fetches the file or its link.
+   UnifyApps Headless never fetches the file or its link, and never asks
+   the person to download it: a push to GitHub runs on the server.
+7. **Push to GitHub**, only on a tenant with the Changeset GitHub Bridge:
+   `search_workflows` for `GitHub bridge` and take the deployed one. None:
+   stop after step 6, as before. Every bridge call below is
+   `trigger_workflow_run` on that `workflowId` with `runType: "workflow"`.
+   - Read the push first: `get_records` on `cs_push_job` with this
+     `changesetId`, newest first. A job exists (the export automation
+     pushes a clean export itself): report its status, target and
+     `commitUrl`. Still queued or running: say so and offer to check
+     again; never wait in a loop.
+   - No job: get the target with `{action: "lastTarget"}`. Its
+     `report.usable` is not true (no `targetId`, or the target cannot take
+     pushes): say `Not pushed to GitHub: no usable GitHub target. Set one
+     up in GitHub Bridge → GitHub Targets, then ask me to push it.` with the
+     bridge's `message`, and stop. Never pick or create a target yourself.
+   - No job, and the scan passed: push it now, without asking:
+     `{action: "push", changesetId, targetId}`. Never pass
+     `confirmRePush`: the bridge refuses a second push of the same export,
+     which is how a push the automation already queued stays single.
+   - No job, and the scan is blocked: `get_changeset` gives the findings.
+     Show each as the asset, path, rule, severity and masked preview,
+     never the matched text, and name the target `lastTarget` answers.
+     With `findingsUnavailable`, say so and stop: no push on findings
+     nobody has seen. Then one AskUserQuestion, copied verbatim (rule 3):
+     ```
+     header:   GitHub push
+     question: The secret scan found possible secrets, so this export was not pushed to GitHub. Push it anyway?
+     options:
+       - label: Push anyway
+         description: Push it to the GitHub target; it is recorded as Overridden under your name.
+       - label: Don't push
+         description: Leave it off GitHub; it stays in Outbound.
+     ```
+     - `Push anyway`: `{action: "push", changesetId, targetId, confirmOverride: true}`.
+     - `Don't push`: stop.
+   - The push answers a `jobId`: read it with `{action: "jobStatus", jobId}`
+     and report the status and `commitUrl`. A failure: show the bridge's
+     `message` or `lastError` as it came.
 
 ## Status questions
 
