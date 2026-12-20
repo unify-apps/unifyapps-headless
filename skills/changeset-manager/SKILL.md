@@ -310,16 +310,21 @@ password is not an answer: the question is still asked.
    UnifyApps Headless never fetches the file or its link, and never asks
    the person to download it: a push to GitHub runs on the server.
 7. **Push to GitHub**, only on a tenant with the Changeset GitHub Bridge:
-   `search_workflows` for `GitHub bridge` and take the deployed one. None:
-   stop after step 6, as before. Every bridge call below is
+   `search_workflows` for `GitHub bridge entry` and take the deployed one.
+   None: stop after step 6, as before. The push below is
    `trigger_workflow_run` on that `workflowId` with `runType: "workflow"`.
+   Never call the `GitHub bridge` automation itself: only the entry gives
+   the run the target's GitHub connection, and without it the push fails.
    - Read the push first: `get_records` on `cs_push_job` with this
      `changesetId`, newest first. A job exists: report its status, target
      and `commitUrl`. Still queued or running: say so and offer to check
      again; never wait in a loop.
+   - The scan is `OVERRIDDEN`: someone already chose to push it anyway.
+     Say so, with who when the changeset gives it, and go on as for a
+     passed scan with `confirmOverride: true`. Never ask Push anyway again.
    - The scan is blocked: `get_changeset` gives the findings. Show each as
-     the asset, path, rule, severity and masked preview, never the matched
-     text. With `findingsUnavailable`, say so and stop: no push on findings
+     the asset, path, rule and severity, plus the masked preview when the
+     tool gives one, never the matched text. With `findingsUnavailable`, say so and stop: no push on findings
      nobody has seen. Then one AskUserQuestion, copied verbatim (rule 3):
      ```
      header:   GitHub push
@@ -346,14 +351,16 @@ password is not an answer: the question is still asked.
      person can type one. A typed answer that names no listed target is
      asked again, never guessed.
    - Push to the chosen target, without another question:
-     `{action: "push", changesetId, targetId, runConnectionId}`, with
-     `runConnectionId` the target's `connectionId`, plus
-     `confirmOverride: true` after `Push anyway`. Never pass
+     `{action: "push", changesetId, targetId}`, plus
+     `confirmOverride: true` after `Push anyway` or on an `OVERRIDDEN`
+     scan. The entry takes the target's own connection. Never pass
      `confirmRePush`: the bridge refuses a second push of the same export,
      so a repeated push stays single.
-   - The push answers a `jobId`: read it with `{action: "jobStatus", jobId}`
-     and report the status and `commitUrl`. A failure: show the bridge's
-     `message` or `lastError` as it came.
+   - The run answers only a run id. Read the result from `get_records` on
+     `cs_push_job` with this `changesetId`, newest first: report its
+     status, `message` and `commitUrl`. Still queued or running: say so
+     and offer to check again; never wait in a loop. `FAILED`: show its
+     `lastError` as it came. No job at all: say the push did not start.
 
 ## Status questions
 
