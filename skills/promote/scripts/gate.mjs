@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 // gate.mjs decides whether a promote may go on, from what the run already read, and changes nothing.
 //   node gate.mjs --plan <plan.json> --run <run folder> [--app <app id>=<review run folder>]...
+//                 [--allow <scratch|sensitive-records>:<asset id>=<the person's reason>]...
 // plan.json is the changeset about to be saved: { type: MOVE|EXPORT, destination?, truncated?,
 // stoppedAt?, assets }, each asset and the two flags as review_changeset answered them, plus
 // `records` on an object the person chose records for.
 // It reads each app's app-config-review run folder (--app, else <run>/apps/<app id>): its
 // report.json and raw/{script,platform}.json, and writes <run>/gate.json and <run>/report.md. Prints one JSON line.
+// Every path must resolve inside the working folder. Only the two name-based checks can be
+// overridden, with the person's reason, which report.md records.
 // Exit 0 is pass, 3 is block (report.md says why), 2 is a usage or read error.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -22,6 +25,9 @@ export const SCRATCH = /delete me|\bscratch\b|^zz|\bzz\b|zz_|\bprobe\b|\btemp\b|
 export const SENSITIVE_OBJECT = /password|passwd|\botp\b|one.?time|\bcard\b|\bcvv\b|\btoken\b|\bsecret\b|\bsession\b|credential|\bpin\b|\breset\b|\bkyc\b|emirates.?id|passport/iu;
 export const SECRET_NAME = /secret|private|password|passwd|token|api.?key|access.?key|signing/iu;
 export const TEST_CONNECTION = /\btest(ing)?\b|\bsandbox\b|\bdev\b|\bpersonal\b|\bscratch\b|\bdemo\b/iu;
+/** The checks that judge by name alone, so a person may keep the asset with a reason. */
+export const OVERRIDABLE = Object.freeze(['scratch', 'sensitive-records']);
+const APP_ID = /^[A-Za-z0-9_-]+$/u;
 
 const label = (asset) => asset.name ? `${asset.name} (${asset.assetId})` : asset.assetId;
 const carriesRecords = (asset) => Boolean(asset.records) && asset.records !== 'NONE';
@@ -98,6 +104,15 @@ export function gateFindings(plan, apps = []) {
   return findings;
 }
 
+/** `allow` is `[{ kind, assetId, reason }]`; a matching overridable block becomes `override`, carrying the reason. */
+export function applyOverrides(findings, allow = []) {
+  return findings.map((item) => {
+    if (item.level !== 'block' || !OVERRIDABLE.includes(item.kind)) return item;
+    const granted = allow.find((entry) => entry.kind === item.kind && entry.assetId === item.assetId);
+    return granted ? { ...item, level: 'override', reason: granted.reason } : item;
+  });
+}
+
 export function verdict(findings) {
   return findings.some((item) => item.level === 'block') ? 'block' : 'pass';
 }
@@ -105,17 +120,24 @@ export function verdict(findings) {
 export function renderReport(plan, findings) {
   const blocks = findings.filter((item) => item.level === 'block');
   const warns = findings.filter((item) => item.level === 'warn');
+  const overridden = findings.filter((item) => item.level === 'override');
   const where = plan.type === 'MOVE' ? `move to ${plan.destination ?? 'a paired environment'}` : 'export to a file';
   const row = (item) => `| ${item.kind} | ${(item.name ?? item.assetId ?? '—').replace(/\|/gu, '\\|')} | ${item.why.replace(/\|/gu, '\\|')} | ${item.fix.replace(/\|/gu, '\\|')} |`;
   const table = (items) => items.length ? ['| Check | Asset | Why | Fix |', '|---|---|---|---|', ...items.map(row)].join('\n') : 'None.';
   return [
     `# Promote gate: ${verdict(findings) === 'block' ? 'BLOCKED' : 'PASSED'}`,
     '',
-    `${(plan.assets ?? []).length} assets, ${where}. ${blocks.length} blocking, ${warns.length} to look at.`,
+    `${(plan.assets ?? []).length} assets, ${where}. ${blocks.length} blocking, ${overridden.length} kept by the person, ${warns.length} to look at.`,
     '',
     '## Blocking',
     '',
     table(blocks),
+    '',
+    '## Kept by the person',
+    '',
+    overridden.length
+      ? ['| Check | Asset | Why | Their reason |', '|---|---|---|---|', ...overridden.map((item) => row({ ...item, fix: item.reason }))].join('\n')
+      : 'None.',
     '',
     '## To look at',
     '',
@@ -128,6 +150,13 @@ function readJson(file) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch { return null; }
 }
 
+/** The path resolved, or null when it leaves the working folder. */
+export function inside(base, target) {
+  const resolved = path.resolve(base, String(target));
+  const relative = path.relative(base, resolved);
+  return relative === '' || (!relative.startsWith('..') && !path.isAbsolute(relative)) ? resolved : null;
+}
+
 function readApp(id, folder) {
   return {
     id,
@@ -137,22 +166,43 @@ function readApp(id, folder) {
   };
 }
 
-/** Each `--app <id>=<folder>`, else every folder under <run>/apps named by its app id. */
-function appReviews(run, pairs) {
-  if (pairs.length) return pairs.map((pair) => { const at = pair.indexOf('='); return readApp(pair.slice(0, at), pair.slice(at + 1)); });
+/** Each `--app <id>=<folder>`, else every folder under <run>/apps named by its app id; ids and folders checked first. */
+function appReviews(base, run, pairs) {
+  if (pairs.length) {
+    return pairs.map((pair) => {
+      const at = pair.indexOf('=');
+      const id = pair.slice(0, at);
+      const folder = inside(base, pair.slice(at + 1));
+      if (!APP_ID.test(id) || !folder) throw new Error(`--app ${pair} needs an app id and a folder inside ${base}.`);
+      return readApp(id, folder);
+    });
+  }
   const dir = path.join(run, 'apps');
   if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => readApp(entry.name, path.join(dir, entry.name)));
+  return fs.readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && APP_ID.test(entry.name))
+    .map((entry) => readApp(entry.name, path.join(dir, entry.name)));
+}
+
+function allowances(args) {
+  return args.flatMap((arg, at) => {
+    if (arg !== '--allow') return [];
+    const value = String(args[at + 1] ?? '');
+    const match = /^([a-z-]+):([A-Za-z0-9_-]+)=(.+)$/su.exec(value);
+    if (!match || !OVERRIDABLE.includes(match[1])) throw new Error(`--allow ${value} must be <${OVERRIDABLE.join('|')}>:<asset id>=<the person's reason>.`);
+    return [{ kind: match[1], assetId: match[2], reason: match[3].trim() }];
+  });
 }
 
 function main() {
   const args = process.argv.slice(2);
   const flag = (name) => { const at = args.indexOf(name); return at >= 0 ? args[at + 1] : undefined; };
   const pairs = args.flatMap((arg, at) => (arg === '--app' && args[at + 1]?.includes('=') ? [args[at + 1]] : []));
-  const planFile = flag('--plan');
-  const run = flag('--run');
+  const base = process.cwd();
+  const planFile = flag('--plan') && inside(base, flag('--plan'));
+  const run = flag('--run') && inside(base, flag('--run'));
   if (!planFile || !run) {
-    process.stderr.write('Usage: node gate.mjs --plan <plan.json> --run <run folder> [--app <app id>=<review run folder>]...\n');
+    process.stderr.write(`Usage: node gate.mjs --plan <plan.json> --run <run folder> [--app <app id>=<review run folder>]... [--allow <kind>:<asset id>=<reason>]...\nEvery path must be inside ${base}.\n`);
     process.exit(2);
   }
   const plan = readJson(planFile);
@@ -160,8 +210,15 @@ function main() {
     process.stderr.write(`${planFile} is not a plan: it needs type MOVE or EXPORT and an assets list.\n`);
     process.exit(2);
   }
-  const findings = gateFindings(plan, appReviews(run, pairs));
-  const result = { verdict: verdict(findings), block: findings.filter((item) => item.level === 'block').length, warn: findings.filter((item) => item.level === 'warn').length };
+  let findings;
+  try {
+    findings = applyOverrides(gateFindings(plan, appReviews(base, run, pairs)), allowances(args));
+  } catch (error) {
+    process.stderr.write(`${error.message}\n`);
+    process.exit(2);
+  }
+  const count = (level) => findings.filter((item) => item.level === level).length;
+  const result = { verdict: verdict(findings), block: count('block'), override: count('override'), warn: count('warn') };
   fs.mkdirSync(run, { recursive: true });
   fs.writeFileSync(path.join(run, 'gate.json'), `${JSON.stringify({ ...result, findings }, null, 2)}\n`);
   fs.writeFileSync(path.join(run, 'report.md'), renderReport(plan, findings));

@@ -12,6 +12,15 @@ Notable changes to UnifyApps Headless.
   records from objects holding passwords, codes or cards, a dependency
   review that stopped early) and the platform's secret scan. Anything that
   blocks is written to a report and nothing is sent.
+  A scratch or sensitive-records block, which judges by name alone, can be
+  kept with the person's reason (`gate.mjs --allow`), recorded in the
+  report; every other block still stops the promote. The gate reads only
+  paths inside the working folder. After a scan that passed with warnings,
+  the output lists the findings.
+- The answer to the changeset question is bound to the draft version the
+  person saw (`changeset confirm --id <id> --version <v>`). The first send,
+  export or password save must pass that version as `expectedVersion`, so a
+  draft changed after the yes is not shipped on it.
 - A changeset no longer goes out with an automation that has no version.
   The platform failed the whole send or export on one, with
   `sortedVersions is null`.

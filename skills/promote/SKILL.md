@@ -63,27 +63,35 @@ is `node "<plugin>/scripts/ua.mjs"`.
      set `version` to `LAST_DEPLOYED` when deployed and `LAST_SAVED` when
      not, say so in one line, and go back to step 3 with those versions
      given.
-   - `scratch`, `sensitive-records`: ask one AskUserQuestion with exactly
-     these options:
+   - `scratch`, `sensitive-records`: these judge by name alone, so the
+     person may keep an asset the name misjudged. Ask one AskUserQuestion
+     with exactly these options:
      ```
      header:   Gate
-     question: The promote gate blocked <n> assets. Fix the changeset and check again?
+     question: The promote gate blocked <n> assets by their names. What next?
      options:
        - label: Fix and re-check
          description: Drop the scratch assets, send the flagged objects with no records, then run the gate again.
+       - label: Keep them
+         description: You say why each one is fine; the reason goes in the report.
        - label: Stop here
          description: Keep the report; nothing is saved or sent.
      ```
      `Fix and re-check` changes only the plan, never the tenant. A
      `scratch` asset whose fix says another asset needs it cannot be
-     dropped: report it and stop.
+     dropped: offer `Keep them` or stop. `Keep them`: ask for the reason for
+     each asset in the person's own words, never write one yourself, and
+     run the gate again with one
+     `--allow <kind>:<asset id>="<their reason>"` per asset. The report
+     lists them under `Kept by the person`.
    - `app-review`, `app-security`, `not-reviewed`, `truncated`: never fixed
      here. Report them and stop. For an app's findings, offer
      app-config-review's own fix (its step 7) on that run folder. For a
      truncated review, name a smaller scope: one app, or a few automations.
 
-   A block is never overridden. Only a fix that makes the gate pass lets the
-   promote go on.
+   Only `scratch` and `sensitive-records` take `--allow`, and only with the
+   person's reason. Every other block is never overridden: only a fix that
+   makes the gate pass lets the promote go on.
 6. **Pass: draft and question.** On exit 0, hand over to changeset-manager at its `Review`
    step, with the plan's assets and versions. Write the gate's warnings, one
    line each, above its manifest. Its rules stand unchanged: the draft
@@ -115,7 +123,9 @@ is `node "<plugin>/scripts/ua.mjs"`.
 8. **Output.** End with one line each:
    - the gate verdict and the path of `report.md`;
    - each app review's verdict and its `report.html` link;
-   - the secret scan's result;
+   - the secret scan's result. For `PASSED_WITH_WARNINGS` or `OVERRIDDEN`,
+     call `get_changeset` and add the findings count and each finding's
+     asset and rule, never the matched text;
    - the changeset's id, status and link, from changeset-manager's report;
    - for an export, where to download the zip (changeset-manager's words,
      never the file or its link);
@@ -125,8 +135,10 @@ is `node "<plugin>/scripts/ua.mjs"`.
 
 - The gate runs on the exact asset list that is saved. Any change to the
   list after the gate means the gate runs again.
-- Records from an object the gate marks sensitive never leave the tenant,
-  whatever the request says.
+- Records from an object the gate marks sensitive leave the tenant only
+  with the person's own reason, given at the gate and kept in the report.
+- Every path given to the gate is inside the working folder; it refuses
+  any other.
 - `plan.json` and the report never hold a password, a cookie or a record's
   contents.
 - Nothing here signs in to or writes the destination tenant.

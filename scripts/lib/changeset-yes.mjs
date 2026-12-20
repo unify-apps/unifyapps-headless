@@ -15,7 +15,12 @@
 // A new changeset has no id until it is saved, so its answer is recorded by
 // the exact `name` the save will carry; the bridge moves the record to the id
 // the save answers. A draft that already exists (a resumed draft, a clone) is
-// recorded by id. Pure: no files, no network.
+// recorded by id and by the version the person saw: a send, an export or a
+// password save must name that version as `expectedVersion`, so a draft changed
+// after the yes is not shipped on it. The gated password save moves the record
+// to the version it answers. Once a send or export has started on that version,
+// its later calls (a scan still running, a rescan, an override) need no version:
+// the scan itself moves the changeset on. Pure: no files, no network.
 
 export const ANSWERS = Object.freeze(['Send', 'Export']);
 export const PASSWORD_CHOICES = Object.freeze(['typed', 'generated']);
@@ -30,11 +35,12 @@ const records = (state) => ({
 const cleanName = (name) => String(name ?? '').trim();
 
 /** The state patch that records one answer, by name (a changeset not yet saved) or by id. */
-export function withAnswer(state, { name, id, answer, passwordChoice, at = new Date().toISOString() }) {
+export function withAnswer(state, { name, id, version, answer, passwordChoice, at = new Date().toISOString() }) {
   if (!ANSWERS.includes(answer)) throw new Error(`The answer must be one of ${ANSWERS.join(', ')}.`);
   if (passwordChoice !== undefined && !PASSWORD_CHOICES.includes(passwordChoice)) throw new Error(`The password choice must be one of ${PASSWORD_CHOICES.join(', ')}.`);
+  if (id && !Number.isInteger(version)) throw new Error('A changeset recorded by id needs the version the person saw.');
   const yes = records(state);
-  const entry = { answer, ...(passwordChoice ? { passwordChoice } : {}), at };
+  const entry = { answer, ...(id ? { version } : {}), ...(passwordChoice ? { passwordChoice } : {}), at };
   if (id) yes.byId[String(id)] = entry;
   else {
     const key = cleanName(name);
@@ -54,6 +60,13 @@ function passwordProblem(entry, args, label) {
   return null;
 }
 
+function versionProblem(entry, args, id) {
+  if (entry.started) return null;
+  if (!Number.isInteger(entry.version)) return `Nothing was sent: the answer for changeset ${id} has no version. Read it with get_changeset, run \`${CONFIRM} --id ${id} --version <its version> --answer ${entry.answer}\` after the person's answer, and send the call again with expectedVersion.`;
+  if (Number(args.expectedVersion) === entry.version) return null;
+  return `Nothing was sent: the person answered for version ${entry.version} of changeset ${id}, and this call names ${args.expectedVersion === undefined ? 'no expectedVersion' : `version ${args.expectedVersion}`}. Send it again with expectedVersion ${entry.version}; if the draft changed since, show the new manifest and ask again.`;
+}
+
 /** Why the bridge must refuse this call, or null when the recorded answer covers it. */
 export function gateProblem(state, tool, args = {}) {
   if (!GATED_TOOLS.includes(tool)) return null;
@@ -63,8 +76,8 @@ export function gateProblem(state, tool, args = {}) {
     if (args.id !== undefined && args.id !== null && args.id !== '') {
       const id = String(args.id);
       const entry = byId[id];
-      if (!entry) return `Nothing was sent: no recorded answer for changeset ${id}. Show the manifest, ask the person, then run \`${CONFIRM} --id ${id} --answer <Send|Export>\` and send the same call again.`;
-      return passwordProblem(entry, args, id);
+      if (!entry) return `Nothing was sent: no recorded answer for changeset ${id}. Show the manifest, ask the person, then run \`${CONFIRM} --id ${id} --version <its version> --answer <Send|Export>\` and send the same call again.`;
+      return passwordProblem(entry, args, id) ?? versionProblem(entry, args, id);
     }
     const name = cleanName(args.name);
     const entry = byName[name];
@@ -76,23 +89,53 @@ export function gateProblem(state, tool, args = {}) {
   const want = tool === 'send_changeset' ? 'Send' : 'Export';
   const id = String(args.id ?? '');
   const entry = byId[id];
-  if (!entry) return `Nothing was sent: no recorded answer for changeset ${id || '(no id)'}. Show the manifest, ask the person, then run \`${CONFIRM} --id ${id} --answer ${want}\` and send the same call again.`;
+  if (!entry) return `Nothing was sent: no recorded answer for changeset ${id || '(no id)'}. Show the manifest, ask the person, then run \`${CONFIRM} --id ${id} --version <its version> --answer ${want}\` and send the same call again.`;
   if (entry.answer !== want) return `Nothing was sent: the recorded answer for changeset ${id} is ${entry.answer}, and this call needs ${want}. Ask again and record the answer that matches.`;
-  return null;
+  return versionProblem(entry, args, id);
 }
 
-/** After a create answered with an id: the record moves from the name to that id. */
+/**
+ * After a save: a create's record moves from the name to the id it answered, and a gated password
+ * save moves its record to the version it answered. Any other save leaves the record on the old
+ * version, so the next send or export asks again.
+ */
 export function afterSave(state, args = {}, replyText) {
-  if (args.id !== undefined && args.id !== null && args.id !== '') return null;
-  let id;
-  try { id = JSON.parse(replyText ?? '')?.id; } catch { return null; }
+  let reply;
+  try { reply = JSON.parse(replyText ?? ''); } catch { return null; }
+  const id = reply?.id;
+  const version = reply?.changeset?.version;
   if (typeof id !== 'string' || !id) return null;
   const yes = records(state);
+  const hasId = args.id !== undefined && args.id !== null && args.id !== '';
+  if (hasId) {
+    const entry = yes.byId[String(args.id)];
+    const gated = args.password !== undefined || Boolean(args.generatePassword);
+    if (!entry || !gated || !Number.isInteger(version)) return null;
+    yes.byId[String(args.id)] = { ...entry, version };
+    return { changesetYes: yes };
+  }
   const name = cleanName(args.name);
   const entry = yes.byName[name];
   if (!entry) return null;
   delete yes.byName[name];
-  yes.byId[id] = entry;
+  yes.byId[id] = { ...entry, ...(Number.isInteger(version) ? { version } : {}) };
+  return { changesetYes: yes };
+}
+
+const SHIP_STARTED = Object.freeze(['sent', 'scanning', 'blocked', 'exported']);
+
+/** Whether a send or export reply shows the tenant took the call. */
+export function shipStarted(replyText) {
+  try { return SHIP_STARTED.includes(JSON.parse(replyText ?? '')?.result); } catch { return false; }
+}
+
+/** After a send or export the tenant took: its later calls carry on without a version. */
+export function afterShip(state, args = {}) {
+  const yes = records(state);
+  const id = String(args.id ?? '');
+  const entry = yes.byId[id];
+  if (!entry || entry.started) return null;
+  yes.byId[id] = { ...entry, started: true };
   return { changesetYes: yes };
 }
 

@@ -208,9 +208,14 @@ password is not an answer: the question is still asked.
 ## Move
 
 1. Record the answer, right after the question and only then:
-   `changeset confirm --id <id> --answer Send --json`, with the draft's id.
-   The bridge refuses the send without this record.
-2. `send_changeset` with the `id`. Read `result`:
+   `changeset confirm --id <id> --version <v> --answer Send --json`, with
+   the draft's id and the `changeset.version` its last save answered: the
+   version the person saw. The bridge refuses the send without this record.
+2. `send_changeset` with the `id` and `expectedVersion: <v>`. The bridge
+   refuses a first send on any other version: the draft changed after the
+   yes, so show the new manifest and ask again. Later calls for the same
+   send (`scanning`, `rescan`, an override) leave `expectedVersion` out,
+   because the scan moves the changeset on. Read `result`:
    - `sent`: done. Say the status, the destination(s) and what happens
      there: a pending inbound request that someone approves and deploys on
      that environment's Inbound page, or a deploy on arrival when that
@@ -275,15 +280,18 @@ password is not an answer: the question is still asked.
      of caution about typing a password here.
    - `Fill it for me`: `save_changeset` with `generatePassword: true`.
 2. Record both answers:
-   `changeset confirm --id <id> --answer Export --password-choice typed|generated --json`.
-   The bridge refuses a save whose password choice is not the one
-   recorded, and refuses the export without the record.
-3. `save_changeset` with the draft's `id`, `type: "EXPORT"`, the `name`,
+   `changeset confirm --id <id> --version <v> --answer Export --password-choice typed|generated --json`,
+   with the version the person saw. The bridge refuses a save whose
+   password choice is not the one recorded, and refuses the export
+   without the record.
+3. `save_changeset` with the draft's `id`, `expectedVersion: <v>`, `type: "EXPORT"`, the `name`,
    the same `assets` and the password choice; `encryption` only when the
    person asked for Amazon KMS
    (`{provider: "CONNECTOR_AWS_KMS", config: {connectionId, keyId}}`).
 4. Update the trace line's last word to `saved`, never the password.
-5. `export_changeset` with the `id`.
+5. `export_changeset` with the `id` and `expectedVersion` set to the
+   `changeset.version` the password save answered; the bridge moved the
+   record to it. Later calls for the same export leave it out.
 6. Report:
    - `via: platform`: `Exported. Download it from Settings → Change Sets →
      Outbound → <name> → Export.` with the `entity link changeset <id>` link.
@@ -343,7 +351,7 @@ deploying and rolling back are the Inbound page's, on that tenant.
   each id in it, and continue from the status found:
   - a `DRAFT`: show its manifest again (from `get_changeset`'s assets)
     and ask the question again; after the answer,
-    `changeset confirm --id <id> --answer Send|Export` (an EXPORT draft
+    `changeset confirm --id <id> --version <its version> --answer Send|Export` (an EXPORT draft
     that already holds its password needs no `--password-choice`), then
     send or export;
   - a `SCANNED` one goes back to `send_changeset`; a refused send means
@@ -353,7 +361,7 @@ deploying and rolling back are the Inbound page's, on that tenant.
   the name before creating again. When it is there, use that draft's id;
   never save a second draft for one changeset. When the person had
   already answered, record it for that id with
-  `changeset confirm --id <id> --answer <the answer they gave>` and go on;
+  `changeset confirm --id <id> --version <its version> --answer <the answer they gave>` and go on;
   do not ask twice.
 - `FAILED`, or an EXPORT already exported that must carry new content:
   `clone_changeset`, then Review from the manifest on; the clone is a new
