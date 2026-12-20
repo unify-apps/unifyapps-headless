@@ -1261,6 +1261,92 @@ try {
   record('the installer adds the Claude Code rules only after a yes', false, error.message);
 }
 
+// The promote gate stops the changeset that failed on a tenant: a never-deployed automation with
+// no version (the platform answered "sortedVersions is null"), scratch work and card or code records.
+try {
+  const { gateFindings, verdict } = await import(new URL('../skills/promote/scripts/gate.mjs', import.meta.url));
+  const problems = [];
+  const plan = (assets, extra = {}) => ({ type: 'EXPORT', assets, ...extra });
+  const kinds = (found) => found.filter((item) => item.level === 'block').map((item) => item.kind).sort();
+  const bad = gateFindings(plan([
+    { assetClass: 'WORKFLOW_DEFINITION', assetId: 'w1', name: 'K1 scratch mock checks (delete me)' },
+    { assetClass: 'ENTITY_TYPE', assetId: 'o1', name: 'SMS OTP Code', records: 'ALL_RECORDS' },
+  ], { truncated: true }));
+  if (kinds(bad).join() !== 'no-version,scratch,sensitive-records,truncated') problems.push(`blocking kinds: ${kinds(bad).join()}`);
+  const clean = gateFindings(plan([
+    { assetClass: 'WORKFLOW_DEFINITION', assetId: 'w2', name: 'Orders · Save', version: 'LAST_SAVED' },
+    { assetClass: 'ENTITY_TYPE', assetId: 'o2', name: 'Orders', records: 'NONE' },
+  ]));
+  if (verdict(clean) !== 'pass') problems.push(`a clean plan: ${kinds(clean).join()}`);
+  const unreviewed = gateFindings(plan([{ assetClass: 'e_interface', assetId: 'a1', name: 'Orders app' }]));
+  if (!kinds(unreviewed).includes('not-reviewed')) problems.push('an app with no review passed');
+  const reviewed = gateFindings(plan([{ assetClass: 'e_interface', assetId: 'a1', name: 'Orders app' }]), [{ id: 'a1', review: { verdict: 'block-before-ship', findings: [] } }]);
+  if (!kinds(reviewed).includes('app-review')) problems.push('a block-before-ship app review passed');
+  record('the promote gate blocks a changeset the platform would fail or that leaks records', problems.length === 0, problems.join('\n        '));
+} catch (error) {
+  record('the promote gate blocks a changeset the platform would fail or that leaks records', false, error.message);
+}
+
+try {
+  const { afterSave, afterShip, gateProblem, withAnswer } = await import(pathToFileURL(path.join(root, 'scripts', 'lib', 'changeset-yes.mjs')).href);
+  const problems = [];
+  if (gateProblem({}, 'save_changeset', { name: 'Orders', type: 'MOVE' })) problems.push('a draft save with no password was refused');
+  if (gateProblem({}, 'save_changeset', { id: 'cs1', type: 'MOVE' })) problems.push('a draft update with no password was refused');
+  if (!gateProblem({}, 'save_changeset', { id: 'cs1', password: 'p' })) problems.push('a password save went through with no answer');
+  if (!gateProblem({}, 'send_changeset', { id: 'cs1' })) problems.push('a send went through with no answer');
+  if (!gateProblem({}, 'export_changeset', { id: 'cs1' })) problems.push('an export went through with no answer');
+  const yes = withAnswer({}, { id: 'cs1', version: 3, answer: 'Export', passwordChoice: 'generated' });
+  if (gateProblem(yes, 'save_changeset', { id: 'cs1', generatePassword: true, expectedVersion: 3 })) problems.push('a generated password with its answer was refused');
+  if (!gateProblem(yes, 'save_changeset', { id: 'cs1', generatePassword: true })) problems.push('a password save with no expectedVersion went through');
+  let threw = false;
+  try { withAnswer({}, { id: 'cs1', answer: 'Send' }); } catch { threw = true; }
+  if (!threw) problems.push('an answer by id was recorded with no version');
+  const moved = { ...yes, ...afterSave(yes, { id: 'cs1', generatePassword: true }, JSON.stringify({ id: 'cs1', changeset: { version: 4 } })) };
+  if (gateProblem(moved, 'export_changeset', { id: 'cs1', expectedVersion: 4 })) problems.push('the export on the version the password save answered was refused');
+  if (!gateProblem(moved, 'export_changeset', { id: 'cs1', expectedVersion: 3 })) problems.push('an export on the version before the password save went through');
+  const send = withAnswer({}, { id: 'cs2', version: 7, answer: 'Send' });
+  if (afterSave(send, { id: 'cs2' }, JSON.stringify({ id: 'cs2', changeset: { version: 8 } }))) problems.push('a passwordless save moved the answer to its new version');
+  if (!gateProblem(send, 'send_changeset', { id: 'cs2' })) problems.push('a first send with no expectedVersion went through');
+  if (!gateProblem(send, 'send_changeset', { id: 'cs2', expectedVersion: 8 })) problems.push('a send on a version the person did not see went through');
+  if (gateProblem(send, 'send_changeset', { id: 'cs2', expectedVersion: 7 })) problems.push('a send on the version the person saw was refused');
+  const started = { ...send, ...afterShip(send, { id: 'cs2' }) };
+  if (gateProblem(started, 'send_changeset', { id: 'cs2', rescan: true })) problems.push('a rescan of a started send was refused');
+  record('a draft saves with no answer; a password, a send and an export need one, on the version the person saw', problems.length === 0, problems.join('\n        '));
+} catch (error) {
+  record('a draft saves with no answer; a password, a send and an export need one, on the version the person saw', false, error.message);
+}
+
+// Only the name-based checks take the person's reason, and the gate reads only inside the working folder.
+try {
+  const { applyOverrides, gateFindings, inside, verdict } = await import(new URL('../skills/promote/scripts/gate.mjs', import.meta.url));
+  const problems = [];
+  const found = gateFindings({ type: 'EXPORT', assets: [
+    { assetClass: 'WORKFLOW_DEFINITION', assetId: 'w1', name: 'scratch probe', version: 'LAST_SAVED' },
+    { assetClass: 'WORKFLOW_DEFINITION', assetId: 'w2', name: 'Orders' },
+  ] });
+  const kept = applyOverrides(found, [
+    { kind: 'scratch', assetId: 'w1', reason: 'the real billing probe' },
+    { kind: 'no-version', assetId: 'w2', reason: 'try' },
+  ]);
+  const w1 = kept.find((item) => item.assetId === 'w1' && item.kind === 'scratch');
+  if (w1?.level !== 'override' || w1.reason !== 'the real billing probe') problems.push('a scratch block with a reason was not kept');
+  if (!kept.some((item) => item.kind === 'no-version' && item.level === 'block')) problems.push('a no-version block was overridden');
+  if (verdict(kept) !== 'block') problems.push('the gate passed with a no-version block');
+  const base = path.resolve(os.tmpdir());
+  if (inside(base, '../etc/passwd') || inside(base, '/etc/passwd')) problems.push('a path outside the working folder was accepted');
+  if (inside(base, 'promote/run/plan.json') !== path.join(base, 'promote/run/plan.json')) problems.push('a path inside the working folder was refused');
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'ua-gate-'));
+  const outside = spawnSync(process.execPath, [path.join(root, 'skills', 'promote', 'scripts', 'gate.mjs'), '--plan', '/etc/passwd', '--run', 'run'], { cwd: work, encoding: 'utf8' });
+  if (outside.status !== 2) problems.push(`a plan outside the working folder exited ${outside.status}`);
+  fs.writeFileSync(path.join(work, 'plan.json'), JSON.stringify({ type: 'EXPORT', assets: [] }));
+  const badAllow = spawnSync(process.execPath, [path.join(root, 'skills', 'promote', 'scripts', 'gate.mjs'), '--plan', 'plan.json', '--run', 'run', '--allow', 'no-version:w2=try'], { cwd: work, encoding: 'utf8' });
+  if (badAllow.status !== 2) problems.push(`--allow for no-version exited ${badAllow.status}`);
+  fs.rmSync(work, { recursive: true, force: true });
+  record('the promote gate keeps a name-based block only with a reason, and reads only inside the working folder', problems.length === 0, problems.join('\n        '));
+} catch (error) {
+  record('the promote gate keeps a name-based block only with a reason, and reads only inside the working folder', false, error.message);
+}
+
 const failed = results.filter((result) => !result.ok);
 process.stdout.write(`\n${results.length - failed.length}/${results.length} checks passed\n`);
 process.exit(failed.length ? 1 : 0);

@@ -1,0 +1,6 @@
+description = "Promotes a finished app, solution or set of assets out of this tenant, and never lets a bad changeset leave."
+prompt = """
+Run the UnifyApps Headless `promote` skill: read `skills/promote/SKILL.md` in the UnifyApps Headless folder that this session's start note names, and follow it.
+
+{{args}}
+"""

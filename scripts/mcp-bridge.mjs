@@ -52,7 +52,7 @@ import { customCodeEdits, isEditsOnlyCall, SERVER_EDITS_META, withCustomCodeTags
 const EDITS_TOOL_OF = { get_page_outlines: 'apply_page_edits', get_app_settings: 'update_app_settings' };
 const CODE_READS = new Set(Object.keys(EDITS_TOOL_OF));
 import { argHashes, callKey, destructiveCall, runToolOf } from './lib/destructive.mjs';
-import { afterRevert, afterSave, gateProblem, GATED_TOOLS } from './lib/changeset-yes.mjs';
+import { afterRevert, afterSave, afterShip, gateProblem, GATED_TOOLS, shipStarted } from './lib/changeset-yes.mjs';
 import { validatedMcpBaseUrl } from './lib/mcp-url.mjs';
 import { budgetNodes, joinKnowledgePages, parseKnowledgePage, stillToAsk } from './lib/knowledge-pages.mjs';
 import { addTokens, isAgentName, replyTokens, withCollisionNote, withHave, withKnowledgeTokens, withRestartedNote, withSameCallAdvice } from './lib/knowledge-tokens.mjs';
@@ -1006,7 +1006,7 @@ async function workspaceGate(ctx, name, args, before = []) {
 
 function rememberChangesetAnswer(ctx, msg, replies) {
   const name = msg.params?.name, args = msg.params?.arguments ?? {};
-  if (name !== 'save_changeset' && name !== 'revert_changeset_to_draft') return;
+  if (!['save_changeset', 'revert_changeset_to_draft', 'send_changeset', 'export_changeset'].includes(name)) return;
   const reply = replies.find((item) => item?.id === msg.id);
   if (!reply?.result || reply.result.isError) return;
   const states = changesetStates(ctx);
@@ -1014,7 +1014,9 @@ function rememberChangesetAnswer(ctx, msg, replies) {
   const text = (reply.result.content ?? []).find((item) => item?.type === 'text')?.text;
   // The record moves or goes on whichever session's state held it.
   for (const [sessionId, state] of states) {
-    const patch = name === 'save_changeset' ? afterSave(state, args, text) : afterRevert(state, args.id);
+    const patch = name === 'save_changeset' ? afterSave(state, args, text)
+      : name === 'revert_changeset_to_draft' ? afterRevert(state, args.id)
+        : shipStarted(text) ? afterShip(state, args) : null;
     if (!patch) continue;
     try { writeState(ctx.home, patch, sessionId); } catch { /* the tenant already answered; the next call says what is missing */ }
   }
