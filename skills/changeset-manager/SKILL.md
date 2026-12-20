@@ -61,6 +61,10 @@ asset on the tenant, not only what the open solution links.
    `mcp__plugin_ua_changeset__revert_changeset_to_draft`,
    `mcp__plugin_ua_changeset__clone_changeset`,
    `mcp__plugin_ua_changeset__delete_changeset`.
+   For an export, add the tools of the GitHub push (Export step 7) to the
+   same call: `mcp__plugin_ua_automation-code__search_workflows`,
+   `mcp__plugin_ua_automation-code__trigger_workflow_run`,
+   `mcp__plugin_ua_object__get_records`.
 2. Call `get_changeset_options` first, once. It answers the asset classes
    this tenant lets into a changeset, the secret-scan settings, the paired
    environments, the two UI flags and whether an export automation exists.
@@ -337,7 +341,11 @@ password is not an answer: the question is still asked.
      ```
      `Don't push`: stop. `Push anyway`: go on exactly as for a passed
      scan, with `confirmOverride: true` on the push. Nothing else changes:
-     no reason, no second question, no download.
+     no reason, no second question, no download. The one exception is an
+     export run from `/ua:promote`: there `Push anyway` first asks the
+     person why, in their own words, never written for them, and the
+     promote report keeps it under `Kept by the person`. No reason: do not
+     push.
    - **Pick the target, every time.** Never take the last one used, and
      never pick or create one yourself. `get_records` on `cs_github_target`
      and keep the ones whose `setupStatus` is `READY` and whose `direction`
@@ -347,9 +355,11 @@ password is not an answer: the question is still asked.
      `GitHub target`, question `Which GitHub target should this export go
      to?`, one option per target (at most 4, most recently used first),
      label the target's name, description `<owner>/<repo>, branch
-     <branch>`. With more than 4, list the rest in the question so the
-     person can type one. A typed answer that names no listed target is
-     asked again, never guessed.
+     <branch>`. With exactly one target, add a second option, label
+     `Don't push`, description `Leave it off GitHub; it stays in
+     Outbound.`, and stop on it. With more than 4, list the rest in the
+     question so the person can type one. A typed answer that names no
+     listed target is asked again, never guessed.
    - Push to the chosen target, without another question:
      `{action: "push", changesetId, targetId}`, plus
      `confirmOverride: true` after `Push anyway` or on an `OVERRIDDEN`
