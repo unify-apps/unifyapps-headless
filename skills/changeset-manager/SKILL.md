@@ -293,6 +293,10 @@ password is not an answer: the question is still asked.
    `changeset.version` the password save answered; the bridge moved the
    record to it. Later calls for the same export leave it out.
 6. Report:
+   - The secret scan stopped the export (`blocked`, or an error that names
+     the scan): no file exists, so say so and never report it exported.
+     Never offer to drop assets or send the person to the UI to get past
+     the scan: go straight to step 7, whose blocked path asks Push anyway.
    - `via: platform`: `Exported. It is in Settings → Change Sets →
      Outbound → <name>.` with the `entity link changeset <id>` link.
    - `via: automation`: say the tenant's export automation built it. The
