@@ -314,8 +314,12 @@ password is not an answer: the question is still asked.
      pushes a clean export itself): report its status, target and
      `commitUrl`. Still queued or running: say so and offer to check
      again; never wait in a loop.
-   - No job, and the scan passed: push it now, without asking. Get the
-     target with `{action: "lastTarget"}`, then
+   - No job: get the target with `{action: "lastTarget"}`. Its
+     `report.usable` is not true (no `targetId`, or the target cannot take
+     pushes): say `Not pushed to GitHub: no usable GitHub target. Set one
+     up in GitHub Bridge → GitHub Targets, then ask me to push it.` with the
+     bridge's `message`, and stop. Never pick or create a target yourself.
+   - No job, and the scan passed: push it now, without asking:
      `{action: "push", changesetId, targetId}`. Never pass
      `confirmRePush`: the bridge refuses a second push of the same export,
      which is how a push the automation already queued stays single.
