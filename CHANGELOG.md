@@ -4,6 +4,8 @@ Notable changes to UnifyApps Headless.
 
 ## Unreleased
 
+- An exported changeset goes to GitHub on a tenant with the Changeset GitHub Bridge, pushed on the server with no download. A clean scan pushes at once to the exporter's last usable target. A blocked scan lists the masked findings and pushes only on `Push anyway`, recorded as Overridden. A push the export automation already queued is reported, not repeated. With no usable target, it says to set one up in GitHub Bridge. Before this, the export stopped at Outbound.
+
 - A changeset draft is saved as soon as the review is done, before the Send or Export question, so it shows in Settings → Change Sets → Outbound with a link in the manifest. Before this, a draft reached the tenant only with the send or export, so seeing it there took explicit words. The bridge now lets a draft save with no password through; a send, an export and a save that sets a password still need the recorded answer. `Change it` updates the same draft, and `Cancel` keeps it.
 - An object's records travel when the person asks for them, even on a tenant whose `recordsMovable` flag is false (it only hides the picker in the screens), and `review_changeset` now answers each object's chosen `records` back, so the list passed to the save keeps them.
 - `/ua:promote` takes a built app or solution to a paired environment or a
