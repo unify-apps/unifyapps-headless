@@ -1261,6 +1261,47 @@ try {
   record('the installer adds the Claude Code rules only after a yes', false, error.message);
 }
 
+// The promote gate stops the changeset that failed on a tenant: a never-deployed automation with
+// no version (the platform answered "sortedVersions is null"), scratch work and card or code records.
+try {
+  const { gateFindings, verdict } = await import(new URL('../skills/promote/scripts/gate.mjs', import.meta.url));
+  const problems = [];
+  const plan = (assets, extra = {}) => ({ type: 'EXPORT', assets, ...extra });
+  const kinds = (found) => found.filter((item) => item.level === 'block').map((item) => item.kind).sort();
+  const bad = gateFindings(plan([
+    { assetClass: 'WORKFLOW_DEFINITION', assetId: 'w1', name: 'K1 scratch mock checks (delete me)' },
+    { assetClass: 'ENTITY_TYPE', assetId: 'o1', name: 'SMS OTP Code', records: 'ALL_RECORDS' },
+  ], { truncated: true }));
+  if (kinds(bad).join() !== 'no-version,scratch,sensitive-records,truncated') problems.push(`blocking kinds: ${kinds(bad).join()}`);
+  const clean = gateFindings(plan([
+    { assetClass: 'WORKFLOW_DEFINITION', assetId: 'w2', name: 'Orders · Save', version: 'LAST_SAVED' },
+    { assetClass: 'ENTITY_TYPE', assetId: 'o2', name: 'Orders', records: 'NONE' },
+  ]));
+  if (verdict(clean) !== 'pass') problems.push(`a clean plan: ${kinds(clean).join()}`);
+  const unreviewed = gateFindings(plan([{ assetClass: 'e_interface', assetId: 'a1', name: 'Orders app' }]));
+  if (!kinds(unreviewed).includes('not-reviewed')) problems.push('an app with no review passed');
+  const reviewed = gateFindings(plan([{ assetClass: 'e_interface', assetId: 'a1', name: 'Orders app' }]), [{ id: 'a1', review: { verdict: 'block-before-ship', findings: [] } }]);
+  if (!kinds(reviewed).includes('app-review')) problems.push('a block-before-ship app review passed');
+  record('the promote gate blocks a changeset the platform would fail or that leaks records', problems.length === 0, problems.join('\n        '));
+} catch (error) {
+  record('the promote gate blocks a changeset the platform would fail or that leaks records', false, error.message);
+}
+
+try {
+  const { gateProblem, withAnswer } = await import(pathToFileURL(path.join(root, 'scripts', 'lib', 'changeset-yes.mjs')).href);
+  const problems = [];
+  if (gateProblem({}, 'save_changeset', { name: 'Orders', type: 'MOVE' })) problems.push('a draft save with no password was refused');
+  if (gateProblem({}, 'save_changeset', { id: 'cs1', type: 'MOVE' })) problems.push('a draft update with no password was refused');
+  if (!gateProblem({}, 'save_changeset', { id: 'cs1', password: 'p' })) problems.push('a password save went through with no answer');
+  if (!gateProblem({}, 'send_changeset', { id: 'cs1' })) problems.push('a send went through with no answer');
+  if (!gateProblem({}, 'export_changeset', { id: 'cs1' })) problems.push('an export went through with no answer');
+  const yes = withAnswer({}, { id: 'cs1', answer: 'Export', passwordChoice: 'generated' });
+  if (gateProblem(yes, 'save_changeset', { id: 'cs1', generatePassword: true })) problems.push('a generated password with its answer was refused');
+  record('a draft saves with no answer; a password, a send and an export need one', problems.length === 0, problems.join('\n        '));
+} catch (error) {
+  record('a draft saves with no answer; a password, a send and an export need one', false, error.message);
+}
+
 const failed = results.filter((result) => !result.ok);
 process.stdout.write(`\n${results.length - failed.length}/${results.length} checks passed\n`);
 process.exit(failed.length ? 1 : 0);

@@ -7,8 +7,10 @@
 // run: on the third request the session reviewed, saved and sent a changeset
 // with no question at all. So the yes is a recorded step, the way `plan
 // confirm` records a deploy's yes: `ua.mjs changeset confirm` writes it
-// here, and `mcp-bridge.mjs` refuses `save_changeset`, `send_changeset` and
-// `export_changeset` for a changeset with no matching record.
+// here, and `mcp-bridge.mjs` refuses `send_changeset`, `export_changeset` and
+// a `save_changeset` that sets a password for a changeset with no matching
+// record. A draft saved with no password goes through: it sends nothing, and
+// saving it before the question is what makes it visible in the screens.
 //
 // A new changeset has no id until it is saved, so its answer is recorded by
 // the exact `name` the save will carry; the bridge moves the record to the id
@@ -57,6 +59,7 @@ export function gateProblem(state, tool, args = {}) {
   if (!GATED_TOOLS.includes(tool)) return null;
   const { byName, byId } = records(state);
   if (tool === 'save_changeset') {
+    if (args.password === undefined && !args.generatePassword) return null;
     if (args.id !== undefined && args.id !== null && args.id !== '') {
       const id = String(args.id);
       const entry = byId[id];
