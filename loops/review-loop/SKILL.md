@@ -1,6 +1,6 @@
 ---
 name: review-loop
-description: Reviews a finished app the way a demanding user and a senior designer would, in one command, before a go-live or a demo. Works out what the ask is about and runs that thing's own review to the end. On a deployed web app it runs the config review (/ua:app-config-review, the performance half) and then the live design critic loop with its sign-out, address, notifications and coverage passes, writes one ticket per root cause after one yes, and ends with one summary naming both reports and the tickets; on a mobile app it runs the native design critic loop; an AI agent's review is its experiment scorecard, an automation's its best-practice report. Use when the person types /ua:review-loop, or asks to review, critique or QA the design or UX of an app, or to check an app before it goes live, without naming a platform.
+description: Reviews a finished app the way a demanding user and a senior designer would, in one command, before a go-live or a demo. Works out what the ask is about and runs that thing's own review to the end. On a deployed web app it runs the config review (/ua:app-config-review, the performance half), or on a Code Builder app the code review against the rules Code Builder's own builder writes code by, and then the live design critic loop with its sign-out, address, notifications and coverage passes, writes one ticket per root cause after one yes, and ends with one summary naming both reports and the tickets; on a mobile app it runs the native design critic loop; an AI agent's review is its experiment scorecard, an automation's its best-practice report. Use when the person types /ua:review-loop, or asks to review, critique or QA the design or UX of an app, or to check an app before it goes live, without naming a platform.
 argument-hint: "<app URL, app name or bundle id> [--pages N] [--flows 'checkout,signup'] [--page home] [--no-tickets] [--experience-only]"
 allowed-tools: Bash(node:*), Bash(bash:*), Read, Write, Skill, AskUserQuestion, ToolSearch, Agent
 ---
@@ -11,7 +11,8 @@ One front door for every review. It finds the app the ask is about and hands
 it to the critic loop that reviews that kind of app. It reviews nothing
 itself, changes nothing on the tenant and asks at most one question of its
 own. On a web app it is the go-live command: the config review for
-performance, the live critic for the experience, and the tickets. The reports
+performance (on a Code Builder app, the code review of its source), the live
+critic for the experience, and the tickets. The reports
 it ends with are `/ua:repair-loop`'s input.
 
 Names in this file and in every how-to it links: `R` is the run folder the
@@ -40,7 +41,7 @@ and its start check is
    [hand-off](nodes/scope-handoff.md).
 3. **Finish**, once the steps command prints `every piece finished` (or
    `halted`): [finish](../../loop-kit/nodes/front-door/finish.md). Its closing
-   summary copies each piece's lines, the review's seven lines among them.
+   summary copies each piece's lines, the review's eight lines among them.
    Nothing was changed, so there is no cleanup to offer.
 
 ## The rule

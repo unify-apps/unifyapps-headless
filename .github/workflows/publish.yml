@@ -57,7 +57,7 @@ concurrency:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: public-static-runner
     permissions:
       contents: read
     outputs:
@@ -136,7 +136,7 @@ jobs:
 
   publish:
     needs: verify
-    runs-on: ubuntu-latest
+    runs-on: public-static-runner
     environment: release
     permissions:
       contents: write

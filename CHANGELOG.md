@@ -14,6 +14,35 @@ Notable changes to UnifyApps Headless.
   certificate checks, run logging, cache keys, file link expiry, content
   security policy, code apps and exports. The code app builder now follows the
   security rules too.
+- `/ua:review-loop` reviews a Code Builder app's code, not only its screens.
+  The design critic loop gets a code-review step beside the config review: it
+  reads the rules Code Builder's own builder writes code by and checks the
+  app's source against them and the app's own rules, with no fix. Skipped for
+  a no-code app, a deployed address, or `--experience-only`.
+- An export the secret scan stops now goes on to the GitHub push step, which lists the masked findings and asks `Push anyway`; a yes pushes exactly as a clean scan does. Before this, the export ended at the scan and offered to drop the flagged assets instead.
+- Every GitHub push asks which GitHub target (repository and branch) to push to, from the usable targets in GitHub Bridge, and goes through the `GitHub bridge entry` automation, which gives the run the target's GitHub connection. Before this, it took the exporter's last target, and a push sent to the bridge directly failed with GitHub 404. A scan already `OVERRIDDEN` is not asked again.
+- An exported changeset goes to GitHub on a tenant with the Changeset GitHub Bridge, pushed on the server with no download. A clean scan pushes at once to the exporter's last usable target. A blocked scan lists the masked findings and pushes only on `Push anyway`, recorded as Overridden. A push the export automation already queued is reported, not repeated. With no usable target, it says to set one up in GitHub Bridge. Before this, the export stopped at Outbound.
+
+- A changeset draft is saved as soon as the review is done, before the Send or Export question, so it shows in Settings → Change Sets → Outbound with a link in the manifest. Before this, a draft reached the tenant only with the send or export, so seeing it there took explicit words. The bridge now lets a draft save with no password through; a send, an export and a save that sets a password still need the recorded answer. `Change it` updates the same draft, and `Cancel` keeps it.
+- An object's records travel when the person asks for them, even on a tenant whose `recordsMovable` flag is false (it only hides the picker in the screens), and `review_changeset` now answers each object's chosen `records` back, so the list passed to the save keeps them.
+- `/ua:promote` takes a built app or solution to a paired environment or a
+  zip, and only after it passes the checks: each app's config review, a gate
+  on the changeset (an automation with no version, scratch and probe assets,
+  records from objects holding passwords, codes or cards, a dependency
+  review that stopped early) and the platform's secret scan. Anything that
+  blocks is written to a report and nothing is sent.
+  A scratch or sensitive-records block, which judges by name alone, can be
+  kept with the person's reason (`gate.mjs --allow`), recorded in the
+  report; every other block still stops the promote. The gate reads only
+  paths inside the working folder. After a scan that passed with warnings,
+  the output lists the findings.
+- The answer to the changeset question is bound to the draft version the
+  person saw (`changeset confirm --id <id> --version <v>`). The first send,
+  export or password save must pass that version as `expectedVersion`, so a
+  draft changed after the yes is not shipped on it.
+- A changeset no longer goes out with an automation that has no version.
+  The platform failed the whole send or export on one, with
+  `sortedVersions is null`.
 - A mobile code app can be released from chat. The release skill used to
   refuse a code app because it is never published, and it offered icon,
   splash and push settings that never reach a code app build.

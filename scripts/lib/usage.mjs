@@ -66,7 +66,7 @@ export const FLAGS = {
   'prd save': ['file', 'base', 'note', 'record-version'], 'prd approve': ['version', 'record-version', 'app-id', 'minor'],
   'prd tickets': ['version', 'file', 'app-id', 'add'], 'prd restore': ['version', 'note'], 'prd discard': ['version', 'record-version'], 'prd verify': [],
   'session save': ['type', 'family', 'suggested-family', 'plan-id', 'remarks', 'remarks-file', 'remarks-only'],
-  'changeset confirm': ['name', 'id', 'answer', 'password-choice'],
+  'changeset confirm': ['name', 'id', 'version', 'answer', 'password-choice'],
   'skill sessions': [], 'skill publish': ['folder', 'skill-id', 'replace'],
   'preview pending': [],
   'workspace list': ['tenant', 'search'], 'workspace show': [],
@@ -857,6 +857,7 @@ const HELP = {
     flags: {
       name: 'The exact name the next save_changeset will carry: a changeset not saved yet.',
       id: 'The changeset id: a draft that already exists (a resumed draft, a clone). Give --name or --id, not both.',
+      version: 'With --id, required: the draft version the person was shown, from save_changeset or get_changeset. The first send, export or password save must pass it as expectedVersion.',
       answer: 'Send (a move to an environment) or Export (a file): the label the person chose.',
       'password-choice': 'typed or generated: the person\'s answer to the Password question. Required for a new export, refused for a move.',
     },

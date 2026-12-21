@@ -5,20 +5,21 @@ front door finishes the run from these lines.
 
 ## Do
 
-1. Read this piece's proofs in `R/<piece>/proofs/` and the scope's calls for it in `R/scope.json` (a config review or
-   tickets step skipped there says why).
-2. Write `R/<piece>/summary.md` with these seven lines and nothing else before them (a review's summary is this
+1. Read this piece's proofs in `R/<piece>/proofs/` and the scope's calls for it in `R/scope.json` (a config review, code
+   review or tickets step skipped there says why).
+2. Write `R/<piece>/summary.md` with these eight lines and nothing else before them (a review's summary is this
    shape, not [piece lines](../../../loop-kit/nodes/front-door/piece-lines.md)' first line and lists), each from a
    proof, none from memory:
 
    ```text
    Review of <app name>
    Config review: <verdict> · <P0> P0 · <P1> P1 · <path of its report>      (or: not run: <reason>)
+   Code review: <verdict> · <critical> critical · <required> required · <path of its report>      (or: not run: <reason>)
    Experience: <critical> critical · <high> high · <minor> minor · <nitpick> nitpick · <path of the critic's report>
    Passes: auth <ran | not run: reason> · notifications <ran | not reached> · addresses <n leads> · coverage <complete | incomplete: n items>
    Design: <n> of <pages> pages compared with a design (<n> at both widths)      (or: no design)
    Tickets: <n> written (RUN/tickets/) · <n> comments · <n> already filed · <n> declined      (or: not written: --no-tickets)
-   Next: /ua:repair-loop <app name> with the critic's report; the config review's P0 and P1 through /ua:app-config-review's fix offer[; /ua:review-loop <app name> as <second role>].
+   Next: /ua:repair-loop <app name> with the critic's report; the config review's P0 and P1 through /ua:app-config-review's fix offer (a Code Builder app: the code review's critical and required findings, with its report)[; /ua:review-loop <app name> as <second role>].
    ```
 
    The bracketed part is there only when the brief named a second role (`secondRole` in its proof).
@@ -45,7 +46,7 @@ front door finishes the run from these lines.
 
 ## Know this
 
-- The seven lines are the review's summary, in this shape and nothing else; the front door says them once, in the
+- The eight lines are the review's summary, in this shape and nothing else; the front door says them once, in the
   closing summary, so do not say them here too.
 - On a stopped run the front door's finish runs this step for a piece that got past its brief, so the browser is
   closed on every exit path.
