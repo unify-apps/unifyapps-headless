@@ -16,7 +16,7 @@ export function folderGuide() {
     { path: 'entity-manifests/', internal: true, readWith: ['cache'] },
     { path: 'memory.md', holds: 'The solution memory: decisions, corrections and facts saved by anyone on this solution, shared with the team unless storage is local.', lookWhen: 'Before a change, to respect past decisions.' },
     { path: 'tests/', holds: 'UI test runs, one folder per app.', lookWhen: 'You work on UI tests.' },
-    { path: 'reviews/', holds: 'Config reviews from `/ua:app-config-review`, one folder per app and one per run, each with `report.md`.', lookWhen: 'You need an app\'s last review or its open findings.' },
+    { path: 'reviews/', holds: 'Config reviews from `/ua:app-config-review`, one folder per app and one per run, and automation reviews in `reviews/automation/`, one folder per automation and one per run; each run has `report.md`.', lookWhen: 'You need an app\'s last review or its open findings.' },
     { path: '<appId>/<branch>/', holds: 'A code app\'s local checkout: its committed source, a git repository with no remote, which the code app agent edits and pushes to Code Builder\'s engine. In its `app/` folder, `bun install --ignore-scripts`, then `./node_modules/.bin/tsc -b` and `./node_modules/.bin/vite build` check the build, and `./node_modules/.bin/vite` runs the dev server.', lookWhen: 'You need a code app\'s source, or want to build or run it locally.' },
     { path: '.sessions/<id>/', holds: 'This session\'s state. Write every draft in `.sessions/<id>/drafts/`.', lookWhen: 'You write a spec, a tasks file or any other draft.' },
     { path: SOLUTION_MAP_FILE, holds: 'Every linked entity and what it is wired to, in words.', lookWhen: 'You look up a name or the current wiring.' },
