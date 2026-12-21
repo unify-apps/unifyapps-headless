@@ -215,7 +215,7 @@ export function lint(wf) {
       const code = typeof get(inputs, 'code') === 'string' ? get(inputs, 'code') : '';
       if (/^\s*import\s+[\p{L}\p{N}_.]+/mu.test(code)) {
         add('GROOVY_IMPORT', 'LOW', n, 'groovy node uses import',
-          "only matters for customer (non-standard) automations: tenants with SecureAST allowedImports reject it ('unable to resolve class'); use core String/"
+          "a tenant that limits which classes a script may import rejects it ('unable to resolve class'); use core String/"
           + 'collection methods, no imports');
       }
       if (/\bJsonSlurper\s*\(/.test(code) && !code.includes('JsonSlurperClassic')) {
@@ -249,15 +249,15 @@ export function lint(wf) {
   if (heavy.length && runtimes.get('IN_MEMORY')) {
     add('HEAVY_WORK_IN_MEMORY', 'MEDIUM', heavy[0],
       'export/append work in a flow that triggers IN_MEMORY runtimes',
-      'IN_MEMORY runs the export job in-process on the workflow pod (1Gi ephemeral disk) and a disk/node '
-      + 'eviction loses the whole run; run large exports in DEFAULT runtime (job lands on scheduler-runner)');
+      'IN_MEMORY runs the export job inside the run\'s own process, which has little disk, and a restart '
+      + 'there loses the whole run; run large exports in DEFAULT runtime');
   }
   const hotFlow = nodes.some(n => res(n) === 'loop_while' || (LOOPS.has(res(n)) && dataDriven(get(n, 'id'), byId)))
     || nodes.some(n => res(n) === 'callables_call_automation_batch');
   if (get(settings, 'enableNodeLevelLogging') === true && hotFlow) {
     add('NODE_LOGGING_ON_HOT', 'LOW', null, 'node-level logging on a flow with data-driven loops / batch fan-out',
       'every node execution in every iteration is reported; high-volume flows with node logging on are a '
-      + 'recurring cause of millions of messages of reporting Kafka lag (runs not showing, platform slow). '
+      + 'common cause of run history arriving late and the platform slowing down. '
       + 'Keep it on only while debugging');
   }
   if (get(settings, 'enableVariableLogging') === true && nodes.length > 30) {

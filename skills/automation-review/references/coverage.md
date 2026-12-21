@@ -159,7 +159,7 @@ Of the 114 checks, 110 run as Groovy, 2 are judged by a model (CHECK_84, CHECK_8
 | EXPORT_FILETYPE_CASE | wf-lint.mjs | script | export_records.fileType is not the uppercase enum (XLSX/CSV). | Ported script rule |
 | EXPORT_FIELD_NAMES | wf-lint.mjs | script | export_records.fieldsToExport uses bare names instead of properties_<field>. | Ported script rule |
 | CREATE_VARS_NO_SCHEMA | wf-lint.mjs | script | create_variables has an empty outputSchema stub, so the builder shows empty panels. | Ported script rule |
-| GROOVY_IMPORT | wf-lint.mjs | script | A Groovy node uses import, which SecureAST tenants reject. | Ported script rule |
+| GROOVY_IMPORT | wf-lint.mjs | script | A Groovy node uses import, which a tenant that limits imports rejects. | Ported script rule |
 | GROOVY_LAZYMAP | wf-lint.mjs | script | A Groovy node uses JsonSlurper (LazyMap) instead of JsonSlurperClassic. | Ported script rule |
 | GROOVY_STRING_CHURN | wf-lint.mjs | script | A Groovy node in a loop slices strings with substring/trim inside its own loops. | Ported script rule |
 | HEAVY_WORK_IN_MEMORY | wf-lint.mjs | script | export_records or append_files sits in a flow that triggers IN_MEMORY runtimes. | Ported script rule |

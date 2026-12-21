@@ -581,8 +581,8 @@ export function lint(wf, bundle = null) {
       if (get(i, 'captureIterations') === true) {
         add('BP_CAPTURE_ITERATIONS', 'LOW', n,
           'captureIterations=true',
-          "turn it off once testing is done; it records every iteration's input and output and has "
-          + 'filled heap and the Kafka producer buffer in production. Trade-off: with it off you cannot '
+          "turn it off once testing is done; it records every iteration's input and output, and "
+          + 'can use up the run\'s memory and delay run reporting on a long loop. Trade-off: with it off you cannot '
           + 'read one past iteration back');
       }
       const batchSize = get(i, 'batchSize');

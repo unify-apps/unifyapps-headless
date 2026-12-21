@@ -256,7 +256,7 @@ Judge each against the definition, the facts block and the fetched files. Report
 | EXPORT_FILETYPE_CASE | export_records.fileType is not the uppercase enum (XLSX/CSV). | critical |  | wf-lint.mjs |
 | EXPORT_FIELD_NAMES | export_records.fieldsToExport uses bare names instead of properties_<field>. | high |  | wf-lint.mjs |
 | CREATE_VARS_NO_SCHEMA | create_variables has an empty outputSchema stub, so the builder shows empty panels. | low |  | wf-lint.mjs |
-| GROOVY_IMPORT | A Groovy node uses import, which SecureAST tenants reject. | low |  | wf-lint.mjs |
+| GROOVY_IMPORT | A Groovy node uses import, which a tenant that limits imports rejects. | low |  | wf-lint.mjs |
 | GROOVY_LAZYMAP | A Groovy node uses JsonSlurper (LazyMap) instead of JsonSlurperClassic. | medium |  | wf-lint.mjs |
 | GROOVY_STRING_CHURN | A Groovy node in a loop slices strings with substring/trim inside its own loops. | low |  | wf-lint.mjs |
 | ACCUMULATE_ROWS_IN_LOOP | add_item_to_list or add_items_to_list grows a list every loop iteration. | low | CHECK_27 | wf-lint.mjs |
