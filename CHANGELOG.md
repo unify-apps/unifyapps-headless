@@ -2,7 +2,7 @@
 
 Notable changes to UnifyApps Headless.
 
-## Unreleased
+## 0.1.3
 
 - `/ua:review-loop` now reviews the automations too. Reviewing an app also
   reviews each automation its pages call, for a no-code app and a Code
