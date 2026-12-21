@@ -2,7 +2,7 @@
 
 Notable changes to UnifyApps Headless.
 
-## Unreleased
+## 0.1.1
 
 - An export the secret scan stops now goes on to the GitHub push step, which lists the masked findings and asks `Push anyway`; a yes pushes exactly as a clean scan does. Before this, the export ended at the scan and offered to drop the flagged assets instead.
 - Every GitHub push asks which GitHub target (repository and branch) to push to, from the usable targets in GitHub Bridge, and goes through the `GitHub bridge entry` automation, which gives the run the target's GitHub connection. Before this, it took the exporter's last target, and a push sent to the bridge directly failed with GitHub 404. A scan already `OVERRIDDEN` is not asked again.
