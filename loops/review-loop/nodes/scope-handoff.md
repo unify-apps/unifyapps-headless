@@ -4,7 +4,7 @@ Read when the router names no critic: an AI agent or an automation. The front do
 
 | The router answered | The run goes to | `loop` in the hand-off |
 | --- | --- | --- |
-| no `command`, with a `reason`: an AI agent (its experiment scorecard, `/ua:test-loop run <agent>`) or an automation (its best-practice report, `/ua:repair-loop <automation>`) | chat | `chat` |
+| no `command`, with a `reason`: an AI agent (its experiment scorecard, `/ua:test-loop run <agent>`) or an automation (its review, `/ua:automation-review <automation>`) | chat | `chat` |
 
 1. **Write `R/handoff.json`:** `{ "loop": "<loop>", "why": "<the router's answer, in one line>" }`.
 2. **Say it** in one line: the router's `reason`, which names where that thing's review is. Start no loop for it.

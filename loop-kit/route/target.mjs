@@ -124,7 +124,7 @@ const FAMILIES = Object.freeze({
 const NO_LOOP = Object.freeze({
   'native-app': { test: 'a mobile app has no test loops: its build and fix loops prove every page on a simulator' },
   'ai-agent': { review: 'an AI agent has no critic loop: its experiment scorecard is the review (/ua:test-loop run <agent>)' },
-  automation: { test: 'an automation has no test loops: its build and fix loops prove every acceptance line with a test run', review: 'an automation has no critic loop: its best-practice report is read in /ua:repair-loop <automation>' },
+  automation: { test: 'an automation has no test loops: its build and fix loops prove every acceptance line with a test run', review: 'an automation has no critic loop: its review is /ua:automation-review <automation>' },
 });
 
 /**
