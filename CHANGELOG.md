@@ -4,6 +4,11 @@ Notable changes to UnifyApps Headless.
 
 ## Unreleased
 
+- `/ua:review-loop` reviews a Code Builder app's code, not only its screens.
+  The design critic loop gets a code-review step beside the config review: it
+  reads the rules Code Builder's own builder writes code by and checks the
+  app's source against them and the app's own rules, with no fix. Skipped for
+  a no-code app, a deployed address, or `--experience-only`.
 - An export the secret scan stops now goes on to the GitHub push step, which lists the masked findings and asks `Push anyway`; a yes pushes exactly as a clean scan does. Before this, the export ended at the scan and offered to drop the flagged assets instead.
 - Every GitHub push asks which GitHub target (repository and branch) to push to, from the usable targets in GitHub Bridge, and goes through the `GitHub bridge entry` automation, which gives the run the target's GitHub connection. Before this, it took the exporter's last target, and a push sent to the bridge directly failed with GitHub 404. A scan already `OVERRIDDEN` is not asked again.
 - An exported changeset goes to GitHub on a tenant with the Changeset GitHub Bridge, pushed on the server with no download. A clean scan pushes at once to the exporter's last usable target. A blocked scan lists the masked findings and pushes only on `Push anyway`, recorded as Overridden. A push the export automation already queued is reported, not repeated. With no usable target, it says to set one up in GitHub Bridge. Before this, the export stopped at Outbound.

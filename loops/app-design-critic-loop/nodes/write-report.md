@@ -5,7 +5,7 @@
 ## Do
 
 1. Read `RUN` from `R/<piece>/proofs/brief.json` (`run`), then `RUN/merged.md`, the coverage proof's `notCovered`
-   and the config review's proof, when it ran.
+   and the config or code review's proof, when it ran.
 2. Write `RUN/report.md` with [the report template](../references/report.md). The order is fixed and never changes:
    - severity: **Critical → High → Minor → Nitpick**;
    - within a severity, the category order in [taxonomy](../references/taxonomy.md);
