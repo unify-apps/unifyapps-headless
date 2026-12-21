@@ -140,7 +140,7 @@ export function lint(wf) {
     if (inLoop && typeof r === 'string' && r.includes('download')) {
       add('DOWNLOAD_IN_LOOP', hot ? 'MEDIUM' : 'LOW', n, `file download per iteration of loop ${loops[0]}`,
         'if it is the same file, download once before the loop; a multi-MB payload re-read each pass is held '
-        + 'per iteration (a ~6MB payload x ~1,100 iterations exhausted the heap and took the pod down)');
+        + 'per iteration, so a large file over many iterations can use up the memory the run has');
     }
     if (inLoop && LLM_RESOURCE.test(r)) {
       add('LLM_IN_LOOP', hot ? 'MEDIUM' : 'LOW', n, `LLM call per iteration of loop ${loops[0]}`,

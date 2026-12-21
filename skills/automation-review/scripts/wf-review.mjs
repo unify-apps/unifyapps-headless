@@ -618,7 +618,7 @@ export function lint(wf, bundle = null) {
           + 'with no cap' + (reads.length ? `; each child runs ${reads.join(', ')}` : ''),
           'cap it: page the list through a for-each loop with a batchSize, or bound the list where it is '
           + 'built. distributeWorkflowLoad (CHECK_23) spreads the children over pods but does not cap them. '
-          + 'Three reloads of one 33-count dashboard batch OOM-killed UAT Mongo (5 Dec 2026)');
+          + 'Every extra trigger starts the whole batch again, so a few at once can overload the database the children read');
       }
     }
 
