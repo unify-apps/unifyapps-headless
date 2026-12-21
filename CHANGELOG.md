@@ -2,7 +2,7 @@
 
 Notable changes to UnifyApps Headless.
 
-## Unreleased
+## 0.1.2
 
 - `/ua:review-loop` reviews a Code Builder app's code, not only its screens.
   The design critic loop gets a code-review step beside the config review: it
