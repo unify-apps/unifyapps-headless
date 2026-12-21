@@ -112,19 +112,20 @@ const APP_TARGET = (app) => {
 // One family of specific loops per target: the prefix, the verbs it has, and whether scope on a thing that
 // exists is one feature of it (the apps have feature-prd-loop; an agent's or an automation's scope loop
 // extends it itself). An agent's tests are its evaluation, so it has the test loops; an automation is proven
-// by the test runs of its build and fix loops and has none; neither has a critic. An app's test loops are
+// by the test runs of its build and fix loops and has none. An app's review is its design critic; an automation's
+// is automation-review-loop (`reviewName`); an agent has none. An app's test loops are
 // named by the modes (discover, build, run), on WEB only; an agent's keep their own words, design and automate.
 const FAMILIES = Object.freeze({
   'web-app': { prefix: 'app', feature: true, verbs: VERBS },
   'code-app': { prefix: 'app', feature: true, verbs: VERBS },
   'native-app': { prefix: 'native', feature: true, verbs: ['scope', 'build', 'fix', 'review'] },
   'ai-agent': { prefix: 'ai-agent', feature: false, verbs: ['scope', 'build', 'fix', 'test'], testNames: { discover: 'design', build: 'automate' } },
-  automation: { prefix: 'automation', feature: false, verbs: ['scope', 'build', 'fix'] },
+  automation: { prefix: 'automation', feature: false, verbs: ['scope', 'build', 'fix', 'review'], reviewName: 'review' },
 });
 const NO_LOOP = Object.freeze({
   'native-app': { test: 'a mobile app has no test loops: its build and fix loops prove every page on a simulator' },
   'ai-agent': { review: 'an AI agent has no critic loop: its experiment scorecard is the review (/ua:test-loop run <agent>)' },
-  automation: { test: 'an automation has no test loops: its build and fix loops prove every acceptance line with a test run', review: 'an automation has no critic loop: its review is /ua:automation-review <automation>' },
+  automation: { test: 'an automation has no test loops: its build and fix loops prove every acceptance line with a test run' },
 });
 
 /**
@@ -153,7 +154,7 @@ export function commandFor(verb, target, { mode: rawMode = null, existing = fals
   if (!family) return { command: null, reason: 'unknown target: ask the person what it is about' };
   if (!family.verbs.includes(verb)) return { command: null, reason: NO_LOOP[target]?.[verb] ?? `no ${verb} loop for ${target}` };
   if (verb === 'scope' && existing && !whole && family.feature) return { command: 'feature-prd-loop', reason: null };
-  const verbName = verb === 'test' ? `${family.testNames?.[mode] ?? mode}-test` : verb === 'review' ? 'design-critic' : verb;
+  const verbName = verb === 'test' ? `${family.testNames?.[mode] ?? mode}-test` : verb === 'review' ? (family.reviewName ?? 'design-critic') : verb;
   return { command: `${family.prefix}-${verbName}-loop`, reason: null };
 }
 

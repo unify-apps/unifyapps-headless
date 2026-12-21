@@ -30,6 +30,10 @@
 //                                     it; the generic commands call it first. --kind is what Claude read the
 //                                     ask to be (rules/which-loop.md): with it, hint words are read only
 //                                     for a build in a solution with no app (a web or mobile word)
+//   automations <app id or name> | --all
+//                                     the automations a review run also reviews, from the solution's cached wiring:
+//                                     the ones the app's pages call, or with --all every automation the solution
+//                                     holds that no other one calls; each with the piece target to write
 //   signals add --run <run> --key <k> --stage <s> [--tool t] --reason "<one line>" [--loop <name>]
 //         | finish --run <run> [--now]  the self-review (rules/self-review.md): a signal recorded during the
 //         | filed --run <run> --key <signal key> --record <id>    run; at the end, the run merged into
@@ -144,6 +148,7 @@ import { renderPerf } from './app/perf.mjs';
 import { checkTickets, readKeys, readPrevious, renderTickets } from './app/scope.mjs';
 import { appPlatform } from './route/platform.mjs';
 import { resolveTarget } from './route/target.mjs';
+import { listAutomations } from './route/automations.mjs';
 import { addSignal, finishSignals, markFiled } from './run/signals.mjs';
 import { poolAdd, poolAdopt, poolStatus, poolUp, poolWatch } from './device/pool.mjs';
 import { previewInstall } from './device/preview.mjs';
@@ -289,6 +294,12 @@ function signals(rest) {
 function target(args) {
   const { values, positionals } = parse(args, { verb: { type: 'string' }, mode: { type: 'string' }, whole: { type: 'boolean' }, kind: { type: 'string' }, app: { type: 'string' }, new: { type: 'boolean' }, platform: { type: 'string' }, session: { type: 'string' } });
   return resolveTarget({ ask: positionals.join(' '), verb: values.verb, mode: values.mode ?? null, whole: Boolean(values.whole), kind: values.kind ?? null, app: values.app ?? null, isNew: Boolean(values.new), platform: values.platform ?? null, solution: solutionDir(values.solution), session: values.session });
+}
+
+// The automations a review run reviews beside an app, or across the whole solution.
+function automations(args) {
+  const { values, positionals } = parse(args, { all: { type: 'boolean' }, session: { type: 'string' } });
+  return listAutomations({ app: positionals.join(' ').trim() || null, all: Boolean(values.all), solution: solutionDir(values.solution) });
 }
 
 function issues(rest) {
@@ -521,7 +532,7 @@ function scope(rest) {
   return { data: { tickets, out, files }, text: wrote ? `${text}\n${wrote}` : text };
 }
 
-const COMMANDS = { health, doctor, setup, preview, pool, platform, target, signals, impact, issues, scope, queue, 'cache-export': cacheExportCommand, board, run: runCommand, sweep, 'signed-in': signedIn, log, perf, shots, capacity: capacityCommand };
+const COMMANDS = { health, doctor, setup, preview, pool, platform, target, automations, signals, impact, issues, scope, queue, 'cache-export': cacheExportCommand, board, run: runCommand, sweep, 'signed-in': signedIn, log, perf, shots, capacity: capacityCommand };
 
 export async function main(argv = process.argv.slice(2)) {
   const [command, ...rest] = argv;
