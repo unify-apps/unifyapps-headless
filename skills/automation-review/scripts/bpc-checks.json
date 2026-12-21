@@ -1,0 +1,800 @@
+{
+ "CHECK_1": {
+  "title": "Remove unused node outputs to prevent unnecessary delays",
+  "impact": "medium",
+  "category": "usability",
+  "group": "AUTOMATION",
+  "runBy": "groovy"
+ },
+ "CHECK_2": {
+  "title": "Disable Input/Output Visibility for Sensitive Fields",
+  "impact": "critical",
+  "category": "security",
+  "group": "NODE",
+  "runBy": "groovy"
+ },
+ "CHECK_3": {
+  "title": "Disable capture loop iteration unless absolutely needed",
+  "impact": "low",
+  "category": "performance",
+  "group": "NODE",
+  "runBy": "never run"
+ },
+ "CHECK_4": {
+  "title": "Configure node level retries optimally to prevent slowdown",
+  "impact": "medium",
+  "category": "performance",
+  "group": "NODE",
+  "runBy": "groovy"
+ },
+ "CHECK_5": {
+  "title": "Reference create record output instead of fetching again",
+  "impact": "medium",
+  "category": "performance",
+  "group": "STORAGE",
+  "runBy": "groovy"
+ },
+ "CHECK_6": {
+  "title": "Enable asynchronous execution for long-running HTTP calls",
+  "impact": "medium",
+  "category": "performance",
+  "group": "CUSTOM_HTTP",
+  "runBy": "groovy"
+ },
+ "CHECK_7": {
+  "title": "Remove loop or verify counter configuration",
+  "impact": "low",
+  "category": "performance",
+  "group": "LOOP",
+  "runBy": "groovy"
+ },
+ "CHECK_8": {
+  "title": "Configure timeout for all Custom HTTP calls",
+  "impact": "low",
+  "category": "performance",
+  "group": "CUSTOM_HTTP",
+  "runBy": "groovy"
+ },
+ "CHECK_9": {
+  "title": "Add LIMIT or WHERE clause to SQL queries",
+  "impact": "medium",
+  "category": "performance",
+  "group": "STORAGE",
+  "runBy": "groovy"
+ },
+ "CHECK_10": {
+  "title": "Add infinite loop safeguards to the execution",
+  "impact": "critical",
+  "category": "performance",
+  "group": "LOOP",
+  "runBy": "groovy"
+ },
+ "CHECK_11": {
+  "title": "Refactor logic or flatten data structure to reduce loop nesting",
+  "impact": "medium",
+  "category": "performance",
+  "group": "LOOP",
+  "runBy": "groovy"
+ },
+ "CHECK_12": {
+  "title": "Use built-in conditional properties for flow control",
+  "impact": "low",
+  "category": "usability",
+  "group": "LOOP",
+  "runBy": "groovy"
+ },
+ "CHECK_13": {
+  "title": "Use count_records instead of fetch_records for counting records",
+  "impact": "medium",
+  "category": "performance",
+  "group": "STORAGE",
+  "runBy": "groovy"
+ },
+ "CHECK_14": {
+  "title": "Enable retries for external HTTP requests",
+  "impact": "medium",
+  "category": "performance",
+  "group": "CUSTOM_HTTP",
+  "runBy": "groovy"
+ },
+ "CHECK_15": {
+  "title": "Enable caching for Custom HTTP calls inside loops",
+  "impact": "low",
+  "category": "performance",
+  "group": "CUSTOM_HTTP",
+  "runBy": "groovy"
+ },
+ "CHECK_16": {
+  "title": "List-based actions may impact performance for large datasets",
+  "impact": "low",
+  "category": "performance",
+  "group": "UTILITY",
+  "runBy": "groovy"
+ },
+ "CHECK_17": {
+  "title": "Add JSON deserialize node after LLM automation call",
+  "impact": "low",
+  "category": "usability",
+  "group": "LLM",
+  "runBy": "groovy"
+ },
+ "CHECK_18": {
+  "title": "Avoid calling LLM automations in batch mode",
+  "impact": "medium",
+  "category": "performance",
+  "group": "LLM",
+  "runBy": "groovy"
+ },
+ "CHECK_19": {
+  "title": "Avoid spaces in datapills used for Excel/CSV headers",
+  "impact": "low",
+  "category": "usability",
+  "group": "UTILITY",
+  "runBy": "groovy"
+ },
+ "CHECK_20": {
+  "title": "Callable called with wait for completion but output not used",
+  "impact": "medium",
+  "category": "performance",
+  "group": "CALLABLE",
+  "runBy": "groovy"
+ },
+ "CHECK_21": {
+  "title": "Ensure non-success API responses are configured and used",
+  "impact": "low",
+  "category": "usability",
+  "group": "CALLABLE",
+  "runBy": "groovy"
+ },
+ "CHECK_22": {
+  "title": "Instead of using nested Conditions, prefer using a single branch node",
+  "impact": "medium",
+  "category": "usability",
+  "group": "AUTOMATION",
+  "runBy": "groovy"
+ },
+ "CHECK_23": {
+  "title": "Enable distribute load for Call Automation (Batch) when using IN_MEMORY runtime or waiting for completion",
+  "impact": "high",
+  "category": "performance",
+  "group": "CALLABLE",
+  "runBy": "groovy"
+ },
+ "CHECK_24": {
+  "title": "Optimize SQL query by reducing multiple joins",
+  "impact": "medium",
+  "category": "performance",
+  "group": "STORAGE",
+  "runBy": "groovy"
+ },
+ "CHECK_25": {
+  "title": "Configure explicit error handling for Custom HTTP nodes",
+  "impact": "medium",
+  "category": "usability",
+  "group": "CUSTOM_HTTP",
+  "runBy": "groovy"
+ },
+ "CHECK_26": {
+  "title": "Use bulk storage operations instead of looping",
+  "impact": "medium",
+  "category": "performance",
+  "group": "LOOP",
+  "runBy": "groovy"
+ },
+ "CHECK_27": {
+  "title": "Manual list aggregation detected",
+  "impact": "medium",
+  "category": "performance",
+  "group": "LOOP",
+  "runBy": "groovy"
+ },
+ "CHECK_28": {
+  "title": "Use pagination for large batch storage operations",
+  "impact": "low",
+  "category": "performance",
+  "group": "STORAGE",
+  "runBy": "groovy"
+ },
+ "CHECK_29": {
+  "title": "Use upsert instead of conditional create/update",
+  "impact": "medium",
+  "category": "usability",
+  "group": "STORAGE",
+  "runBy": "groovy"
+ },
+ "CHECK_30": {
+  "title": "Use environment variable or variable for Custom HTTP base URL",
+  "impact": "medium",
+  "category": "usability",
+  "group": "CUSTOM_HTTP",
+  "runBy": "groovy"
+ },
+ "CHECK_31": {
+  "title": "Avoid including path in Custom HTTP base URL",
+  "impact": "medium",
+  "category": "usability",
+  "group": "CUSTOM_HTTP",
+  "runBy": "groovy"
+ },
+ "CHECK_32": {
+  "title": "Medium Usability Warning (75+ Nodes)",
+  "impact": "medium",
+  "category": "usability",
+  "group": "AUTOMATION",
+  "runBy": "groovy"
+ },
+ "CHECK_33": {
+  "title": "Low Usability Warning (125+ Nodes)",
+  "impact": "medium",
+  "category": "usability",
+  "group": "AUTOMATION",
+  "runBy": "groovy"
+ },
+ "CHECK_34": {
+  "title": "Low Performance Warning (175+ Nodes)",
+  "impact": "high",
+  "category": "performance",
+  "group": "AUTOMATION",
+  "runBy": "groovy"
+ },
+ "CHECK_35": {
+  "title": "Migrate to Groovy code action for better performance",
+  "impact": "low",
+  "category": "performance",
+  "group": "CODE",
+  "runBy": "groovy"
+ },
+ "CHECK_36": {
+  "title": "All Environment variables used must be defined via the Environment Variables Page",
+  "impact": "high",
+  "category": "usability",
+  "group": "AUTOMATION",
+  "runBy": "groovy"
+ },
+ "CHECK_37": {
+  "title": "Capture Iterations enabled",
+  "impact": "low",
+  "category": "performance",
+  "group": "LOOP",
+  "runBy": "groovy"
+ },
+ "CHECK_38": {
+  "title": "Direct node pill mapping detected",
+  "impact": "low",
+  "category": "usability",
+  "group": "NODE",
+  "runBy": "groovy"
+ },
+ "CHECK_39": {
+  "title": "Hardcoded critical input detected",
+  "impact": "critical",
+  "category": "security",
+  "group": "NODE",
+  "runBy": "groovy"
+ },
+ "CHECK_40": {
+  "title": "Avoid setting Content-Type in headers for Custom HTTP requests",
+  "impact": "medium",
+  "category": "usability",
+  "group": "CUSTOM_HTTP",
+  "runBy": "groovy"
+ },
+ "CHECK_41": {
+  "title": "Use Execute REST Multipart for multiple requests",
+  "impact": "low",
+  "category": "usability",
+  "group": "CUSTOM_HTTP",
+  "runBy": "groovy"
+ },
+ "CHECK_42": {
+  "title": "Always use binding.hasvariable to check whether input keys are defined in groovy node",
+  "impact": "low",
+  "category": "usability",
+  "group": "CODE",
+  "runBy": "groovy"
+ },
+ "CHECK_43": {
+  "title": "Output schema of Code by UnifyApps node should be defined - No need to create any datapills manually",
+  "impact": "medium",
+  "category": "usability",
+  "group": "CODE",
+  "runBy": "groovy"
+ },
+ "CHECK_44": {
+  "title": "Avoid using nested scopes",
+  "impact": "high",
+  "category": "usability",
+  "group": "AUTOMATION",
+  "runBy": "groovy"
+ },
+ "CHECK_45": {
+  "title": "Remove skip nodes to improve automation usability",
+  "impact": "medium",
+  "category": "usability",
+  "group": "NODE",
+  "runBy": "groovy"
+ },
+ "CHECK_46": {
+  "title": "Enable DLQ tracking for event streams",
+  "impact": "high",
+  "category": "usability",
+  "group": "STREAMS",
+  "runBy": "groovy"
+ },
+ "CHECK_47": {
+  "title": "Enable Concurrency in automations triggered by real-time events in streams.",
+  "impact": "medium",
+  "category": "performance",
+  "group": "STREAMS",
+  "runBy": "groovy"
+ },
+ "CHECK_48": {
+  "title": "Do not Keep batch size greater than 1000 when ever enabling batch items in loop",
+  "impact": "low",
+  "category": "performance",
+  "group": "LOOPS",
+  "runBy": "groovy"
+ },
+ "CHECK_49": {
+  "title": "Variable created but never assigned a value",
+  "impact": "low",
+  "category": "usability",
+  "group": "VARIABLE",
+  "runBy": "groovy"
+ },
+ "CHECK_50": {
+  "title": "Array variable detected",
+  "impact": "medium",
+  "category": "performance",
+  "group": "VARIABLE",
+  "runBy": "groovy"
+ },
+ "CHECK_51": {
+  "title": "Excessive In-Memory Delay (>2 minutes)",
+  "impact": "low",
+  "category": "performance",
+  "group": "NODE",
+  "runBy": "groovy"
+ },
+ "CHECK_52": {
+  "title": "Critical In-Memory Delay (>5 minutes)",
+  "impact": "medium",
+  "category": "performance",
+  "group": "NODE",
+  "runBy": "groovy"
+ },
+ "CHECK_53": {
+  "title": "Avoid analytics queries inside for each loops",
+  "impact": "high",
+  "category": "performance",
+  "group": "STORAGE",
+  "runBy": "groovy"
+ },
+ "CHECK_54": {
+  "title": "Add conditions to condition nodes",
+  "impact": "medium",
+  "category": "usability",
+  "group": "NODE",
+  "runBy": "groovy"
+ },
+ "CHECK_55": {
+  "title": "Scheduler frequency below 1 minute",
+  "impact": "high",
+  "category": "performance",
+  "group": "NODE",
+  "runBy": "groovy"
+ },
+ "CHECK_56": {
+  "title": "Current Encoding And New Encoding Should Not be Same",
+  "impact": "low",
+  "category": "performance",
+  "group": "UTILITY",
+  "runBy": "groovy"
+ },
+ "CHECK_57": {
+  "title": "Source and Target MIME Type should not be same",
+  "impact": "low",
+  "category": "performance",
+  "group": "UTILITY",
+  "runBy": "groovy"
+ },
+ "CHECK_58": {
+  "title": "Source and Target Excel File Types should not be the same",
+  "impact": "low",
+  "category": "performance",
+  "group": "UTILITY",
+  "runBy": "groovy"
+ },
+ "CHECK_59": {
+  "title": "Limit multiple variable definitions except for branches",
+  "impact": "medium",
+  "category": "usability",
+  "group": "AUTOMATION",
+  "runBy": "groovy"
+ },
+ "CHECK_60": {
+  "title": "If log statement present in the python code then capture stdout should be enabled",
+  "impact": "medium",
+  "category": "usability",
+  "group": "CODE",
+  "runBy": "groovy"
+ },
+ "CHECK_61": {
+  "title": "If log statement present in the groovy code then capture stdout should be enabled",
+  "impact": "medium",
+  "category": "usability",
+  "group": "CODE",
+  "runBy": "groovy"
+ },
+ "CHECK_62": {
+  "title": "If log statement present in the java code then capture stdout should be enabled",
+  "impact": "medium",
+  "category": "usability",
+  "group": "CODE",
+  "runBy": "groovy"
+ },
+ "CHECK_63": {
+  "title": "If log statement present in the C sharp code then capture stdout should be enabled",
+  "impact": "medium",
+  "category": "usability",
+  "group": "CODE",
+  "runBy": "groovy"
+ },
+ "CHECK_64": {
+  "title": "Only List or Array should be mapped in Loop Node",
+  "impact": "high",
+  "category": "usability",
+  "group": "LOOPS",
+  "runBy": "groovy"
+ },
+ "CHECK_65": {
+  "title": "Specify waiting timeout in Wait Signal action",
+  "impact": "high",
+  "category": "performance",
+  "group": "SIGNAL",
+  "runBy": "groovy"
+ },
+ "CHECK_66": {
+  "title": "Return Format should be validated as per Compiler",
+  "impact": "medium",
+  "category": "usability",
+  "group": "CODE",
+  "runBy": "groovy"
+ },
+ "CHECK_67": {
+  "title": "Avoid string concatenation formulas inside loops",
+  "impact": "medium",
+  "category": "performance",
+  "group": "EXCEL",
+  "runBy": "groovy"
+ },
+ "CHECK_68": {
+  "title": "Call Workflow Batch configured with a singleton hard-coded parameter list",
+  "impact": "low",
+  "category": "usability",
+  "group": "CALLABLE",
+  "runBy": "groovy"
+ },
+ "CHECK_69": {
+  "title": "Prevent race conditions in parallel branches for creating records",
+  "impact": "high",
+  "category": "usability",
+  "group": "STORAGE",
+  "runBy": "groovy"
+ },
+ "CHECK_70": {
+  "title": "Do not use LEN()>0 or len()>=1, Use Is present Instead",
+  "impact": "medium",
+  "category": "usability",
+  "group": "EXCEL",
+  "runBy": "groovy"
+ },
+ "CHECK_71": {
+  "title": "Use 'Is Not Present' instead of LEN()=0",
+  "impact": "medium",
+  "category": "usability",
+  "group": "EXCEL",
+  "runBy": "groovy"
+ },
+ "CHECK_72": {
+  "title": "Prevent race conditions in parallel branches for updating records",
+  "impact": "high",
+  "category": "usability",
+  "group": "STORAGE",
+  "runBy": "groovy"
+ },
+ "CHECK_73": {
+  "title": "Prevent cross-branch race conditions for creating and updating records",
+  "impact": "high",
+  "category": "usability",
+  "group": "STORAGE",
+  "runBy": "groovy"
+ },
+ "CHECK_74": {
+  "title": "Data added to Excel row by row",
+  "impact": "high",
+  "category": "performance",
+  "group": "EXCEL",
+  "runBy": "groovy"
+ },
+ "CHECK_75": {
+  "title": "Unauthenticated Custom HTTP Call",
+  "impact": "medium",
+  "category": "security",
+  "group": "CUSTOM_HTTP",
+  "runBy": "groovy"
+ },
+ "CHECK_76": {
+  "title": "Avoid Using Excel By Unifyapps Extract Excel data",
+  "impact": "high",
+  "category": "performance",
+  "group": "EXCEL",
+  "runBy": "groovy"
+ },
+ "CHECK_77": {
+  "title": "Enable Streaming for Iterate Over Rows",
+  "impact": "high",
+  "category": "performance",
+  "group": "EXCEL",
+  "runBy": "groovy"
+ },
+ "CHECK_78": {
+  "title": "Restrict to Required Fields Only",
+  "impact": "medium",
+  "category": "security",
+  "group": "STORAGE",
+  "runBy": "groovy"
+ },
+ "CHECK_79": {
+  "title": "Pass values to SQL as bind parameters, not pills",
+  "impact": "high",
+  "category": "security",
+  "group": "NODE",
+  "runBy": "groovy"
+ },
+ "CHECK_80": {
+  "title": "Disable use_excelize for simple header extraction",
+  "impact": "medium",
+  "category": "performance",
+  "group": "EXCEL",
+  "runBy": "groovy"
+ },
+ "CHECK_81": {
+  "title": "Storage create/update without any input pills mapped",
+  "impact": "medium",
+  "category": "usability",
+  "group": "STORAGE",
+  "runBy": "groovy"
+ },
+ "CHECK_82": {
+  "title": "Cyclic Automation Call Detected",
+  "impact": "critical",
+  "category": "performance",
+  "group": "RECURSION",
+  "runBy": "groovy"
+ },
+ "CHECK_83": {
+  "title": "Self-Triggering Event Loop Detected",
+  "impact": "critical",
+  "category": "performance",
+  "group": "RECURSION",
+  "runBy": "groovy"
+ },
+ "CHECK_84": {
+  "title": "Scan every input and output field of each node for sensitive data",
+  "impact": "medium",
+  "category": "security",
+  "group": "LLM",
+  "runBy": "model"
+ },
+ "CHECK_85": {
+  "title": "Code Security Analysis using LLMs",
+  "impact": "medium",
+  "category": "security",
+  "group": "LLM",
+  "runBy": "model"
+ },
+ "CHECK_86": {
+  "title": "Object queries in workflow running against unindexed fields",
+  "impact": "medium",
+  "category": "performance",
+  "group": "STORAGE",
+  "runBy": "groovy"
+ },
+ "CHECK_87": {
+  "title": "Avoid Sleep Calls from Groovy Code",
+  "impact": "critical",
+  "category": "performance",
+  "group": "CODE",
+  "runBy": "groovy"
+ },
+ "CHECK_88": {
+  "title": "Avoid Sleep Calls in Python Code",
+  "impact": "critical",
+  "category": "performance",
+  "group": "CODE",
+  "runBy": "groovy"
+ },
+ "CHECK_89": {
+  "title": "Exclude soft-deleted records in analytics SQL",
+  "impact": "medium",
+  "category": "performance",
+  "group": "STORAGE",
+  "runBy": "never run"
+ },
+ "CHECK_90": {
+  "title": "Don't Build HTTP URLs From Request Input",
+  "impact": "critical",
+  "category": "security",
+  "group": "CUSTOM_HTTP",
+  "runBy": "groovy"
+ },
+ "CHECK_91": {
+  "title": "Don't Put Request Input Into SQL Queries",
+  "impact": "critical",
+  "category": "security",
+  "group": "NODE",
+  "runBy": "groovy"
+ },
+ "CHECK_92": {
+  "title": "Verify JWT Signature Before Trusting Its Claims",
+  "impact": "critical",
+  "category": "security",
+  "group": "UTILITY",
+  "runBy": "groovy"
+ },
+ "CHECK_93": {
+  "title": "Keep TLS Certificate Verification On",
+  "impact": "high",
+  "category": "security",
+  "group": "CUSTOM_HTTP",
+  "runBy": "groovy"
+ },
+ "CHECK_94": {
+  "title": "Use HTTPS for External Endpoints",
+  "impact": "medium",
+  "category": "security",
+  "group": "CUSTOM_HTTP",
+  "runBy": "groovy"
+ },
+ "CHECK_95": {
+  "title": "Scope Record Access to the Current User",
+  "impact": "high",
+  "category": "security",
+  "group": "STORAGE",
+  "runBy": "groovy"
+ },
+ "CHECK_96": {
+  "title": "Don't Let Request Input Set Protected Fields",
+  "impact": "high",
+  "category": "security",
+  "group": "STORAGE",
+  "runBy": "groovy"
+ },
+ "CHECK_97": {
+  "title": "Don't Let the Caller Choose the Object",
+  "impact": "high",
+  "category": "security",
+  "group": "STORAGE",
+  "runBy": "groovy"
+ },
+ "CHECK_98": {
+  "title": "Don't Let the Caller Choose the Called Automation",
+  "impact": "high",
+  "category": "security",
+  "group": "CALLABLE",
+  "runBy": "groovy"
+ },
+ "CHECK_99": {
+  "title": "Don't Hard-code Secrets in HTTP Headers or Parameters",
+  "impact": "high",
+  "category": "security",
+  "group": "CUSTOM_HTTP",
+  "runBy": "groovy"
+ },
+ "CHECK_100": {
+  "title": "Don't Hard-code Secrets in Code",
+  "impact": "high",
+  "category": "security",
+  "group": "CODE",
+  "runBy": "groovy"
+ },
+ "CHECK_101": {
+  "title": "Don't Upload Files With Public Access",
+  "impact": "high",
+  "category": "security",
+  "group": "NODE",
+  "runBy": "groovy"
+ },
+ "CHECK_102": {
+  "title": "Validate Files Uploaded From API or Webhook Requests",
+  "impact": "medium",
+  "category": "security",
+  "group": "NODE",
+  "runBy": "groovy"
+ },
+ "CHECK_103": {
+  "title": "Don't Upload Files From a Caller-supplied URL",
+  "impact": "high",
+  "category": "security",
+  "group": "NODE",
+  "runBy": "groovy"
+ },
+ "CHECK_104": {
+  "title": "Include User and Request Values in the Cache Key",
+  "impact": "medium",
+  "category": "security",
+  "group": "NODE",
+  "runBy": "groovy"
+ },
+ "CHECK_105": {
+  "title": "Don't Return Whole Node Output or Error Details to the Caller",
+  "impact": "medium",
+  "category": "security",
+  "group": "CALLABLE",
+  "runBy": "groovy"
+ },
+ "CHECK_106": {
+  "title": "Stop the Automation When an Auth Step Fails",
+  "impact": "medium",
+  "category": "security",
+  "group": "NODE",
+  "runBy": "groovy"
+ },
+ "CHECK_107": {
+  "title": "Authenticate Callers Before Writing Data",
+  "impact": "medium",
+  "category": "security",
+  "group": "AUTOMATION",
+  "runBy": "groovy"
+ },
+ "CHECK_108": {
+  "title": "Delimit Untrusted Input in LLM Prompts",
+  "impact": "high",
+  "category": "security",
+  "group": "LLM",
+  "runBy": "groovy"
+ },
+ "CHECK_109": {
+  "title": "Validate LLM Output Before Using It in Queries, Code or URLs",
+  "impact": "high",
+  "category": "security",
+  "group": "LLM",
+  "runBy": "groovy"
+ },
+ "CHECK_110": {
+  "title": "Require Approval Before LLM-driven Destructive Actions",
+  "impact": "high",
+  "category": "security",
+  "group": "LLM",
+  "runBy": "groovy"
+ },
+ "CHECK_111": {
+  "title": "Cap Tokens for LLM Calls Inside Loops",
+  "impact": "medium",
+  "category": "security",
+  "group": "LLM",
+  "runBy": "groovy"
+ },
+ "CHECK_112": {
+  "title": "Mark Secret Environment Variables as Sensitive",
+  "impact": "high",
+  "category": "security",
+  "group": "AUTOMATION",
+  "runBy": "groovy"
+ },
+ "CHECK_113": {
+  "title": "Turn Off Logging Where Secrets Flow",
+  "impact": "high",
+  "category": "security",
+  "group": "AUTOMATION",
+  "runBy": "groovy"
+ },
+ "CHECK_114": {
+  "title": "Validate Request Input Before Passing It to Another Automation",
+  "impact": "medium",
+  "category": "security",
+  "group": "RECURSION",
+  "runBy": "groovy"
+ }
+}

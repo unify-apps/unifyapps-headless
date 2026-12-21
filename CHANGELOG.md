@@ -2,6 +2,15 @@
 
 Notable changes to UnifyApps Headless.
 
+## Unreleased
+
+- `/ua:automation-review` reviews one automation and every automation it
+  calls, from its id or builder link: a verdict (BLOCK, REVIEW,
+  PASS-WITH-NOTES or PASS), then findings ranked by severity, each with its
+  rule, the step, the evidence and the fix. It checks 64 rules by script,
+  adds the platform's Best Practice Check, and judges the rest. It changes
+  nothing until you say yes to a fix.
+
 ## 0.1.2
 
 - `/ua:ua-security-review` checks the security of a page, automation, object,
