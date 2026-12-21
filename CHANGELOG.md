@@ -4,6 +4,13 @@ Notable changes to UnifyApps Headless.
 
 ## Unreleased
 
+- `/ua:review-loop` now reviews the automations too. Reviewing an app also
+  reviews each automation its pages call, for a no-code app and a Code
+  Builder app alike, while the critic walks the pages. Naming an automation
+  reviews that automation instead of pointing at another command, and naming
+  the solution reviews every app and automation it holds. The closing summary
+  gives each automation's verdict and report. `--no-automations` leaves them
+  out.
 - `/ua:automation-review` reviews one automation and every automation it
   calls, from its id or builder link: a verdict (BLOCK, REVIEW,
   PASS-WITH-NOTES or PASS), then findings ranked by severity, each with its

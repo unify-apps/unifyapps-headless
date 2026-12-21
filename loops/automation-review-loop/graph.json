@@ -1,0 +1,17 @@
+{
+  "loop": "automation-review-loop",
+  "about": "The steps of one automation piece of a review run: one automation and every automation it calls, read from its saved definition by the automation-review skill's scripts (64 rules and the product's Best Practice Check), then judged against the skill's rulebook by one reviewer agent that did not build it, and reported with a verdict (BLOCK, REVIEW, PASS-WITH-NOTES or PASS) and findings ranked by severity. The front door (review-loop) does the routing, the scope and the closing summary, and gives this loop each automation an app's pages call as a piece of its own beside the app's. A review changes nothing on the tenant, so it saves no plan: its approve is skipped with that reason. Its files stay in the solution folder, reviews/automation/<automation id>/<stamp>/ (RUN in the how-tos); each step writes its proof to R/<piece>/proofs/<step>.json.",
+  "builds": ["automation", "automation-id"],
+  "makesNew": false,
+  "ways": {
+    "whole": "one automation and every automation it calls, from its saved definition"
+  },
+  "nodes": [
+    { "id": "start", "does": "the run folder, the start check and the copy of the solution, as the front door's start did them", "group": "shared", "phase": "before-yes", "runs": "foreground", "required": true, "next": ["scope"] },
+    { "id": "scope", "does": "the automation this piece reviews and where it was called from, as the front door wrote them", "group": "shared", "phase": "before-yes", "runs": "foreground", "required": true, "next": ["read"] },
+    { "id": "read", "howto": "nodes/read.md", "does": "the skill's fetch script saves the automation, each automation it calls, the product's Best Practice Check, the recent runs, the APIs that run it and its objects' indexes, all reads; then its review script decides the 64 scripted rules and lists what needs a reader", "group": "work", "phase": "before-yes", "runs": "foreground", "required": true, "next": ["approve"] },
+    { "id": "approve", "howto": "nodes/approve.md", "does": "no plan saved: an automation review reads the tenant and changes nothing on it", "group": "shared", "own": "writes a skipped proof, since a review saves no plan, after the one question when the person asked to see the plans first", "skip": "A review piece changes nothing, so it saves no plan: its proof is skipped with that reason.", "autoSkip": true, "phase": "after-yes", "runs": "foreground", "required": true, "next": ["judge"] },
+    { "id": "judge", "howto": "nodes/judge.md", "does": "one reviewer agent reads the rulebook in full and judges every line the scripts left for a reader, the logic of each code step and condition and the recent runs, from the saved files only; its report is saved with the verdict first", "group": "work", "phase": "after-yes", "runs": "background", "required": true, "next": ["finish"] },
+    { "id": "finish", "howto": "nodes/finish.md", "does": "this piece's part of the closing summary; the front door finishes the run", "group": "shared", "own": "writes this piece's lines: the verdict, the counts by severity, Get Score, what was not verified and the report's path", "phase": "after-yes", "runs": "foreground", "required": true, "next": [] }
+  ]
+}

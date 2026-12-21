@@ -13,6 +13,8 @@ Reviews one automation and the automations it calls. Scripts decide 64 rules fro
 
 The main session runs this review. A builder agent cannot: it cannot run the fetch script.
 
+`/ua:review-loop` runs the same review as a piece of its run: for an automation the ask names, and for each automation an app under review calls. It uses these scripts, this rulebook and the report shape below.
+
 `<plugin>` below is the folder `${CLAUDE_PLUGIN_ROOT}` names, and `<skill>` is `<plugin>/skills/automation-review`.
 
 ## Rules

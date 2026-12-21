@@ -1347,6 +1347,58 @@ try {
   record('the promote gate keeps a name-based block only with a reason, and reads only inside the working folder', false, error.message);
 }
 
+// A review run reviews automations too: one the ask names, and each one an app's pages call. The router names the
+// loop, the scope takes the pieces, and the automations come from the solution's cached wiring.
+try {
+  const problems = [];
+  const { graphProblems, howtoPath } = await import(pathToFileURL(path.join(root, 'loop-kit', 'engine', 'lib', 'graph.mjs')).href);
+  const { scopeProblems, targetEvidenceProblems } = await import(pathToFileURL(path.join(root, 'loop-kit', 'engine', 'lib', 'scope.mjs')).href);
+  const { commandFor } = await import(pathToFileURL(path.join(root, 'loop-kit', 'route', 'target.mjs')).href);
+  const { appIn, automationsToReview } = await import(pathToFileURL(path.join(root, 'loop-kit', 'route', 'automations.mjs')).href);
+  const graphs = {};
+  for (const loop of ['review-loop', 'automation-review-loop', 'app-design-critic-loop']) {
+    graphs[loop] = JSON.parse(fs.readFileSync(path.join(root, 'loops', loop, 'graph.json'), 'utf8'));
+    for (const line of graphProblems(graphs[loop])) problems.push(`${loop}: ${line}`);
+    for (const node of graphs[loop].nodes) if (node.howto && !fs.existsSync(path.join(root, howtoPath(loop, node.howto)))) problems.push(`${loop}.${node.id}: no how-to at ${node.howto}`);
+  }
+  if (commandFor('review', 'automation').command !== 'automation-review-loop') problems.push('a review of an automation does not name automation-review-loop');
+  if (commandFor('review', 'web-app').command !== 'app-design-critic-loop' || commandFor('review', 'ai-agent').command !== null) problems.push('a review of an app or an AI agent changed its answer');
+  const page = (id, appId) => ({ kind: 'page', id, name: id, appId });
+  const call = (from, to, kind = 'page') => ({ from: { kind, id: from, name: from }, to: { kind: 'automation', id: to, name: null }, via: kind === 'page' ? 'data source' : 'call node' });
+  const wiring = {
+    entities: [{ kind: 'app', id: 'app1', name: 'Order desk' }, { kind: 'app', id: 'app2', name: 'Other' }, page('pg1', 'app1'), page('pg2', 'app1'), page('pg3', 'app2'),
+      ...['wfA', 'wfC', 'wfD', 'wfE', 'wfF', 'wfG'].map((id) => ({ kind: 'automation', id, name: `name ${id}` }))],
+    edges: [call('pg1', 'wfA'), call('pg2', 'wfA'), call('pg2', 'wfB'), call('pg3', 'wfE'), call('wfA', 'wfC', 'automation'), call('wfA', 'wfD', 'automation'), call('wfF', 'wfG', 'automation'), call('wfG', 'wfF', 'automation')],
+    unknown: [],
+  };
+  const ofApp = automationsToReview(wiring, { app: appIn(wiring, 'order desk') });
+  if (ofApp.automations.map((item) => item.target).join(' ') !== 'automation:wfA automation-id:wfB') problems.push(`an app's automations are the ones its pages call, held or not: got ${ofApp.automations.map((item) => item.target).join(' ')}`);
+  if (ofApp.automations.find((item) => item.id === 'wfA')?.calledFrom.join(',') !== 'page pg1,page pg2') problems.push('an automation two pages call does not name both');
+  const ofAll = automationsToReview(wiring);
+  if (ofAll.automations.map((item) => item.id).join(' ') !== 'wfA wfE wfF') problems.push(`the solution's automations leave out one only a caller reaches, and keep one of a circle: got ${ofAll.automations.map((item) => item.id).join(' ')}`);
+  if (ofAll.covered.map((item) => item.id).join(' ') !== 'wfC wfD wfG') problems.push(`covered lists what a caller's review reaches: got ${ofAll.covered.map((item) => item.id).join(' ')}`);
+  const scope = { frontDoor: 'review-loop', pieces: {
+    p1: { loop: 'app-design-critic-loop', name: 'Order desk', target: 'app:app1', way: 'whole', dependsOn: [], steps: Object.fromEntries(graphs['app-design-critic-loop'].nodes.filter((node) => node.runWhen).map((node) => [node.id, { run: true, why: 'the smoke run' }])) },
+    p2: { loop: 'automation-review-loop', name: 'name wfA', target: 'automation:wfA', way: 'whole', dependsOn: [] },
+    p3: { loop: 'automation-review-loop', name: 'wfB', target: 'automation-id:wfB', way: 'whole', dependsOn: [] },
+  } };
+  for (const line of scopeProblems(scope, graphs)) problems.push(`scope: ${line}`);
+  const cached = { status: 'hit', apps: [{ id: 'app1', name: 'Order desk' }], automations: [{ id: 'wfA', name: 'name wfA' }] };
+  for (const line of targetEvidenceProblems(scope, cached)) problems.push(`scope: ${line}`);
+  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'ua-review-automations-'));
+  const loops = (args) => spawnSync(process.execPath, [path.join(root, 'loop-kit', 'loops.mjs'), 'automations', ...args, '--solution', work, '--json'], { encoding: 'utf8', timeout: 30_000 });
+  if (loops(['--all']).status === 0) problems.push('automations answered with no wiring in the folder');
+  fs.mkdirSync(path.join(work, '.nebula'));
+  fs.writeFileSync(path.join(work, '.nebula', 'wiring.json'), JSON.stringify(wiring));
+  const listed = loops(['Order desk']);
+  if (listed.status !== 0 || JSON.parse(listed.stdout).automations?.length !== 2) problems.push(`automations <app> did not list the app's two: ${(listed.stderr || listed.stdout).slice(0, 200)}`);
+  if (loops([]).status === 0 || loops(['No such app']).status === 0) problems.push('automations accepted no app, or an app the wiring does not hold');
+  fs.rmSync(work, { recursive: true, force: true });
+  record('a review run takes an automation as a piece, and each automation an app\'s pages call with it', problems.length === 0, problems.join('\n        '));
+} catch (error) {
+  record('a review run takes an automation as a piece, and each automation an app\'s pages call with it', false, error.message);
+}
+
 const failed = results.filter((result) => !result.ok);
 process.stdout.write(`\n${results.length - failed.length}/${results.length} checks passed\n`);
 process.exit(failed.length ? 1 : 0);

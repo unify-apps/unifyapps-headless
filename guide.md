@@ -68,7 +68,7 @@ A loop runs a whole piece of work end to end: it plans, builds, checks the resul
 | `/ua:repair-loop` | Fix what is wrong, whatever it is about | `/ua:repair-loop The approval automation fails for orders with no manager` |
 | `/ua:scope-loop` | Turn an idea or call notes into a plan and tickets | `/ua:scope-loop Customers want to track their orders online` |
 | `/ua:test-loop` | Write and run tests for an app or an AI agent | `/ua:test-loop Test the New Order page` |
-| `/ua:review-loop` | Review a finished app before a demo or go-live | `/ua:review-loop Review the Purchase Orders app` |
+| `/ua:review-loop` | Review a finished app before a demo or go-live, with every automation its pages call. Also reviews one automation, or the whole solution | `/ua:review-loop Review the Purchase Orders app` |
 
 You can also just say it in words, such as "build this page from the Figma" or "fix the approval automation", and UnifyApps Headless picks the right loop.
 
