@@ -165,15 +165,22 @@ jobs:
           if [ -z "$INTERNAL_TERMS" ]; then echo "INTERNAL_TERMS is not set; skipped."; exit 0; fi
           status=0
           commits=$(git rev-list --all)
+          # A path that itself contains the term would print the term, so such
+          # a path is hidden. git grep -z gives raw paths: its usual output
+          # escapes unusual characters, which would let a path slip past this.
+          # The term comes from the environment, so awk keeps its backslashes.
+          hide_paths_with_term() {
+            TERM_TO_HIDE="$1" awk '{ if (index(tolower($0), tolower(ENVIRON["TERM_TO_HIDE"]))) print "<file name hidden>"; else print }'
+          }
           while IFS= read -r term; do
             [ -n "$term" ] || continue
-            hits=$(git grep -I -l -i -F -e "$term" $commits -- 2>/dev/null | sort -u)
+            hits=$(git grep -z -I -l -i -F -e "$term" $commits -- 2>/dev/null | tr '\0' '\n' | sort -u)
             [ -n "$hits" ] || continue
             status=1
             # Current files and history reported apart, so a fix that cleans
             # the tree shows as such while the history still fails the job.
-            tree=$(git grep -I -l -i -F -e "$term" HEAD -- 2>/dev/null | sed 's/^[^:]*://' | sort -u | tr '\n' ' ')
-            files=$(printf '%s\n' "$hits" | sed 's/^[^:]*://' | sort -u | tr '\n' ' ')
+            tree=$(git grep -z -I -l -i -F -e "$term" HEAD -- 2>/dev/null | tr '\0' '\n' | sed 's/^[^:]*://' | hide_paths_with_term "$term" | sort -u | tr '\n' ' ')
+            files=$(printf '%s\n' "$hits" | sed 's/^[^:]*://' | hide_paths_with_term "$term" | sort -u | tr '\n' ' ')
             first=$(git rev-list --reverse --all | grep -F -f <(printf '%s\n' "$hits" | sed 's/:.*//' | sort -u) | head -1)
             echo "::error::an internal term appears in this repository. current files: ${tree:-none }| history: ${files}| oldest commit: ${first}"
           done <<< "$INTERNAL_TERMS"
