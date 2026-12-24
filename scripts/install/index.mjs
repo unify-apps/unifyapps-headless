@@ -13,6 +13,7 @@
 // agent is pointed at that copy. The install itself runs the staged copy's
 // code, so the paths each agent is given are the staged ones, not those of the
 // folder the installer was unpacked into, which may be deleted afterwards.
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -21,7 +22,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { copyDistribution } from '../release/distribution.mjs';
 import { UA_HOME } from '../lib/session-paths.mjs';
 import { TARGETS } from './targets.mjs';
-import { pinNode } from '../lib/node-launch.mjs';
+import { nodeCommand, pinNode } from '../lib/node-launch.mjs';
 
 const SOURCE = path.resolve(fileURLToPath(new URL('../..', import.meta.url)));
 /** Which agents the last install chose, so an update reaches the same ones. */
@@ -145,16 +146,35 @@ export function confirmer(options, open = openTerminal) {
 
 /** The one copy every agent uses. A reinstall of the same version replaces it.
  * When the private Node runs this install (the machine had no Node of its own),
- * no PATH names it, so the copy's servers and hooks are pointed at its full path. */
+ * no PATH names it, so the copy's servers and hooks are pointed at its full path.
+ * On Windows only the servers are: a hook's command line may run in PowerShell,
+ * which cannot start a quoted path, so it keeps `node` and the private Node goes
+ * on the user's PATH (addNodeToUserPath). */
 function stage(version) {
   const staged = path.join(UA_HOME, 'plugin', version);
   const same = fs.existsSync(staged) && fs.realpathSync(staged) === fs.realpathSync(SOURCE);
   if (!same) {
     fs.rmSync(staged, { recursive: true, force: true });
     copyDistribution(SOURCE, staged);
-    pinNode(staged);
+    pinNode(staged, nodeCommand(), { commandLines: process.platform !== 'win32' });
   }
   return staged;
+}
+
+/**
+ * Puts the private Node's folder on the Windows user's PATH, once, so the hooks'
+ * plain `node` finds it. Answers 'added', 'already', 'failed', or null when the
+ * machine has a Node of its own and nothing is needed. Runs PowerShell.
+ */
+export function addNodeToUserPath(command = nodeCommand(), run = spawnSync) {
+  if (command === 'node') return null;
+  const folder = path.dirname(command).replaceAll("'", "''");
+  const script = `$p = [Environment]::GetEnvironmentVariable('Path', 'User'); `
+    + `if (($p -split ';') -contains '${folder}') { 'already' } else { `
+    + `[Environment]::SetEnvironmentVariable('Path', ((($p, '${folder}') -ne '' -ne $null) -join ';'), 'User'); 'added' }`;
+  const done = run('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command', script], { encoding: 'utf8', windowsHide: true });
+  const answer = String(done.stdout ?? '').trim();
+  return done.status === 0 && (answer === 'added' || answer === 'already') ? answer : 'failed';
 }
 
 /** The files that name a staged copy when an agent uses it in place. */
@@ -207,6 +227,7 @@ async function main() {
   }
 
   const pluginRoot = stage(version);
+  const nodeOnPath = process.platform === 'win32' ? addNodeToUserPath() : null;
   const { TARGETS: STAGED } = await import(pathToFileURL(path.join(pluginRoot, 'scripts', 'install', 'targets.mjs')).href);
   console.log(`\nInstalled files: ${pluginRoot}`);
   let failed = 0;
@@ -232,6 +253,8 @@ async function main() {
       for (const note of result.notes ?? []) console.log(`    Note: ${note}`);
     }
     console.log('\nIf an agent was already open, exit it first so it loads the plugin.');
+    if (nodeOnPath === 'added') console.log(`\nAdded ${path.dirname(nodeCommand())} to your user PATH. Close every terminal and agent, then open them again so they see it.`);
+    if (nodeOnPath === 'failed') console.log(`\nCould not add ${path.dirname(nodeCommand())} to your user PATH. Add it by hand (Settings > System > About > Advanced system settings > Environment Variables), then reopen your agents: until then their hooks cannot start Node.`);
     const removed = pruneStaged(version);
     if (removed.length) console.log(`\nRemoved ${removed.length} older staged ${removed.length === 1 ? 'copy' : 'copies'} no agent uses.`);
   }

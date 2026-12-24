@@ -81,8 +81,12 @@ export const HOOK_IF_ROOT = `const p=require('path'),[r,s,...a]=process.argv.sli
 /** `node -e HOOK_UNLESS_CLAUDE "${CLAUDE_PLUGIN_ROOT}" "<root>" <script> [args…]`: runs it only outside Claude Code. */
 export const HOOK_UNLESS_CLAUDE = `const p=require('path'),[c,r,s,...a]=process.argv.slice(1);if(!c&&r){${RUN}}`;
 
-/** `nodeCommand()` as the first word of a command line, quoted when it is a path. */
-export const nodeInvocation = (command = nodeCommand()) => (command === 'node' ? 'node' : `"${command}"`);
+/**
+ * `nodeCommand()` as the first word of a command line, quoted when it is a path. On Windows it is always
+ * `node`: a host runs the line through Git Bash or, without Git, PowerShell, and PowerShell cannot start a
+ * quoted program path (it needs `&`, which bash refuses), so the installer puts the private Node on PATH.
+ */
+export const nodeInvocation = (command = nodeCommand(), platform = process.platform) => (command === 'node' || platform === 'win32' ? 'node' : `"${command}"`);
 
 /** The files in a plugin copy that start Node, by the plugin's own manifests. */
 export const LAUNCH_FILES = Object.freeze([
@@ -94,17 +98,19 @@ export const LAUNCH_FILES = Object.freeze([
  * Points every server and hook in the plugin copy at `dir` to `command` instead
  * of a bare `node`: used by the installer when the private Node is the one
  * running, which no PATH names. Returns the files it changed. A copy started
- * with a bare `node` is left as it is.
+ * with a bare `node` is left as it is. With `commandLines: false` only the
+ * servers are pointed at it: a server starts with no shell, while a hook's
+ * command line goes through one (see nodeInvocation).
  */
-export function pinNode(dir, command = nodeCommand()) {
+export function pinNode(dir, command = nodeCommand(), { commandLines = true } = {}) {
   if (command === 'node') return [];
   const changed = [];
   const visit = (value) => {
     if (Array.isArray(value)) { value.forEach(visit); return; }
     if (!value || typeof value !== 'object') return;
     if (value.command === 'node') value.command = command;
-    else if (typeof value.command === 'string' && value.type === 'command' && value.command.startsWith('node ')) {
-      value.command = `${nodeInvocation(command)}${value.command.slice('node'.length)}`;
+    else if (commandLines && typeof value.command === 'string' && value.type === 'command' && value.command.startsWith('node ')) {
+      value.command = `"${command}"${value.command.slice('node'.length)}`;
     }
     Object.values(value).forEach(visit);
   };
