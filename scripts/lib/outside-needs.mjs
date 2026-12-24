@@ -14,7 +14,7 @@ export const PROGRAMS = Object.freeze({
   node: { stops: 'everything', use: 'runs every script' },
   claude: { stops: 'one feature', use: 'installs an update' },
   unzip: { stops: 'one feature', use: 'opens an update' },
-  'powershell.exe': { stops: 'setup', use: 'keeps the sign-in', only: 'win32', instead: 'a private file' },
+  'powershell.exe': { stops: 'setup', use: 'keeps the sign-in and puts the private Node on PATH at install', only: 'win32', instead: 'a private file' },
   powershell: { stops: 'nothing', use: 'shows a notification', only: 'win32' },
   '/usr/bin/security': { stops: 'setup', use: 'keeps the sign-in', only: 'darwin', instead: 'a private file' },
   'secret-tool': { stops: 'nothing', use: 'keeps the sign-in', only: 'linux', instead: 'a private file' },

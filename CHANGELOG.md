@@ -2,6 +2,17 @@
 
 Notable changes to UnifyApps Headless.
 
+## Unreleased
+
+- Windows: the plugin's hooks start again when Git for Windows is not
+  installed. Claude Code then runs a hook's command line in PowerShell, which
+  cannot start a quoted program path, and the installer had written the
+  private Node's full path, in quotes, at the start of every hook. On Windows
+  every command line now says plain `node` (hooks, the Codex and Kiro hooks,
+  the permissions command, the solution guide), the installer puts the private
+  Node's folder on the user's PATH and says to reopen terminals and agents, and
+  only the servers, which start with no shell, keep its full path.
+
 ## 0.1.3
 
 - `/ua:review-loop` now reviews the automations too. Reviewing an app also
