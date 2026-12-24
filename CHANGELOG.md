@@ -2,7 +2,7 @@
 
 Notable changes to UnifyApps Headless.
 
-## Unreleased
+## 0.1.4
 
 - Windows: the plugin's hooks start again when Git for Windows is not
   installed. Claude Code then runs a hook's command line in PowerShell, which
