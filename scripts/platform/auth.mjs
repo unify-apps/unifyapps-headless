@@ -107,7 +107,8 @@ export function parseExtraCookies(text) {
     const name = eq > 0 ? pair.slice(0, eq).trim() : '';
     const value = eq > 0 ? pair.slice(eq + 1).trim() : '';
     if (!COOKIE_NAME.test(name) || !COOKIE_VALUE.test(value)) {
-      throw new Error(`Not a cookie: "${name || pair.slice(0, 20)}". Paste name=value pairs separated by ";".`);
+      // Never echo the input: it can be a session value, and output is kept in the transcript.
+      throw new Error('Not a cookie. Give name=value pairs separated by ";".');
     }
     if (name === '_at') at = value;
     else byName.set(name, value);

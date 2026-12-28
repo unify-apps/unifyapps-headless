@@ -2,6 +2,14 @@
 
 Notable changes to UnifyApps Headless.
 
+## Unreleased
+
+- Sign-in is through the browser only. Pasting the `_at` cookie into the chat
+  is gone, with `login.mjs --manual`, because a pasted cookie stays in the
+  local transcript. `--extra-cookies` refuses an `_at`, and saves a proxy's
+  cookies unchecked when there is no working sign-in. A refused cookie string
+  is no longer echoed back.
+
 ## 0.1.4
 
 - Windows: the plugin's hooks start again when Git for Windows is not

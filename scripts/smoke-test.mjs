@@ -700,6 +700,18 @@ try {
   record('login.mjs --logout with nothing saved is a no-op', run.status === 0 && answer.loggedOut === true && answer.had === false, run.stderr || run.stdout);
 }
 
+// `_at` is never taken as input, and a refused string is not echoed back.
+{
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'ua-cookie-'));
+  const give = input => spawnSync(process.execPath, [path.join(root, 'scripts', 'login.mjs'), 'smoke.invalid', '--extra-cookies'], { encoding: 'utf8', input, env: { ...process.env, UA_HOME: home } });
+  const signIn = give('_at=smokevalue; proxy=1');
+  const bare = give('smokebarevalue');
+  fs.rmSync(home, { recursive: true, force: true });
+  record('login.mjs takes no _at cookie and echoes no refused input',
+    signIn.status === 1 && /_at sign-in cookie is not accepted/u.test(signIn.stderr) && bare.status === 1 && !(bare.stderr + bare.stdout).includes('smokebarevalue'),
+    signIn.stderr + bare.stderr);
+}
+
 // Releases: every manifest carries one version, and the catalogue names this
 // folder or the tag of that version, never another.
 try {
