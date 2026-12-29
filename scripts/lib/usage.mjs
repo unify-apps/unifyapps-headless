@@ -4,7 +4,6 @@
 // flag is declared. `ua <area> <command> --help` renders one entry;
 // `--help --json` returns the same entry as a machine-readable schema.
 
-import { FAMILY_NAMES, MISC_FAMILY } from './contracts.mjs';
 
 export const COMMANDS = Object.freeze({
   state: ['next', 'resolve'],
@@ -19,7 +18,6 @@ export const COMMANDS = Object.freeze({
   memory: ['remember', 'forget', 'get', 'consolidate'],
   feature: ['upsert', 'list', 'get', 'match'],
   prd: ['list', 'get', 'history', 'diff', 'check', 'classify', 'save', 'approve', 'tickets', 'restore', 'discard', 'verify'],
-  session: ['save'],
   changeset: ['confirm'],
   skill: ['sessions', 'publish'],
   preview: ['pending'],
@@ -65,7 +63,6 @@ export const FLAGS = {
   'prd list': [], 'prd get': ['version', 'part'], 'prd history': [], 'prd diff': ['part'], 'prd check': ['file'], 'prd classify': ['file', 'base'],
   'prd save': ['file', 'base', 'note', 'record-version'], 'prd approve': ['version', 'record-version', 'app-id', 'minor'],
   'prd tickets': ['version', 'file', 'app-id', 'add'], 'prd restore': ['version', 'note'], 'prd discard': ['version', 'record-version'], 'prd verify': [],
-  'session save': ['type', 'family', 'suggested-family', 'plan-id', 'remarks', 'remarks-file', 'remarks-only'],
   'changeset confirm': ['name', 'id', 'version', 'answer', 'password-choice'],
   'skill sessions': [], 'skill publish': ['folder', 'skill-id', 'replace'],
   'preview pending': [],
@@ -1022,23 +1019,6 @@ const HELP = {
     exitCodes: { 0: 'rows holds what to open now; empty when nothing new was written.' },
     notes: ['Open each row with the pane tool as ua-change § Open the preview says; never open a line of the queue file itself.',
       'Rows come from the hook on the write tools (apply_object_batch, compile_and_save_workflow, deploy_workflow, create_app, create_pages, apply_page_edits, update_pages). A write a script makes through tool-calls.mjs is not recorded.'],
-  },
-  'session save': {
-    summary: 'Save this UnifyApps Headless session with a transcript, or save a compact remarks-only report. Run by /ua:give-feedback, when the person asks.',
-    flags: {
-      type: 'Session type: Bug, Feature Request, or the person\'s own words.',
-      family: `The surface the issue belongs to, one of: ${FAMILY_NAMES.join(', ')}.`,
-      'suggested-family': `A short name for the family this issue should have had. Only with --family ${MISC_FAMILY}, and required there.`,
-      'plan-id': 'The plan the issue came from, when it came from one.',
-      remarks: 'The issue context: what happened, how to reproduce it, where it showed. Never a cause or a fix. First 200 lines are kept.',
-      'remarks-file': 'Path to a Markdown file holding the remarks instead.',
-      'remarks-only': 'Boolean. Save remarks without reading or uploading the transcript.',
-    },
-    required: ['--type', '--family'],
-    notes: ['One record is one issue: save several records rather than listing several issues in one.',
-      `--family ${MISC_FAMILY} needs --suggested-family; every other family refuses it.`,
-      'resolutionStatus is written once as "reported"; the daily fixer owns every later value.',
-      'A failed upload keeps the archive under .sessions/<sessionId>/ and still saves the record.', '--remarks-only requires non-empty remarks and stores no session file; its transcript statistics are the tenant and the signed-in person alone.'],
   },
 };
 
