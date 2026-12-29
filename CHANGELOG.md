@@ -5,8 +5,7 @@ Notable changes to UnifyApps Headless.
 ## Unreleased
 
 - `/ua:give-feedback` is removed, with `session save`: the plugin no longer
-  uploads a session's transcript. To report a problem, open an issue on
-  GitHub.
+  uploads a session's transcript.
 
 ## 0.1.4
 

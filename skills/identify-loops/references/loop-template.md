@@ -77,8 +77,6 @@ lines on what in this skill's text, scripts or tools made the run slower or
 wrong, and what it should say instead. Read the `self-review.md` of the
 earlier runs under `loops/<name>/`. When a line is already in one of them,
 tell the person and suggest rebuilding the loop with `/ua:identify-loops`.
-Suggest an issue at https://github.com/unify-apps/unifyapps-headless/issues only when the
-problem is in a UnifyApps Headless tool or command, not in this skill.
 
 ## Stop
 

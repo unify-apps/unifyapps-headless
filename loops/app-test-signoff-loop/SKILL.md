@@ -170,4 +170,4 @@ hold the rest.
 
 ## Self-review
 
-Before the closing summary, the shared [self-review](../../loop-kit/rules/self-review.md) rules: `node "${CLAUDE_PLUGIN_ROOT}/loop-kit/loops.mjs" signals finish --run <firing folder> --json`, `<firing folder>/self-review.md` (what in this loop's text, scripts or tools made the run slower or wrong, from the run's files), each record it says is due named in the summary as ones the person can report as issues (nothing is sent), and the summary's last line, `Loop review: …`. The same command's `signals add` records a signal during the run.
+Before the closing summary, the shared [self-review](../../loop-kit/rules/self-review.md) rules: `node "${CLAUDE_PLUGIN_ROOT}/loop-kit/loops.mjs" signals finish --run <firing folder> --json`, `<firing folder>/self-review.md` (what in this loop's text, scripts or tools made the run slower or wrong, from the run's files), each record it says is due named in the summary (nothing is sent), and the summary's last line, `Loop review: …`. The same command's `signals add` records a signal during the run.

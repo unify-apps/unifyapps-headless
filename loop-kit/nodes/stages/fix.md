@@ -353,8 +353,7 @@ Not changed: nothing on the tenant
 ```
 
 Tell the person the fix reaches them in a platform release or a new Preview
-app build, and say they can report it at
-https://github.com/unify-apps/unifyapps-headless/issues. Send nothing yourself.
+app build.
 
 ## On a WEB app
 

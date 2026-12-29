@@ -74,5 +74,4 @@ local run log; they leave the laptop only through `share`, scrubbed.
 - `loops log share <run>`: a short anonymised summary of the run (goal, stage
   timings, agents per type, skill and loop counts, issue flow, approvals,
   simulator use, token totals), fixed fields only, every string scrubbed against
-  the solution's profile and `LOOPS_HOME/scrub.list`. It is only printed: the
-  person can copy it into an issue. Nothing is sent.
+  the solution's profile and `LOOPS_HOME/scrub.list`. It is only printed. Nothing is sent.

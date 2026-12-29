@@ -78,4 +78,3 @@ Loops leave pages and apps as drafts. Nothing is published until you say so.
 
 - **Another solution means another folder.** If you ask about something on another tenant, UnifyApps Headless offers to start a new chat in a folder for it.
 - **Signed out?** Run `/ua:setup` again and it signs you back in.
-- **Something went wrong?** [Open an issue](https://github.com/unify-apps/unifyapps-headless/issues) saying what you asked for, what happened and what you expected. Never paste a password, key, cookie or customer data into it.

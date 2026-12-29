@@ -57,8 +57,7 @@ only on the person's yes.
    flow in one line.
 5. `--share`: `loops log share <run>` writes a short anonymised summary of
    the run (fixed fields only; hosts, ids, names and tenant texts scrubbed);
-   show it. The person can copy it into an issue on the plugin's GitHub
-   repository; send nothing yourself.
+   show it. Send nothing.
 
 The run log's events and what the report sums are in
 [run log](../../../loop-kit/rules/run-log.md).

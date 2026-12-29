@@ -127,7 +127,7 @@ because it lives in a page variable", not "the page changed".
 | `access` | a 401 or 403 in the call; `get_user_details`, `get_role_details`; the object's settings | the user may not read or write it | fde-agent through the governance tools, or an admin |
 | `environment` | `list_connections`; `get_env_variables` with `names` (values of a secret are never printed); the deployed version against the draft; the external system's own answer | a connection gone or expired, a variable missing or wrong per environment, callers reaching an old deployed copy | fde-agent (variable), the person (credentials), a deploy or publish (version) |
 | `code` | `get_code_app`, `get_branch_codebase`; the browser console on its preview | the app's own source does the wrong thing | code-app-agent |
-| `platform` | config right by its own sheet, record right, call right, and the screen or run still wrong; an error text naming the platform; on a WEB page, the live reads in [live-page.md](references/live-page.md) § Config or platform | not fixable on a tenant | nobody here: say so plainly, and suggest an issue on the plugin's GitHub repository when UnifyApps Headless's guidance led there |
+| `platform` | config right by its own sheet, record right, call right, and the screen or run still wrong; an error text naming the platform; on a WEB page, the live reads in [live-page.md](references/live-page.md) § Config or platform | not fixable on a tenant | nobody here: say so plainly, and say when UnifyApps Headless's guidance led there |
 
 Each read is one evidence line: what was read, with ids, and what it showed.
 Cache reads first; a `miss` or `stale` goes live. Deeper automation reads

@@ -1,5 +1,5 @@
-// `log share`: a short anonymised summary of a run, printed for the person to copy into an
-// issue. Nothing is sent. It holds only the shape of the run: goal, stage timings, agents per type, skill
+// `log share`: a short anonymised summary of a run, printed for the person.
+// Nothing is sent. It holds only the shape of the run: goal, stage timings, agents per type, skill
 // and loop call counts, issue flow, approvals, simulator use and token totals. No names, hosts,
 // ids, prompts or answers' text: fixed fields only, then a scrub of every string against
 // patterns, the solution's loops profile and LOOPS_HOME/scrub.list (one literal per line).

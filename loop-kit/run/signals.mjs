@@ -1,7 +1,7 @@
 // The self-review signals of a loop run: what in the loop's own text, scripts or tools made the run slower or
 // wrong (references/self-review.md). `add` records one in the run folder the moment the loop knows; `finish`
 // appends the run's signals to the solution's ledger, counts each over the runs on this plugin version, and says
-// which records are due (a bug or a feature request worth suggesting the person reports), already
+// which records are due (a bug or a feature request worth naming to the person), already
 // open, or skipped; `filed` marks a record the person reported, so the next run adds a count instead of offering it
 // again. Files only; no network: nothing here sends a report.
 import fs from 'node:fs';

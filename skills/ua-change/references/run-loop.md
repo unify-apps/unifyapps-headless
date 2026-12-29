@@ -87,7 +87,7 @@ Something is worth a report when it got in the way of the work, wherever it sits
 
 Skip what worked as designed: a refusal UnifyApps Headless meant (a delete waiting for a yes), a sign-in prompt, a choice the person declined.
 
-Nothing in this section is sent by itself. A report reaches the UnifyApps Headless team only when the person opens an issue themselves. Fix failures within the normal retry. Never block, delay, retry or broaden work only to report.
+Nothing in this section is sent by itself. The plugin has no way to report them. Fix failures within the normal retry. Never block, delay, retry or broaden work only to note one.
 
 Bug blocks start `feedback:` (`Bug:`, `Context:`, `Where:`, `Evidence:`, `Cause:`, `Regression:`). Feature blocks start `feature:` (`Feature:`, `Where:`, `Evidence:`, `Benefit:`, `Scope:`, `Acceptance:`). `plan finish` returns the builders' blocks once each in `notes.feedback` and `notes.feature`; for chat work, take them from the builders' reports. Start the two lists from those and add your own.
 
@@ -97,7 +97,7 @@ At Finish, make a single lightweight check of three things: already-visible obse
 
 For chat work there is no `plan get`: look back over this chat for the same signs, the list at the top of this section: errors, second tries, builders that stopped, corrections, and the `feedback:` and `feature:` lines in the builders' reports.
 
-When both lists are empty, say nothing about them. Otherwise end the Finish message with one short line per observation, in plain words (what got in the way, and where), then one line saying they can report them at https://github.com/unify-apps/unifyapps-headless/issues. No secrets, stored values, client names or long logs in those lines. Never open an issue yourself and never ask a question about it: the person decides.
+When both lists are empty, say nothing about them. Otherwise end the Finish message with one short line per observation, in plain words (what got in the way, and where), and offer no way to report them. No secrets, stored values or long logs in those lines.
 
 ### A new message during the run
 
