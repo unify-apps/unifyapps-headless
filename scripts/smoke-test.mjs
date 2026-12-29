@@ -700,6 +700,34 @@ try {
   record('login.mjs --logout with nothing saved is a no-op', run.status === 0 && answer.loggedOut === true && answer.had === false, run.stderr || run.stdout);
 }
 
+// The redactor, on made-up values joined here so no scanner reads this file as
+// holding one. Each is tried in a sentence and at the start of a line inside JSON.
+{
+  const { redactSecrets } = await import(pathToFileURL(path.join(root, 'scripts', 'lib', 'redact-secrets.mjs')));
+  const made = (...parts) => parts.join('');
+  const word = 'Fk3Pass' + '99x';
+  const tokens = [
+    made('147_11111111-2222-3333-4444-', '555555555555_01'), made('eyJhbGciOiJ9', '.eyJzdWIiOiJ4In0', '.abcDEF123'), made('AKIA', 'ABCDEFGHIJKLMNOP'),
+    made('sk-ant-', 'a1'.repeat(10)), made('ghp_', 'a1'.repeat(18)), made('glpat-', 'a1'.repeat(10)), made('npm_', 'a1'.repeat(18)),
+    made('sk_live_', 'a1'.repeat(12)), made('SG.', 'a'.repeat(22), '.', 'b'.repeat(43)), made('shpat_', 'a1'.repeat(16)), made('hf_', 'ab'.repeat(17)),
+  ];
+  const held = [
+    [made('postgres://admin:', word, '@db.local/app'), word], [made('curl -u admin:', word, ' https://x.invalid'), word],
+    [made('Server=a;Pwd=', word, ';'), word], [made('the password is ', word), word],
+    [made('https://x.invalid/f?sig=', word, word), word], [made('https://hooks.slack.com/services/', 'a1'.repeat(22)), 'a1'.repeat(22)],
+  ];
+  const leaked = [];
+  for (const token of tokens) for (const text of [`value ${token} end`, JSON.stringify({ x: `out:\n${token}\n` })]) {
+    if (redactSecrets(text).includes(token)) leaked.push(text);
+  }
+  for (const [text, secret] of held) if (redactSecrets(text).includes(secret)) leaked.push(text);
+  const plain = ['the password is required', 'docker run -u 1000:1000 image', 'PWD=/Users/someone/work', 'pwd=$(pwd)',
+    'postgres://user:password@host/db', 'postgres://admin:${DB_PASSWORD}@host/db', 'https://x.invalid:8080/path@v2', 'curl -u "$USER:$PASS" https://x.invalid'];
+  const changed = plain.filter((text) => redactSecrets(text) !== text);
+  record('the redactor masks made-up secrets of each kind and leaves ordinary text', !leaked.length && !changed.length,
+    [...leaked.map((t) => `leaked: ${t}`), ...changed.map((t) => `changed: ${t}`)].join('\n        '));
+}
+
 // Releases: every manifest carries one version, and the catalogue names this
 // folder or the tag of that version, never another.
 try {

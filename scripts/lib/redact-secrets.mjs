@@ -3,6 +3,33 @@
  * escaped as `\"`, because transcripts are JSON lines that quote tool output. */
 export const REDACTED = '[REDACTED]';
 
+// Where a secret with a known prefix may start: a word boundary, or right after
+// the `\n`, `\r` or `\t` of a JSON string, whose letter would otherwise read as
+// part of the word.
+const START = String.raw`(?:\b|(?<=\\[nrt]))`;
+const shape = (source) => new RegExp(START + source, 'gu');
+
+// Token shapes that carry their own prefix, so they need no label. Several follow
+// Gitleaks' rules (MIT, see LICENSE-gitleaks beside this file).
+const TOKEN_SHAPES = [
+  String.raw`(?:glpat|gldt|glrt)-[\w-]{20,300}`, String.raw`glptt-[0-9a-f]{40}`, // GitLab
+  String.raw`npm_[A-Za-z0-9]{36}`, String.raw`pypi-AgEIcHlwaS5vcmc[\w-]{50,1000}`, String.raw`rubygems_[a-f0-9]{48}`,
+  String.raw`(?:sk|rk)_(?:live|test|prod)_[A-Za-z0-9]{10,99}`, // Stripe
+  String.raw`SG\.[\w-]{22}\.[\w-]{43}`, // SendGrid
+  String.raw`shp(?:at|ca|pa|ss)_[a-fA-F0-9]{32}`, // Shopify
+  String.raw`xapp-\d-[A-Z0-9]+-\d+-[a-z0-9]+`, // Slack app
+  String.raw`hf_[A-Za-z]{34}`, String.raw`dapi[a-f0-9]{32}`, String.raw`dop_v1_[a-f0-9]{64}`, String.raw`dp\.pt\.[A-Za-z0-9]{43}`,
+  String.raw`lin_api_[A-Za-z0-9]{40}`, String.raw`ntn_[0-9]{11}[A-Za-z0-9]{35}`, String.raw`PMAK-[a-f0-9]{24}-[a-f0-9]{34}`,
+  String.raw`glsa_[A-Za-z0-9]{32}_[A-Fa-f0-9]{8}`, String.raw`glc_[A-Za-z0-9+/]{32,400}={0,3}`, // Grafana
+  String.raw`hvs\.[\w-]{24,300}`, // Vault
+  String.raw`SK[0-9a-fA-F]{32}(?![0-9a-zA-Z])`, // Twilio
+  String.raw`AGE-SECRET-KEY-1[A-Z0-9]{58}`,
+  String.raw`[\w~.]{3}\dQ~[\w~.-]{31,34}(?![\w~.-])`, // Azure client secret
+];
+
+// A stand-in in documentation or a template is not a secret.
+const PLACEHOLDER = String.raw`(?!(?:password|passwd|pass|pwd|secret|token|x{3,}|\*{3,})(?![\w-]))`;
+
 const Q = '\\\\*"?'; // an optional quote, escaped any number of times
 const VALUE = '[^"\\\\\\r\\n;]+';
 
@@ -47,7 +74,7 @@ const RULES = [
   [COOKIE_CHAIN, maskCookieChain],
   // A key with no end stops at the next key's start, so many of them cannot each walk the whole text.
   [/-----BEGIN [A-Z ]*PRIVATE KEY-----(?:(?!-----BEGIN [A-Z ]*PRIVATE KEY-----)[\s\S])*?-----END [A-Z ]*PRIVATE KEY-----/gu, () => REDACTED],
-  [/\beyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/gu, () => REDACTED],
+  [shape(String.raw`eyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+`), () => REDACTED],
   [new RegExp(`(\\b(?:set-)?cookie${Q}\\s*[:=]\\s*${Q})(?=[\\w.-]+=)[^"\\\\\\r\\n]+`, 'giu'), (_, head) => head + REDACTED],
   // Basic and Bearer carry one value, so the words after it survive. Any other
   // scheme (Digest, AWS4-HMAC-SHA256, ...) spreads secrets over the whole value.
@@ -70,12 +97,23 @@ const RULES = [
   [/((?<![\w-])__(?:Host|Secure)-[\w.-]+=)[^;\s"'\\&]+/gu, (_, head) => head + REDACTED],
   // A platform session cookie value on its own, as a person pastes it in chat
   // ("the cookie is 147_<uuid>_01"), with no key in front of it.
-  [/\b\d{1,6}_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}_\d{1,4}\b/giu, () => REDACTED],
-  [/\bsk-(?:ant-)?[A-Za-z0-9_-]{16,}/gu, () => REDACTED],
-  [/\bAKIA[0-9A-Z]{16}\b/gu, () => REDACTED],
-  [/\b(?:gh[pos]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{22,})/gu, () => REDACTED],
-  [/\bxox[abprs]-[A-Za-z0-9-]{10,}/gu, () => REDACTED],
-  [/\bAIza[0-9A-Za-z_-]{35}(?![0-9A-Za-z_-])/gu, () => REDACTED],
+  [new RegExp(START + String.raw`\d{1,6}_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}_\d{1,4}\b`, 'giu'), () => REDACTED],
+  ...TOKEN_SHAPES.map((source) => [shape(source), () => REDACTED]),
+  [/(hooks\.slack\.com\/(?:services|workflows|triggers)\/)[A-Za-z0-9+/_-]{20,}/gu, (_, head) => head + REDACTED],
+  // The password of a user in an address: scheme://user:password@host
+  [new RegExp(String.raw`([A-Za-z][A-Za-z0-9+.-]{1,20}://[^\s:/@"'\\]{0,100}:)${PLACEHOLDER}[^\s/@"'\\$<>{}]{3,200}(?=@)`, 'gu'), (_, head) => head + REDACTED],
+  // A signed address: the signature alone opens the file.
+  [/([?&](?:sig|signature|x-amz-signature|x-amz-security-token|x-goog-signature)=)[A-Za-z0-9%+/_=.-]{16,}/giu, (_, head) => head + REDACTED],
+  [new RegExp(String.raw`(\bcurl\b[^\r\n]{0,300}?\s(?:-u|--user)[ =]\\*["']?[^\s:"'\\$]{1,80}:)${PLACEHOLDER}[^\s"'\\$<>{}]{3,}`, 'gu'), (_, head) => head + REDACTED],
+  // `pwd=` in a connection string. Not the shell's PWD, a path or a substitution.
+  [new RegExp(String.raw`((?<![A-Za-z0-9$])[Pp]wd=)${PLACEHOLDER}[^\s;"'&\\$(){}<>/.~\x60%*][^\s;"'&\\()]{3,}`, 'gu'), (_, head) => head + REDACTED],
+  // "the password is X". X must hold a digit or a symbol, so "password is required" stays.
+  [/(\bpassword\s+is\s+)(?=[^\s"'\\]*[0-9!@#$%^&*])[^\s"'\\$<{`]{6,}/giu, (_, head) => head + REDACTED],
+  [shape(String.raw`sk-(?:ant-)?[A-Za-z0-9_-]{16,}`), () => REDACTED],
+  [shape(String.raw`AKIA[0-9A-Z]{16}\b`), () => REDACTED],
+  [shape(String.raw`(?:gh[pos]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{22,})`), () => REDACTED],
+  [shape(String.raw`xox[abprs]-[A-Za-z0-9-]{10,}`), () => REDACTED],
+  [shape(String.raw`AIza[0-9A-Za-z_-]{35}(?![0-9A-Za-z_-])`), () => REDACTED],
 ];
 
 export function redactSecrets(text) {

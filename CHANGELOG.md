@@ -2,6 +2,13 @@
 
 Notable changes to UnifyApps Headless.
 
+## Unreleased
+
+- The redactor catches more: GitLab, npm, Stripe, SendGrid, Shopify, Azure and
+  other prefixed tokens, Slack webhooks, passwords in addresses, `curl -u` and
+  `pwd=`, and URL signatures. A secret at the start of a line inside JSON text
+  is masked too. Skill publishing refuses these as well.
+
 ## 0.1.4
 
 - Windows: the plugin's hooks start again when Git for Windows is not
