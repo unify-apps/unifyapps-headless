@@ -24,8 +24,8 @@ why in one line.
 - A one-off fix: the cause will not come back.
 - A question answered by reading: no steps to repeat.
 - A job a `/ua:` loop already runs. The person's version of it may still
-  hold a rule the shipped loop lacks: say that rule, and suggest
-  `/ua:give-feedback` so it reaches the loop.
+  hold a rule the shipped loop lacks: say that rule, and suggest an issue on
+  the plugin's GitHub repository so it reaches the loop.
 - Steps that only worked because of that day's data or a platform outage.
 
 ## Turning the session into stages

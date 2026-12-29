@@ -459,7 +459,7 @@ The testing loops close as their own SKILL.md says, and the scope loop as
 5. `loops log append --run <R> '{"type":"run.end","outcome":…}'` with the
    outcome and the counts.
 6. **Self-review** ([self-review](self-review.md)): `loops signals finish --run <R> --json`, then `R/self-review.md` (what in this loop's text,
-   briefs, scripts or tools made the run slower or wrong, from `R`'s files, never a transcript), and the records it says are due named in the summary with an offer of `/ua:give-feedback`. Nothing is sent unless the person runs it.
+   briefs, scripts or tools made the run slower or wrong, from `R`'s files, never a transcript), and the records it says are due named in the summary as ones the person can report as issues. Nothing is sent.
 7. The closing summary: the loop's own shape, every count from the files in
    `R`; the path of every sheet, and the shots it left out with why; what is
    left as drafts (seen in the Preview app, or on WEB on the builder preview

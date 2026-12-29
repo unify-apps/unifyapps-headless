@@ -3,9 +3,9 @@
 A loop is text, briefs, scripts and tools. When a run is slower or wrong
 because of them, that is the loop's defect, not the app's, and the loop says
 so at the end of the run: in one short file, and, when the same thing keeps
-happening, as an offer to report it with `/ua:give-feedback`. It reads the
-run's own files, never a transcript, and sends nothing: a report leaves the
-laptop only when the person runs `/ua:give-feedback`.
+happening, as a suggestion to report it at
+https://github.com/unify-apps/unifyapps-headless/issues. It reads the
+run's own files, never a transcript, and sends nothing.
 
 `S` is `node "${CLAUDE_PLUGIN_ROOT}/loop-kit/loops.mjs" signals`;
 `R` is the run folder (under `.nebula/loops/runs/` for a loop on the
@@ -52,9 +52,9 @@ Before the closing summary, after every other finish step:
    happened, what the loop's text, brief, script or tool should do
    differently. At most eight lines. From `R`'s files only.
 3. Name each `due` record in the closing summary, one line each (its
-   kind, family and title), and offer `/ua:give-feedback` to report them.
-   Send nothing yourself. When the person runs it and a record is saved,
-   `S filed --run <R> --key <signal key> --record <record id>` marks it, so
+   kind, family and title), and say the person can report them as issues.
+   Send nothing yourself. When the person gives the issue they opened,
+   `S filed --run <R> --key <signal key> --record <issue number>` marks it, so
    the next run adds a count instead of offering it again.
 4. The closing summary ends with one line:
    `Loop review: <n> signals · due <m> (<kinds>) · R/self-review.md`.

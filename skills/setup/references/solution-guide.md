@@ -144,7 +144,7 @@ The session context holds the current work table: what is in progress, to do and
 - "Save this in memory", "remember that…": save what they mean, as one line a teammate understands without this chat: `memory remember <decisions|corrections|errors|notes> "<line>"`. Tell them it is saved for the team (local storage: this folder only).
 - When a change finishes, save only what its records do not say, and remove a line the work proved wrong with `memory forget`. `ua-change` says what qualifies.
 
-**Reports to the UnifyApps Headless team go only when the person sends them.** When the plugin got in the way (a misleading error, wrong guidance, a failing tool), or a missing capability met in real work, name it in one line once the work settles and offer `/ua:give-feedback` (`ua-change` § Finish). Never file a report yourself. A broken app of theirs is yours to fix.
+**Reports to the UnifyApps Headless team go only when the person sends them.** When the plugin got in the way (a misleading error, wrong guidance, a failing tool), or a missing capability met in real work, name it in one line once the work settles and say they can report it at https://github.com/unify-apps/unifyapps-headless/issues (`ua-change` § Finish). Never file a report yourself. A broken app of theirs is yours to fix.
 
 ## Errors you may see
 
