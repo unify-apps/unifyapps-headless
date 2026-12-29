@@ -4,12 +4,12 @@
  * possible and zero agent debugging ever. One flow for every surface — the
  * page servers, the object / automation / connection CLIs, and the login playbook.
  *
- *   node scripts/login.mjs <tenant-or-any-platform-url> [--check|--ensure|--manual] [--timeout <s>] [--keep] [--quiet]
+ *   node scripts/login.mjs <tenant-or-any-platform-url> [--check|--ensure] [--timeout <s>] [--keep] [--quiet]
  *   node scripts/login.mjs <tenant> --logout
  *   node scripts/login.mjs <tenant> --extra-cookies | --clear-extra-cookies
  *
- * --manual takes a pasted cookie on stdin, checks it with the tenant and
- * saves it. It is the backup whenever the browser sign-in cannot finish.
+ * The browser is the only way to sign in. `_at` is never taken as input: a
+ * cookie pasted into a chat stays in the local transcript.
  *
  * --logout asks the tenant to end the session (`POST /auth/logout`) and removes
  * it from this machine, the saved extra cookies with it. The local removal
@@ -23,9 +23,11 @@
  *
  * --extra-cookies takes `name=value; ...` on stdin: cookies the tenant's front
  * door needs besides `_at`, such as an access proxy's session. They are checked
- * with the sign-in before anything is saved, then saved for that host and sent
- * with every request to it. An `_at` among them is the sign-in.
- * Only when the person asks for it. --clear-extra-cookies removes them.
+ * with the saved sign-in, then saved for that host and sent with every request
+ * to it. With no working sign-in they are saved unchecked, because a tenant
+ * behind a proxy needs them before the browser sign-in can finish. An `_at`
+ * among them is refused. Only when the person asks for it.
+ * --clear-extra-cookies removes them.
  *
  *
  * The UnifyApps Headless Chrome window is for signing in only, and it closes once the
@@ -88,7 +90,6 @@ import {
 import { tenantFetch, tenantUrl } from "./platform/tenant-fetch.mjs";
 import { verifyCookie } from "./platform/user-context.mjs";
 import { chromeCandidates } from "./lib/chrome-candidates.mjs";
-import { hostWords } from "./folder/host-words.mjs";
 
 const args = process.argv.slice(2);
 const rawTarget = args.find((a) => !a.startsWith("--")) ?? "";
@@ -98,7 +99,6 @@ const timeoutS = Number(args[args.indexOf("--timeout") + 1]) || 240;
 const keepOpen = args.includes("--keep");
 const checkOnly = args.includes("--check");
 const ensureOnly = args.includes("--ensure");
-const manualOnly = args.includes("--manual");
 const quiet = args.includes("--quiet");
 const extraCookies = args.includes("--extra-cookies");
 const clearExtraCookies = args.includes("--clear-extra-cookies");
@@ -107,7 +107,7 @@ const log = (...m) => { if (!quiet) console.error(...m); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 if (!host) {
-  console.error("usage: node scripts/login.mjs <platform-host-or-url> [--check|--ensure|--manual|--logout|--extra-cookies|--clear-extra-cookies] [--timeout <s>] [--keep] [--quiet]");
+  console.error("usage: node scripts/login.mjs <platform-host-or-url> [--check|--ensure|--logout|--extra-cookies|--clear-extra-cookies] [--timeout <s>] [--keep] [--quiet]");
   process.exit(2);
 }
 
@@ -134,34 +134,7 @@ const verificationUnavailable = (verification) => {
   process.exit(1);
 };
 
-const manualInstructions = () => [
-  `Sign in to https://${host} in your browser, then:`,
-  "1. Open Developer Tools.",
-  "2. Open Application → Cookies.",
-  `3. Select ${host}.`,
-  "4. Find _at and copy only its Value.",
-  `5. Paste that value into ${hostWords().pasteInto}.`,
-  "The value is private. UnifyApps Headless will not repeat it.",
-].join("\n");
-
-// Manual recovery reads the credential from stdin so it never appears in a
-// process argument or in this script's output. The playbook obtains it from
-// the user only after explaining how to find it and pipes it here once.
-if (manualOnly) {
-  const cookie = readFileSync(0, "utf8").trim().replace(/^_at=/, "");
-  if (!cookie) {
-    console.error(`${manualInstructions()}\nNo cookie value was provided.`);
-    process.exit(1);
-  }
-  const verification = await verifyCookie(host, cookie);
-  if (verification.state === "indeterminate") verificationUnavailable(verification);
-  if (verification.state !== "valid") {
-    console.error("That cookie is invalid or expired. Copy a fresh _at Value and try again.");
-    process.exit(1);
-  }
-  persistCookie(host, cookie);
-  done({ reused: "manual" });
-}
+const retryInstructions = `Run the sign-in for ${host} again and finish it in the browser window it opens.`;
 
 // Ends the session on the tenant, rather than only forgetting it here. The
 // handoff signs in with the session the person's browser already holds, so the
@@ -204,33 +177,35 @@ if (clearExtraCookies) {
   done({ extraCookies: [] });
 }
 
-// Extra cookies come from stdin for the same reason as --manual. The tenant
-// checks them with the sign-in, sent from memory, and only a set it accepts is
-// saved. An `_at` among them is the sign-in; with none saved, it is required.
+// Extra cookies come from stdin so they never appear in a process argument. The
+// tenant checks them with the saved sign-in. A new set never replaces one that
+// still works unless the tenant accepts it.
 if (extraCookies) {
   let parsed;
   try { parsed = parseExtraCookies(readFileSync(0, "utf8")); }
   catch (error) { console.error(error.message); process.exit(1); }
+  if (parsed.at !== undefined) {
+    console.error("The _at sign-in cookie is not accepted here. Remove it and sign in through the browser. Nothing was saved.");
+    process.exit(1);
+  }
   if (!parsed.cookies.length) {
-    console.error("No extra cookies were provided. Paste name=value pairs separated by \";\".");
+    console.error("No extra cookies were provided. Give name=value pairs separated by \";\".");
     process.exit(1);
   }
   let cookie;
-  try { cookie = parsed.at ?? readCookie(host); }
+  try { cookie = readCookie(host); }
   catch (error) { if (error?.code !== "SIGN_IN_READ_FAILED") throw error; console.error(`${error.message} Nothing was saved.`); process.exit(1); }
-  if (!cookie) {
-    console.error(`There is no sign-in for ${host} to check these cookies with. Paste the _at cookie with them: _at=<value>; name=value; ... Nothing was saved.`);
-    process.exit(1);
+  let checked = false;
+  if (cookie) {
+    const verification = await verifyCookie(host, cookie, { extraCookies: parsed.cookies });
+    checked = verification.state === "valid";
+    if (!checked && (await verifyCookie(host, cookie)).state === "valid") {
+      console.error(`${host} did not accept the sign-in with these cookies. Nothing was saved.`);
+      process.exit(1);
+    }
   }
-  const verification = await verifyCookie(host, cookie, { extraCookies: parsed.cookies });
-  if (verification.state === "indeterminate") verificationUnavailable(verification);
-  if (verification.state !== "valid") {
-    console.error(`${host} did not accept the sign-in with these cookies. Nothing was saved.`);
-    process.exit(1);
-  }
-  if (parsed.at) persistCookie(host, parsed.at);
   persistExtraCookies(host, parsed.cookies);
-  done({ extraCookies: parsed.cookies.map(({ name }) => name) });
+  done({ extraCookies: parsed.cookies.map(({ name }) => name), checked });
 }
 
 // ---------- the handoff: sign in through the person's own browser ----------
@@ -318,8 +293,7 @@ async function handoffLogin(tenant, { timeoutS: deadlineS }) {
 
     openInBrowser(signIn.href);
     log(`Opening ${tenant}'s sign-in page in your own browser. Sign in there and this finishes ` +
-      `by itself. UnifyApps Headless waits up to ${Math.round(deadlineS / 60)} minutes, and you ` +
-      `can paste the tenant cookie (_at) in this chat instead.`);
+      `by itself. UnifyApps Headless waits up to ${Math.round(deadlineS / 60)} minutes.`);
     // The link the person can paste themselves when no tab opens.
     log(`SIGN_IN_LINK ${signIn.href}`);
   });
@@ -512,7 +486,7 @@ async function launchFresh() {
 
   const chrome = findChrome();
   if (!chrome) {
-    console.error(`No supported browser was found.\n${manualInstructions()}`);
+    console.error("No supported browser was found. Install Google Chrome, Microsoft Edge, Brave or Chromium, then sign in again.");
     process.exit(1);
   }
   const port = await freePort();
@@ -676,8 +650,7 @@ else await focusOrOpenTab(session, cdp);
 // Nothing here reads a key: the poll below notices the sign-in by itself.
 log(`Not signed in to ${host}. Sign in through the UnifyApps Headless Chrome window that just opened. ` +
   "It is a separate window from your own Chrome, so it needs its own sign-in, and it closes by itself once you are signed in. " +
-  `UnifyApps Headless notices the sign-in by itself; there is nothing to press. It waits up to ${Math.round(timeoutS / 60)} minutes. ` +
-  "If you cannot sign in, paste the tenant cookie (_at) in this chat instead.");
+  `UnifyApps Headless notices the sign-in by itself; there is nothing to press. It waits up to ${Math.round(timeoutS / 60)} minutes.`);
 
 // ---------- poll for the cookie ----------
 
@@ -729,7 +702,7 @@ if (verificationFailure) {
 }
 
 if (!found) {
-  console.error(`Login did not finish on ${host}.\n${manualInstructions()}`);
+  console.error(`Login did not finish on ${host}.\n${retryInstructions}`);
   // Close only a Chrome this run launched; a reused window is the user's.
   if (session.launched && !keepOpen) {
     try { await Promise.race([cdp("Browser.close"), sleep(2000)]); } catch {}

@@ -700,6 +700,44 @@ try {
   record('login.mjs --logout with nothing saved is a no-op', run.status === 0 && answer.loggedOut === true && answer.had === false, run.stderr || run.stdout);
 }
 
+// `_at` is never taken as input, and a refused string is not echoed back.
+{
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'ua-cookie-'));
+  const give = input => spawnSync(process.execPath, [path.join(root, 'scripts', 'login.mjs'), 'smoke.invalid', '--extra-cookies'], { encoding: 'utf8', input, env: { ...process.env, UA_HOME: home } });
+  const signIn = give('_at=smokevalue; proxy=1');
+  const bare = give('smokebarevalue');
+  fs.rmSync(home, { recursive: true, force: true });
+  record('login.mjs takes no _at cookie and echoes no refused input',
+    signIn.status === 1 && /_at sign-in cookie is not accepted/u.test(signIn.stderr) && bare.status === 1 && !(bare.stderr + bare.stdout).includes('smokebarevalue'),
+    signIn.stderr + bare.stderr);
+}
+
+// The redactor, on made-up values joined here so no scanner reads this file as
+// holding one. Each is tried in a sentence and at the start of a line inside JSON.
+{
+  const { redactSecrets } = await import(pathToFileURL(path.join(root, 'scripts', 'lib', 'redact-secrets.mjs')));
+  const made = (...parts) => parts.join('');
+  const word = 'Fk3Pass' + '99x';
+  const tokens = [
+    made('147_11111111-2222-3333-4444-', '555555555555_01'), made('eyJhbGciOiJ9', '.eyJzdWIiOiJ4In0', '.abcDEF123'), made('AKIA', 'ABCDEFGHIJKLMNOP'),
+    made('sk-ant-', 'a1'.repeat(10)), made('ghp_', 'a1'.repeat(18)), made('glpat-', 'a1'.repeat(10)), made('npm_', 'a1'.repeat(18)),
+    made('sk_live_', 'a1'.repeat(12)), made('SG.', 'a'.repeat(22), '.', 'b'.repeat(43)), made('shpat_', 'a1'.repeat(16)), made('hf_', 'ab'.repeat(17)),
+  ];
+  const held = [
+    [made('Server=a;Pwd=', word, ';'), word],
+    [made('https://x.invalid/f?sig=', word, word), word], [made('https://hooks.slack.com/services/', 'a1'.repeat(22)), 'a1'.repeat(22)],
+  ];
+  const leaked = [];
+  for (const token of tokens) for (const text of [`value ${token} end`, JSON.stringify({ x: `out:\n${token}\n` })]) {
+    if (redactSecrets(text).includes(token)) leaked.push(text);
+  }
+  for (const [text, secret] of held) if (redactSecrets(text).includes(secret)) leaked.push(text);
+  const plain = ['the password is required', 'PWD=/Users/someone/work', 'pwd=$(pwd)', 'https://x.invalid:8080/path@v2', 'https://x.invalid/a?key=name&code=12'];
+  const changed = plain.filter((text) => redactSecrets(text) !== text);
+  record('the redactor masks made-up secrets of each kind and leaves ordinary text', !leaked.length && !changed.length,
+    [...leaked.map((t) => `leaked: ${t}`), ...changed.map((t) => `changed: ${t}`)].join('\n        '));
+}
+
 // Releases: every manifest carries one version, and the catalogue names this
 // folder or the tag of that version, never another.
 try {

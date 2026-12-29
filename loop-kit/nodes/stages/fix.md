@@ -353,8 +353,7 @@ Not changed: nothing on the tenant
 ```
 
 Tell the person the fix reaches them in a platform release or a new Preview
-app build, and offer `/ua:give-feedback` to report it to the UnifyApps
-Headless team; send nothing unless they run it.
+app build.
 
 ## On a WEB app
 

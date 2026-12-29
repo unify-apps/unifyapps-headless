@@ -1,9 +1,8 @@
-/** The words that differ by host in a step the person has to take: loading a new version, pasting a value, starting a chat. */
+/** The words that differ by host in a step the person has to take: loading a new version, starting a chat. */
 import { clientHost, UNIFYAPPS_HOST } from '../lib/client-host.mjs';
 
 const CLAUDE = Object.freeze({
   startSession: 'start a Claude session in that',
-  pasteInto: 'Claude',
   reload: 'Type /reload-plugins to load it. Your chat stays. If UnifyApps Headless still says this after the reload, restart Claude Code.',
   reloadShort: 'Type /reload-plugins to use it.',
   updated: (version, required) => (required ? `UnifyApps Headless ${version} installed.` : `UnifyApps Headless updated to ${version}.`),
@@ -20,7 +19,6 @@ const CLAUDE = Object.freeze({
 const UNIFYAPPS = Object.freeze({
   ...CLAUDE,
   startSession: 'start a new chat in that',
-  pasteInto: 'this chat',
   reload: 'Type /reload-plugins to load it. Your chat stays. If UnifyApps Headless still says this after the reload, restart the UnifyApps app.',
   hostName: 'the UnifyApps app',
   pluginStore: "the UnifyApps app's plugin store",
