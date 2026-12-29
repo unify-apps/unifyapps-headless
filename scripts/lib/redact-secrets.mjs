@@ -100,15 +100,10 @@ const RULES = [
   [new RegExp(START + String.raw`\d{1,6}_[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}_\d{1,4}\b`, 'giu'), () => REDACTED],
   ...TOKEN_SHAPES.map((source) => [shape(source), () => REDACTED]),
   [/(hooks\.slack\.com\/(?:services|workflows|triggers)\/)[A-Za-z0-9+/_-]{20,}/gu, (_, head) => head + REDACTED],
-  // The password of a user in an address: scheme://user:password@host
-  [new RegExp(String.raw`([A-Za-z][A-Za-z0-9+.-]{1,20}://[^\s:/@"'\\]{0,100}:)${PLACEHOLDER}[^\s/@"'\\$<>{}]{3,200}(?=@)`, 'gu'), (_, head) => head + REDACTED],
   // A signed address: the signature alone opens the file.
   [/([?&](?:sig|signature|x-amz-signature|x-amz-security-token|x-goog-signature)=)[A-Za-z0-9%+/_=.-]{16,}/giu, (_, head) => head + REDACTED],
-  [new RegExp(String.raw`(\bcurl\b[^\r\n]{0,300}?\s(?:-u|--user)[ =]\\*["']?[^\s:"'\\$]{1,80}:)${PLACEHOLDER}[^\s"'\\$<>{}]{3,}`, 'gu'), (_, head) => head + REDACTED],
   // `pwd=` in a connection string. Not the shell's PWD, a path or a substitution.
   [new RegExp(String.raw`((?<![A-Za-z0-9$])[Pp]wd=)${PLACEHOLDER}[^\s;"'&\\$(){}<>/.~\x60%*][^\s;"'&\\()]{3,}`, 'gu'), (_, head) => head + REDACTED],
-  // "the password is X". X must hold a digit or a symbol, so "password is required" stays.
-  [/(\bpassword\s+is\s+)(?=[^\s"'\\]*[0-9!@#$%^&*])[^\s"'\\$<{`]{6,}/giu, (_, head) => head + REDACTED],
   [shape(String.raw`sk-(?:ant-)?[A-Za-z0-9_-]{16,}`), () => REDACTED],
   [shape(String.raw`AKIA[0-9A-Z]{16}\b`), () => REDACTED],
   [shape(String.raw`(?:gh[pos]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{22,})`), () => REDACTED],
