@@ -1,7 +1,7 @@
 // The self-review signals of a loop run: what in the loop's own text, scripts or tools made the run slower or
 // wrong (references/self-review.md). `add` records one in the run folder the moment the loop knows; `finish`
 // appends the run's signals to the solution's ledger, counts each over the runs on this plugin version, and says
-// which records are due (a bug or a feature request worth offering to report with /ua:give-feedback), already
+// which records are due (a bug or a feature request worth naming to the person), already
 // open, or skipped; `filed` marks a record the person reported, so the next run adds a count instead of offering it
 // again. Files only; no network: nothing here sends a report.
 import fs from 'node:fs';
@@ -10,7 +10,7 @@ import { pluginVersion as readPluginVersion, readJson, readJsonl, resolveRun, wr
 import { usage } from './output.mjs';
 
 // Each key: the record it becomes, how many distinct runs it must be seen in on one plugin version, and the
-// feedback family the record takes unless --family says otherwise (give-feedback's families).
+// feedback family the record takes unless --family says otherwise (a coarse area of the plugin).
 export const KEYS = Object.freeze({
   'tool-error': { kind: 'Self Bug Report', threshold: 2, family: 'tooling-transport' },
   'lint-trap-false': { kind: 'Self Bug Report', threshold: 2, family: 'guidance-planning' },

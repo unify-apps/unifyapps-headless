@@ -2,6 +2,16 @@
 
 Notable changes to UnifyApps Headless.
 
+## Unreleased
+
+- Sign-in is through the browser only. Pasting the `_at` cookie and
+  `login.mjs --manual` are gone. `--extra-cookies` takes no `_at`, and saves a
+  proxy's cookies also when there is no sign-in yet.
+- `/ua:give-feedback` and `session save` are removed.
+- The redactor masks more: GitLab, npm, Stripe, SendGrid, Shopify, Azure and
+  other prefixed tokens, Slack webhooks, `pwd=` and URL signatures, also at the
+  start of a line inside JSON text. Skill publishing refuses these too.
+
 ## 0.1.4
 
 - Windows: the plugin's hooks start again when Git for Windows is not

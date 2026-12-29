@@ -5,7 +5,6 @@
 //   UA_FAKE_MISSING_TYPES=a,b    the entity-type endpoint reports these lifecycle types missing
 //   UA_FAKE_CREATE_FAIL=a,b      creating these types answers HTTP 500
 //   UA_FAKE_LOG=<file>           each call is appended to this file, one line each
-//   UA_FAKE_RECORD_CUT=1         a created nebula_session keeps only half its remarks and drops transcriptStats.parts
 //   UA_FAKE_WORKSPACES=194:Ops   the tenant workspaces this person may open, as id:name pairs (none when unset)
 // `apps` in the store file seeds the apps it serves, as `{ [appId]: { tree, entities } }`.
 import fs from 'node:fs';
@@ -45,10 +44,6 @@ export function fakeEntityApi(host, options = {}) {
     if (method === 'POST' && (pathname === '/api/entity' || pathname === '/api/entity/update') &&
         body?.entityType === 'e_solution' && body.properties && 'linkedEntities' in body.properties) {
       return { status: 500, ok: false, body: { message: 'Non Empty Validations in Validating entity e_solution with validationResult add additionalProperties linkedEntities' } };
-    }
-    if (process.env.UA_FAKE_RECORD_CUT === '1' && method === 'POST' && (pathname === '/api/entity' || pathname === '/api/entity/update') && body?.entityType === 'nebula_session') {
-      const { parts: _dropped, ...stats } = body.properties?.transcriptStats ?? {};
-      return store(pathname, { ...body, properties: { ...body.properties, remarks: String(body.properties?.remarks ?? '').slice(0, 10), transcriptStats: stats } }, method);
     }
     return seededAppRead({ file, pathname, body }) ?? store(pathname, body, method);
   };

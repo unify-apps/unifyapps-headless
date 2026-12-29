@@ -12,6 +12,10 @@ Tell us:
 
 Never include a cookie, token, password or customer data in the report.
 
+## Signing in
+
+Sign in only in the browser. Never paste your `_at` cookie, a token or a password into the chat: it is saved in the chat transcript on your computer. If you have already pasted one, sign out of that tenant in your browser, then sign in again.
+
 ## Scope
 
 The UnifyApps Headless plugin code in this repository: `scripts/`, `hooks/`, `agents/`, `skills/`, `setup.sh` and the plugin and MCP config. Problems in the UnifyApps platform or in Claude Code itself go to their own owners; tell us if you are not sure.

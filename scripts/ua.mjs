@@ -99,7 +99,7 @@ export async function execute(argv, { cwd = process.cwd() } = {}) {
   // --help is answered before anything else, so it works without a session, a
   // solution or the platform, and so a wrong flag can be diagnosed with it.
   if (flags.help || !area) return helpFor(area, command);
-  if (!COMMANDS[area]?.includes(command)) throw new UaError('USAGE', 'Use `ua <state|solution|task|spec|fast|entity|cache|impact|plan|memory|feature|prd|session|changeset|skill|preview|workspace> <command>`. Run `ua --help` for the list.');
+  if (!COMMANDS[area]?.includes(command)) throw new UaError('USAGE', 'Use `ua <state|solution|task|spec|fast|entity|cache|impact|plan|memory|feature|prd|changeset|skill|preview|workspace> <command>`. Run `ua --help` for the list.');
   const key = `${area} ${command}`;
   for (const flag of Object.keys(flags)) if (!['json', 'session'].includes(flag) && !FLAGS[key].includes(flag)) throw new UaError('USAGE', `Unknown flag --${flag} for ${key}. ${flagHint(key, flag)}`);
   // An installed update says restart before anything else, because the restart
