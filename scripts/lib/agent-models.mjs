@@ -10,7 +10,8 @@ export const DEFAULT_MODEL_BY_AGENT = Object.freeze({ 'fde-agent': 'sonnet' });
 /**
  * The models of the other tools that do the work of ours, best match first.
  * Copilot: the plan decides which exist, and a call naming one it lacks fails
- * with that name, so the next is tried. Antigravity takes only its own tiers.
+ * with that name, so the next is tried. Antigravity takes only its own tiers; its docs
+ * name them for an agent's file and not for a call, where it may ignore one.
  * Codex: written into the builder's file when the account lists it.
  * No entry means the tool's own default, on purpose: OpenCode's models are the
  * person's own choice of provider, and in Kiro a model the plan lacks fails the
@@ -48,7 +49,8 @@ export const defaultModelOf = (agent) => DEFAULT_MODEL_BY_AGENT[String(agent ?? 
 export function missingModelReason(input, { inClaudeCode }) {
   if (!inClaudeCode || !['Task', 'Agent'].includes(String(input?.tool_name ?? ''))) return null;
   const agent = String(input?.tool_input?.subagent_type ?? '');
-  const model = defaultModelOf(agent);
+  // Without our prefix it is the person's own agent.
+  const model = agent.startsWith('ua:') ? defaultModelOf(agent) : null;
   if (!model || String(input?.tool_input?.model ?? '').trim()) return null;
   return `${agent} starts on the model its call names, and this call names none. Make the same call again with model: "${model}" added (its default), or "haiku" or "opus" when ua-change § Build it directly says so.`;
 }

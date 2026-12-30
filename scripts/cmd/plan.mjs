@@ -7,7 +7,7 @@ import { AGENTS_BY_KIND, DEFAULT_MODE, ENTITY_TYPES, UaError, actorsMatch, agent
 import { propose } from "./plan-propose.mjs";
 import { AGENTS_AT_ONCE, BATCH_LIMITS, isAgentName, pickBatches, waitsUntil } from "../lib/batches.mjs";
 import { dispatchMessage, confirmQuestion, reportCommand, memoryCommand, sendCalls } from "../lib/dispatch-message.mjs";
-import { hasClaudeMarker } from "../lib/client-host.mjs";
+import { inClaudeCode } from "../lib/client-host.mjs";
 import { knownEnvironment } from "../platform/user-context.mjs";
 import { isUaPlan, parseFrontmatter, parseMemory, parsePlan, renderFrontmatter, renderPlan } from "../lib/formats.mjs";
 import { addSectionLines } from "../lib/spec-markdown.mjs";
@@ -1336,7 +1336,7 @@ async function readyAndMark(ctx, planId, flags = {}) {
   // without its environment.
   const environment = knownEnvironment(ctx.state.tenant);
   const calls = marked.flatMap((batch) => sendCalls({ ...batch, agentId: agentIds[batch.agentName],
-    host: ctx.state.tenant, environment, askBeforeDeploy: askPolicy(meta), pluginRoot: PLUGIN_ROOT, modelInCall: hasClaudeMarker(),
+    host: ctx.state.tenant, environment, askBeforeDeploy: askPolicy(meta), pluginRoot: PLUGIN_ROOT, modelInCall: inClaudeCode(),
     description: `${batch.agentName}: ${String(batch.tasks[0].entity?.name ?? batch.tasks[0].title).replaceAll('"', "'")}` }));
   const tally = counts(after);
   const data = { status, counts: tally, progress: progressLine(after) + (hold ? QUALITY_PENDING : ""), send, ask, notSent, busy: picked.busy,

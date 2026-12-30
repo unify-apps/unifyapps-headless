@@ -25,7 +25,7 @@ import { UA_HOME } from './lib/session-paths.mjs';
 import { checkoutContaining } from './folder/code-checkout.mjs';
 import { canonicalAgent } from './codex/host-events.mjs';
 import { HOST_FOLDER_FILES } from './folder/host-files.mjs';
-import { clientHost, hasClaudeMarker, UNIFYAPPS_HOST } from './lib/client-host.mjs';
+import { clientHost, inClaudeCode, UNIFYAPPS_HOST } from './lib/client-host.mjs';
 import { missingModelReason } from './lib/agent-models.mjs';
 
 // Files that run code or steer Claude in a later session. Blocked at any depth.
@@ -373,7 +373,7 @@ async function main() {
   let input = null, reason;
   try {
     input = JSON.parse(text);
-    reason = denyReason(input) ?? startCheckDenyReason(input) ?? missingModelReason(input, { inClaudeCode: hasClaudeMarker() });
+    reason = denyReason(input) ?? startCheckDenyReason(input) ?? missingModelReason(input, { inClaudeCode: inClaudeCode() });
   } catch {
     // Fail closed for a builder, open for everyone else: a broken guard must
     // never let a builder through, and must never block the person's own work.

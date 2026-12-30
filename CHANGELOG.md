@@ -8,7 +8,8 @@ Notable changes to UnifyApps Headless.
   Claude Sonnet in Claude Code, and the main session may pick Haiku or Opus for
   one call. Other agents use their own model of that level: Copilot is told to
   start it with Claude Sonnet 5.5, then GPT-6.2 Sol, then no model, when the
-  plan lacks one; Antigravity with its `pro` tier; Codex gets GPT-6.2 Sol when
+  plan lacks one; Antigravity is asked for its `pro` tier, and runs it on its
+  own default if it takes no model in the call; Codex gets GPT-6.2 Sol when
   the account lists it. OpenCode, Kiro and Gemini CLI keep their own default.
 - GitHub Copilot: the note that says where the plugin is and what the Claude
   Code tool names in the skills mean there now reaches the model. Copilot

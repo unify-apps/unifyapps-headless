@@ -423,6 +423,14 @@ try {
     const call = { tool_name: 'Agent', tool_input: { subagent_type: `ua:${name}` } };
     if (!missingModelReason(call, { inClaudeCode: true })) problems.push(`${name}: a call with no model was let through in Claude Code`);
     if (missingModelReason(call, { inClaudeCode: false })) problems.push(`${name}: a call with no model was refused in another tool`);
+    // The hook itself, as each tool runs it. Copilot started from a Claude Code shell carries both markers.
+    const bare = Object.fromEntries(Object.entries(process.env).filter(([key]) => !/^(CLAUDE|CODEX_|COPILOT_)/u.test(key)));
+    const guard = (env, input = {}) => spawnSync(process.execPath, [path.join(root, 'scripts', 'tool-guard.mjs')], { encoding: 'utf8', env: { ...bare, ...env },
+      input: JSON.stringify({ ...call, tool_input: { ...call.tool_input, ...input } }) }).stdout.includes('names none');
+    if (!guard({ CLAUDECODE: '1' })) problems.push(`${name}: the guard hook let a call with no model through in Claude Code`);
+    if (guard({ CLAUDECODE: '1' }, { model: 'haiku' })) problems.push(`${name}: the guard hook refused a call that names a model`);
+    if (guard({ CLAUDECODE: '1' }, { subagent_type: name })) problems.push(`${name}: the guard hook refused a person's own agent of that name`);
+    for (const env of [{ COPILOT_CLI: '1' }, { COPILOT_CLI: '1', CLAUDECODE: '1' }, { CODEX_THREAD_ID: 'x', CLAUDECODE: '1' }]) if (guard(env)) problems.push(`${name}: the guard hook refused a call under ${Object.keys(env).join(' and ')}`);
   }
   record(`${count} builders are written out for Codex, OpenCode and Copilot`, problems.length === 0, problems.slice(0, 8).join('\n        '));
 } catch (error) {
