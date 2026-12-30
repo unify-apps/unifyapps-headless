@@ -4,6 +4,15 @@ Notable changes to UnifyApps Headless.
 
 ## Unreleased
 
+- `fde-agent` (objects, records, connectors, APIs, people and roles) starts on
+  Claude Sonnet in Claude Code, and the main session may pick Haiku or Opus for
+  one call. Other agents use their own model of that level: Copilot is told to
+  start it with Claude Sonnet 5.5, then GPT-6.2 Sol, then no model, when the
+  plan lacks one; Antigravity with its `pro` tier; Codex gets GPT-6.2 Sol when
+  the account lists it. OpenCode, Kiro and Gemini CLI keep their own default.
+- GitHub Copilot: the note that says where the plugin is and what the Claude
+  Code tool names in the skills mean there now reaches the model. Copilot
+  dropped it, because it reads a hook's text from another place.
 - Sign-in is through the browser only. Pasting the `_at` cookie and
   `login.mjs --manual` are gone. `--extra-cookies` takes no `_at`, and saves a
   proxy's cookies also when there is no sign-in yet.

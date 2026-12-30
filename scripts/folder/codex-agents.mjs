@@ -4,13 +4,12 @@
 // Files are named `ua-<builder>.toml` and start with a marker line, so a
 // rewrite or an uninstall never touches anyone else's agents.
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
-import { codexAgent, pluginAgents, pluginSkills } from './agent-targets.mjs';
+import { codexAgent, codexHome, pluginAgents, pluginSkills } from './agent-targets.mjs';
 
 const PREFIX = 'ua-';
 const MARKER = '# UnifyApps Headless.';
-export const codexAgentsDir = () => path.join(process.env.CODEX_HOME || path.join(os.homedir(), '.codex'), 'agents');
+export const codexAgentsDir = () => path.join(codexHome(), 'agents');
 
 /** Each builder's TOML, with the plugin's folder written into it. */
 export function codexAgentFiles(pluginRoot) {

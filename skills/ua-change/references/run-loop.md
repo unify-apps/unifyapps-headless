@@ -18,7 +18,7 @@ send:
     add --spread once, when the person asked for this plan's work to run in parallel: each fde, automation and agent-builder batch then holds one task
   exit 5 (R.status is terminal) → if interrupted, say PLAN_INTERRUPTED; otherwise report R.status as recorded; stop without plan finish and without sending work
   exit 6 → say PLATFORM_UNREACHABLE; stop (the plan stays in_progress and resumable)
-  do what R.next says, in order, and copy each call exactly as written:
+  do what R.next says, in order, and copy each call exactly as written (only the `model` of an fde-agent call may change, as ua-change § Build it directly says):
     Agent(...) and SendMessage(...) lines → make all of them in ONE message; keep the agentId each Agent(...) result gives, with its name, for the next plan ready
     "If that send fails: Agent(...)" → make that call only when the SendMessage above it fails, with that SendMessage's message as its prompt
     "Ask the person ..." lines (the questions in R.ask) → one AskUserQuestion for all of them; record each answer with the command its line names; go to send

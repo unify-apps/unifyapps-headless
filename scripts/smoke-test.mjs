@@ -202,6 +202,11 @@ try {
   if (opened.stdout.trim() !== sid) problems.push(`setup under Copilot opened the solution under "${opened.stdout.trim()}" ${opened.stderr.trim().split('\n')[0] ?? ''}`);
   if (context({ COPILOT_AGENT_SESSION_ID: sid }) !== 'e_0123456789abcdef01234567') problems.push('the bridge in another folder did not find the solution by the Copilot session id');
   if (context({ COPILOT_AGENT_SESSION_ID: sid, CLAUDE_CODE_SESSION_ID: 'claude-own-1' }) !== 'none') problems.push('a Claude session id did not win over the Copilot one');
+  // Copilot takes a hook's text from the top level only, Claude Code from the nested place.
+  const started = (env) => JSON.parse(spawnSync(process.execPath, [path.join(root, 'scripts', 'hooks.mjs')], { cwd: folderB, encoding: 'utf8', env: { ...base, UA_HOME: ua, UA_FAKE: '1', ...env },
+    input: JSON.stringify({ hook_event_name: 'SessionStart', source: 'new', session_id: sid, cwd: folderB }) }).stdout || '{}');
+  if (!/installed in this GitHub Copilot[\s\S]*Start fde-agent with model/u.test(started({ COPILOT_CLI: '1' }).additionalContext ?? '')) problems.push('Copilot does not get the note where it reads one');
+  if ('additionalContext' in started({ CLAUDECODE: '1' })) problems.push('Claude Code was sent the Copilot note');
   fs.rmSync(probe, { recursive: true, force: true });
   record('under Copilot, setup and the tenant tools share one session, whatever folder Copilot starts them in', problems.length === 0, problems.join('\n        '));
 } catch (error) {
@@ -395,6 +400,29 @@ try {
       const named = rule.split(/,| and /u).map((part) => part.trim()).filter(Boolean);
       if (named.length !== new Set(named).size) problems.push(`${agent.name} (${label}): a server is named twice`);
     }
+  }
+  // A tool gets a model only under its own name for it: Claude's names fail or
+  // hide the builder there. Codex takes one only when the account lists it.
+  const { agentContext } = await import(new URL('./lib/agent-context.mjs', import.meta.url));
+  const { DEFAULT_MODEL_BY_AGENT, missingModelReason } = await import(new URL('./lib/agent-models.mjs', import.meta.url));
+  const { sendCalls } = await import(new URL('./lib/dispatch-message.mjs', import.meta.url));
+  for (const name of Object.keys(DEFAULT_MODEL_BY_AGENT)) {
+    const text = fs.readFileSync(path.join(dir, `${name}.md`), 'utf8');
+    if (/^model:/mu.test(text.split('\n---\n')[0])) problems.push(`${name}: its file names a model, which Antigravity and Copilot read as it is`);
+    const agent = targets.parseAgent(text);
+    const codexModel = (models) => /^model = "(.+)"$/mu.exec(targets.codexAgent(agent, { models }))?.[1] ?? null;
+    if (codexModel(['gpt-6.2-sol']) !== 'gpt-6.2-sol') problems.push(`${name} (codex): its model was not written`);
+    if (codexModel(['gpt-6-luna']) !== null) problems.push(`${name} (codex): was given a model the account does not have`);
+    const note = (tool) => agentContext(tool, root).split('\n').find((line) => line.startsWith(`- Start ${name} with model `)) ?? '';
+    if (!/with model claude-sonnet-5\.5\. .*with model gpt-6\.2-sol, then with no model/u.test(note('copilot'))) problems.push(`${name} (copilot): the note does not give its models in order`);
+    if (!/with model pro\. .*with no model/u.test(note('antigravity'))) problems.push(`${name} (antigravity): the note does not give its model`);
+    for (const tool of ['codex', 'kiro', 'gemini', 'unifyapps']) if (note(tool)) problems.push(`${name} (${tool}): was told to name a model`);
+    const batch = { agent: name, agentName: 'p1', messageFile: '/w/m.md', description: 'd', host: 'acme.uat.unifyapps.com', pluginRoot: '/p', tasks: [{ id: 't1', kind: 'object', title: 'Orders' }] };
+    if (!sendCalls({ ...batch, modelInCall: true })[0].includes('model: "sonnet"')) problems.push(`${name}: its call in Claude Code names no model`);
+    if (sendCalls(batch)[0].includes('model:')) problems.push(`${name}: its call names Claude's model in another tool`);
+    const call = { tool_name: 'Agent', tool_input: { subagent_type: `ua:${name}` } };
+    if (!missingModelReason(call, { inClaudeCode: true })) problems.push(`${name}: a call with no model was let through in Claude Code`);
+    if (missingModelReason(call, { inClaudeCode: false })) problems.push(`${name}: a call with no model was refused in another tool`);
   }
   record(`${count} builders are written out for Codex, OpenCode and Copilot`, problems.length === 0, problems.slice(0, 8).join('\n        '));
 } catch (error) {

@@ -323,8 +323,8 @@ export async function main() {
     // GitHub Copilot runs this same hook, and sets COPILOT_CLI and
     // COPILOT_PLUGIN_ROOT for it; its shell, unlike Claude Code's, has no
     // CLAUDE_PLUGIN_ROOT, so the model is told the plugin's folder.
-    if (event.hook_event_name === 'SessionStart' && process.env.CLAUDECODE !== '1'
-      && (process.env.COPILOT_CLI === '1' || process.env.COPILOT_PLUGIN_ROOT)) {
+    const inCopilot = process.env.CLAUDECODE !== '1' && (process.env.COPILOT_CLI === '1' || Boolean(process.env.COPILOT_PLUGIN_ROOT));
+    if (event.hook_event_name === 'SessionStart' && inCopilot) {
       lines.unshift(agentContext('copilot', path.resolve(fileURLToPath(new URL('..', import.meta.url)))));
     }
     if (event.hook_event_name === 'SessionStart') {
@@ -343,6 +343,8 @@ export async function main() {
     if (lines.length) {
       const before = output?.hookSpecificOutput?.additionalContext;
       output = { hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: [before, ...lines].filter(Boolean).join('\n') } };
+      // Copilot reads the note only here, and drops Claude Code's nested one without a word (CLI 1.0.129).
+      if (inCopilot) output.additionalContext = output.hookSpecificOutput.additionalContext;
     }
     const notice = [updateRequired ? updateLine : null, modelNotice(event)].filter(Boolean).join('\n');
     if (notice) output = { ...output, systemMessage: notice };

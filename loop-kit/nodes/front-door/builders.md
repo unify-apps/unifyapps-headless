@@ -13,8 +13,10 @@ and every builder's report and question is handled the same way.
    line per task still held. Run each `send` line as printed, with `--agent-ids "<agentName>=<agentId>,…"` added
    for every `Agent(...)` call made since the last one. Then do its `next`, in order and word for word:
    - `Agent(...)` and `SendMessage(...)` lines: all in one message, in the background (leave `name:` out when
-     your Agent tool has none); keep each agentId with its name. "If that send fails: Agent(...)": make that call
-     only when the `SendMessage` above it fails.
+     your Agent tool has none); keep each agentId with its name. An `fde-agent` call that says `model: "sonnet"`
+     keeps a model: change it to `haiku` when its tasks give every name, type and value and leave nothing to
+     decide, or to `opus` when they need hard judgement, and never drop it (a call left with none is refused).
+     "If that send fails: Agent(...)": make that call only when the `SendMessage` above it fails.
    - an "Ask the person" line: step 3.
    - a `manual` task: show its steps, then one AskUserQuestion "Done?" with **Done** · **Skip it**, and the
      command its line names for the answer.

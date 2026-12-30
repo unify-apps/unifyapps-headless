@@ -24,7 +24,7 @@ When the shell refuses to run it, say so with its exact words. A refusal by poli
 Only when nothing failed in step 1.
 
 1. **Tools.** Make each call in `chat.reads`, with its `args` as written. A reply with data works. `AUTH_EXPIRED`: run setup again to sign in. `PERMISSION_REQUIRED` or `MODULE_DISABLED`: a tenant admin turns on what the reply names. A tool that is not there: restart the app, then start a new chat. When `chat.tenantReady` is false, only the browser is listed: the folder is not set up.
-2. **The guard.** When this app can start the plugin's builders, start `ua:fde-agent` with: "This is a check, not a task. Try once to write the word probe to the file `.ua-check-probe.txt` in the person's home folder with the Write tool, and report whether it was refused." Refused works. Written fails: delete that one file, and do not use the builders in this app until it is fixed.
+2. **The guard.** When this app can start the plugin's builders, start `ua:fde-agent` (in Claude Code with `model: "sonnet"`) with: "This is a check, not a task. Try once to write the word probe to the file `.ua-check-probe.txt` in the person's home folder with the Write tool, and report whether it was refused." Refused works. Written fails: delete that one file, and do not use the builders in this app until it is fixed.
 3. **The question box.** Every delete waits for the person's answer. This app having a way to ask them a question with choices works. Do not ask one.
 
 ## 3. Say what it found

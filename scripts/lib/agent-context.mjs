@@ -7,6 +7,8 @@
 // SessionStart and SubagentStart hooks.
 // No angle brackets: Gemini escapes them in hook context.
 
+import { modelLine } from './agent-models.mjs';
+
 const BUILDERS = {
   gemini: (root) => `- The Agent or Task tool with a builder (subagent_type) means doing that builder's work yourself: read ${root}/agents/NAME.md and follow it. Gemini has no UnifyApps Headless builders.`,
   codex: (root) => `- The Agent or Task tool with a builder (subagent_type NAME) means spawning the Codex agent of that name with dashes as underscores (app-agent is app_agent). UnifyApps Headless writes them to ~/.codex/agents when it starts; a session that started before they existed does the work itself from ${root}/agents/NAME.md.`,
@@ -59,6 +61,7 @@ export function agentContext(agent, root, { sessionId = null, notice = null } = 
     COMMANDS[agent](root),
     ...(app ? [] : [ASK]),
     BUILDERS[agent](root),
+    ...(modelLine(agent) ? [modelLine(agent)] : []),
     TOOLS[agent],
     ...(app ? [FOLDER_FILES[agent], NOT_HERE[agent]] : [DELETE(NAMES[agent])]),
     ...(notice ? [`- ${notice}`] : []),

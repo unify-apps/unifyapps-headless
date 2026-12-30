@@ -1,6 +1,7 @@
 /** Builds the message a builder agent reads for one batch, and the calls that send it. Pure: it takes the values and returns the text. The words of the rules and the report steps come from dispatch-template.md, passed in as text. */
 import { deleteGateText, isRelease, norm, releaseAction, waitsForYes } from "./contracts.mjs";
 import { specSections } from "./spec-markdown.mjs";
+import { defaultModelOf } from "./agent-models.mjs";
 import { MAX_REVIEW_FIXES, findingLine, planLineKinds, qualitiesLine, regionLine } from "./page-jobs.mjs";
 
 // The spec sections a task's lines come from. A spec has READ rows, a Contract
@@ -256,10 +257,15 @@ export function sendPrompt({ agentName, host, environment, tasks, askBeforeDeplo
  * the ones in the 29-30 Sept 2026 bug reports did not). If the send fails,
  * the same file goes to a new agent. A session with no SendMessage at all says
  * so once (plan ready --no-resume), and then no batch is a resume.
+ *
+ * `modelInCall`: the tool running this takes a model in the call that starts an
+ * agent (Claude Code). The call then says the agent's default model, when it has
+ * one (lib/agent-models.mjs): the main session keeps it or picks another.
  */
-export function sendCalls({ agent, agentName, agentId, resume, messageFile, description, host, environment, tasks, askBeforeDeploy, pluginRoot }) {
+export function sendCalls({ agent, agentName, agentId, resume, messageFile, description, host, environment, tasks, askBeforeDeploy, pluginRoot, modelInCall = false }) {
   const prompt = sendPrompt({ agentName, host, environment, tasks, askBeforeDeploy, messageFile, pluginRoot });
-  const start = (text) => `Agent(subagent_type: "ua:${agent}", name: "${agentName}", description: "${description}", prompt: ${text})`;
+  const model = modelInCall && defaultModelOf(agent) ? `model: "${defaultModelOf(agent)}", ` : '';
+  const start = (text) => `Agent(subagent_type: "ua:${agent}", ${model}name: "${agentName}", description: "${description}", prompt: ${text})`;
   if (!resume) return [start(`"${prompt}"`)];
   // The prompt is long, so the fallback names it instead of carrying it twice.
   return [`SendMessage(to: "${agentId || agentName}", message: "${prompt}")`, `If that send fails: ${start("the same message")}`];

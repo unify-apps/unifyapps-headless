@@ -65,8 +65,10 @@ A new page of a no-code app, or one whose layout changes, loads `app-page-planne
 
    ```text
    Agent(subagent_type: "ua:<fde-agent|automation-agent|app-agent|agent-builder|code-app-agent|graph-agent|data-agent>", run_in_background: true,
-     description: "<agent>: <entity name>", prompt: <the brief below>)
+     model: "sonnet" (`fde-agent` in Claude Code only), description: "<agent>: <entity name>", prompt: <the brief below>)
    ```
+
+   **The model.** In Claude Code `fde-agent` starts on Sonnet: its call says `model: "sonnet"`. Keep it, or change it for that one call, judged by the brief you wrote, never by how the person worded the ask: `haiku` when the brief gives every name, type and value and leaves nothing to decide, `opus` when the work needs hard judgement the brief cannot settle. Keep `sonnet` when you are unsure. Never drop it: an `fde-agent` call that names no model is refused, and says so. A failed call is no reason for a bigger model: the builder reads the error and tries again. In any other tool, name the model this session's UnifyApps Headless note gives for `fde-agent`, and none when it gives none.
 
    Before each one, run `task update --sent "<the piece>" --entity "<name or id>" [--entity-id <id>] --agent <agent>-<entity slug> --json`, with `--entity-id` whenever you know the id of an entity you named, so a later piece sent by its id finds the same builder. It records the piece and makes that builder's own work folder, which goes in the brief. Keep the agentId the `Agent` call returns: an answer or a fix goes back to that agent. Once every piece is started, follow [open the preview](#open-the-preview); it says when to skip.
 

@@ -22,8 +22,10 @@
  * project, so `copilotInstructions()` returns the block to hand them instead.
  */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { modelsIn } from '../lib/agent-models.mjs';
 import { assertHome, atomicFile } from '../lib/session-paths.mjs';
 import { nodeCommand } from '../lib/node-launch.mjs';
 
@@ -223,12 +225,27 @@ function scopeRule(agent) {
 const tomlString = (value) => `"""\n${String(value).replace(/\\/gu, '\\\\').replace(/"""/gu, '\\"\\"\\"')}\n"""`;
 const yamlString = (value) => `'${String(value).replaceAll("'", "''")}'`;
 
-/** Codex: one TOML file per agent, in `.codex/agents/`. */
-export function codexAgent(agent, { skillsDir = SHARED_SKILLS_DIR, skillPath = (skill) => `${skillsDir}/${skill}` } = {}) {
+export const codexHome = () => process.env.CODEX_HOME || path.join(os.homedir(), '.codex');
+
+/** The models Codex last listed for this account. Empty before its first run. */
+function codexModels() {
+  try { return JSON.parse(fs.readFileSync(path.join(codexHome(), 'models_cache.json'), 'utf8')).models.map((model) => model.slug); } catch { return []; }
+}
+
+/**
+ * Codex: one TOML file per agent, in `.codex/agents/`.
+ *
+ * Codex sends a file's model as it is, so one this account lacks would fail
+ * every builder: it is written only when Codex lists it. The effort goes with
+ * it because Codex refuses a builder whose model lacks the session's effort.
+ */
+export function codexAgent(agent, { skillsDir = SHARED_SKILLS_DIR, skillPath = (skill) => `${skillsDir}/${skill}`, models = codexModels() } = {}) {
+  const model = modelsIn('codex', agent.name).find((name) => models.includes(name));
   const skills = agent.skills.map((skill) => `\n[[skills.config]]\npath = "${skillPath(skill)}"\nenabled = true\n`).join('');
   return `# UnifyApps Headless. Written by /ua:setup; edits are replaced on the next run.\n`
     + `name = "${agent.name.replace(/-/gu, '_')}"\n`
     + `description = ${tomlString(agent.description)}\n`
+    + (model ? `model = "${model}"\nmodel_reasoning_effort = "medium"\n` : '')
     + `developer_instructions = ${tomlString(`${scopeRule(agent)}\n${agent.body}`)}\n`
     + `\n[features]\nshell_tool = true\n${skills}`;
 }
