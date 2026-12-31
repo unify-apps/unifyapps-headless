@@ -4,6 +4,7 @@ Notable changes to UnifyApps Headless.
 
 ## Unreleased
 
+- `/ua:automation-review` now weighs performance beside correctness and security: two new script rules flag a fetch-all that only feeds a distinct value list and a scheduled fetch-all with no filter (64 to 66 rules), a per-item call in a data-driven loop is high severity, the report has its own `Performance` block with the slowest steps of recent runs (with a `, last pass only` marker for steps inside a loop), and each performance fix links to the performance skill section that owns the rewrite.
 - Sign-in is through the browser only. Pasting the `_at` cookie and
   `login.mjs --manual` are gone. `--extra-cookies` takes no `_at`, and saves a
   proxy's cookies also when there is no sign-in yet.

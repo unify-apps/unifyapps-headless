@@ -1,0 +1,92 @@
+{
+  "name": "Scheduled job fetches every order with no timestamp filter",
+  "nodes": [
+    {
+      "context": {
+        "appName": "schedule",
+        "resourceVersion": 90,
+        "resourceName": "schedule_default",
+        "type": "APPLICATION"
+      },
+      "debug": false,
+      "dirty": false,
+      "fallbackMode": "STOP",
+      "groupId": "_root-1",
+      "id": "n_start",
+      "inputs": {
+        "cron": "INTERVAL",
+        "frequency": "DAYS",
+        "interval": 1
+      },
+      "skip": false,
+      "subTitle": "Run daily",
+      "title": "Run daily",
+      "type": "START",
+      "trigger": {
+        "type": "SCHEDULED"
+      }
+    },
+    {
+      "context": {
+        "appName": "storage_by_unifyapps",
+        "resourceVersion": 90,
+        "resourceName": "storage_by_unifyapps_fetch_records",
+        "type": "APPLICATION"
+      },
+      "debug": false,
+      "dirty": false,
+      "fallbackMode": "STOP",
+      "groupId": "_root-1",
+      "id": "n_fetch",
+      "inputs": {
+        "object_type": "e_order",
+        "numberOfRecordsToFetch": "MULTIPLE",
+        "page": {
+          "limit": 500
+        }
+      },
+      "skip": false,
+      "subTitle": "Fetch orders",
+      "title": "Fetch orders",
+      "type": "ACTION"
+    },
+    {
+      "context": {
+        "appName": "callables",
+        "resourceVersion": 90,
+        "resourceName": "callables_return_to_automation",
+        "type": "APPLICATION"
+      },
+      "debug": false,
+      "dirty": false,
+      "fallbackMode": "STOP",
+      "groupId": "_root-1",
+      "id": "n_stop",
+      "inputs": {
+        "result": {
+          "success": true
+        }
+      },
+      "skip": false,
+      "subTitle": "Return",
+      "title": "Return",
+      "type": "STOP"
+    }
+  ],
+  "edges": [
+    {
+      "fromNodeId": "n_start",
+      "toNodeId": "n_fetch",
+      "type": "next",
+      "priority": 0,
+      "skip": false
+    },
+    {
+      "fromNodeId": "n_fetch",
+      "toNodeId": "n_stop",
+      "type": "next",
+      "priority": 0,
+      "skip": false
+    }
+  ]
+}

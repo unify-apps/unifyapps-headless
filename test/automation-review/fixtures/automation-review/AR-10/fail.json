@@ -1,0 +1,104 @@
+{
+  "name": "Env variable in lower case",
+  "nodes": [
+    {
+      "context": {
+        "appName": "callables",
+        "resourceVersion": 90,
+        "resourceName": "callables_from_automation",
+        "type": "APPLICATION"
+      },
+      "debug": false,
+      "dirty": false,
+      "fallbackMode": "STOP",
+      "groupId": "_root-1",
+      "id": "n_start",
+      "inputs": {
+        "setup": {
+          "additionalProperties": false,
+          "properties": {
+            "order_id": {
+              "title": "order_id",
+              "type": "string"
+            }
+          },
+          "required": [],
+          "type": "object"
+        }
+      },
+      "skip": false,
+      "subTitle": "Callable",
+      "title": "Trigger via automation",
+      "type": "START",
+      "trigger": {
+        "type": "CALLABLE"
+      }
+    },
+    {
+      "context": {
+        "appName": "variable_by_unifyapps",
+        "resourceVersion": 90,
+        "resourceName": "variable_by_unifyapps_update_variables",
+        "type": "APPLICATION"
+      },
+      "debug": false,
+      "dirty": false,
+      "fallbackMode": "STOP",
+      "groupId": "_root-1",
+      "id": "n_url",
+      "inputs": {
+        "variables": [
+          {
+            "value": "{{ __ENV__.outputs.base_URL }}/orders"
+          }
+        ]
+      },
+      "skip": false,
+      "subTitle": "Build order url",
+      "title": "Update variables",
+      "type": "ACTION"
+    },
+    {
+      "context": {
+        "appName": "callables",
+        "resourceVersion": 90,
+        "resourceName": "callables_return_to_automation",
+        "type": "APPLICATION"
+      },
+      "debug": false,
+      "dirty": false,
+      "fallbackMode": "STOP",
+      "groupId": "_root-1",
+      "id": "n_stop",
+      "inputs": {
+        "result": {
+          "success": true
+        }
+      },
+      "skip": false,
+      "subTitle": "Return",
+      "title": "Respond to automation",
+      "type": "STOP"
+    }
+  ],
+  "edges": [
+    {
+      "fromNodeId": "n_start",
+      "toNodeId": "n_url",
+      "type": "next",
+      "priority": 0,
+      "skip": false
+    },
+    {
+      "fromNodeId": "n_url",
+      "toNodeId": "n_stop",
+      "type": "next",
+      "priority": 0,
+      "skip": false
+    }
+  ],
+  "settings": {
+    "enableNodeLevelLogging": false,
+    "enableRunLogging": false
+  }
+}

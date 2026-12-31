@@ -14,8 +14,8 @@ scripts left for a reader and writes the report. It works from the saved files o
    > call and change no file. The folder `<RUN>` holds `definition.json` (the automation), `callees/<id>.json` (each
    > automation it calls), `review.json` (the scripts' findings, and `facts` for each automation: its steps, code
    > steps, loops, reads, writes, callees and branches, and under `tenant` the run history, the APIs' policies and
-   > the objects' indexes) and `script.txt` (the scripts' printed verdict, findings, `Needs a read` list and
-   > `Not verified` list).
+   > the objects' indexes; `performance` holds the slowest steps when there is timing) and `script.txt` (the scripts'
+   > printed verdict, findings, `Performance` block, `Needs a read` list and `Not verified` list).
    >
    > First read `<K>/references/rulebook.md` in full. Then judge: every line under `Needs a read`, against the step
    > it names; every rule under "Rules a reader judges", using `facts` to find the steps each rule is about; the

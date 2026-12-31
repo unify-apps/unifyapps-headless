@@ -28,6 +28,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { withRefs } from './performance.mjs';
+
 export const SEV_ORDER = { ERROR: 0, HIGH: 1, MEDIUM: 2, LOW: 3, INFO: 4 };
 export const SEV_RANK = { ERROR: 'block', HIGH: 'block', MEDIUM: 'review', LOW: 'note', INFO: 'note' };
 
@@ -390,7 +392,7 @@ export function lint(wf, bundle = null) {
       title: get(n, 'title') ?? null,
       resource: res(n),
       message,
-      fix,
+      fix: withRefs(rule, fix),
     });
   };
 
@@ -589,7 +591,7 @@ export function lint(wf, bundle = null) {
       if (isNumber(batchSize) && batchSize > 1000) {
         add('BP_BATCH_TOO_BIG', 'MEDIUM', n,
           `batchSize=${whole(batchSize)}`,
-          'keep it <= 1000; large batches are one blocking unit and blow the per-execution resource budget');
+          'keep the batch size at or under 1000');
       }
     }
 
@@ -616,9 +618,7 @@ export function lint(wf, bundle = null) {
         add('BP_BATCH_CALL_UNBOUNDED', reads.length ? 'MEDIUM' : 'LOW', n,
           `batch call over a run-time list (${source.trim().slice(0, 60)}): every item starts a child at once, `
           + 'with no cap' + (reads.length ? `; each child runs ${reads.join(', ')}` : ''),
-          'cap it: page the list through a for-each loop with a batchSize, or bound the list where it is '
-          + 'built. distributeWorkflowLoad (CHECK_23) spreads the children over pods but does not cap them. '
-          + 'Every extra trigger starts the whole batch again, so a few at once can overload the database the children read');
+          'cap the fan-out by chunking the list before the batch call');
       }
     }
 

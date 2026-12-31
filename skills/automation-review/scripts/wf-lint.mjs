@@ -21,6 +21,7 @@ import {
   asText, compareText, containers, findWorkflow, get, isDict, isNumber, load, mostCommon, nameOf, or, parseArgs, repr,
   res, runCli, truthy, UsageError,
 } from './wf-review.mjs';
+import { withRefs } from './performance.mjs';
 
 export { findWorkflow, res, nameOf, load, containers };
 
@@ -59,15 +60,59 @@ export const DATA_SOURCES = ['storage_by_unifyapps_fetch_records', 'standard_ent
   'analytics_by_unifyapps_query_reports', 'analytics_by_unifyapps_execute_query',
   'custom_http_endpoint_execute', 'salesforce_execute_soql', 'storage_by_unifyapps_semantic_query_records'];
 
-/** True when the loop iterates records or rows (a list from a fetch, query or HTTP node) or pages (loop_while). */
-export function dataDriven(loopId, byId) {
+/** True when the loop iterates records or rows or pages (loop_while), directly or from an enclosing data-driven loop. */
+export function dataDriven(loopId, byId, seen = new Set()) {
+  if (seen.has(loopId)) return false;
+  seen.add(loopId);
   const loop = or(get(byId, loopId), {});
   if (res(loop) === 'loop_while') return true;
   const source = asText(or(get(or(get(loop, 'inputs'), {}), 'listSource'), ''));
+  const ancestors = enclosingLoops(loop, byId);
   for (const match of source.matchAll(/\{\{\s*([\p{L}\p{N}_-]+)\.outputs/gu)) {
-    if (DATA_SOURCES.includes(res(get(byId, match[1]) ?? {}))) return true;
+    const ref = match[1];
+    if (DATA_SOURCES.includes(res(get(byId, ref) ?? {}))) return true;
+    if (ancestors.includes(ref) && dataDriven(ref, byId, seen)) return true;
   }
   return false;
+}
+
+/** Fixed page limit of the fetch feeding the loop's list, or null when it is missing, dynamic or not a fetch. */
+export function fetchLimit(loopId, byId, seen = new Set()) {
+  if (seen.has(loopId)) return null;
+  seen.add(loopId);
+  const loop = or(get(byId, loopId), {});
+  const source = asText(or(get(or(get(loop, 'inputs'), {}), 'listSource'), ''));
+  const ancestors = enclosingLoops(loop, byId);
+  for (const match of source.matchAll(/\{\{\s*([\p{L}\p{N}_-]+)\.outputs/gu)) {
+    const ref = match[1];
+    const nodeRef = get(byId, ref) ?? {};
+    if (res(nodeRef) === 'storage_by_unifyapps_fetch_records') {
+      const page = get(or(get(nodeRef, 'inputs'), {}), 'page');
+      const limit = isDict(page) ? get(page, 'limit') : undefined;
+      return typeof limit === 'number' && Number.isFinite(limit) ? limit : null;
+    }
+    if (ancestors.includes(ref)) {
+      const inner = fetchLimit(ref, byId, seen);
+      if (inner !== null) return inner;
+    }
+  }
+  return null;
+}
+
+/** Severity of a per-item HTTP or sub-automation call in a loop.
+ * A data-driven single-item loop is high when its list can grow past 200 rows (fixed fetch limit over 200,
+ * missing or run-time limit, or a for-each inside a paging loop_while) and medium when a fetch caps it at 200 or
+ * less. Loops that were not high before keep their old severity. */
+export function callLoopSeverity(loops, byId, hot, singleItemHot) {
+  if (!singleItemHot) return 'LOW';
+  for (const loopId of loops) {
+    const loop = or(get(byId, loopId), {});
+    if (res(loop) !== 'loop_for_each' || !dataDriven(loopId, byId)) continue;
+    if (enclosingLoops(loop, byId).some(ancestor => res(get(byId, ancestor) ?? {}) === 'loop_while')) return 'HIGH';
+    const limit = fetchLimit(loopId, byId);
+    if (limit === null || limit > 200) return 'HIGH';
+  }
+  return 'MEDIUM';
 }
 
 const LLM_RESOURCE = /(openai|azure_openai|litellm|anthropic|bedrock|gemini|call_llm|completion|invoke_agent)/;
@@ -79,7 +124,7 @@ export function lint(wf) {
   const out = [];
 
   const add = (rule, severity, n, message, fix) => {
-    out.push({ rule, severity, node: n ? get(n, 'id') ?? null : '-', resource: n ? res(n) : '-', message, fix });
+    out.push({ rule, severity, node: n ? get(n, 'id') ?? null : '-', resource: n ? res(n) : '-', message, fix: withRefs(rule, fix) });
   };
 
   for (const n of nodes) {
@@ -90,7 +135,8 @@ export function lint(wf) {
     const inLoop = loops.length > 0;
     const hot = loops.some(loop => dataDriven(loop, byId));
     const loopSeverity = hot ? 'HIGH' : 'LOW';
-    const subSeverity = hot ? 'MEDIUM' : 'LOW';
+    const singleItemHot = loops.some(loopId => res(get(byId, loopId) ?? {}) === 'loop_for_each'
+      && get(or(get(get(byId, loopId), 'inputs'), {}), 'repeatMode') !== 'BATCH' && dataDriven(loopId, byId));
 
     // --- wiring errors -------------------------------------------------
     if (r === 'callables_call_automation_batch' && type !== 'CALL_WORKFLOW') {
@@ -104,53 +150,49 @@ export function lint(wf) {
     if (inLoop && PER_RECORD_WRITES.has(r)) {
       add('PER_RECORD_WRITE_IN_LOOP', loopSeverity, n,
         `one storage write per iteration of loop ${loops[0]}`,
-        'collect rows in the loop (or transform the whole page in one groovy node) and write once '
-        + 'with storage_by_unifyapps_bulk_create_records / update_records by query');
+        'collect the rows and write them once with one bulk upsert');
     }
     if (inLoop && PER_RECORD_READS.has(r)) {
       add('N_PLUS_ONE_READ', loopSeverity, n,
         `storage read per iteration of loop ${loops[0]}`,
-        'read once before the loop (fetch with IN filter / get_records_by_ids) and look up from a map; '
-        + 'if it must stay, check the filter has an index (storage-index-audit)');
+        'fetch the related records once before the loop and join them by key');
     }
     if (inLoop && r === 'callables_call_automation') {
-      add('SEQUENTIAL_SUBFLOW_IN_LOOP', subSeverity, n,
+      let subflowSeverity;
+      if (get(inputs, 'synchronous') === false) subflowSeverity = 'LOW';
+      else if (singleItemHot) subflowSeverity = callLoopSeverity(loops, byId, hot, singleItemHot);
+      else subflowSeverity = hot ? 'MEDIUM' : 'LOW';
+      add('SEQUENTIAL_SUBFLOW_IN_LOOP', subflowSeverity, n,
         `sub-automation called once per iteration of loop ${loops[0]} (loops are strictly sequential)`,
-        'replace the loop + call with callables_call_automation_batch over the list '
-        + '(distributeWorkflowLoad=true in multi-pod envs), chunked by an outer loop_while if the list is large');
+        'call the sub-automation in bounded chunks with a batch callable');
     }
     if (inLoop && r === 'custom_http_endpoint_execute') {
-      add('HTTP_IN_LOOP', 'LOW', n, `HTTP call per iteration of loop ${loops[0]}`,
-        'use a bulk endpoint if the API has one, else parallelise via a batch sub-automation; '
-        + 'set requestTimeoutInSecs and a retryConfig');
+      add('HTTP_IN_LOOP', callLoopSeverity(loops, byId, hot, singleItemHot), n,
+        `HTTP call per iteration of loop ${loops[0]}`,
+        'use a bulk endpoint or a batch callable instead of one call per item');
     }
     if (inLoop && r === 'excel_by_unifyapps_append_files') {
       add('APPEND_IN_LOOP', 'HIGH', n, 'Excel append inside a loop re-reads/re-writes the growing file each pass',
-        'accumulate chunk fileDetails in a list variable inside the loop and run ONE append_files after it');
+        'collect the chunk files and append them once after the loop');
     }
 
     if (inLoop && (r === 'excel_by_unifyapps_write_list_to_sheet' || r === 'excel_by_unifyapps_list_to_excel_file')) {
       add('EXCEL_WRITE_IN_LOOP', hot ? 'HIGH' : 'MEDIUM', n,
         `Excel sheet write per iteration of loop ${loops[0]}`,
-        'each call rewrites the whole workbook zip, so page k costs O(rows written so far) -> O(N^2) '
-        + '(measured 3.1s + 4.7s*k per page; 336k rows would take ~18h). Append pages to a CSV '
-        + '(csv_by_unifyapps_append_list_to_csv_file, O(1) per row) and convert to XLSX once after the loop '
-        + '(~15 min for the same data), or write chunk files + ONE append_files');
+        'append pages with csv_by_unifyapps_append_list_to_csv_file and convert to XLSX once after the loop');
     }
     if (inLoop && typeof r === 'string' && r.includes('download')) {
       add('DOWNLOAD_IN_LOOP', hot ? 'MEDIUM' : 'LOW', n, `file download per iteration of loop ${loops[0]}`,
-        'if it is the same file, download once before the loop; a multi-MB payload re-read each pass is held '
-        + 'per iteration, so a large file over many iterations can use up the memory the run has');
+        'download the file once before the loop only if it is the same file');
     }
     if (inLoop && LLM_RESOURCE.test(r)) {
-      add('LLM_IN_LOOP', hot ? 'MEDIUM' : 'LOW', n, `LLM call per iteration of loop ${loops[0]}`,
-        'use a code node for deterministic work (parsing, mapping, formatting); for real LLM work batch several '
-        + 'items per prompt or fan out with a batch sub-automation, and cap the loop');
+      add('LLM_IN_LOOP', singleItemHot ? 'HIGH' : hot ? 'MEDIUM' : 'LOW', n,
+        `LLM call per iteration of loop ${loops[0]}`,
+        'batch several items into one prompt, or run the calls in a batch callable');
     }
     if (inLoop && r === 'analytics_by_unifyapps_execute_query' && /\bOFFSET\b/i.test(asText(or(get(inputs, 'query'), '')))) {
       add('DEEP_OFFSET_SQL_IN_LOOP', 'MEDIUM', n, 'SQL paged with OFFSET inside a loop',
-        'OFFSET re-scans every skipped row, so later pages get slower; page by key instead '
-        + '(WHERE key > :lastKey ORDER BY key LIMIT n) and make sure the loop ends when a page comes back short');
+        'page by a stable key instead of a deep OFFSET');
     }
     if (r === 'loop_while') {
       const condition = get(inputs, 'condition');
@@ -173,13 +215,11 @@ export function lint(wf) {
       }
       if (inLoop && isNumber(limit) && limit < 2000 && get(inputs, 'numberOfRecordsToFetch') !== 'SINGLE') {
         add('SMALL_PAGE_IN_LOOP', 'MEDIUM', n, `paging loop fetches ${Math.trunc(Number(limit))} rows per iteration`,
-          'raise the page (5k-50k) to cut per-iteration overhead; measure — beyond ~5k the win is per-chunk '
-          + 'upload/append overhead, transform/write time scales with rows not iterations');
+          "raise the page to the connector's documented maximum, 5k to 50k rows");
       }
       if (!truthy(get(inputs, 'fields')) && get(inputs, 'numberOfRecordsToFetch') !== 'SINGLE' && inLoop) {
         add('FETCH_NO_PROJECTION', 'LOW', n, 'full records fetched in a loop',
-          'if only some fields are used, set fields:["properties.<f>"] (WITH the properties. prefix — '
-          + 'bare names return objects without properties)');
+          'project only the fields the step reads; field names need the properties. prefix');
       }
     }
 

@@ -1,6 +1,6 @@
 ---
 name: automation-review-loop
-description: The automation piece of /ua:review-loop. Reviews one UnifyApps automation and every automation it calls from its saved definition, with the automation-review skill's scripts (64 rules and the product's Best Practice Check) and one reviewer agent that judges the rest against the skill's rulebook, and saves a report with a verdict (BLOCK, REVIEW, PASS-WITH-NOTES or PASS) and findings ranked by severity. The front door runs it for an automation the ask names, and for each automation an app under review calls. Changes nothing on the tenant.
+description: The automation piece of /ua:review-loop. Reviews one UnifyApps automation and every automation it calls from its saved definition, with the automation-review skill's scripts (66 rules and the product's Best Practice Check) and one reviewer agent that judges the rest against the skill's rulebook, and saves a report with a verdict (BLOCK, REVIEW, PASS-WITH-NOTES or PASS) and findings ranked by severity. The front door runs it for an automation the ask names, and for each automation an app under review calls. Changes nothing on the tenant.
 argument-hint: "<automation id or builder URL>"
 user-invocable: false
 ---
