@@ -153,6 +153,8 @@ test('fetch all for distinct: a fetch id or parameter name with regex metacharac
   const fetchId = 'n.fetch+1';
   const metacharFetch = wf([trigger(), fetchStep(fetchId), groovy('n_g', `return [r: {{ ${fetchId}.outputs.objects }}.unique()]`)]);
   assert.deepEqual(rules(P.checkFetchAllForDistinct(metacharFetch)), ['NLY_FETCH_ALL_FOR_DISTINCT']);
+  const hyphenFetch = wf([trigger(), fetchStep('fetch-orders'), groovy('n_g', 'return [r: {{ fetch-orders.outputs.objects }}.unique()]')]);
+  assert.deepEqual(rules(P.checkFetchAllForDistinct(hyphenFetch)), ['NLY_FETCH_ALL_FOR_DISTINCT']);
   const otherFetch = wf([trigger(), fetchStep('n_fetch'), groovy('n_g', "return [r: {{ nXfetch.outputs.objects }}.unique()]")]);
   assert.deepEqual(P.checkFetchAllForDistinct(otherFetch), []);
   const parameter = 'rows+1';
