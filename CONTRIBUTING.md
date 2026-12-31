@@ -14,9 +14,6 @@ npm run validate                 # checks the plugin manifest
 
 `npm test` needs Node 22 or newer and reaches no network and no tenant.
 
-`npm test` runs the smoke suite, then the automation-review tests under `test/`
-(`node --test "test/automation-review/*.test.mjs"` runs them alone).
-
 ## Reporting something
 
 Open an issue. For anything security-related, read [SECURITY.md](./SECURITY.md)

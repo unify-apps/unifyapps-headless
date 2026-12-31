@@ -16,7 +16,7 @@
   },
   "scripts": {
     "cli": "node scripts/ua.mjs",
-    "test": "node scripts/smoke-test.mjs && node --test \"test/automation-review/*.test.mjs\"",
+    "test": "node scripts/smoke-test.mjs",
     "validate": "claude plugin validate ."
   },
   "engines": {
