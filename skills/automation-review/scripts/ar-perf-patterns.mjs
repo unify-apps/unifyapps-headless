@@ -9,7 +9,6 @@ const DISTINCT = /\.unique\s*\(|new\s+Set\s*\(|\.distinct\s*\(|(?<![.\w])set\s*\
 const SINGLE_QUOTES = new Set(["'", '"']);
 const FILTER_KEYS = ['filters', 'filter', 'filterInput', 'searchField', 'triggerInputCondition'];
 
-const escape = text => text.replace(/[.*+?^${}()|[\]\\-]/g, '\\$&');
 const isDict = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 function nonEmpty(value) {
@@ -26,18 +25,92 @@ const CHAIN = /\n\s*\./g;
 const ASSIGN = /(?:^\s*|\b(?:def|var|let|const|final)\s+)([A-Za-z_]\w*)\s*(?:[-+*/%]|\?\?|\|\||)?=(?!=)/;
 const COUNT_EXPR = [/^.+\.\s*(?:size|length|count)\s*(?:\(\s*\))?$/u, /^len\s*\(\s*.+\s*\)$/u];
 const PAIRS = { ')': '(', ']': '[', '}': '{' };
+const SPACE = /\s*/uy;
+const KEYWORD = /\b(?:inputs?|params)/gu;
+const WORD_CHAR = /[A-Za-z0-9_]/;
+const BEFORE = /[\w.$]/;
+
+const isWordChar = char => char !== undefined && WORD_CHAR.test(char);
+const boundaryAt = (text, at) => isWordChar(text[at - 1]) !== isWordChar(text[at]);
+const quotedAt = (text, at) => text[at] === "'" || text[at] === '"';
+
+function skipSpace(text, at) {
+  SPACE.lastIndex = at;
+  return SPACE.exec(text) ? SPACE.lastIndex : at;
+}
+
+/** Every position where name occurs in text, literally. */
+function positions(text, name) {
+  const found = [];
+  if (name === '') {
+    for (let at = 0; at <= text.length; at += 1) found.push(at);
+    return found;
+  }
+  for (let at = text.indexOf(name); at !== -1; at = text.indexOf(name, at + 1)) found.push(at);
+  return found;
+}
+
+/** True when text holds a {{ fetchId.outputs pill, with fetchId read literally. */
+function pillReference(text, fetchId) {
+  const pill = `${fetchId}.outputs`;
+  for (let at = text.indexOf('{{'); at !== -1; at = text.indexOf('{{', at + 1)) {
+    if (text.startsWith(pill, skipSpace(text, at + 2))) return true;
+  }
+  return false;
+}
+
+/** True when name is read bare: not preceded by a word character, '.' or '$', and ending at a word boundary. */
+function bareReference(text, name) {
+  return positions(text, name).some(at => !(at > 0 && BEFORE.test(text[at - 1]))
+    && boundaryAt(text, at + name.length));
+}
+
+/** True when name is read as input.<name>, params['<name>'] and the like, after start. */
+function memberReference(text, start, name) {
+  const at = skipSpace(text, start);
+  if (text[at] === '.') {
+    const named = skipSpace(text, at + 1);
+    if (text.startsWith(name, named) && boundaryAt(text, named + name.length)) return true;
+  }
+  if (text[at] === '[') {
+    const open = skipSpace(text, at + 1);
+    const named = open + 1;
+    if (quotedAt(text, open) && text.startsWith(name, named) && quotedAt(text, named + name.length)) {
+      return text[skipSpace(text, named + name.length + 1)] === ']';
+    }
+  }
+  return false;
+}
+
+function inputReference(text, name) {
+  for (const match of text.matchAll(KEYWORD)) {
+    const at = match.index + match[0].length;
+    if (memberReference(text, at, name)) return true;
+    if (text.startsWith('.parameters', at) && memberReference(text, at + '.parameters'.length, name)) return true;
+  }
+  return false;
+}
+
+/** True when text reads one of the parameter names as a root. */
+function parameterReference(text, names) {
+  return names.some(name => bareReference(text, name) || inputReference(text, name));
+}
+
+/** True when text reads one of the names as a whole word. */
+function wordReference(text, names) {
+  for (const name of names) {
+    if (positions(text, name).some(at => boundaryAt(text, at) && boundaryAt(text, at + name.length))) return true;
+  }
+  return false;
+}
 
 /** Parameter names whose value carries fetchId's records, matched where the code reads them. */
 function parameterRoots(inputs, fetchId) {
   const parameters = isDict(inputs?.parameters) ? inputs.parameters : {};
-  const pill = new RegExp(`\\{\\{\\s*${escape(fetchId)}\\.outputs`, 'u');
-  const names = Object.entries(parameters)
-    .filter(([, value]) => [...stringsOf(value)].some(text => pill.test(text)))
+  return Object.entries(parameters)
+    .filter(([, value]) => [...stringsOf(value)].some(text => pillReference(text, fetchId)))
     .map(([name]) => name)
     .sort();
-  return names.map(name => new RegExp(
-    `(?<![\\w.$])${escape(name)}\\b`
-    + `|\\b(?:inputs?|params)(?:\\.parameters)?\\s*(?:\\.\\s*${escape(name)}\\b|\\[\\s*['"]${escape(name)}['"]\\s*\\])`, 'u'));
 }
 
 /** Where the receiver of a trailing .call starts: after the first separator outside closed brackets, or an unclosed bracket. */
@@ -122,17 +195,18 @@ export function stripComments(code, { python = false } = {}) {
 /** True when the code passes the records of fetchId into a unique, distinct or Set call. */
 function uniquesFrom(code, fetchId, inputs = {}, resource = null) {
   const stripped = stripComments(code, { python: resource === 'code_by_unifyapps_python' }).replace(CHAIN, ' .');
-  const pill = new RegExp(`\\{\\{\\s*${escape(fetchId)}\\.outputs`, 'u');
-  const roots = [pill, ...parameterRoots(inputs, fetchId)];
+  const names = parameterRoots(inputs, fetchId);
+  const assigned = new Set();
+  const isRoot = text => pillReference(text, fetchId) || parameterReference(text, names) || wordReference(text, assigned);
   for (const statement of stripped.split(/[\n;]/u)) {
     for (const match of statement.matchAll(DISTINCT)) {
       const operand = operandOf(statement, match.index, match[0]);
-      if (roots.some(root => root.test(operand)) && !isCount(operand)) return true;
+      if (isRoot(operand) && !isCount(operand)) return true;
     }
-    const assigned = ASSIGN.exec(statement);
-    if (assigned) {
-      const rest = statement.slice(assigned.index + assigned[0].length);
-      if (roots.some(root => root.test(rest)) && !isCount(rest)) roots.push(new RegExp(`\\b${escape(assigned[1])}\\b`, 'u'));
+    const assignment = ASSIGN.exec(statement);
+    if (assignment) {
+      const rest = statement.slice(assignment.index + assignment[0].length);
+      if (isRoot(rest) && !isCount(rest)) assigned.add(assignment[1]);
     }
   }
   return false;
@@ -147,7 +221,7 @@ export function checkFetchAllForDistinct(workflow) {
     if (!CODE.has(res(node)) || !runs(node)) continue;
     const code = String((node.inputs || {}).code || '');
     const pills = [...stringsOf(node.inputs)].join(' ');
-    const refs = fetches.map(fetch => fetch.id).filter(fetchId => new RegExp(`\\{\\{\\s*${escape(fetchId)}\\.outputs`, 'u').test(pills)
+    const refs = fetches.map(fetch => fetch.id).filter(fetchId => pillReference(pills, fetchId)
       && uniquesFrom(code, fetchId, node.inputs || {}, res(node)));
     if (!refs.length) continue;
     findings.push(finding({

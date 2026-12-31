@@ -36,8 +36,15 @@ function decodeName(stem) {
 /** Saved timing records by run id. A file that cannot be read is skipped, not fatal. */
 function timingFiles(folder) {
   const records = {};
-  for (const file of jsonFiles(folder)) {
+  if (!fs.existsSync(folder) || !fs.statSync(folder).isDirectory()) return records;
+  const root = fs.realpathSync(folder);
+  for (const name of fs.readdirSync(root).sort()) {
+    if (!name.endsWith('.json')) continue;
+    const file = path.join(root, name);
+    const relative = path.relative(root, path.resolve(file));
+    if (!relative || relative.startsWith('..') || path.isAbsolute(relative)) continue;
     try {
+      if (!fs.lstatSync(file).isFile()) continue;
       records[path.basename(file, '.json')] = JSON.parse(fs.readFileSync(file, 'utf8'));
     } catch {
       continue;

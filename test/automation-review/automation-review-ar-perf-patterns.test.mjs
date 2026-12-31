@@ -149,6 +149,19 @@ test('fetch all for distinct: a set of fetched records in javascript and python 
   }
 });
 
+test('fetch all for distinct: a fetch id or parameter name with regex metacharacters is matched literally', () => {
+  const fetchId = 'n.fetch+1';
+  const metacharFetch = wf([trigger(), fetchStep(fetchId), groovy('n_g', `return [r: {{ ${fetchId}.outputs.objects }}.unique()]`)]);
+  assert.deepEqual(rules(P.checkFetchAllForDistinct(metacharFetch)), ['NLY_FETCH_ALL_FOR_DISTINCT']);
+  const otherFetch = wf([trigger(), fetchStep('n_fetch'), groovy('n_g', "return [r: {{ nXfetch.outputs.objects }}.unique()]")]);
+  assert.deepEqual(P.checkFetchAllForDistinct(otherFetch), []);
+  const parameter = 'rows+1';
+  const step = codeStep(`return [r: input['${parameter}'].unique()]`, { [parameter]: '{{ n_fetch.outputs.objects }}' });
+  assert.deepEqual(rules(P.checkFetchAllForDistinct(wf([trigger(), fetchStep(), step]))), ['NLY_FETCH_ALL_FOR_DISTINCT']);
+  const literal = codeStep("return [r: input['rowsX1'].unique()]", { [parameter]: '{{ n_fetch.outputs.objects }}' });
+  assert.deepEqual(P.checkFetchAllForDistinct(wf([trigger(), fetchStep(), literal])), []);
+});
+
 test('batched create timestamp: a scheduled unfiltered fetch fires', () => {
   const flow = wf([scheduled(), fetchStep()]);
   assert.deepEqual(rules(P.checkBatchedCreateTimestamp(flow)), ['NLY_BATCHED_CREATE_TIMESTAMP']);

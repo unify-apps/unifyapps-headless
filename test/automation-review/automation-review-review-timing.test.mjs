@@ -152,3 +152,18 @@ test('timing review: a timing file that is not JSON is skipped', async t => {
   fs.writeFileSync(path.join(directory, 'timing', 'bad.json'), '{not json');
   assert.ok(!('performance' in review.review(directory)));
 });
+
+test('timing review: a symlink or a subfolder in the timing folder is skipped', async t => {
+  const directory = tempDir(t);
+  writeFolder({ directory, root: writeFlow() });
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+  const outside = path.join(directory, 'outside.json');
+  fs.writeFileSync(outside, JSON.stringify(timingRecord()));
+  const timing = path.join(directory, 'timing');
+  fs.mkdirSync(timing, { recursive: true });
+  fs.symlinkSync(outside, path.join(timing, 'r_link.json'));
+  fs.mkdirSync(path.join(timing, 'r_dir.json'), { recursive: true });
+  fs.writeFileSync(path.join(timing, 'r_dir.json', 'inner.json'), JSON.stringify(timingRecord()));
+  assert.ok(!('performance' in review.review(directory)));
+});
