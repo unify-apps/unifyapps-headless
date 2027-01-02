@@ -1,5 +1,6 @@
 // Pieces shared by the ar-* rule modules and fetch.mjs: the finding shape, node names, the ids each rule
 // overlaps and which steps call another automation.
+import { withRefs } from './performance.mjs';
 
 // The same write list as the product check CHECK_107.
 export const STORAGE_WRITE = /^storage_by_unifyapps_(create|bulk|update|upsert|delete|archive|clone|import|share|insert)/;
@@ -24,6 +25,8 @@ export const RULES = {
   FP04_OBJECTS0_IN_LOOP: { checks: [], overlaps: [] },
   FP10_DUPLICATE_FETCH: { checks: [], overlaps: [] },
   FP15_VERSION_KEY_HYGIENE: { checks: [], overlaps: [] },
+  NLY_FETCH_ALL_FOR_DISTINCT: { checks: [], overlaps: [] },
+  NLY_BATCHED_CREATE_TIMESTAMP: { checks: [], overlaps: [] },
 };
 
 export const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -75,7 +78,7 @@ export function finding({ rule, severity, evidence, why, fix, node = null, title
     title: node ? stepName(node) : title,
     evidence,
     why,
-    fix,
+    fix: withRefs(rule, fix),
     checks: [...RULES[rule].checks],
     overlaps: [...RULES[rule].overlaps],
   };

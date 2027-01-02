@@ -1,7 +1,8 @@
 # read
 
 **Job.** Save what the review reads and run the scripted rules: the automation, each automation it calls, the
-product's Best Practice Check, the recent runs, the APIs that run it and its objects' indexes. Every call is a read.
+product's Best Practice Check, the recent runs, the APIs that run it, its objects' indexes and the node timing of its
+last finished runs. Every call is a read.
 
 ## Do
 
@@ -25,7 +26,8 @@ product's Best Practice Check, the recent runs, the APIs that run it and its obj
    node "${CLAUDE_PLUGIN_ROOT}/skills/automation-review/scripts/review.mjs" "RUN" --json "RUN/review.json" > "RUN/script.txt"
    ```
 
-   `RUN/script.txt` holds the verdict, the findings, the `Needs a read` list and the `Not verified` list as printed.
+   `RUN/script.txt` holds the verdict, the findings, the `Performance` block (performance findings and the slowest steps,
+when there is timing), the `Needs a read` list and the `Not verified` list as printed.
 5. Say in one line: `<name>: scripts say <verdict> (<n> critical, <n> high, <n> medium, <n> low), <n> lines need a read`.
 6. Write the proof `R/<piece>/proofs/read.json`.
 

@@ -1,4 +1,5 @@
 // The text report: the verdict first, then findings, steps that need a read and what was not verified.
+import { isPerformance } from './performance.mjs';
 import { SEVERITY_RANK } from './review-merge.mjs';
 
 /** One line per finding, so a multi-line message cannot break the report. */
@@ -57,6 +58,15 @@ function runsLine(runs) {
   return [`Recent runs: ${runs.read} read of ${runs.total}: ${statuses}${failed ? ` (failed ${failed})` : ''}`];
 }
 
+export function performanceLine(item) {
+  return [`[${item.severity}] ${item.rule}`, where(item), flat(item.evidence)].join(' | ');
+}
+
+function slowestLine(node) {
+  const passOnly = node.lastPassOnly ? ', last pass only' : '';
+  return `slowest: ${node.nodeId} ${node.totalTimeMs} ms (run ${node.runId}${passOnly})`;
+}
+
 export function render(result) {
   const { automation, counts } = result;
   const summary = Object.keys(SEVERITY_RANK).map(severity => `${counts[severity]} ${severity}`).join(', ');
@@ -65,6 +75,15 @@ export function render(result) {
     ...runsLine(result.facts[automation.id]?.tenant?.runs), '', 'Findings'];
   const [root, calleeLines] = blocks({ items: result.findings, automation, line: findingLine });
   lines.push(...(root.length ? root : ['none']), ...calleeLines);
+  const [perfRoot, perfCallees] = blocks({ items: result.findings.filter(item => isPerformance(item.rule)),
+    automation, line: performanceLine });
+  const measured = result.performance || {};
+  const slowest = (measured.slowestNodes || []).map(slowestLine);
+  const differs = Boolean(measured.differsFromDraft);
+  if (perfRoot.length || perfCallees.length || slowest.length || differs) {
+    lines.push('', 'Performance', ...(perfRoot.length ? perfRoot : ['none']), ...perfCallees, ...slowest);
+    if (differs) lines.push(`note: run ${measured.runId} ran a different deployed version than the draft under review`);
+  }
   const [hintRoot, hintCallees] = blocks({ items: result.needsRead, automation, line: hintLine });
   if (hintRoot.length || hintCallees.length) lines.push('', 'Needs a read', ...hintRoot, ...hintCallees);
   if (result.notVerified.length) lines.push('', 'Not verified', ...result.notVerified.map(text => `- ${text}`));

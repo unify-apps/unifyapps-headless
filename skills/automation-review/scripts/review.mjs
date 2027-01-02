@@ -11,15 +11,23 @@ import { facts } from './ar-facts.mjs';
 import { notVerified } from './review-coverage.mjs';
 import { needsRead } from './review-hints.mjs';
 import { loadInput } from './review-load.mjs';
+import { mark, measure } from './review-performance.mjs';
 import { counts, mergeGetScore, sortFindings, tag, verdict } from './review-merge.mjs';
 import { render } from './review-report.mjs';
 import { scriptFindings } from './review-scripts.mjs';
 import { tenantFacts } from './review-tenant.mjs';
-import { res } from './wf-review.mjs';
+import { LOOPS, enclosingLoops, res } from './wf-review.mjs';
 
 function reviewAutomation({ automation, bundle }) {
   const findings = scriptFindings({ workflow: automation.workflow, doc: automation.doc, bundle });
   return [tag({ findings, automation }), facts(automation.workflow)];
+}
+
+/** Node ids of the steps inside a loop body: the run store keeps only the loop's last pass for them. */
+function loopNodes(workflow) {
+  const byId = nodesById(workflow);
+  return (workflow.nodes || []).filter(node => !LOOPS.has(res(node)) && enclosingLoops(node, byId).length)
+    .map(node => node.id);
 }
 
 /** The Get Score rows, or null when the product did not answer. */
@@ -37,7 +45,13 @@ export function review(source) {
   const rows = productRows(files);
   let rootFindings = reviewed.get(root.id)[0];
   if (rows !== null) rootFindings = mergeGetScore({ findings: rootFindings, rows, byId: nodesById(root.workflow), automation: root });
-  const findings = [rootFindings, ...callees.map(callee => reviewed.get(callee.id)[0])].flatMap(sortFindings);
+  const blocks = [rootFindings, ...callees.map(callee => reviewed.get(callee.id)[0])];
+  const doc = root.doc && typeof root.doc === 'object' && !Array.isArray(root.doc) ? root.doc : {};
+  const deployment = doc.deploymentState || {};
+  const measured = measure(files?.timing || {}, { loopNodes: loopNodes(root.workflow),
+    currentDeployedId: deployment.deployedDefinitionId ?? null, draftVersion: doc.version ?? null,
+    deployedWorkflowVersion: deployment.workflowVersion ?? null, standard: Boolean(doc.standard) });
+  const findings = mark(blocks.flatMap(sortFindings));
 
   const factsById = Object.fromEntries([...reviewed].map(([id, [, automationFacts]]) => [id, automationFacts]));
   if (files !== null) factsById[root.id] = { ...factsById[root.id], tenant: tenantFacts({ files, rootId: root.id }) };
@@ -51,6 +65,7 @@ export function review(source) {
       deployment: manifest.deployment ?? null, callees: callees.map(callee => ({ id: callee.id, name: callee.name })) },
     getScore: score,
     findings, facts: factsById, needsRead: hints,
+    ...(measured ? { performance: measured } : {}),
     notVerified: notVerified({ gaps: manifest.notVerified || [], hasProduct: rows !== null,
       hasScore: score !== null, hasCallees: callees.length > 0 }),
   };

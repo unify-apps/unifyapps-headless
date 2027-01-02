@@ -3,13 +3,14 @@
 //   node fetch.mjs <automation id | builder URL> --out <folder> [--no-bpc]
 // Run it from the solution folder: it reads with that folder's sign-in, and only from its tenant.
 // <folder> gets definition.json, callees/<id>.json, bpc.json, runs.json, apis.json,
-// objects/<object id>.json and manifest.json. A read that fails or is skipped is listed under
+// objects/<object id>.json, timing/<run id>.json and manifest.json. A read that fails or is skipped is listed under
 // notVerified in the manifest, and the other reads still run. Every call is a read.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { builtAtRunTime, calleeRef, callsAutomation, isAutomationId } from './ar-common.mjs';
 import { MAX_OBJECTS, bestPractice, gap, readApis, readDefinition, readObjects, readRuns } from './fetch-reads.mjs';
+import { readTiming } from './fetch-timing.mjs';
 
 export const MAX_AUTOMATIONS = 25;
 const BUILDER_URL = /^https?:\/\/([A-Za-z0-9.-]+)\/p\/\d+\/automations\/([0-9a-f]{24})(?:[/?#]|$)/u;
@@ -92,8 +93,9 @@ function save({ out, name, data }) {
 }
 
 /** Does every read, saves the files and answers the manifest.
- * `definition(id)` reads one saved automation; `call(server, tool, args)` calls one tool. */
-export async function fetchAll({ definition, call, host, automationId, out, withBpc }) {
+ * `definition(id)` reads one saved automation; `call(server, tool, args)` calls one tool;
+ * `platform(method, path, body)` answers a tenant REST reply as parsed JSON, or `{ __error__ }`. */
+export async function fetchAll({ definition, call, platform = null, host, automationId, out, withBpc }) {
   const gaps = [];
   // Every read runs inside its own catch: an answer of an unexpected shape becomes a gap, and the other reads still run.
   const run = async (read, action, fallback = null) => {
@@ -128,11 +130,15 @@ export async function fetchAll({ definition, call, host, automationId, out, with
   }, []);
   gaps.push(...types.slice(MAX_OBJECTS).map(objectType => gap({ read: `object ${objectType}`, reason: `not read: the cap of ${MAX_OBJECTS} objects was reached` })));
   const objects = await run('objects', () => readObjects({ call, host, objectTypes: types.slice(0, MAX_OBJECTS) }), {});
+  const timing = platform
+    ? await run('timing', () => readTiming({ platform, runs, workflowId: automationId }), {})
+    : {};
 
   const callees = [...definitions].filter(([id]) => id !== automationId);
   const files = [['definition.json', root], ['bpc.json', bpc], ['runs.json', runs], ['apis.json', apis],
     ...callees.map(([id, data]) => [`callees/${id}.json`, data]),
-    ...Object.entries(objects).map(([objectType, data]) => [`objects/${encodeURIComponent(objectType)}.json`, data])];
+    ...Object.entries(objects).map(([objectType, data]) => [`objects/${encodeURIComponent(objectType)}.json`, data]),
+    ...Object.entries(timing).map(([runId, data]) => [`timing/${runId}.json`, data])];
   for (const [name, data] of files) if (data !== null && data !== undefined) save({ out, name, data });
 
   const deployment = root?.deploymentState || {};
@@ -144,6 +150,7 @@ export async function fetchAll({ definition, call, host, automationId, out, with
       bpc: bpc ? { score: bpc.score !== null, issues: bpc.issues === null ? null : bpc.issues.length } : null,
       runs: runs ? runs.runs.length : null, runsTotal: runs ? runs.total : null,
       apis: apis ? apis.apis.length : null, objects: Object.keys(objects).sort(),
+      timing: Object.fromEntries(Object.entries(timing).map(([runId, record]) => [runId, (record.slowestNodes || []).length])),
     },
     tree, notVerified: gaps,
   };
@@ -158,7 +165,7 @@ export function summary(manifest) {
     : `Automation ${manifest.automationId} could not be read on ${manifest.host}: no review is possible without its definition.`;
   const lines = [
     head,
-    `saved: definition=${fetched.definition}, callees=${fetched.callees}, bpc=${JSON.stringify(fetched.bpc)}, runs=${fetched.runs} of ${fetched.runsTotal}, apis=${fetched.apis}, objects=${fetched.objects.length}`,
+    `saved: definition=${fetched.definition}, callees=${fetched.callees}, bpc=${JSON.stringify(fetched.bpc)}, runs=${fetched.runs} of ${fetched.runsTotal}, apis=${fetched.apis}, objects=${fetched.objects.length}, timing=${fetched.timing ? JSON.stringify(Object.keys(fetched.timing).sort()) : '[]'}`,
     ...manifest.notVerified.map(item => `NOT VERIFIED ${item.read}: ${item.reason}`),
   ];
   return lines.join('\n');
@@ -200,6 +207,20 @@ export function definitionReader({ platformCall, tenant }) {
   };
 }
 
+/** The one POST the timing read makes. The body travels through `platformCall` so the cookie never sits in argv. */
+export function timingPlatform({ platformCall, tenant }) {
+  return async (method, pathname, body) => {
+    const { status, text } = await platformCall(tenant, method, pathname, {
+      body: JSON.stringify(body), headers: { 'content-type': 'application/json' } });
+    if (status < 200 || status >= 300) {
+      let cause = '';
+      try { cause = String(JSON.parse(text)?.rootCauseMessage ?? JSON.parse(text)?.message ?? ''); } catch { /* not JSON */ }
+      return { __error__: `the tenant answered HTTP ${status}${cause ? `: ${clip(cause, 200)}` : ''}` };
+    }
+    try { return JSON.parse(text); } catch { return { __error__: 'answer is not JSON' }; }
+  };
+}
+
 async function main(argv) {
   const args = parseArgs(argv);
   const target = parseTarget(args.target);
@@ -221,7 +242,8 @@ async function main(argv) {
   };
   try {
     fs.mkdirSync(out, { recursive: true });
-    const manifest = await fetchAll({ definition: definitionReader({ platformCall, tenant }), call, host: tenant,
+    const manifest = await fetchAll({ definition: definitionReader({ platformCall, tenant }), call,
+      platform: timingPlatform({ platformCall, tenant }), host: tenant,
       automationId: target.automationId, out, withBpc: args.withBpc });
     process.stdout.write(`${summary(manifest)}\n`);
     return manifest.fetched.definition ? 0 : 2;

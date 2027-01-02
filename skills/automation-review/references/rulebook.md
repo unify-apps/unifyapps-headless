@@ -1,6 +1,6 @@
 # Automation review rulebook
 
-Every rule this skill applies to one automation and its callables. `scripts/review.mjs` decides 64 of them from the JSON. A reader judges the rest, using the facts the script prints. `coverage.md` maps each rule to the in-product Best Practice checks.
+Every rule this skill applies to one automation and its callables. `scripts/review.mjs` decides 66 of them from the JSON. A reader judges the rest, using the facts the script prints. `coverage.md` maps each rule to the in-product Best Practice checks.
 
 ## Contents
 
@@ -8,8 +8,10 @@ Every rule this skill applies to one automation and its callables. `scripts/revi
 - Decisions this rulebook makes
 - Required rules (AR-01 to AR-04)
 - New rules (AR-05 to AR-07)
+- Performance: the optimised axis
 - Rules a reader judges
 - Rules the scripts decide
+- Known gaps: reader-judged patterns
 - Existing rules carried by another rule
 - Existing rules left out
 
@@ -55,9 +57,18 @@ Each of these is a decision for this skill. They override the older automation r
 | `SEC_PLAINTEXT_URL` | none | `CHECK_94` |
 | `SEC_SSRF_USER_URL` | none | `CHECK_90` |
 
-   The `CHECK_LOOP_<n>` names are labels from a code comment in the product's loop check automation. The live ids are the ones the report shows. `BP_BATCH_CALL_UNBOUNDED` still names CHECK_23 in its fix text, to say what that setting does not do.
+   The `CHECK_LOOP_<n>` names are labels from a code comment in the product's loop check automation. The live ids are the ones the report shows.
 6. **The two while-loop rules.** `LOOP_WHILE_NO_CAP` and `BP_WHILE_NO_CAP` differ on a few inputs, so both are ported. When both fire on one node the report shows `BP_WHILE_NO_CAP` once and lists the other as an overlap.
 7. **Size never blocks.** AR-01, AR-02, AR-08 and AR-09 stop at medium, so a size finding alone gives REVIEW, not BLOCK. High is kept for correctness, data loss and security. A product row keeps its own impact when it joins a size finding, so CHECK_34 (175 steps or more) and CHECK_44 (nested scope) still make it high.
+8. **Performance is a first-class review axis, and a per-item call in a data-driven loop is sized by its list.** A connector, storage, LLM, SQL or callable call made once per item inside a loop that iterates records, rows or pages (`data_driven`), where a batch form exists, is high severity; an HTTP or sub-automation call is high only when the loop's list can be large (see the table). A list taken from an enclosing data-driven loop counts as data-driven too. Only the rules below changed from the linters they come from; every other ported severity stays as ported.
+
+| Rule | Old severity | New severity | Reason |
+|---|---|---|---|
+| `SEQUENTIAL_SUBFLOW_IN_LOOP` | medium in a data-driven loop, else low | low when the call has `synchronous: false`; otherwise high in a data-driven loop over single items (a `loop_for_each` without `repeatMode: BATCH`) whose list can exceed 200 rows (a fetch with a fixed limit over 200, a missing or run-time limit, or a for-each inside a paging `loop_while`), medium when a fetch caps it at 200 or less, else medium in a data-driven loop, else low | A callable per item is a per-item call where a batch callable exists; a small list or async call is not a blocker. |
+| `HTTP_IN_LOOP` | always low | high in a data-driven loop over single items whose list can exceed 200 rows (a fetch with a fixed limit over 200, a missing or run-time limit, or a for-each inside a paging `loop_while`), medium when a fetch caps it at 200 or less, else low (a data-driven `loop_while` or batch for-each stays low, as before) | A custom HTTP call per item is a per-item connector call; a small list is not a blocker and the API may have no bulk endpoint. |
+| `LLM_IN_LOOP` | medium in a data-driven loop, else low | high in a data-driven loop over single items, else medium in a data-driven loop, else low | An LLM call per item is a per-item call where one prompt or a batch callable fits. |
+
+`PER_RECORD_WRITE_IN_LOOP` and `N_PLUS_ONE_READ` were already high in a data-driven loop and stay as they are.
 
 ## Required rules
 
@@ -123,11 +134,54 @@ No existing rule or product check covers these.
 - Parsing a fixed format, formatting text, picking from a fixed list by exact match, or doing arithmetic through a model costs tokens on every run and can answer differently each time.
 - CHECK_111 is the nearest product check.
 
+## Performance: the optimised axis
+
+Performance is a first-class review axis, reported in its own `Performance` block in the report. A finding here is decided by script or read by the reviewer like any other; this rulebook never restates the guidance — its Fix columns hold links only, and each script finding's fix is one sentence naming the rewrite plus the link to the skill section or example that owns it: [skills/performance/SKILL.md](../../performance/SKILL.md) and `skills/automation-performance/SKILL.md`. Where neither skill covers a rewrite, the fix stays one sentence with no link.
+
+When `fetch.mjs` saved run timing, the `Performance` block lists the slowest steps of the newest `COMPLETED` run (or the newest finished run when none completed), preferring a run that did not fail or cancel, and prints a `note:` when that run executed a different deployed definition than the draft under review, or, on an automation that is not `standard`, when the draft version differs from the deployed workflow version (a standard automation's draft is one version ahead of the deployed one even with no change). A step inside a loop is read from the loop's last pass only and is marked `, last pass only`. This skill does not mark a finding `measured`: per-iteration totals are read by the product's run view (`POST /api/workflow-runs/loop-iterations`), not here.
+
+### Performance rules the scripts decide
+
+| Id | What fails | Severity | Cites | Source | Fix |
+|---|---|---|---|---|---|
+| PER_RECORD_WRITE_IN_LOOP | A single-record storage write runs once per loop iteration. | high in a data-driven loop, else low | CHECK_26 | wf-lint.mjs | skills/performance/SKILL.md#looping, skills/automation-performance/SKILL.md#2-shape-the-work |
+| N_PLUS_ONE_READ | A storage read (get by id, fetch, count) runs once per loop iteration. | high in a data-driven loop, else low |  | wf-lint.mjs | skills/performance/SKILL.md#looping, skills/automation-performance/SKILL.md#2-shape-the-work |
+| SEQUENTIAL_SUBFLOW_IN_LOOP | A sub-automation is called once per loop iteration, serially. | low when `synchronous: false`; otherwise high in a data-driven loop over single items (a `loop_for_each` without `repeatMode: BATCH`) whose list can exceed 200 rows (a fetch with a fixed limit over 200, a missing or run-time limit, or a for-each inside a paging `loop_while`), medium when a fetch caps it at 200 or less, else medium in a data-driven loop, else low |  | wf-lint.mjs | skills/performance/SKILL.md#looping, skills/automation-performance/SKILL.md#2-shape-the-work |
+| LLM_IN_LOOP | An LLM call runs once per loop iteration. | high in a data-driven loop over single items, else medium in a data-driven loop, else low |  | wf-lint.mjs | skills/performance/SKILL.md#looping |
+| HTTP_IN_LOOP | A custom HTTP call runs once per loop iteration. | high in a data-driven loop over single items whose list can exceed 200 rows (a fetch with a fixed limit over 200, a missing or run-time limit, or a for-each inside a paging `loop_while`), medium when a fetch caps it at 200 or less, else low (a data-driven `loop_while` or batch for-each stays low, as before) | CHECK_15 | wf-lint.mjs | skills/performance/SKILL.md#looping, skills/automation-performance/SKILL.md#2-shape-the-work |
+| SMALL_PAGE_IN_LOOP | A paging loop fetches under 2000 rows per iteration. | medium |  | wf-lint.mjs | skills/performance/SKILL.md#data-fetching |
+| FETCH_NO_PROJECTION | fetch_records inside a loop returns full records with no fields projection. | low | CHECK_78 | wf-lint.mjs | skills/performance/SKILL.md#data-fetching |
+| APPEND_IN_LOOP | excel append_files runs inside a loop. | high |  | wf-lint.mjs | skills/performance/SKILL.md#looping |
+| EXCEL_WRITE_IN_LOOP | write_list_to_sheet or list_to_excel_file runs inside a loop (O(N^2) workbook rewrites). | high in a data-driven loop, else medium | CHECK_74 | wf-lint.mjs | skills/performance/SKILL.md#looping |
+| DOWNLOAD_IN_LOOP | A file download runs once per loop iteration. | medium in a data-driven loop, else low |  | wf-lint.mjs | skills/performance/SKILL.md#looping |
+| DEEP_OFFSET_SQL_IN_LOOP | An analytics query paged with OFFSET runs inside a loop. | medium |  | wf-lint.mjs | skills/performance/SKILL.md#data-fetching, skills/automation-performance/SKILL.md#3-make-each-read-cheap |
+| ACCUMULATE_ROWS_IN_LOOP | add_item_to_list or add_items_to_list grows a list every loop iteration. | low | CHECK_27 | wf-lint.mjs | skills/performance/SKILL.md#looping |
+| BP_BATCH_TOO_BIG | A loop's batchSize is over 1000. | medium | CHECK_48 | wf-review.mjs | skills/performance/SKILL.md#looping, skills/automation-performance/SKILL.md#2-shape-the-work |
+| BP_BATCH_CALL_UNBOUNDED | callables_call_automation_batch runs over a run-time list with no concurrency cap. | medium when a child in the same run does a storage count/aggregate/fetch, else low |  | wf-review.mjs | skills/performance/SKILL.md#looping, skills/automation-performance/SKILL.md#2-shape-the-work |
+| NLY_FETCH_ALL_FOR_DISTINCT | fetch_records with no filter feeds a code step that passes those records into a unique/distinct/Set call (through parameters, local variables or a multi-line chain; comments ignored); push a distinct query to the source. | medium |  | ar-perf-patterns.mjs | skills/performance/SKILL.md#data-fetching |
+| NLY_BATCHED_CREATE_TIMESTAMP | A scheduled flow's non-SINGLE fetch_records has no filter condition at all (a `status = PENDING` or `mTm GT …` filter in `filters`, `filter`, `filterInput`, `searchField` or `triggerInputCondition` counts). Sorting, projecting or paging by a time-named field is not a filter. | medium |  | ar-perf-patterns.mjs | skills/performance/SKILL.md#data-fetching, skills/automation-performance/SKILL.md#2-shape-the-work |
+
+### Performance rules a reader judges
+
+| Id | What fails | Severity | Product checks on the same topic | Fix |
+|---|---|---|---|---|
+| aord-5.06 | Duplicate loops over one table that a single query would serve. | medium |  | skills/performance/SKILL.md#looping, skills/automation-performance/SKILL.md#3-make-each-read-cheap |
+| aord-5.07 | Batch size with no stated reason: ask for it; large batches blow the 256 MiB budget. | medium |  | skills/performance/SKILL.md#looping |
+| aord-5.08 | A fetch inside a loop that does not depend on the iteration: move it out. | medium |  | skills/performance/SKILL.md#looping, skills/automation-performance/SKILL.md#2-shape-the-work |
+| aord-5.09 | Holding whole result sets in memory: operate inside the loop and write as you go. | medium |  | skills/performance/SKILL.md#looping |
+| PM_BATCH_CHILD_MEMORY | Firing every batch child at once shrinks the per-child memory budget (~256 MiB at 1, ~102 MiB at 4); bound concurrency with a chunk. | medium |  | skills/automation-performance/SKILL.md#2-shape-the-work |
+| NLY_INCONSISTENT_PAGING | Paging against external sources (e.g. SOQL): page size and cursor must agree. | high |  | skills/performance/SKILL.md#data-fetching |
+| NLY_FETCH_UPDATE_APPEND | Fetch-then-update to append to a list: the update node's ADD_TO_SET action appends in place without reading the record back. | medium |  | skills/performance/SKILL.md#looping |
+| NLY_PER_RECORD_UPDATE_SAME_VALUE | Bulk fetch then one update per record to set the same value: use one update-by-filter. | medium | CHECK_26 | skills/performance/SKILL.md#looping, skills/automation-performance/SKILL.md#2-shape-the-work |
+| NLY_WRAPPER_SINGLE_RECORD | Wrapper automations or loops around single-record processing, identical branches on both sides of a condition: collapse into one path. | medium |  | skills/performance/SKILL.md#looping |
+| NLY_FETCH_ALL_FOR_DISTINCT | Indirect form of the script rule: the script checks only a fetch feeding one code step directly; judge an unfiltered fetch-all whose records reach a unique/distinct/Set call through several steps, a list passed on from one code step to the next, or code the script cannot follow. | medium |  | skills/performance/SKILL.md#data-fetching |
+| NLY_BATCHED_CREATE_TIMESTAMP | Indirect form of the script rule: the script checks only the direct unfiltered fetch; judge a scheduled fetch-all whose filter is built at run time or assembled across steps. | medium |  | skills/performance/SKILL.md#data-fetching, skills/automation-performance/SKILL.md#2-shape-the-work |
+
 ## Rules a reader judges
 
 Judge each against the definition, the facts block and the fetched files. Report a finding only with evidence: the node, the field and the value. A rule you could not judge goes under "Not verified" with the reason.
 
-### Correctness (15)
+### Correctness (14)
 
 | Id | What fails | Severity | Product checks on the same topic | Needs |
 |---|---|---|---|---|
@@ -141,33 +195,23 @@ Judge each against the definition, the facts block and the fetched files. Report
 | aord-5.25 | Missing error path, especially on LLM and external HTTP; handle predictable input failures. | high | CHECK_25 |  |
 | aord-5.30 | API-endpoint timeout shorter than the run's duration. | high |  |  |
 | aord-5.32 | No dedup in a call-graph or recursive walk. | high |  |  |
-| NLY_INCONSISTENT_PAGING | Paging against external sources (e.g. SOQL): page size and cursor must agree. | high |  |  |
 | PM_CROSS_POD_LOCAL_FILE | With distributeWorkflowLoad, a child must return CLOUD_STORAGE files; a LOCAL fileDetails fails in the parent with 'File does not exist'. | high |  |  |
 | FP14_EMBEDDING_DIM_MISMATCH | An indexing flow routes embeddings of one dimension into an entity sized for another. | critical |  |  |
 | PM_XLSX_ROW_CAP | (limit) Over 1,048,576 rows: split files or use CSV. | high |  |  |
 | PM_FIXED_HEADERS_ACROSS_CHUNKS | Variable column sets across export chunks: fix the header list upstream so the positional append lines up. | high |  |  |
 
-### Optimization (15)
+### Other optimization (6)
 
 | Id | What fails | Severity | Product checks on the same topic | Needs |
 |---|---|---|---|---|
-| aord-5.06 | Duplicate loops over one table that a single query would serve. | medium |  |  |
-| aord-5.07 | Batch size with no stated reason: ask for it; large batches blow the 256 MiB budget. | medium |  |  |
-| aord-5.08 | A fetch inside a loop that does not depend on the iteration: move it out. | medium |  |  |
-| aord-5.09 | Holding whole result sets in memory: operate inside the loop and write as you go. | medium |  |  |
 | aord-5.10 | No time filter on a fetch/analytics node: full scan; also ask for a default range. | medium |  |  |
 | aord-5.12 | Fetch-then-create per page: transform in groovy, then bulk create. | medium |  |  |
 | aord-5.14 | Separate queries that one query answers, especially across branches: combine. | medium |  |  |
 | aord-5.15 | Looped storage fetch instead of a set operation: fetch once, use Run SQL query on list. | medium |  |  |
-| NLY_FETCH_UPDATE_APPEND | Fetch-then-update to append to a list: use the update node's ADD_TO_SET. | medium |  |  |
-| NLY_FETCH_ALL_FOR_DISTINCT | Fetching all records to get one field's unique values: use fetch distinct values. | medium |  |  |
-| NLY_PER_RECORD_UPDATE_SAME_VALUE | Bulk fetch then one update per record to set the same value: use one update-by-filter. | medium | CHECK_26 |  |
-| NLY_BATCHED_CREATE_TIMESTAMP | Batched record creation: batch ~5k and add a timestamp filter so recurring jobs read only what changed. | medium |  |  |
-| PM_BATCH_CHILD_MEMORY | Firing every batch child at once shrinks the per-child memory budget (~256 MiB at 1, ~102 MiB at 4); bound concurrency with a chunk. | medium |  |  |
 | PM_TRIGGER_PAYLOAD_SIZE | A large trigger/start payload is copied per reporting event with no cap; pass ids/refs and fetch inside. | medium |  |  |
 | aord-5.13 | Regex or derivation inside analytics: store the value as a column. | medium |  |  |
 
-### Design and SOLID (7)
+### Design and SOLID (6)
 
 | Id | What fails | Severity | Product checks on the same topic | Needs |
 |---|---|---|---|---|
@@ -176,7 +220,6 @@ Judge each against the definition, the facts block and the fetched files. Report
 | aord-5.19 | Sequential independent conditions: use parallel branches or one branch node instead of chained if-else. | medium | CHECK_22 |  |
 | aord-5.20 | Heavy row-by-row validation inline in the parent: move it to an async child. | medium |  |  |
 | aord-5.24 | No failure alert on a scheduled or client-facing automation. | medium |  |  |
-| NLY_WRAPPER_SINGLE_RECORD | Wrapper automations or loops around single-record processing, identical branches on both sides of a condition: collapse into one path. | medium |  |  |
 | PM_PRESERVE_STYLES_OPTION | (option) Styles lost on append: set preserveStyles=true. | medium |  |  |
 
 ### Security judgement calls (2)
@@ -208,7 +251,7 @@ Judge each against the definition, the facts block and the fetched files. Report
 | FP10_DUPLICATE_FETCH | Two get-record-by-id steps fetch the same object type and id, with no write, call or delay between them. | medium |  |  |
 | FP15_VERSION_KEY_HYGIENE | Repo asset files only: version fields are missing, `deployedAssets` has a key other than `LAST_DEPLOYED`, or `versions` lacks the deployed version. | medium |  |  |
 
-### Ported linter rules (51)
+### Ported linter rules (37, performance rules above)
 
 | Id | What fails | Severity | Cites | Source |
 |---|---|---|---|---|
@@ -229,8 +272,6 @@ Judge each against the definition, the facts block and the fetched files. Report
 | BP_WHILE_NO_CAP | A while loop's condition cannot become false (literal tautology), or is flag-only with no numeric guard. | medium for a tautology with no break in the loop, low for a tautology with a break or a flag-only condition | CHECK_10 | wf-review.mjs |
 | BP_NESTED_LOOPS_3 | A loop is nested more than 2 levels deep. | medium | CHECK_11 | wf-review.mjs |
 | BP_CAPTURE_ITERATIONS | A loop has captureIterations=true. | low | CHECK_37 | wf-review.mjs |
-| BP_BATCH_TOO_BIG | A loop's batchSize is over 1000. | medium | CHECK_48 | wf-review.mjs |
-| BP_BATCH_CALL_UNBOUNDED | callables_call_automation_batch runs over a run-time list with no concurrency cap. | medium when a child in the same run does a storage count/aggregate/fetch, else low |  | wf-review.mjs |
 | BP_HTTP_NO_TIMEOUT | An HTTP node's requestTimeoutInSecs is unset or -1. | medium | CHECK_8 | wf-review.mjs |
 | BP_HTTP_SYNC_LONG | An HTTP node with a timeout of 60s or more is synchronous. | low | CHECK_6 | wf-review.mjs |
 | BP_HTTP_NO_RETRY | An HTTP node does not have retries enabled. | low | CHECK_14 | wf-review.mjs |
@@ -240,29 +281,27 @@ Judge each against the definition, the facts block and the fetched files. Report
 | BP_SIGNAL_NO_TIMEOUT | A wait-for-signal node has no duration or timeout. | medium | CHECK_65 | wf-review.mjs |
 | BP_MODEL_LIMIT_HARDCODED | An LLM node has max_tokens (or similar) typed in as a number. | low |  | wf-review.mjs |
 | BATCH_NODE_TYPE | callables_call_automation_batch is not typed CALL_WORKFLOW. | critical |  | wf-lint.mjs |
-| PER_RECORD_WRITE_IN_LOOP | A single-record storage write runs once per loop iteration. | high in a data-driven loop, else low | CHECK_26 | wf-lint.mjs |
-| N_PLUS_ONE_READ | A storage read (get by id, fetch, count) runs once per loop iteration. | high in a data-driven loop, else low |  | wf-lint.mjs |
-| SEQUENTIAL_SUBFLOW_IN_LOOP | A sub-automation is called once per loop iteration, serially. | medium in a data-driven loop, else low |  | wf-lint.mjs |
-| HTTP_IN_LOOP | A custom HTTP call runs once per loop iteration. | low | CHECK_15 | wf-lint.mjs |
-| APPEND_IN_LOOP | excel append_files runs inside a loop. | high |  | wf-lint.mjs |
-| EXCEL_WRITE_IN_LOOP | write_list_to_sheet or list_to_excel_file runs inside a loop (O(N^2) workbook rewrites). | high in a data-driven loop, else medium | CHECK_74 | wf-lint.mjs |
-| DOWNLOAD_IN_LOOP | A file download runs once per loop iteration. | medium in a data-driven loop, else low |  | wf-lint.mjs |
-| LLM_IN_LOOP | An LLM call runs once per loop iteration. | medium in a data-driven loop, else low |  | wf-lint.mjs |
-| DEEP_OFFSET_SQL_IN_LOOP | An analytics query paged with OFFSET runs inside a loop. | medium |  | wf-lint.mjs |
 | LOOP_WHILE_NO_CAP | A loop_while condition has no numeric bound (LT/LTE/GT/GTE). | low | CHECK_10 | wf-lint.mjs |
 | FETCH_PAGE_TOO_BIG | A fetch_records page limit is over 50000 (gRPC 100MB cap). | high |  | wf-lint.mjs |
-| SMALL_PAGE_IN_LOOP | A paging loop fetches under 2000 rows per iteration. | medium |  | wf-lint.mjs |
-| FETCH_NO_PROJECTION | fetch_records inside a loop returns full records with no fields projection. | low | CHECK_78 | wf-lint.mjs |
 | EXPORT_FILETYPE_CASE | export_records.fileType is not the uppercase enum (XLSX/CSV). | critical |  | wf-lint.mjs |
 | EXPORT_FIELD_NAMES | export_records.fieldsToExport uses bare names instead of properties_<field>. | high |  | wf-lint.mjs |
 | CREATE_VARS_NO_SCHEMA | create_variables has an empty outputSchema stub, so the builder shows empty panels. | low |  | wf-lint.mjs |
 | GROOVY_IMPORT | A Groovy node uses import, which a tenant that limits imports rejects. | low |  | wf-lint.mjs |
 | GROOVY_LAZYMAP | A Groovy node uses JsonSlurper (LazyMap) instead of JsonSlurperClassic. | medium |  | wf-lint.mjs |
 | GROOVY_STRING_CHURN | A Groovy node in a loop slices strings with substring/trim inside its own loops. | low |  | wf-lint.mjs |
-| ACCUMULATE_ROWS_IN_LOOP | add_item_to_list or add_items_to_list grows a list every loop iteration. | low | CHECK_27 | wf-lint.mjs |
 | HEAVY_WORK_IN_MEMORY | export_records or append_files sits in a flow that triggers IN_MEMORY runtimes. | medium |  | wf-lint.mjs |
 | NODE_LOGGING_ON_HOT | Node-level logging is on in a flow with data-driven loops or batch fan-out. | low |  | wf-lint.mjs |
 | VARIABLE_LOGGING_ON | enableVariableLogging is on in a flow with more than 30 nodes. | low |  | wf-lint.mjs |
+
+## Known gaps: reader-judged patterns
+
+- **Patterns not turned into script rules, and why:**
+  - Fetch-all for distinct values and batched create timestamp filter: now script rules (`NLY_FETCH_ALL_FOR_DISTINCT`, `NLY_BATCHED_CREATE_TIMESTAMP`); the reader still judges the indirect forms the scripts cannot see (several code steps passing a list from one to the next, or a filter built at run time). Fetch-then-update to append (`NLY_FETCH_UPDATE_APPEND`) stays a reader rule: the script check flagged ordinary field copies and could not see a list built in code.
+  - Per-record update to the same value (`NLY_PER_RECORD_UPDATE_SAME_VALUE`) stays a reader rule: a per-record write in a loop already fires `PER_RECORD_WRITE_IN_LOOP`, and telling "the same value for every record" apart from a different value per record needs the code inside the loop, which the JSON does not always show.
+  - Wrapper automations / loops around single-record processing and identical branches on both sides of a condition: whether two arms are identical is a reading of the branch conditions, kept as a reader rule.
+  - Inconsistent external paging (SOQL and similar): cursor and page-size fields differ per connector; kept as a reader rule.
+  - Mixed runtimes on batch children (runs stuck in Waiting): needs run history and runtime settings on the children, kept as a reader rule.
+  - Per-iteration loop timing and a `measured` label are a later follow-up: the product reads them through `POST /api/workflow-runs/loop-iterations`, and its call cap is to be decided by the `automation-review` skill maintainer.
 
 ## Existing rules carried by another rule
 
