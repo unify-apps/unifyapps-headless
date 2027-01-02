@@ -74,3 +74,9 @@ you could not test part of it, say so plainly — that is more useful than
 silence.
 
 Add a line to `CHANGELOG.md` under `## Unreleased`.
+
+## Licensing of contributions
+
+By submitting a pull request, you agree that your contribution is licensed 
+under the MIT License that covers this project, and you confirm that you have
+the right to grant that licence.
